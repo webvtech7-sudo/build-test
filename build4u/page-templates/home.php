@@ -1100,7 +1100,7 @@ ob_start();
                 <i></i>
                 <i></i></span></button>
             <div class="faq-a">
-              <div>Book a free digital presence assessment. We review your website, enquiries and search visibility, then tell you what to fix first, including when a smaller first step makes more sense.</div></div></div></div></div></div></section>
+              <div>Book a free CRM and website assessment. We review your website, enquiries and search visibility, then tell you what to fix first, including when a smaller first step makes more sense.</div></div></div></div></div></div></section>
   <section id="contact" class="section">
     <div class="container">
       <div class="reveal in talk-card" style="transition-delay: 0ms;">

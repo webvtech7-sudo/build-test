@@ -93,7 +93,7 @@ ob_start();
             <p class="contact-panel-hours">
               <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 6v6l4 2"></path></svg> Not sure yet? Start with a free digital presence assessment.</p></div></div></div></div></section>
+                <path d="M12 6v6l4 2"></path></svg> Not sure yet? Start with a free CRM and website assessment.</p></div></div></div></div></section>
   <section class="section contact-section">
     <div class="container contact-layout">
       <div class="reveal in" style="transition-delay: 0ms;">

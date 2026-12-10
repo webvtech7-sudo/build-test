@@ -391,7 +391,7 @@ ob_start();
       <div class="reveal in cta" style="transition-delay: 0ms;">
         <div>
           <h2>Not sure which service you need?</h2>
-          <p>Our free digital presence assessment shows where to start, and what to fix first.</p></div>
+          <p>Our free CRM and website assessment shows where to start, and what to fix first.</p></div>
         <div class="cta-actions">
           <button type="button" class="btn btn-primary">Get free consultation
             <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
