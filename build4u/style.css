@@ -1,0 +1,27 @@
+/*
+Theme Name: Build4U
+Theme URI: https://build4u.in
+Author: Build4U
+Description: Build4U website theme. Serves the Build4U pages (home, services, solutions, case studies, pricing, resources, about, contact, privacy policy, terms and 404) with the same design and behaviour as the static site. Other WordPress pages and posts use a simple fallback layout.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: Proprietary
+Text Domain: build4u
+*/
+
+/* Fallback layout for WordPress pages and posts that are not Build4U routes. */
+.build4u-fallback {
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 120px 20px 80px;
+  background: #0b1322;
+  color: #e6f1ff;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.6;
+}
+.build4u-fallback a { color: #00d2ff; }
+.build4u-fallback-title { font-family: "Sora", system-ui, sans-serif; font-size: 2rem; margin: 0 0 16px; }
+.build4u-fallback-title a { color: #ffffff; text-decoration: none; }
+.build4u-fallback-item { margin-bottom: 48px; }
