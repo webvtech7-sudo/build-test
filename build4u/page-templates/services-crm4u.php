@@ -1,0 +1,534 @@
+<?php
+/**
+ * Template Name: Build4U: Service: CRM4U
+ * Template Post Type: page
+ *
+ * Build4U page template for /services/crm4u/. Header and footer are shared (header.php, footer.php).
+ * Page styles: css/pages/services-crm4u.css. Page script: js/services-crm4u.js.
+ *
+ * @package Build4U
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+build4u_use_page( 'services-crm4u' );
+get_header();
+ob_start();
+?>
+<main id="main">
+  <section class="page-hero service-hero">
+    <span class="ph-shape s1" data-depth="0.12" aria-hidden="true" style="transform: translate3d(0, 0.0px, 0);"></span>
+    <span class="ph-shape s2" data-depth="0.22" aria-hidden="true" style="transform: translate3d(0, 0.0px, 0);"></span>
+    <span class="ph-shape s3" data-depth="0.35" aria-hidden="true" style="transform: translate3d(0, 0.0px, 0);"></span>
+    <div class="page-hero-glow" aria-hidden="true"></div>
+    <div class="container page-hero-grid">
+      <div class="page-hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li>
+              <a href="/">Home</a>
+              <span class="crumb-sep" aria-hidden="true">
+                <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6"></path></svg></span></li>
+            <li>
+              <a href="/services/">Services</a>
+              <span class="crumb-sep" aria-hidden="true">
+                <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6"></path></svg></span></li>
+            <li>
+              <span aria-current="page">CRM4U</span></li></ol></nav>
+        <span class="eyebrow">CRM4U · CRM Solution &amp; Integration</span>
+        <h1 class="page-title">
+          <span class="ph-word" style="--i: 0;">A</span> <span class="ph-word" style="--i: 1;">CRM</span> <span class="ph-word" style="--i: 2;">Connected</span> <span class="ph-word" style="--i: 3;">to</span> <span class="ph-word" style="--i: 4;">Your</span> <span class="ph-word" style="--i: 5;">Website,</span> <span class="ph-word" style="--i: 6;">Not</span> <span class="ph-word" style="--i: 7;">the</span> <span class="ph-word" style="--i: 8;">Other</span> <span class="ph-word" style="--i: 9;">Way</span> <span class="ph-word" style="--i: 10;">Around</span></h1>
+        <p class="lead">We set up your CRM and connect your website to it at the code level. Enquiries land in one pipeline with the source, page and campaign attached, while your website keeps its own design, speed and theme. You never send customers to a CRM-branded form page.</p>
+        <div class="hero-ctas">
+          <div class="service-hero-actions">
+            <button type="button" class="btn btn-primary">Get a Free CRM Consultation
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="btn btn-ghost">See How the Connection Works</button></div>
+          <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20know%20more%20about%20CRM4U." class="btn btn-line service-hero-wa" target="_blank" rel="noopener noreferrer">Or chat with us on WhatsApp
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a></div></div>
+      <div class="page-aside">
+        <div class="aside-card">
+          <span class="bento-ico">
+            <svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+          <span class="aside-label">What’s included</span>
+          <h2 class="aside-title">Every Lead in One Pipeline</h2>
+          <ul>
+            <li>
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg>CRM setup and pipeline design for your sales process</li>
+            <li>
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg>Website form to CRM field mapping</li>
+            <li>
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg>Custom, theme-native enquiry forms (no third-party form page)</li>
+            <li>
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg>WhatsApp chats and enquiry buttons synced to the CRM</li>
+            <li>
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg>Lead scoring, routing and owner assignment</li></ul>
+          <p class="fine">Full list and pricing scoped to your needs on request.</p></div></div></div></section>
+  <section class="section">
+    <div class="container">
+      <div class="reveal in section-head" style="transition-delay: 0ms;">
+        <span class="eyebrow">What’s included</span>
+        <h2 class="h2">Everything in CRM4U</h2></div>
+      <div class="inc-grid">
+        <div class="reveal in" style="transition-delay: 0ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>CRM setup and pipeline design for your sales process</div></div>
+        <div class="reveal in" style="transition-delay: 60ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Website form to CRM field mapping</div></div>
+        <div class="reveal in" style="transition-delay: 120ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Custom, theme-native enquiry forms (no third-party form page)</div></div>
+        <div class="reveal in" style="transition-delay: 0ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>WhatsApp chats and enquiry buttons synced to the CRM</div></div>
+        <div class="reveal in" style="transition-delay: 60ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Lead scoring, routing and owner assignment</div></div>
+        <div class="reveal in" style="transition-delay: 120ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Automatic first response and follow-up reminders</div></div>
+        <div class="reveal in" style="transition-delay: 0ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Quotation, proposal and deal-stage tracking</div></div>
+        <div class="reveal in" style="transition-delay: 60ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Dashboards for leads, sources, owners and conversion</div></div>
+        <div class="reveal in" style="transition-delay: 120ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Import of existing leads from Excel or an old CRM</div></div>
+        <div class="reveal in" style="transition-delay: 0ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Role-based access and activity history</div></div>
+        <div class="reveal in" style="transition-delay: 60ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>Backups, audit trail and a security review</div></div>
+        <div class="reveal in" style="transition-delay: 120ms;">
+          <div class="inc-item">
+            <span class="inc-ico">
+              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5"></path></svg></span>API integrations with your billing or operations tools</div></div></div></div></section>
+  <section id="problems" class="section">
+    <div class="container">
+      <div class="reveal in section-head" style="transition-delay: 0ms;">
+        <span class="eyebrow">Problems we fix</span>
+        <h2 class="h2">What CRM4U is actually for</h2>
+        <p>The situations we are asked to solve, and what changes once they are solved.</p></div>
+      <div class="problem-grid">
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <article class="problem-card">
+            <h3 class="h3">Enquiries die inside a personal WhatsApp inbox</h3>
+            <p>Enquiries arrive on a staff phone, get read between meetings and are never logged. When that person is on leave, the lead is simply gone.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 50ms;">
+          <article class="problem-card">
+            <h3 class="h3">The CRM lives on a separate website</h3>
+            <p>Most CRMs hand you their own hosted form page with their branding and their URL. Your visitor leaves your website to fill a form that does not even look like you.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 100ms;">
+          <article class="problem-card">
+            <h3 class="h3">Follow-up depends on memory</h3>
+            <p>There is no reminder, no owner and no stage. A lead that is not closed today is quietly forgotten next week.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 150ms;">
+          <article class="problem-card">
+            <h3 class="h3">Marketing spend cannot be traced to a lead</h3>
+            <p>You know what you spent, but not which page, campaign or keyword produced the enquiry that became a customer.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 200ms;">
+          <article class="problem-card">
+            <h3 class="h3">The same lead is typed in three places</h3>
+            <p>A form email, a spreadsheet and a diary note. Somebody copies data by hand, and details are lost in the copying.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 250ms;">
+          <article class="problem-card">
+            <h3 class="h3">Reports arrive too late to act on</h3>
+            <p>Month-end numbers show what happened, not what to do next week, and nobody can see which source is worth more.</p></article></div></div></div></section>
+  <section class="section alt">
+    <div class="container">
+      <div class="reveal in section-head" style="transition-delay: 0ms;">
+        <span class="eyebrow">Business benefits</span>
+        <h2 class="h2">Why it matters for your business</h2></div>
+      <div class="benefit-grid">
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <article class="benefit">
+            <h3 class="h3">No lead leaves without a record</h3>
+            <p>Every form, chat, call request and campaign reply becomes a CRM lead with its source, page and time attached.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 60ms;">
+          <article class="benefit">
+            <h3 class="h3">Faster first response</h3>
+            <p>An automatic acknowledgement goes out within seconds and the right person is notified, so the lead is warm when your team calls.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 120ms;">
+          <article class="benefit">
+            <h3 class="h3">Clear ownership</h3>
+            <p>Each lead has an owner, a stage and a next action, so nothing depends on who remembers what.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 180ms;">
+          <article class="benefit">
+            <h3 class="h3">One view of the customer</h3>
+            <p>Chats, forms, quotes and notes sit on a single timeline instead of being scattered across phones and inboxes.</p></article></div>
+        <div class="reveal in col" style="transition-delay: 240ms;">
+          <article class="benefit">
+            <h3 class="h3">Decisions backed by source data</h3>
+            <p>You can see which channel, page and campaign produces leads and which produces customers, and spend accordingly.</p></article></div></div></div></section>
+  <section class="section">
+    <div class="container">
+      <div class="reveal in detail-block" style="transition-delay: 0ms;">
+        <span class="eyebrow">How the connection works</span>
+        <h2 class="h2 sm">Website form, CRM lead, automatic follow-up</h2>
+        <p class="detail-lead">The connection is the product. A visitor never leaves your website, and your sales team never works from a raw email inbox.</p>
+        <ul class="detail-points">
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>The visitor fills a form, pop-up or quote request on your own page, in your own design.</li>
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>The submission is validated, spam-checked and created as a CRM lead with source, page URL, campaign tag, device and time.</li>
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>Scoring and routing rules assign an owner and open the first follow-up task automatically.</li>
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>Your team works one pipeline of leads, notes, calls, quotes and stages.</li>
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>Every stage change, quote and lost reason is logged, so reports reflect reality.</li></ul>
+        <div class="detail-cta">
+          <button type="button" class="btn btn-primary">Talk to us about this
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div></div></div></section>
+  <section class="section alt">
+    <div class="container">
+      <div class="reveal in detail-block" style="transition-delay: 0ms;">
+        <span class="eyebrow">Design rule</span>
+        <h2 class="h2 sm">Your website theme, not the CRM's theme</h2>
+        <p class="detail-lead">We do not paste a CRM widget into your pages. Forms are built from your own components, spacing, fonts and colours, and they look like they were designed with the page they sit on.</p>
+        <ul class="detail-points">
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>No third-party form page and no redirect after submission.</li>
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>Inline validation, clear labels and a thank-you state that matches your brand.</li>
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>Mobile-first layouts that stay usable with one hand.</li>
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>Consent text and privacy links you control.</li>
+          <li>
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 6 9 17l-5-5"></path></svg>Analytics events on view, start and submit, so conversion is measurable.</li></ul>
+        <a href="/contact/" class="btn btn-line">See how we work
+          <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></section>
+  <section id="usp" class="section">
+    <div class="container">
+      <div class="reveal in section-head" style="transition-delay: 0ms;">
+        <span class="eyebrow">Why us</span>
+        <h2 class="h2">What makes our CRM4U different</h2></div>
+      <div class="usp-grid">
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <article class="usp-card">
+            <span class="usp-ico">
+              <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+            <div>
+              <h3 class="h3">Your design stays yours</h3>
+              <p>Forms are built with your own theme and components. There is no CRM login wall, no iframe and no branded form page.</p></div></article></div>
+        <div class="reveal in col" style="transition-delay: 60ms;">
+          <article class="usp-card">
+            <span class="usp-ico">
+              <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+            <div>
+              <h3 class="h3">Connected at the code level</h3>
+              <p>We wire the website to the CRM through its API, so field mapping, validation and consent are under our control.</p></div></article></div>
+        <div class="reveal in col" style="transition-delay: 120ms;">
+          <article class="usp-card">
+            <span class="usp-ico">
+              <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+            <div>
+              <h3 class="h3">Works with the CRM you choose</h3>
+              <p>We connect the CRM you already use, or help you pick one that fits your team, budget and compliance needs.</p></div></article></div>
+        <div class="reveal in col" style="transition-delay: 180ms;">
+          <article class="usp-card">
+            <span class="usp-ico">
+              <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+            <div>
+              <h3 class="h3">Fast and light on the website</h3>
+              <p>The connection adds no heavy third-party scripts, so your pages stay fast on mobile networks.</p></div></article></div></div></div></section>
+  <section class="section">
+    <div class="container">
+      <div class="reveal in section-head" style="transition-delay: 0ms;">
+        <span class="eyebrow">CRM4U process</span>
+        <h2 class="h2">How we deliver it</h2></div>
+      <div class="steps steps-6">
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <div class="step">
+            <div class="step-top">
+              <span class="step-num">01</span></div>
+            <h3>Discover</h3>
+            <p>We map your enquiry sources, sales stages and who owns what.</p></div></div>
+        <div class="reveal in col" style="transition-delay: 80ms;">
+          <div class="step">
+            <div class="step-top">
+              <span class="step-num">02</span></div>
+            <h3>Design</h3>
+            <p>We design the form fields, pipeline stages and follow-up rules.</p></div></div>
+        <div class="reveal in col" style="transition-delay: 160ms;">
+          <div class="step">
+            <div class="step-top">
+              <span class="step-num">03</span></div>
+            <h3>Connect</h3>
+            <p>We wire the website, WhatsApp and campaigns into the CRM through its API.</p></div></div>
+        <div class="reveal in col" style="transition-delay: 240ms;">
+          <div class="step">
+            <div class="step-top">
+              <span class="step-num">04</span></div>
+            <h3>Test</h3>
+            <p>We test duplicates, spam, failed submissions, mobile and slow networks.</p></div></div>
+        <div class="reveal in col" style="transition-delay: 320ms;">
+          <div class="step">
+            <div class="step-top">
+              <span class="step-num">05</span></div>
+            <h3>Train</h3>
+            <p>We train your team on the pipeline, tasks and reports, with a short written guide.</p></div></div>
+        <div class="reveal in col" style="transition-delay: 400ms;">
+          <div class="step">
+            <div class="step-top">
+              <span class="step-num">06</span></div>
+            <h3>Optimise</h3>
+            <p>We review source performance monthly and tighten routing and follow-up.</p></div></div></div></div></section>
+  <section id="faq" class="section">
+    <div class="container faq-split">
+      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
+        <span class="eyebrow">Frequently asked questions</span>
+        <h2>CRM4U FAQs</h2>
+        <p>Answers about scope, timelines and how we work with you.</p>
+        <div class="faq-contact">
+          <h3 class="h3">Still need help? Contact us</h3>
+          <ul>
+            <li>
+              <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">
+                <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> WhatsApp us</a></li>
+            <li>
+              <a href="tel:+917007607191">
+                <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> +91 700 760 7191</a></li>
+            <li>
+              <a href="mailto:support@build4u.in">
+                <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 6-10 7L2 6"></path></svg> support@build4u.in</a></li>
+            <li>
+              <span>
+                <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle></svg> MIG-49, Barra-6, Kanpur (UP) 208027, India</span></li></ul></div>
+        <button type="button" class="btn btn-ghost">Request a consultation
+          <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+      <div class="reveal in" style="transition-delay: 120ms;">
+        <div class="faq-list">
+          <div class="faq open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>Do I have to change my website to use your CRM solution?</span>
+              <span class="faq-ico" aria-hidden="true">
+                <i></i>
+                <i></i></span></button>
+            <div class="faq-a">
+              <div>No. If your current website can send a form submission to an API, we connect it to the CRM. If it cannot, we either extend your website or rebuild the form layer, and your design stays as it is.</div></div></div>
+          <div class="faq">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Which CRM do you work with?</span>
+              <span class="faq-ico" aria-hidden="true">
+                <i></i>
+                <i></i></span></button>
+            <div class="faq-a">
+              <div>We connect the CRM you already use, and we also help you choose one if you have not decided. What matters is that it offers an API or webhooks, role-based access and a data export you control.</div></div></div>
+          <div class="faq">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Will the forms look like my website or like the CRM?</span>
+              <span class="faq-ico" aria-hidden="true">
+                <i></i>
+                <i></i></span></button>
+            <div class="faq-a">
+              <div>Like your website. Forms are built with your own theme, fonts, spacing and buttons. The CRM only receives the lead in the background, so visitors never see a CRM-branded page.</div></div></div>
+          <div class="faq">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Where does my data live and who owns it?</span>
+              <span class="faq-ico" aria-hidden="true">
+                <i></i>
+                <i></i></span></button>
+            <div class="faq-a">
+              <div>In your CRM account, under your ownership. We work with access you grant, and we document the field mapping, so you are never locked in to us.</div></div></div>
+          <div class="faq">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Is a custom CRM integration secure?</span>
+              <span class="faq-ico" aria-hidden="true">
+                <i></i>
+                <i></i></span></button>
+            <div class="faq-a">
+              <div>We validate and sanitise every submission, use scoped API keys stored server-side, add spam protection and rate limiting, and log access. Credentials are never exposed in the browser.</div></div></div>
+          <div class="faq">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How long does setup take?</span>
+              <span class="faq-ico" aria-hidden="true">
+                <i></i>
+                <i></i></span></button>
+            <div class="faq-a">
+              <div>A single website-to-CRM connection is usually days, not months. A full pipeline with automation, imports and team training typically runs a few weeks, agreed as milestones before we start.</div></div></div>
+          <div class="faq">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can WhatsApp chats become CRM leads?</span>
+              <span class="faq-ico" aria-hidden="true">
+                <i></i>
+                <i></i></span></button>
+            <div class="faq-a">
+              <div>Yes. Click-to-WhatsApp buttons, the WhatsApp Business Platform and enquiry forms can all create CRM records, so chats and forms land in the same pipeline.</div></div></div>
+          <div class="faq">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Do you use a form plugin?</span>
+              <span class="faq-ico" aria-hidden="true">
+                <i></i>
+                <i></i></span></button>
+            <div class="faq-a">
+              <div>No. We develop our own forms and connection code. Market plugins carry features you do not need, extra scripts and a long history of vulnerabilities. Our code does only what your business needs.</div></div></div></div></div></div></section>
+  <section class="section">
+    <div class="container">
+      <div class="reveal in section-head" style="transition-delay: 0ms;">
+        <span class="eyebrow">Combine services</span>
+        <h2 class="h2">Works even better with the rest of the ecosystem</h2></div>
+      <div class="related-grid">
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <article class="bento-card svc-card">
+            <div>
+              <span class="bento-ico">
+                <svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
+              <span class="svc-cat">Website Development</span>
+              <h3 class="h3">Website4U</h3>
+              <p class="svc-short">Fast, Secure, Connected Websites</p>
+              <p>Business websites built on our own code and plugins, connected to your CRM, with payment gateways that do not need WooCommerce.</p></div>
+            <div class="svc-actions">
+              <button type="button" class="btn btn-primary">Build My Website
+                <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+              <a href="/services/website4u/" class="link-arrow">Learn more about Website4U <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></article></div>
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <article class="bento-card svc-card">
+            <div>
+              <span class="bento-ico">
+                <svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m21 21-4.3-4.3"></path></svg></span>
+              <span class="svc-cat">Search Engine Optimisation</span>
+              <h3 class="h3">SEO4U</h3>
+              <p class="svc-short">Rank on Real Search Behaviour</p>
+              <p>Research-based SEO: we study what your buyers actually search, then build the pages, content and blogs that can rank for it.</p></div>
+            <div class="svc-actions">
+              <button type="button" class="btn btn-primary">Get My Keyword Research
+                <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+              <a href="/services/seo4u/" class="link-arrow">Learn more about SEO4U <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></article></div>
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <article class="bento-card svc-card">
+            <div>
+              <span class="bento-ico">
+                <svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span>
+              <span class="svc-cat">WhatsApp Business API</span>
+              <h3 class="h3">WhatsApp4U</h3>
+              <p class="svc-short">Conversations That Convert</p>
+              <p>The official WhatsApp Business Platform, connected to your website and CRM, with automation, approved templates and a shared team inbox.</p></div>
+            <div class="svc-actions">
+              <button type="button" class="btn btn-primary">Explore WhatsApp4U
+                <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+              <a href="/services/whatsapp4u/" class="link-arrow">Learn more about WhatsApp4U <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></article></div>
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <article class="bento-card svc-card">
+            <div>
+              <span class="bento-ico">
+                <svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path></svg></span>
+              <span class="svc-cat">Social Media Optimisation</span>
+              <h3 class="h3">SMO4U</h3>
+              <p class="svc-short">Organic Social, Automated</p>
+              <p>Organic social with automation behind it: a planned calendar, scheduled posting, reply automation and leads captured into your CRM.</p></div>
+            <div class="svc-actions">
+              <button type="button" class="btn btn-primary">Automate My Social Presence
+                <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+              <a href="/services/smo4u/" class="link-arrow">Learn more about SMO4U <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></article></div>
+        <div class="reveal in col" style="transition-delay: 0ms;">
+          <article class="bento-card svc-card">
+            <div>
+              <span class="bento-ico">
+                <svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="m22 2-7 20-4-9-9-4 20-7zM22 2 11 13"></path></svg></span>
+              <span class="svc-cat">Email &amp; Marketing Automation</span>
+              <h3 class="h3">Marketing4U</h3>
+              <p class="svc-short">Follow-Up That Never Forgets</p>
+              <p>Consent-based email and marketing automation connected to your CRM, so every lead is nurtured until it is ready to buy.</p></div>
+            <div class="svc-actions">
+              <button type="button" class="btn btn-primary">Start Marketing Automation
+                <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+              <a href="/services/marketing4u/" class="link-arrow">Learn more about Marketing4U <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></article></div></div></div></section>
+  <section class="section tight">
+    <div class="container">
+      <div class="reveal in cta" style="transition-delay: 0ms;">
+        <div>
+          <h2>Let’s discuss your goals</h2>
+          <p>Get a clear recommendation and quote for your business.</p></div>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-primary">Request consultation
+            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div></div></div></section></main>
+
+<?php
+echo build4u_compact( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+get_footer();
