@@ -20,7 +20,7 @@ ob_start();
       <div class="footer-brand">
         <a href="/" class="logo footer-logo" aria-label="Build4U home"><span class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#0b1322"></rect><rect x="10" y="27" width="6" height="11" rx="3" fill="#00d2ff" opacity="0.4"></rect><rect x="18" y="21" width="6" height="17" rx="3" fill="#00d2ff" opacity="0.65"></rect><rect x="26" y="15" width="6" height="23" rx="3" fill="#00d2ff" opacity="0.85"></rect><rect x="34" y="8" width="6" height="30" rx="3" fill="#00d2ff"></rect></svg></span>Build4U</a>
         <p class="footer-about">
-          One digital partner for your website, WhatsApp communication, search visibility, social presence and email marketing.
+          We provide the CRM solution and connect it to your website, then build the website, search visibility, WhatsApp, social presence and follow-up that feed it.
         </p>
         <ul class="footer-contact">
           <li>
@@ -54,7 +54,7 @@ ob_start();
           Newsletter
         </h2>
         <p class="footer-about">
-          Practical notes on websites, WhatsApp, SEO and social media.
+          Practical notes on CRM, websites, search behaviour and automation.
         </p>
         <form class="news-form">
           <label for="news-email" class="sr-only">Email address</label><input id="news-email" name="news-email" type="email" required="" placeholder="Your email" autoComplete="email"/><button type="submit" class="btn btn-primary btn-sm">Join</button>
@@ -100,7 +100,7 @@ ob_start();
         <label for="cphone">WhatsApp phone number</label><input id="cphone" type="tel" required="" placeholder="+91 98765 43210" value=""/>
       </div>
       <div class="field">
-        <label for="cservice">Primary objective</label><select id="cservice"><option selected="">Not sure yet</option><option>Website4U – Website Development</option><option>WhatsApp4U – WhatsApp Business API</option><option>SEO4U – Search Engine Optimisation</option><option>SMO4U – Social Media Optimisation</option><option>Marketing4U – Email Marketing</option></select>
+        <label for="cservice">Primary objective</label><select id="cservice"><option selected="">Not sure yet</option><option>CRM4U – CRM Solution &amp; Integration</option><option>Website4U – Website Development</option><option>SEO4U – Search Engine Optimisation</option><option>WhatsApp4U – WhatsApp Business API</option><option>SMO4U – Social Media Optimisation</option><option>Marketing4U – Email Marketing</option></select>
       </div>
       <button type="submit" class="btn btn-primary btn-block">Start live WhatsApp chat <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
     </form>

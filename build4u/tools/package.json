@@ -1,0 +1,13 @@
+{
+  "name": "build4u-theme-tools",
+  "private": true,
+  "type": "module",
+  "description": "Development tooling for the Build4U theme: regenerate page template markup from the React build.",
+  "scripts": {
+    "render": "node render_page_html.mjs",
+    "preview": "node render_page_html.mjs --preview && python3 -m http.server --bind 0.0.0.0 8000 -d ../.preview"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
