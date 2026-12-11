@@ -139,20 +139,31 @@
     return '<section class="section eco-section" id="estimate"><div class="container">' +
       '<div class="section-head"><span class="eyebrow">Estimator</span>' +
       '<h2 class="h2">What the leads you already get are worth.</h2>' +
-      '<p>Move the sliders to see the value of a lead that is answered, tracked and followed up.</p></div>' +
+      '<p>Move the sliders to see what a lead is worth once it is answered, tracked and followed up.</p></div>' +
       '<div class="eco-estimate">' +
       '<div class="eco-panel">' +
       '<div class="eco-field"><div class="eco-field-head"><span>Monthly visitors</span><b id="eco-visitors-out">5,000</b></div>' +
       '<input type="range" id="eco-visitors" min="1000" max="100000" step="1000" value="5000" aria-label="Monthly visitors"></div>' +
       '<div class="eco-field"><div class="eco-field-head"><span>Average deal value</span><b id="eco-deal-out">\u20B925,000</b></div>' +
       '<input type="range" id="eco-deal" min="5000" max="500000" step="5000" value="25000" aria-label="Average deal value"></div>' +
-      '<p class="eco-fine">Assumes 2.5% of visitors send an enquiry and one in five enquiries closes. Illustration only, not a forecast.</p>' +
+      '<div class="eco-field"><div class="eco-field-head"><span>Enquiries that close</span><b id="eco-rate-out">20%</b></div>' +
+      '<input type="range" id="eco-rate" min="5" max="40" step="5" value="20" aria-label="Share of enquiries that close"></div>' +
+      '<p class="eco-fine">Assumes 2.5% of visitors send an enquiry. Illustration only, not a forecast.</p>' +
       '</div>' +
       '<div class="eco-panel eco-out">' +
+      '<div class="eco-out-row">' +
       '<div><span class="eco-out-label">Enquiries a month</span><p class="eco-out-value" id="eco-leads">125<small> leads</small></p></div>' +
       '<div><span class="eco-out-label">Deals a month</span><p class="eco-out-value" id="eco-deals">25<small> won</small></p></div>' +
-      '<div><span class="eco-out-label">Revenue a month</span><p class="eco-out-value" id="eco-revenue">\u20B96,25,000<small> /mo</small></p></div>' +
-      '<a class="btn btn-primary eco-cta" href="/contact/">Check these numbers with us ' + ICON.arrow + '</a>' +
+      '</div>' +
+      '<div class="eco-bar" aria-hidden="true"><i id="eco-bar"></i></div>' +
+      '<p class="eco-bar-note" id="eco-bar-note">1 in 5 enquiries closes at this setting.</p>' +
+      '<div class="eco-out-main">' +
+      '<span class="eco-out-label">Revenue a month</span>' +
+      '<p class="eco-out-value eco-out-big" id="eco-revenue">\u20B96,25,000<small> /mo</small></p>' +
+      '<p class="eco-out-sub" id="eco-revenue-year">\u20B975,00,000 a year at this volume.</p>' +
+      '</div>' +
+      '<p class="eco-callout" id="eco-callout">One more deal a month is <b>\u20B93,00,000</b> a year.</p>' +
+      '<a class="btn btn-primary eco-cta" href="/contact/">Get these numbers checked ' + ICON.arrow + '</a>' +
       '</div></div></div></section>';
   }
 
@@ -265,27 +276,39 @@
   function initRoi(root) {
     var visitors = root.querySelector('#eco-visitors');
     var deal = root.querySelector('#eco-deal');
+    var rate = root.querySelector('#eco-rate');
     var visitorsOut = root.querySelector('#eco-visitors-out');
     var dealOut = root.querySelector('#eco-deal-out');
+    var rateOut = root.querySelector('#eco-rate-out');
     var leadsOut = root.querySelector('#eco-leads');
     var dealsOut = root.querySelector('#eco-deals');
     var revenueOut = root.querySelector('#eco-revenue');
+    var revenueYear = root.querySelector('#eco-revenue-year');
+    var bar = root.querySelector('#eco-bar');
+    var barNote = root.querySelector('#eco-bar-note');
+    var callout = root.querySelector('#eco-callout');
 
     function render() {
       var v = Number(visitors.value);
       var d = Number(deal.value);
+      var r = Number(rate.value) / 100;
       var leads = Math.round(v * 0.025);
-      var deals = Math.round(leads * 0.2);
+      var deals = Math.round(leads * r);
       var revenue = deals * d;
+      var yearly = revenue * 12;
 
       visitorsOut.textContent = v.toLocaleString('en-IN');
       dealOut.textContent = rupees(d);
+      rateOut.textContent = rate.value + '%';
       leadsOut.innerHTML = leads.toLocaleString('en-IN') + '<small> leads</small>';
       dealsOut.innerHTML = deals.toLocaleString('en-IN') + '<small> won</small>';
       revenueOut.innerHTML = rupees(revenue) + '<small> /mo</small>';
+      revenueYear.textContent = rupees(yearly) + ' a year at this volume.';
+      bar.style.width = Math.max(4, Math.round(r * 100)) + '%';
+      barNote.textContent = 'Roughly 1 in ' + Math.round(1 / r) + ' enquiries closes at this setting.';
+      callout.innerHTML = 'One more deal a month is <b>' + rupees(d * 12) + '</b> a year.';
     }
-    visitors.addEventListener('input', render);
-    deal.addEventListener('input', render);
+    [visitors, deal, rate].forEach(function (input) { input.addEventListener('input', render); });
     render();
   }
 
@@ -295,11 +318,30 @@
     if (!main || main.children.length === 0) { return false; }
     if (main.querySelector('#eco-blocks') || document.getElementById('build-your-stack')) { return true; }
 
-    var holder = el('div', { id: 'eco-blocks' });
-    holder.innerHTML = buildStack() + buildSim() + buildCompare() + buildRoi();
-    // Insert the sections themselves, not the wrapper, so the theme's
-    // "main > section" padding, band alternation and grain all apply.
-    while (holder.firstElementChild) { main.appendChild(holder.firstElementChild); }
+    // Spread the blocks through the page instead of stacking them at the end:
+    // the builder follows the six services, the lead demo follows the CRM
+    // connection, the comparison follows the solutions, the estimator sits
+    // right before the FAQ. Unknown anchors fall back to the end of <main>.
+    var PLACEMENT = [
+      { html: buildStack(), after: '#services' },
+      { html: buildSim(), after: '#crm-connection' },
+      { html: buildCompare(), after: '#solutions' },
+      { html: buildRoi(), before: '#faq' }
+    ];
+
+    PLACEMENT.forEach(function (rule) {
+      var holder = el('div');
+      holder.innerHTML = rule.html;
+      var node = holder.firstElementChild;
+      var selector = rule.after || rule.before;
+      var anchor = main.querySelector(selector);
+      if (!anchor) { main.appendChild(node); return; }
+      if (rule.after) {
+        anchor.parentNode.insertBefore(node, anchor.nextSibling);
+      } else {
+        anchor.parentNode.insertBefore(node, anchor);
+      }
+    });
 
     initStack(main);
     initSim(main);

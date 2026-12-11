@@ -102,7 +102,7 @@ python3 -m http.server --bind 0.0.0.0 8000 -d .preview   # view the preview
 
 The home page loads one extra pair of files, listed in `data/pages.json` (`home.head_assets`):
 
-- `js/eco-blocks.js` appends four sections to the end of `<main>` after the page has loaded: a **stack builder** (switch services on, see the hand-offs between them), a **lead-flow demo** (six steps, step by step), an **old way vs Build4U** comparison and a small **revenue estimator**. It is plain DOM code, not React, so it never touches the hydrated markup; everything is built from the theme's existing classes and tokens.
+- `js/eco-blocks.js` inserts four sections into `<main>` after the page has loaded, spread through the page (builder after `#services`, lead demo after `#crm-connection`, comparison after `#solutions`, estimator before `#faq`; the `PLACEMENT` array in `mount()` controls this): a **stack builder** (switch services on, see the hand-offs between them), a **lead-flow demo** (six steps, step by step), an **old way vs Build4U** comparison and a small **revenue estimator**. It is plain DOM code, not React, so it never touches the hydrated markup; everything is built from the theme's existing classes and tokens.
 - `css/eco-blocks.css` styles those blocks with the current tokens only (`--surface`, `--line`, `--accent`, `--radius-lg`, `--shadow-card`). Rings on buttons use `outline` because `.rd button` flattens `box-shadow` and borders are made transparent outside `.hero`.
 
 Copy, numbers and step text live at the top of `js/eco-blocks.js` in the `SERVICES`, `HANDOFFS`, `STEPS`, `OLD_WAY` and `NEW_WAY` arrays. Edit them there; the markup is generated from those arrays. Bump nothing else - the file is versioned by `build4u_head_assets()`.
