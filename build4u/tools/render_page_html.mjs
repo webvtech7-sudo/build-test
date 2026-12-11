@@ -180,8 +180,14 @@ if (preview) {
     const urlPath = r.path || '/' + r.key + '/';
     const dir = path.join(out, urlPath === '/' ? '' : urlPath.replace(/^\/|\/$/g, ''));
     fs.mkdirSync(dir, { recursive: true });
-    const css = ['common', 'header', 'footer'].map((n) => `<link rel="stylesheet" href="/css/${n}.css">`).join('');
-    const pageCss = `<link rel="stylesheet" href="/css/pages/${r.key}.css">`;
+    // Cache-bust with the file mtime so a browser never renders fresh markup against
+    // a stylesheet it cached before the last edit.
+    const stamp = (rel) => {
+      try { return '?v=' + Math.round(fs.statSync(path.join(THEME, rel)).mtimeMs); }
+      catch { return ''; }
+    };
+    const css = ['common', 'header', 'footer'].map((n) => `<link rel="stylesheet" href="/css/${n}.css${stamp('css/' + n + '.css')}">`).join('');
+    const pageCss = `<link rel="stylesheet" href="/css/pages/${r.key}.css${stamp('css/pages/' + r.key + '.css')}">`;
     const html = `<!doctype html>
 <html lang="en-IN" class="rd" data-theme="dark">
 <head>
@@ -194,7 +200,7 @@ ${css}${pageCss}
 </head>
 <body>
 <div id="root">${r.root}</div>
-<script type="module" src="/js/${r.key}.js"></script>
+<script type="module" src="/js/${r.key}.js${stamp('js/' + r.key + '.js')}"></script>
 </body>
 </html>
 `;
