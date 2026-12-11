@@ -72,6 +72,8 @@
     "head_assets": [
       "<link rel=\"stylesheet\" href=\"{{THEME}}/css/common.css\">",
       "<script type=\"module\" crossorigin src=\"{{THEME}}/js/services-crm4u.js\"></script>",
+      "<link rel=\"stylesheet\" href=\"{{THEME}}/css/eco-blocks.css\">",
+      "<script type=\"module\" crossorigin src=\"{{THEME}}/js/eco-blocks.js\"></script>",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/client.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/LiveDemo.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/Services.js\">"
@@ -91,6 +93,8 @@
     "head_assets": [
       "<link rel=\"stylesheet\" href=\"{{THEME}}/css/common.css\">",
       "<script type=\"module\" crossorigin src=\"{{THEME}}/js/services-website4u.js\"></script>",
+      "<link rel=\"stylesheet\" href=\"{{THEME}}/css/eco-blocks.css\">",
+      "<script type=\"module\" crossorigin src=\"{{THEME}}/js/eco-blocks.js\"></script>",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/client.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/LiveDemo.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/Services.js\">"
@@ -110,6 +114,8 @@
     "head_assets": [
       "<link rel=\"stylesheet\" href=\"{{THEME}}/css/common.css\">",
       "<script type=\"module\" crossorigin src=\"{{THEME}}/js/services-whatsapp4u.js\"></script>",
+      "<link rel=\"stylesheet\" href=\"{{THEME}}/css/eco-blocks.css\">",
+      "<script type=\"module\" crossorigin src=\"{{THEME}}/js/eco-blocks.js\"></script>",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/client.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/LiveDemo.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/Services.js\">"
@@ -129,6 +135,8 @@
     "head_assets": [
       "<link rel=\"stylesheet\" href=\"{{THEME}}/css/common.css\">",
       "<script type=\"module\" crossorigin src=\"{{THEME}}/js/services-seo4u.js\"></script>",
+      "<link rel=\"stylesheet\" href=\"{{THEME}}/css/eco-blocks.css\">",
+      "<script type=\"module\" crossorigin src=\"{{THEME}}/js/eco-blocks.js\"></script>",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/client.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/LiveDemo.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/Services.js\">"
@@ -148,6 +156,8 @@
     "head_assets": [
       "<link rel=\"stylesheet\" href=\"{{THEME}}/css/common.css\">",
       "<script type=\"module\" crossorigin src=\"{{THEME}}/js/services-smo4u.js\"></script>",
+      "<link rel=\"stylesheet\" href=\"{{THEME}}/css/eco-blocks.css\">",
+      "<script type=\"module\" crossorigin src=\"{{THEME}}/js/eco-blocks.js\"></script>",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/client.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/LiveDemo.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/Services.js\">"
@@ -167,6 +177,8 @@
     "head_assets": [
       "<link rel=\"stylesheet\" href=\"{{THEME}}/css/common.css\">",
       "<script type=\"module\" crossorigin src=\"{{THEME}}/js/services-marketing4u.js\"></script>",
+      "<link rel=\"stylesheet\" href=\"{{THEME}}/css/eco-blocks.css\">",
+      "<script type=\"module\" crossorigin src=\"{{THEME}}/js/eco-blocks.js\"></script>",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/client.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/LiveDemo.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/Services.js\">"
