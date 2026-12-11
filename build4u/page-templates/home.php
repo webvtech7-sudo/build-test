@@ -947,48 +947,6 @@ ob_start();
         <a href="/pricing/" class="btn btn-line">Compare plans in detail
           <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></div></section>
-  <section class="section">
-    <div class="container">
-      <div class="reveal in notice" style="transition-delay: 0ms;">
-        <div>
-          <span class="eyebrow">Case studies</span>
-          <h2 class="h2 sm">Verified results only</h2>
-          <p>We publish case studies with client approval and verified numbers. Our first approved case studies will appear here once clients have signed off on them.</p></div>
-        <div class="btns">
-          <a href="/case-studies/" class="btn btn-line">View case studies
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-          <button type="button" class="btn btn-ghost">Discuss a similar project
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div></div></div></section>
-  <section class="section tight">
-    <div class="container">
-      <div class="reveal in ready-card" style="transition-delay: 0ms;">
-        <div class="ready-copy">
-          <span class="eyebrow">Free checklist</span>
-          <h2>Not ready to start yet?</h2>
-          <p>Get your free digital presence checklist and see where you stand today.</p>
-          <div class="hero-ctas">
-            <a href="/resources/" class="btn btn-primary">Open the checklist
-              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-            <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp
-              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a></div></div>
-        <ul class="ready-list" aria-label="Checklist preview">
-          <li>
-            <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20 6 9 17l-5-5"></path></svg>Website loads quickly on mobile phones</li>
-          <li>
-            <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20 6 9 17l-5-5"></path></svg>Homepage clearly says what you do and who you serve</li>
-          <li>
-            <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20 6 9 17l-5-5"></path></svg>Enquiry form matches your website theme, not a third-party page</li>
-          <li>
-            <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M20 6 9 17l-5-5"></path></svg>Website forms create a lead in your CRM automatically</li>
-          <li class="more">+ 12 more checks in the full checklist</li></ul></div></div></section>
   <section id="faq" class="section">
     <div class="container faq-split">
       <div class="reveal in faq-aside" style="transition-delay: 0ms;">
@@ -1100,35 +1058,7 @@ ob_start();
                 <i></i>
                 <i></i></span></button>
             <div class="faq-a">
-              <div>Book a free CRM and website assessment. We review your website, enquiries and search visibility, then tell you what to fix first, including when a smaller first step makes more sense.</div></div></div></div></div></div></section>
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="reveal in talk-card" style="transition-delay: 0ms;">
-        <div class="talk-main">
-          <span class="eyebrow">Let’s talk about your business</span>
-          <h2>Get a clear recommendation and quote</h2>
-          <ol class="talk-steps">
-            <li>
-              <span class="talk-num" aria-hidden="true">01</span>
-              <span>We review your requirement</span></li>
-            <li>
-              <span class="talk-num" aria-hidden="true">02</span>
-              <span>We contact you the way you prefer</span></li>
-            <li>
-              <span class="talk-num" aria-hidden="true">03</span>
-              <span>You receive a clear recommendation and quote</span></li></ol>
-          <div class="hero-ctas">
-            <button type="button" class="btn btn-primary">Request consultation
-              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-            <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." class="btn btn-ghost" target="_blank" rel="noopener noreferrer">WhatsApp us
-              <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a></div></div>
-        <aside class="talk-side">
-          <svg class="icon " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          <h3>Honest advice, always</h3>
-          <p>We will tell you what your business needs, including when a smaller first step makes more sense. We do not make guaranteed-ranking promises.</p></aside></div></div></section></main>
+              <div>Book a free CRM and website assessment. We review your website, enquiries and search visibility, then tell you what to fix first, including when a smaller first step makes more sense.</div></div></div></div></div></div></section></main>
 
 <?php
 echo build4u_compact( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
