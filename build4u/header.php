@@ -28,6 +28,16 @@ $build4u_desc  = build4u_seo_description( $build4u_data );
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+// Light is the default theme (set on <html> above). Restore an explicit choice
+// before the first paint so a returning visitor never sees the other theme flash.
+try {
+	var b4uTheme = localStorage.getItem('build4u-theme');
+	if (b4uTheme === 'light' || b4uTheme === 'dark') {
+		document.documentElement.setAttribute('data-theme', b4uTheme);
+	}
+} catch (e) {}
+</script>
 <title><?php echo esc_html( $build4u_title ); ?></title>
 <?php if ( '' !== $build4u_desc ) : ?>
 <meta name="description" content="<?php echo esc_attr( $build4u_desc ); ?>">
@@ -76,7 +86,7 @@ ob_start();
       <nav class="nav-links" aria-label="Primary">
         <?php build4u_render_desktop_nav(); ?></nav>
       <div class="nav-actions">
-        <a href="/#live-demo" class="nav-demo"><span class="pulse" aria-hidden="true"></span>Live demo</a><button type="button" class="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><span>Light</span></button><button type="button" class="btn btn-ghost btn-sm nav-cta-desktop">Free consultation<svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><button class="icon-btn" aria-label="Open menu" aria-expanded="false"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+        <a href="/#live-demo" class="nav-demo"><span class="pulse" aria-hidden="true"></span>Live demo</a><button type="button" class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Dark</span></button><button type="button" class="btn btn-ghost btn-sm nav-cta-desktop">Free consultation<svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><button class="icon-btn" aria-label="Open menu" aria-expanded="false"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
       </div>
     </div>
   </header>
@@ -88,7 +98,7 @@ ob_start();
     </div>
     <nav class="drawer-nav">
       <?php build4u_render_drawer_nav(); ?></nav>
-    <button type="button" class="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><span>Light</span></button><a class="btn btn-primary btn-block" href="https://wa.me/917007607191?text=Hello%2C%20I&#x27;d%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Dark</span></button><a class="btn btn-primary btn-block" href="https://wa.me/917007607191?text=Hello%2C%20I&#x27;d%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
   </aside>
 <?php
 echo build4u_compact( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

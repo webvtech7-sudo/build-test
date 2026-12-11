@@ -107,6 +107,10 @@ The home and services pages load one extra pair of files, listed in `data/pages.
 
 Copy, numbers and step text live at the top of `js/eco-blocks.js` in the `SERVICES`, `HANDOFFS`, `STEPS`, `OLD_WAY` and `NEW_WAY` arrays. Edit them there; the markup is generated from those arrays. Bump nothing else - the file is versioned by `build4u_head_assets()`.
 
+### Theme
+
+Light is the default theme. It is set in `data/pages.json` (`htmlAttrs` carries `data-theme="light"` on `<html>`), and `header.php` restores an explicit visitor choice from `localStorage['build4u-theme']` before the first paint, so the toggle sticks across pages without a flash. The toggle itself writes that key.
+
 ## Files
 
 - `style.css`: theme header and fallback layout styles.

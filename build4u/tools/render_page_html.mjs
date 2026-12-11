@@ -60,7 +60,7 @@ function makeDom(url) {
   const vc = new VirtualConsole();
   vc.on('error', () => {});
   vc.on('jsdomError', () => {});
-  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="root"></div></body></html>', {
+  const dom = new JSDOM('<!doctype html><html data-theme="light"><head></head><body><div id="root"></div></body></html>', {
     url,
     pretendToBeVisual: true,
     virtualConsole: vc,
@@ -202,7 +202,7 @@ if (preview) {
       })
       .join('');
     const html = `<!doctype html>
-<html lang="en-IN" class="rd" data-theme="dark">
+<html lang="en-IN" class="rd" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
