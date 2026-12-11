@@ -188,6 +188,10 @@ if (preview) {
     };
     const css = ['common', 'header', 'footer'].map((n) => `<link rel="stylesheet" href="/css/${n}.css${stamp('css/' + n + '.css')}">`).join('');
     const pageCss = `<link rel="stylesheet" href="/css/pages/${r.key}.css${stamp('css/pages/' + r.key + '.css')}">`;
+    // Home also loads the appended interactive blocks (see data/pages.json head_assets).
+    const eco = r.key === 'home'
+      ? `<link rel="stylesheet" href="/css/eco-blocks.css${stamp('css/eco-blocks.css')}"><script type="module" src="/js/eco-blocks.js${stamp('js/eco-blocks.js')}"></script>`
+      : '';
     const html = `<!doctype html>
 <html lang="en-IN" class="rd" data-theme="dark">
 <head>
@@ -196,7 +200,7 @@ if (preview) {
 <title>${r.data.title}</title>
 <meta name="description" content="${r.data.description}">
 ${r.data.head_extra || ''}
-${css}${pageCss}
+${css}${pageCss}${eco}
 </head>
 <body>
 <div id="root">${r.root}</div>

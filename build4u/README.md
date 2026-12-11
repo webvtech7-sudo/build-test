@@ -98,6 +98,15 @@ python3 -m http.server --bind 0.0.0.0 8000 -d .preview   # view the preview
 - `data/pages.json`: the `<title>`, meta description, schema (JSON-LD) and the stylesheet/script list of each page.
 - `css/common.css`: the shared blocks for the CRM-first sections (problem cards, flow, comparison table, timeline, automation, USP and detail lists). The mega menu styles are in `css/header.css` and repeated at the end of every `css/pages/<key>.css`, because those files repeat the header rules.
 
+### Interactive blocks on the home page
+
+The home page loads one extra pair of files, listed in `data/pages.json` (`home.head_assets`):
+
+- `js/eco-blocks.js` appends four sections to the end of `<main>` after the page has loaded: a **stack builder** (switch services on, see the hand-offs between them), a **lead-flow demo** (six steps, step by step), an **old way vs Build4U** comparison and a small **revenue estimator**. It is plain DOM code, not React, so it never touches the hydrated markup; everything is built from the theme's existing classes and tokens.
+- `css/eco-blocks.css` styles those blocks with the current tokens only (`--surface`, `--line`, `--accent`, `--radius-lg`, `--shadow-card`). Rings on buttons use `outline` because `.rd button` flattens `box-shadow` and borders are made transparent outside `.hero`.
+
+Copy, numbers and step text live at the top of `js/eco-blocks.js` in the `SERVICES`, `HANDOFFS`, `STEPS`, `OLD_WAY` and `NEW_WAY` arrays. Edit them there; the markup is generated from those arrays. Bump nothing else - the file is versioned by `build4u_head_assets()`.
+
 ## Files
 
 - `style.css`: theme header and fallback layout styles.
