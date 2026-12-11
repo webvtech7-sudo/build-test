@@ -188,10 +188,19 @@ if (preview) {
     };
     const css = ['common', 'header', 'footer'].map((n) => `<link rel="stylesheet" href="/css/${n}.css${stamp('css/' + n + '.css')}">`).join('');
     const pageCss = `<link rel="stylesheet" href="/css/pages/${r.key}.css${stamp('css/pages/' + r.key + '.css')}">`;
-    // Home also loads the appended interactive blocks (see data/pages.json head_assets).
-    const eco = r.key === 'home'
-      ? `<link rel="stylesheet" href="/css/eco-blocks.css${stamp('css/eco-blocks.css')}"><script type="module" src="/js/eco-blocks.js${stamp('js/eco-blocks.js')}"></script>`
-      : '';
+    // Extra assets declared in data/pages.json head_assets (currently the appended
+    // interactive blocks), rewritten from {{THEME}} URLs to the preview paths.
+    const extraAssets = (r.data.head_assets || [])
+      .filter((tag) => tag.indexOf('eco-blocks') !== -1)
+      .map((tag) => {
+        const m = tag.match(/(?:href|src)="\{\{THEME\}\}\/([^"?]+)"/);
+        if (!m) return '';
+        const url = '/' + m[1];
+        return tag.indexOf('<link') === 0
+          ? `<link rel="stylesheet" href="${url}${stamp(m[1])}">`
+          : `<script type="module" src="${url}${stamp(m[1])}"></script>`;
+      })
+      .join('');
     const html = `<!doctype html>
 <html lang="en-IN" class="rd" data-theme="dark">
 <head>
@@ -200,7 +209,7 @@ if (preview) {
 <title>${r.data.title}</title>
 <meta name="description" content="${r.data.description}">
 ${r.data.head_extra || ''}
-${css}${pageCss}${eco}
+${css}${pageCss}${extraAssets}
 </head>
 <body>
 <div id="root">${r.root}</div>

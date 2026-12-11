@@ -171,6 +171,7 @@
   function initStack(root) {
     var selected = { crm4u: true, website4u: true, whatsapp4u: true };
     var summary = root.querySelector('#eco-summary');
+    if (!summary) { return; }
     var toggles = Array.prototype.slice.call(root.querySelectorAll('.eco-toggle'));
 
     function render() {
@@ -226,6 +227,7 @@
 
   function initSim(root) {
     var button = root.querySelector('#eco-run');
+    if (!button) { return; }
     var log = root.querySelector('#eco-log');
     var state = root.querySelector('#eco-state');
     var steps = STEPS.map(function (s, i) { return root.querySelector('#eco-step-' + i); });
@@ -258,6 +260,7 @@
 
   function initCompare(root) {
     var oldBtn = root.querySelector('#eco-old');
+    if (!oldBtn) { return; }
     var newBtn = root.querySelector('#eco-new');
     var oldPanel = root.querySelector('#eco-old-panel');
     var newPanel = root.querySelector('#eco-new-panel');
@@ -275,6 +278,7 @@
 
   function initRoi(root) {
     var visitors = root.querySelector('#eco-visitors');
+    if (!visitors) { return; }
     var deal = root.querySelector('#eco-deal');
     var rate = root.querySelector('#eco-rate');
     var visitorsOut = root.querySelector('#eco-visitors-out');
@@ -313,25 +317,50 @@
   }
 
   /* -------------------------------------------------------------- mount */
+  var BUILDERS = {
+    stack: buildStack,
+    flow: buildSim,
+    compare: buildCompare,
+    estimate: buildRoi
+  };
+
+  // Which blocks go where. The home page gets all four, spread through the
+  // page; the services index gets the two that fit its story. Every rule is
+  // anchored to an existing section, so nothing is ever stacked at the end
+  // unless the anchor is missing.
+  var LAYOUTS = {
+    home: [
+      { key: 'stack', after: '#services' },
+      { key: 'flow', after: '#crm-connection' },
+      { key: 'compare', after: '#solutions' },
+      { key: 'estimate', before: '#faq' }
+    ],
+    services: [
+      { key: 'stack', before: '#problems' },
+      { key: 'compare', after: '#automation' }
+    ]
+  };
+
+  var SECTION_ID = { stack: 'build-your-stack', flow: 'lead-flow', compare: 'compare', estimate: 'estimate' };
+
+  function pickLayout(main) {
+    if (main.querySelector('#services') && main.querySelector('#faq')) { return LAYOUTS.home; }
+    if (main.querySelector('.svc-grid') && main.querySelector('#automation')) { return LAYOUTS.services; }
+    return [];
+  }
+
   function mount() {
     var main = document.querySelector('#root main') || document.querySelector('main');
     if (!main || main.children.length === 0) { return false; }
-    if (main.querySelector('#eco-blocks') || document.getElementById('build-your-stack')) { return true; }
+    if (document.getElementById('build-your-stack')) { return true; }
 
-    // Spread the blocks through the page instead of stacking them at the end:
-    // the builder follows the six services, the lead demo follows the CRM
-    // connection, the comparison follows the solutions, the estimator sits
-    // right before the FAQ. Unknown anchors fall back to the end of <main>.
-    var PLACEMENT = [
-      { html: buildStack(), after: '#services' },
-      { html: buildSim(), after: '#crm-connection' },
-      { html: buildCompare(), after: '#solutions' },
-      { html: buildRoi(), before: '#faq' }
-    ];
+    var plan = pickLayout(main);
+    if (!plan.length) { return true; }
 
-    PLACEMENT.forEach(function (rule) {
+    plan.forEach(function (rule) {
+      if (document.getElementById(SECTION_ID[rule.key])) { return; }
       var holder = el('div');
-      holder.innerHTML = rule.html;
+      holder.innerHTML = BUILDERS[rule.key]();
       var node = holder.firstElementChild;
       var selector = rule.after || rule.before;
       var anchor = main.querySelector(selector);
