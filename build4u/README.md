@@ -87,7 +87,7 @@ node render_page_html.mjs              # regenerate every page template
 node render_page_html.mjs home         # regenerate one page
 node render_page_html.mjs --check      # report templates that are out of date
 node render_page_html.mjs --preview    # + write a static preview to .preview/
-python3 -m http.server --bind 0.0.0.0 8000 -d .preview   # view the preview
+python3 tools/preview_server.py          # view the preview on :8000 (caching disabled)
 ```
 
 ### Where the content lives
@@ -102,7 +102,7 @@ python3 -m http.server --bind 0.0.0.0 8000 -d .preview   # view the preview
 
 The home and services pages load one extra pair of files, listed in `data/pages.json` (`home.head_assets` and `services.head_assets`):
 
-- `js/eco-blocks.js` inserts the blocks into `<main>` after the page has loaded. The `LAYOUTS` map in the file decides what goes where: the home page gets all four (builder after `#services`, lead demo after `#crm-connection`, comparison after `#solutions`, estimator before `#faq`), the services index gets the builder (before `#problems`) and the comparison (after `#automation`). Blocks: a **stack builder** (switch services on, see the hand-offs between them), a **lead-flow demo** (six steps, step by step), an **old way vs Build4U** comparison and a small **revenue estimator**. To add another block to another page, add the pair to that page's `head_assets` in `data/pages.json` and a matching entry to `LAYOUTS`. It is plain DOM code, not React, so it never touches the hydrated markup; everything is built from the theme's existing classes and tokens.
+- `js/eco-blocks.js` inserts the blocks into `<main>` after the page has loaded. The `LAYOUTS` map in the file decides what goes where: the home page gets all four (builder after `#services`, lead demo after `#crm-connection`, comparison after `#solutions`, estimator before `#faq`), the services index gets the builder (before `#problems`) and the comparison (after `#automation`), and each single service page gets the comparison (before `#faq`) and the builder (before the closing `.section.tight` CTA). Blocks: a **stack builder** (switch services on, see the hand-offs between them), a **lead-flow demo** (six steps, step by step), an **old way vs Build4U** comparison and a small **revenue estimator**. To add another block to another page, add the pair to that page's `head_assets` in `data/pages.json` and a matching entry to `LAYOUTS`. It is plain DOM code, not React, so it never touches the hydrated markup; everything is built from the theme's existing classes and tokens.
 - `css/eco-blocks.css` styles those blocks with the current tokens only (`--surface`, `--line`, `--accent`, `--radius-lg`, `--shadow-card`). Rings on buttons use `outline` because `.rd button` flattens `box-shadow` and borders are made transparent outside `.hero`.
 
 Copy, numbers and step text live at the top of `js/eco-blocks.js` in the `SERVICES`, `HANDOFFS`, `STEPS`, `OLD_WAY` and `NEW_WAY` arrays. Edit them there; the markup is generated from those arrays. Bump nothing else - the file is versioned by `build4u_head_assets()`.

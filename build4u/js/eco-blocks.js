@@ -338,6 +338,12 @@
     services: [
       { key: 'stack', before: '#problems' },
       { key: 'compare', after: '#automation' }
+    ],
+    // Individual service pages: the comparison lands before the FAQ, the
+    // builder right after the "works with the rest of the ecosystem" section.
+    service: [
+      { key: 'compare', before: '#faq' },
+      { key: 'stack', before: '.section.tight' }
     ]
   };
 
@@ -346,6 +352,7 @@
   function pickLayout(main) {
     if (main.querySelector('#services') && main.querySelector('#faq')) { return LAYOUTS.home; }
     if (main.querySelector('.svc-grid') && main.querySelector('#automation')) { return LAYOUTS.services; }
+    if (main.querySelector('.service-hero') && main.querySelector('#usp')) { return LAYOUTS.service; }
     return [];
   }
 
