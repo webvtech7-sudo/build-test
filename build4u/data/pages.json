@@ -13,6 +13,8 @@
     "head_assets": [
       "<link rel=\"stylesheet\" href=\"{{THEME}}/css/common.css\">",
       "<script type=\"module\" crossorigin src=\"{{THEME}}/js/home.js\"></script>",
+      "<link rel=\"stylesheet\" href=\"{{THEME}}/css/eco-blocks.css\">",
+      "<script type=\"module\" crossorigin src=\"{{THEME}}/js/eco-blocks.js\"></script>",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/client.js\">",
       "<link rel=\"modulepreload\" crossorigin href=\"{{THEME}}/js/chunks/LiveDemo.js\">"
     ]

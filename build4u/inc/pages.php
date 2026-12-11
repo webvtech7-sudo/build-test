@@ -104,13 +104,23 @@ function build4u_head_assets( $data ) {
 		return;
 	}
 
-	$common = get_template_directory() . '/css/common.css';
+	$uri = get_template_directory_uri();
+	$dir = get_template_directory();
 	foreach ( $data['head_assets'] as $tag ) {
 		$tag = build4u_asset_url( $tag );
-		// Version the shared stylesheet so browsers fetch the new file after a theme update.
-		if ( false !== strpos( $tag, '/css/common.css"' ) && file_exists( $common ) ) {
-			$tag = str_replace( '/css/common.css"', '/css/common.css?v=' . filemtime( $common ) . '"', $tag );
-		}
+		// Version every stylesheet and script by its file mtime, so browsers fetch
+		// the new file after a theme update instead of rendering against a cached copy.
+		$tag = preg_replace_callback(
+			'/(href|src)="([^"?]+\.(?:css|js))"/',
+			static function ( $matches ) use ( $uri, $dir ) {
+				$path = str_replace( $uri, $dir, $matches[2] );
+				if ( file_exists( $path ) ) {
+					return $matches[1] . '="' . $matches[2] . '?v=' . filemtime( $path ) . '"';
+				}
+				return $matches[0];
+			},
+			$tag
+		);
 		echo $tag . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }
