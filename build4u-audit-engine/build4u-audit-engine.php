@@ -193,6 +193,53 @@ final class Build4U_Audit_Engine {
 	}
 
 	/**
+	 * Field names used by the Zoho Web-to-Lead form.
+	 *
+	 * Zoho writes a field only when that field is part of the saved webform,
+	 * so these must match the names in the embed code exactly. Adjust them
+	 * with the `build4u_audit_webform_fields` filter if a form uses others.
+	 *
+	 * @return array<string,string>
+	 */
+	public function webform_fields() {
+		return apply_filters(
+			'build4u_audit_webform_fields',
+			array(
+				'first'       => 'First Name',
+				'last'        => 'Last Name',
+				'company'     => 'Company',
+				'phone'       => 'Phone',
+				'email'       => 'Email',
+				'lead_source' => 'Lead Source',
+				'description' => 'Description',
+			)
+		);
+	}
+
+	/**
+	 * Field names used by the JSON webhook payload (Zoho API names).
+	 *
+	 * Zoho Flow / Zoho's own webhook trigger reads the API names, not the
+	 * labels. Change them with the `build4u_audit_webhook_fields` filter.
+	 *
+	 * @return array<string,string>
+	 */
+	public function webhook_fields() {
+		return apply_filters(
+			'build4u_audit_webhook_fields',
+			array(
+				'first'       => 'First_Name',
+				'last'        => 'Last_Name',
+				'company'     => 'Company',
+				'phone'       => 'Phone',
+				'email'       => 'Email',
+				'lead_source' => 'Lead_Source',
+				'description' => 'Description',
+			)
+		);
+	}
+
+	/**
 	 * Which delivery method the saved credentials will use.
 	 *
 	 * @return string webhook|form|none
@@ -295,6 +342,30 @@ final class Build4U_Audit_Engine {
 				</table>
 				<?php submit_button( __( 'Save settings', 'build4u-audit' ) ); ?>
 			</form>
+
+			<hr />
+			<h2><?php esc_html_e( 'Where the lead goes', 'build4u-audit' ); ?></h2>
+			<table class="widefat striped" style="max-width:760px">
+				<thead>
+					<tr>
+						<th style="width:34%"><?php esc_html_e( 'Zoho field', 'build4u-audit' ); ?></th>
+						<th><?php esc_html_e( 'Value', 'build4u-audit' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><td><code>Leads</code> <?php esc_html_e( '(module)', 'build4u-audit' ); ?></td><td><?php esc_html_e( 'Every submission creates a Lead. No custom module and no custom fields are required.', 'build4u-audit' ); ?></td></tr>
+					<tr><td><code>First_Name</code> &mdash; First Name</td><td><?php esc_html_e( 'First name from the lead form', 'build4u-audit' ); ?></td></tr>
+					<tr><td><code>Last_Name</code> &mdash; Last Name</td><td><?php esc_html_e( 'Last name (Zoho requires it on Leads)', 'build4u-audit' ); ?></td></tr>
+					<tr><td><code>Company</code> &mdash; Company</td><td><?php esc_html_e( 'Company name', 'build4u-audit' ); ?></td></tr>
+					<tr><td><code>Phone</code> &mdash; Phone</td><td><?php esc_html_e( 'Phone or WhatsApp number', 'build4u-audit' ); ?></td></tr>
+					<tr><td><code>Email</code> &mdash; Email</td><td><?php esc_html_e( 'Work email', 'build4u-audit' ); ?></td></tr>
+					<tr><td><code>Lead_Source</code> &mdash; Lead Source</td><td><code>Build4U Audit - Website4U</code> (<?php esc_html_e( 'the audited service is appended', 'build4u-audit' ); ?>)</td></tr>
+					<tr><td><code>Description</code> &mdash; Description</td><td><?php esc_html_e( 'The whole audit as JSON: score, readiness, service, timestamp, client notes and every question with the chosen answer and its points.', 'build4u-audit' ); ?></td></tr>
+				</tbody>
+			</table>
+			<p class="description" style="max-width:760px">
+				<?php esc_html_e( 'Web-to-Lead only writes fields that exist on the saved Zoho form. Open the form in Developer Space, add Description and Lead Source to it, save, then copy the new xnQsjsdp and xmIwtLD back here. Field names can be remapped with the build4u_audit_webform_fields and build4u_audit_webhook_fields filters.', 'build4u-audit' ); ?>
+			</p>
 
 			<hr />
 			<h2><?php esc_html_e( 'Shortcode', 'build4u-audit' ); ?></h2>
@@ -580,15 +651,30 @@ final class Build4U_Audit_Engine {
 			JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
 		);
 
-		$lead = array(
-			'First Name'  => $first,
-			'Last Name'   => $last,
-			'Company'     => $company,
-			'Phone'       => $phone,
-			'Email'       => $email,
-			'Lead Source' => 'Build4U Audit - ' . $service,
-			'Description' => $description,
+		$source = 'Build4U Audit - ' . $service;
+		$values = array(
+			'first'       => $first,
+			'last'        => $last,
+			'company'     => $company,
+			'phone'       => $phone,
+			'email'       => $email,
+			'lead_source' => $source,
+			'description' => $description,
 		);
+
+		$lead = array();
+		foreach ( $this->webform_fields() as $key => $field ) {
+			if ( isset( $values[ $key ] ) ) {
+				$lead[ $field ] = $values[ $key ];
+			}
+		}
+
+		$webhook_body = array();
+		foreach ( $this->webhook_fields() as $key => $field ) {
+			if ( isset( $values[ $key ] ) ) {
+				$webhook_body[ $field ] = $values[ $key ];
+			}
+		}
 
 		$mode   = $this->delivery_mode();
 		$result = array(
@@ -603,17 +689,7 @@ final class Build4U_Audit_Engine {
 				array(
 					'timeout' => 15,
 					'headers' => array( 'Content-Type' => 'application/json' ),
-					'body'    => wp_json_encode(
-						array(
-							'First_Name'  => $first,
-							'Last_Name'   => $last,
-							'Company'     => $company,
-							'Phone'       => $phone,
-							'Email'       => $email,
-							'Lead_Source' => 'Build4U Audit - ' . $service,
-							'Description' => $description,
-						)
-					),
+					'body'    => wp_json_encode( $webhook_body ),
 				)
 			);
 			$valid    = ! is_wp_error( $response ) && wp_remote_retrieve_response_code( $response ) < 400;

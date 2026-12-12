@@ -38,17 +38,50 @@ If the REST route is unavailable (for example the site blocks `wp-json`), the wi
 
 ## Zoho field mapping
 
-| Zoho field | Value |
-| --- | --- |
-| First Name | lead first name |
-| Last Name | lead last name |
-| Company | company |
-| Phone | phone / WhatsApp |
-| Email | work email |
-| Lead Source | `Build4U Audit - <service>` |
-| Description | JSON: `audit_score`, `readiness`, `selected_service`, `submitted_at`, `client_notes`, `assessment_answers[]` |
+**Module: `Leads`.** No custom module, no custom fields. Each submission creates one Lead (`actionType=Lead` on the webform path).
 
-`assessment_answers` keeps the category, question, chosen answer and points for every step, so the sales team can read the diagnosis without opening the site.
+| Zoho label | API name | Webform input name | Value |
+| --- | --- | --- | --- |
+| First Name | `First_Name` | `First Name` | lead first name |
+| Last Name | `Last_Name` | `Last Name` | lead last name (Zoho requires it) |
+| Company | `Company` | `Company` | company |
+| Phone | `Phone` | `Phone` | phone / WhatsApp number |
+| Email | `Email` | `Email` | work email |
+| Lead Source | `Lead_Source` | `Lead Source` | `Build4U Audit - <service>` |
+| Description | `Description` | `Description` | JSON below |
+
+`Description` carries the full audit:
+
+```json
+{
+  "audit_score": "9 of 16",
+  "readiness": "56% ready",
+  "selected_service": "Website4U",
+  "submitted_at": "2026-01-14T09:12:44+00:00",
+  "client_notes": "Need a revamp within 3 weeks",
+  "assessment_answers": [
+    { "step": 1, "category": "Digital footprint", "question": "…", "answer": "…", "points": 2 }
+  ]
+}
+```
+
+**Web-to-Lead only writes fields that exist on the saved Zoho form.** If `Description` or `Lead Source` is not in the form layout, Zoho silently drops it. Add both fields to the form in Setup → Developer Space → Webforms, save, then copy the new `xnQsjsdp` / `xmIwtLD` back into the settings.
+
+Field names can be remapped without touching the plugin:
+
+```php
+add_filter( 'build4u_audit_webform_fields', function ( $f ) {
+	$f['phone'] = 'Mobile';       // use the Mobile field instead of Phone
+	return $f;
+} );
+
+add_filter( 'build4u_audit_webhook_fields', function ( $f ) {
+	$f['description'] = 'Audit_JSON';   // your own API field name
+	return $f;
+} );
+```
+
+On the webhook path the same values travel as JSON keys `First_Name`, `Last_Name`, `Company`, `Phone`, `Email`, `Lead_Source`, `Description`; map them once inside the Zoho Flow "Create Lead" action.
 
 ## Design notes
 
