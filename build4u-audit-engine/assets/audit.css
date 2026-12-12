@@ -569,6 +569,38 @@
 	transform: none;
 }
 
+/* reCAPTCHA: v2 checkbox mounts here, v3 is invisible. */
+.b4u-captcha {
+	display: flex;
+	justify-content: flex-start;
+	margin-top: 2px;
+	min-height: 0;
+}
+
+.b4u-captcha:empty {
+	display: none;
+}
+
+.b4u-captcha > div {
+	transform-origin: left top;
+}
+
+@media (max-width: 380px) {
+	.b4u-captcha > div {
+		transform: scale(.92);
+	}
+}
+
+.b4u-error {
+	color: #dc2626;
+	font-weight: 600;
+	margin: 0;
+}
+
+:root[data-theme="dark"] .b4u-error {
+	color: #f87171;
+}
+
 /* -------------------------------------------------------------- dashboard */
 
 .b4u-dash {

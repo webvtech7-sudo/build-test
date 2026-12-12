@@ -1,56 +1,95 @@
 # Build4U Digital Audit & Lead Engine
 
-A self-contained WordPress plugin: a six-service diagnostic wizard that scores a visitor's setup and pushes the lead into Zoho CRM — First Name, Last Name, Company, Phone, Email, Lead Source, plus every question and answer as JSON in the `Description` field.
+A self-contained WordPress plugin: a six-service diagnostic wizard that scores a visitor's setup and pushes the lead into Zoho CRM.
 
-The form carries **no colours of its own**. Every surface, border, text tone, radius and font comes from the active Build4U theme tokens, so it looks native in both the light and the dark theme.
+The form carries **no colours of its own**. Every surface, border, text tone, radius and font reads the active Build4U theme tokens, so it looks native in both the light and the dark theme.
+
+```
+build4u-audit-engine/
+├── build4u-audit-engine.php        bootstrap, options, shortcode, REST + admin-ajax bridge
+├── includes/
+│   ├── class-b4u-zoho.php          OAuth, token cache, API / webform / webhook delivery
+│   ├── class-b4u-recaptcha.php     v3 and v2 verification
+│   └── class-b4u-admin.php         Connection · Field mapping · reCAPTCHA screens
+├── assets/audit.css                theme-token styling, light and dark
+├── assets/audit.js                 wizard, six trees, scoring, submission, CAPTCHA
+└── README.md
+```
 
 ## Install
 
 1. Copy the `build4u-audit-engine` folder into `wp-content/plugins/`.
-2. Activate **Build4U Digital Audit & Lead Engine** under Plugins.
-3. Open **Build4U Audit** in the admin menu and fill in the Zoho details.
+2. Activate **Build4U Digital Audit & Lead Engine**.
+3. Open **Build4U Audit** and work through the three tabs.
 4. Put `[build4u_audit]` on any page.
 
-## Settings
+---
 
-| Field | Where to find it | Notes |
+## 1. Connect Zoho through the API (recommended)
+
+This is the path where **no credential ever reaches the browser**.
+
+### In Zoho
+
+1. Go to `api-console.zoho.in` (or `.com`, `.eu`, `.com.au`, `.jp` — same region as the CRM).
+2. **Add Client → Server-based Applications**.
+3. Client name: `Build4U website`. Homepage: your site.
+4. **Authorized Redirect URIs** — paste exactly what the plugin shows on the Connection tab:
+
+   ```
+   https://your-site.com/wp-admin/admin-post.php?action=b4u_zoho_callback
+   ```
+
+5. Copy the **Client ID** and **Client Secret**. Scope needed: `ZohoCRM.modules.leads.CREATE` (the plugin requests it for you).
+
+### In WordPress
+
+1. **Build4U Audit → Connection**: pick the data centre, paste Client ID and Client Secret, Save.
+2. Click **Connect to Zoho** → Zoho asks for consent → you land back on the settings screen with *Zoho connected*.
+3. The refresh token is stored in `wp_options` with `autoload = false`. The browser receives only the REST URL — never the secret, the refresh token, or an access token.
+
+### How a lead travels
+
+```
+browser ──POST JSON──► /wp-json/build4u/v1/lead      (or /wp-admin/admin-ajax.php)
+                            │  rate limit → CAPTCHA → validate
+                            └─► accounts.zoho.X/oauth/v2/token   (refresh, cached)
+                                └─► www.zohoapis.X/crm/v8/Leads  (create)
+```
+
+* Access tokens are cached for their lifetime minus 60 seconds, so the refresh call does not run per lead.
+* A 401 clears the cache and retries once.
+* If `wp-json` is blocked by a security plugin or the host, the wizard falls back to `admin-ajax.php` automatically — the same server-side handler, so nothing is exposed either way.
+
+### Buttons
+
+* **Disconnect** deletes the refresh token and the cached access token.
+* Uninstalling the plugin removes every option (`b4u_zoho_*`, `b4u_map_*`, `b4u_captcha_*`).
+
+---
+
+## 2. Field mapping
+
+**Build4U Audit → Field mapping.** One row per value the audit produces, two columns:
+
+| Audit value | API field (Zoho CRM) | Webform input name |
 | --- | --- | --- |
-| Data centre | Your Zoho account region | `.in`, `.com`, `.eu`, `.com.au`, `.jp` |
-| Org ID (`xnQsjsdp`) | Zoho CRM → Setup → Developer Space → Webforms → form HTML | Hidden input in the embed code |
-| Form ID (`xmIwtLD`) | Same embed code | Leave empty when using a webhook |
-| Webhook URL | Zoho Flow / Zapier incoming webhook | Takes priority over the form IDs |
-| WhatsApp number | Your business number | Digits with country code, no `+` |
+| First name | `First_Name` | `First Name` |
+| Last name | `Last_Name` | `Last Name` |
+| Company | `Company` | `Company` |
+| Phone / WhatsApp | `Phone` | `Phone` |
+| Email | `Email` | `Email` |
+| Lead source | `Lead_Source` | `Lead Source` |
+| Audit JSON | `Description` | `Description` |
+| Audit score | *(blank = don't send)* | *(blank)* |
 
-The settings screen always states which delivery path is live, so there is no guessing whether a lead will reach the CRM.
+* **API field** is the Zoho API name — Setup → Modules and Fields → Leads → hover a field. It is used by the OAuth API and by the webhook.
+* **Webform input name** is the `name=""` inside the Web-to-Lead embed code.
+* Clearing a cell stops that value from being sent; placeholders show the default.
+* The score (0–16) has no home by default. Create a number field in Zoho (for example `Audit_Score`) and type its API name in that row.
+* Input is cleaned to `A-Z a-z 0-9 _ - space`; unknown rows are dropped on save.
 
-## How a lead travels
-
-```
-browser wizard ──POST JSON──► /wp-json/build4u/v1/lead  (this plugin, server side)
-                                    │
-                                    ├── webhook set  → wp_remote_post JSON   → Zoho Flow
-                                    └── form IDs set → wp_remote_post fields → crm.zoho.X/crm/WebToLeadForm
-```
-
-The REST bridge exists because browser-to-Zoho posts are cross-origin and unreliable: the response cannot be read, credentials sit in the page source, and ad blockers strip the request. Going through WordPress means the lead is posted server-side, the plugin knows whether Zoho accepted it, and the browser never sees the credentials.
-
-If the REST route is unavailable (for example the site blocks `wp-json`), the wizard falls back to the original direct webform or webhook post, so nothing breaks.
-
-## Zoho field mapping
-
-**Module: `Leads`.** No custom module, no custom fields. Each submission creates one Lead (`actionType=Lead` on the webform path).
-
-| Zoho label | API name | Webform input name | Value |
-| --- | --- | --- | --- |
-| First Name | `First_Name` | `First Name` | lead first name |
-| Last Name | `Last_Name` | `Last Name` | lead last name (Zoho requires it) |
-| Company | `Company` | `Company` | company |
-| Phone | `Phone` | `Phone` | phone / WhatsApp number |
-| Email | `Email` | `Email` | work email |
-| Lead Source | `Lead_Source` | `Lead Source` | `Build4U Audit - <service>` |
-| Description | `Description` | `Description` | JSON below |
-
-`Description` carries the full audit:
+The `Description` field receives:
 
 ```json
 {
@@ -65,46 +104,63 @@ If the REST route is unavailable (for example the site blocks `wp-json`), the wi
 }
 ```
 
-**Web-to-Lead only writes fields that exist on the saved Zoho form.** If `Description` or `Lead Source` is not in the form layout, Zoho silently drops it. Add both fields to the form in Setup → Developer Space → Webforms, save, then copy the new `xnQsjsdp` / `xmIwtLD` back into the settings.
+### Module
 
-Field names can be remapped without touching the plugin:
+`Leads`. No custom module is created. `Last_Name` is required by Zoho; the plugin refuses to send a record that has no last name and maps the failure back to the visitor.
 
-```php
-add_filter( 'build4u_audit_webform_fields', function ( $f ) {
-	$f['phone'] = 'Mobile';       // use the Mobile field instead of Phone
-	return $f;
-} );
+---
 
-add_filter( 'build4u_audit_webhook_fields', function ( $f ) {
-	$f['description'] = 'Audit_JSON';   // your own API field name
-	return $f;
-} );
-```
+## 3. Fallbacks: webhook or Web-to-Lead form
 
-On the webhook path the same values travel as JSON keys `First_Name`, `Last_Name`, `Company`, `Phone`, `Email`, `Lead_Source`, `Description`; map them once inside the Zoho Flow "Create Lead" action.
+If you prefer not to create an API client:
+
+* **Web-to-Lead form** — Setup → Developer Space → Webforms → module **Leads**. Add Last Name, First Name, Company, Phone, Email, **Lead Source** and **Description** to the form (Zoho silently drops fields that are not in the form layout), turn CAPTCHA **off** (the plugin verifies visitors itself), save, then copy `xnQsjsdp` and `xmIwtLD` into the Connection tab.
+* **Webhook** — Zoho Flow or Zapier incoming webhook; the JSON body uses the same API field names, so map them once in the Flow "Create Lead" action.
+
+Delivery order can be pinned on the Connection tab (`Automatic` prefers API → webhook → webform).
+
+---
+
+## 4. reCAPTCHA
+
+**Build4U Audit → reCAPTCHA.**
+
+| Setting | Notes |
+| --- | --- |
+| Enable | Off by default |
+| Version | **v3** (invisible, score based) or **v2** (checkbox) |
+| Site key | Public — the only key that reaches the page |
+| Secret key | Server-side only; used for one `siteverify` call |
+| v3 minimum score | 0.5 default, clamped to 0.1 – 0.9 |
+
+* v3: the token is fetched at submit time (they expire in two minutes), action `b4u_audit`, and the score is checked server-side.
+* v2: the widget is rendered into the lead step and reset if the submission fails.
+* If Google is unreachable, the lead is allowed through and the note is stored (`b4u_captcha_last_error`), so an outage on Google's side never costs a lead.
+* If the secret is missing the widget still loads but verification is skipped, and the status chip says `(no secret)`.
+
+---
+
+## Security notes
+
+* Client Secret, refresh token, access token and the reCAPTCHA secret never enter `wp_localize_script` or any REST response.
+* Secrets are stored with `autoload = false`; the client secret and CAPTCHA secret fields are `type="password"`.
+* OAuth uses a single-use `state` token tied to the logged-in admin and a 10-minute TTL; both the connect and disconnect links are `wp_nonce_url` + `manage_options`.
+* Lead input is sanitised twice (client intent, server truth): `sanitize_text_field`, `sanitize_email`, `sanitize_textarea_field`, `absint`, and re-validated before any remote call.
+* Rate limit: 12 submissions per IP per 15 minutes.
+* The admin-ajax fallback has no nonce by design (page caching would invalidate it); it relies on CAPTCHA, validation and the rate limit.
 
 ## Design notes
 
-- `assets/audit.css` reads `--bg`, `--surface`, `--surface-2`, `--card-bg`, `--line`, `--text`, `--text-soft`, `--muted`, `--accent`, `--accent-text`, `--on-accent`, `--track`, `--radius-lg`, `--shadow-card`, `--glow`, `--font-body`, `--font-mono` — every one with a fallback for non-Build4U themes.
-- Accent tints use `color-mix()` where supported so they follow the accent token instead of a hard-coded cyan.
-- The theme ships `.rd button { box-shadow: none !important }`, so button rings are drawn with borders and `outline`, never `box-shadow`.
-- SVG strokes and gradient stops are painted from CSS (presentation attributes cannot read `var()`).
-- No emoji, no icon font, no external request — icons are inline Lucide-style strokes.
+* Every colour, radius and font in `audit.css` reads a theme token (`--surface`, `--card-bg`, `--line`, `--text`, `--muted`, `--accent`, `--on-accent`, `--radius-lg`, `--shadow-card`, `--glow`, `--font-body`, `--font-mono`) with fallbacks.
+* Accent tints use `color-mix()` where supported, so they follow the accent token instead of a hard-coded cyan.
+* The theme ships `.rd button { box-shadow: none !important }`, so rings use borders and `outline`.
+* SVG strokes and gradient stops are painted from CSS — presentation attributes cannot read `var()`.
+* No emoji, no icon font, no third-party CSS.
 
 ## Behaviour
 
-- Six trees — Website4U, CRM4U, SEO4U, WhatsApp4U, SMO4U, Marketing4U — each three questions deep, with branching (for example "no website yet" leads to a different roadblock question).
-- A free-text escape hatch on every question ("or describe your own situation"), worth 2 points.
-- 16-point score, live readiness percentage, curve and checklist in the side panel.
-- Back, skip, and service switching all reset the score honestly.
-- Lead form validates name, phone and email; every field is escaped on output and sanitised again server-side.
-
-## Files
-
-```
-build4u-audit-engine/
-├── build4u-audit-engine.php   settings, shortcode, asset loading, REST bridge
-├── assets/audit.css           theme-token styling, light and dark
-├── assets/audit.js            wizard, six trees, scoring, submission
-└── README.md
-```
+* Six trees — Website4U, CRM4U, SEO4U, WhatsApp4U, SMO4U, Marketing4U — three questions deep with branching.
+* Free-text escape on every question (worth 2 points).
+* 16-point score, live readiness percentage, curve and checklist.
+* Back, skip and service switching reset the score honestly.
+* Success screen shows the service, company and a WhatsApp hand-off.

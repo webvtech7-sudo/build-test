@@ -17,6 +17,7 @@
 	}
 
 	var cfg = window.B4U_AUDIT_CONFIG || {};
+	var cap = cfg.captcha || {};
 	var TOTAL = 16;
 	var LEAD = 'b4u_lead_step';
 
@@ -336,7 +337,8 @@
 		answers: {},
 		custom: '',
 		sending: false,
-		done: false
+		done: false,
+		captchaWidget: null
 	};
 
 	var els = {
@@ -572,6 +574,14 @@
 		nav.appendChild(submit);
 
 		form.appendChild(fields);
+
+		if (cap.enabled && cap.version === 'v2' && cap.siteKey) {
+			var capBox = document.createElement('div');
+			capBox.className = 'b4u-captcha';
+			form.appendChild(capBox);
+			mountV2(capBox);
+		}
+
 		form.appendChild(nav);
 		form.addEventListener('submit', submitLead);
 
@@ -601,7 +611,8 @@
 		pill.className = 'b4u-pill';
 		pill.innerHTML = ICON.clock;
 		var pillText = document.createElement('span');
-		pillText.textContent = data.mode === 'preview' ? 'Saved in preview mode' : 'Synced with the Build4U CRM pipeline';
+		var synced = ['api', 'webhook', 'webform'].indexOf(data.mode) !== -1;
+		pillText.textContent = synced ? 'Synced with the Build4U CRM pipeline' : 'Saved in preview mode';
 		pill.appendChild(pillText);
 
 		box.appendChild(ico);
@@ -771,117 +782,193 @@
 		if (state.sending) {
 			return;
 		}
-		state.sending = true;
 
-		var data = collect(ev.target);
-		var button = ev.target.querySelector('.b4u-submit');
+		var form = ev.target;
+		var button = form.querySelector('.b4u-submit');
 		var original = button.innerHTML;
-		button.disabled = true;
-		button.innerHTML = '<span>Sending\u2026</span>';
 
-		send(data).then(function (mode) {
-			state.sending = false;
-			data.mode = mode;
-			renderSuccess(data);
-		}).catch(function () {
+		clearError(form);
+		state.sending = true;
+		button.disabled = true;
+		button.innerHTML = '<span>Verifying\u2026</span>';
+
+		getCaptcha().then(function (token) {
+			if (cap.enabled && cap.required && !token) {
+				throw new Error('captcha');
+			}
+
+			var data = collect(form);
+			data.captchaToken = token;
+			button.innerHTML = '<span>Sending\u2026</span>';
+
+			return send(data).then(function (res) {
+				if (res && res.ok === false && res.mode === 'captcha') {
+					throw new Error('captcha');
+				}
+				return res;
+			}).then(function (res) {
+				state.sending = false;
+				data.mode = (res && res.mode) || 'preview';
+				renderSuccess(data);
+			});
+		}).catch(function (err) {
 			state.sending = false;
 			button.disabled = false;
 			button.innerHTML = original;
-			var err = document.createElement('p');
-			err.className = 'b4u-hint';
-			err.setAttribute('role', 'alert');
-			err.textContent = 'We could not send that. Please check the details or WhatsApp us directly.';
-			ev.target.appendChild(err);
+
+			showError(
+				form,
+				(err && err.message === 'captcha')
+					? 'Please complete the reCAPTCHA check and try again.'
+					: 'We could not send that. Please check the details or WhatsApp us directly.'
+			);
+
+			if (cap.version === 'v2' && state.captchaWidget !== null && window.grecaptcha) {
+				try {
+					window.grecaptcha.reset(state.captchaWidget);
+				} catch (e) {}
+			}
 		});
 	}
 
-	/**
-	 * Server-side REST bridge first (works around CORS and keeps credentials
-	 * off the browser). Falls back to the direct webform/webhook post.
-	 */
-	function send(data) {
-		if (cfg.mode === 'none' && !cfg.restUrl) {
-			return Promise.resolve('preview');
+	function showError(form, message) {
+		var err = document.createElement('p');
+		err.className = 'b4u-hint b4u-error';
+		err.setAttribute('role', 'alert');
+		err.textContent = message;
+		form.appendChild(err);
+	}
+
+	function clearError(form) {
+		var old = form.querySelector('.b4u-error');
+		if (old && old.parentNode) {
+			old.parentNode.removeChild(old);
 		}
-
-		return fetch(cfg.restUrl, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify(data)
-		}).then(function (res) {
-			return res.json().catch(function () {
-				return null;
-			}).then(function (json) {
-				if (res.ok && json && json.ok) {
-					return json.mode || 'rest';
-				}
-				if (json && json.mode === 'none') {
-					return direct(data);
-				}
-				if (res.status === 400) {
-					throw new Error('invalid');
-				}
-				return direct(data);
-			});
-		}).catch(function () {
-			return direct(data);
-		});
 	}
 
-	function direct(data) {
-		var flat = {
-			'First Name': data.firstName,
-			'Last Name': data.lastName,
-			Company: data.company,
-			Phone: data.phone,
-			Email: data.email,
-			'Lead Source': 'Build4U Audit - ' + data.service,
-			Description: JSON.stringify({
-				audit_score: data.score + ' of 16',
-				readiness: data.readiness,
-				selected_service: data.service,
-				submitted_at: new Date().toISOString(),
-				client_notes: data.notes || 'No specific notes provided',
-				assessment_answers: data.answers
-			}, null, 2)
+	/* -------------------------------------------------------------- captcha */
+
+	function mountV2(container) {
+		var tried = false;
+
+		var render = function () {
+			if (tried || !window.grecaptcha || !window.grecaptcha.render) {
+				return false;
+			}
+			tried = true;
+			try {
+				state.captchaWidget = window.grecaptcha.render(container, {
+					sitekey: cap.siteKey,
+					theme: (document.documentElement.getAttribute('data-theme') === 'dark') ? 'dark' : 'light'
+				});
+			} catch (e) {
+				state.captchaWidget = null;
+			}
+			return true;
 		};
 
-		if (cfg.webhook) {
-			return fetch(cfg.webhook, {
-				method: 'POST',
-				mode: 'no-cors',
-				headers: { 'Content-Type': 'text/plain' },
-				body: JSON.stringify(flat)
-			}).then(function () {
-				return 'webhook';
-			}).catch(function () {
-				return 'preview';
-			});
+		if (render()) {
+			return;
 		}
 
-		if (cfg.orgId && cfg.formId && cfg.endpoint) {
-			var fd = new FormData();
-			fd.append('xnQsjsdp', cfg.orgId);
-			fd.append('xmIwtLD', cfg.formId);
-			fd.append('actionType', 'Lead');
-			Object.keys(flat).forEach(function (k) {
-				fd.append(k, flat[k]);
-			});
-			return fetch(cfg.endpoint, {
-				method: 'POST',
-				mode: 'no-cors',
-				body: fd
-			}).then(function () {
-				return 'form';
-			}).catch(function () {
-				return 'preview';
-			});
-		}
+		// The script loads async: Google calls this once it is ready.
+		window.b4uCaptchaOnload = render;
 
-		if (window.console && console.info) {
-			console.info('[Build4U Audit] No Zoho destination configured yet.', flat.Description);
-		}
-		return Promise.resolve('preview');
+		var tries = 0;
+		var timer = window.setInterval(function () {
+			tries++;
+			if (render() || tries > 40) {
+				window.clearInterval(timer);
+			}
+		}, 250);
+	}
+
+	function getCaptcha() {
+		return new Promise(function (resolve) {
+			if (!cap.enabled || !cap.siteKey) {
+				resolve('');
+				return;
+			}
+
+			if (cap.version === 'v2') {
+				if (window.grecaptcha && window.grecaptcha.getResponse && state.captchaWidget !== null) {
+					resolve(window.grecaptcha.getResponse(state.captchaWidget) || '');
+					return;
+				}
+				resolve('');
+				return;
+			}
+
+			// v3: a fresh token right before submit, they expire after two minutes.
+			if (!window.grecaptcha || !window.grecaptcha.execute || !window.grecaptcha.ready) {
+				resolve('');
+				return;
+			}
+			window.grecaptcha.ready(function () {
+				window.grecaptcha.execute(cap.siteKey, { action: cap.action || 'b4u_audit' })
+					.then(function (token) {
+						resolve(token || '');
+					})
+					.catch(function () {
+						resolve('');
+					});
+			});
+		});
+	}
+
+	/* --------------------------------------------------------------- send */
+
+	/**
+	 * REST first, admin-ajax second. Both keep the Zoho credentials on the
+	 * server; the browser only ever sends the audit payload.
+	 */
+	function send(data) {
+		var json = function (res) {
+			return res.json().catch(function () {
+				return null;
+			}).then(function (body) {
+				if (body && typeof body.ok === 'boolean') {
+					return body;
+				}
+				throw new Error('bad response');
+			});
+		};
+
+		var viaRest = function () {
+			if (!cfg.restUrl) {
+				throw new Error('no rest');
+			}
+			return fetch(cfg.restUrl, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(data)
+			}).then(json);
+		};
+
+		var viaAjax = function () {
+			if (!cfg.ajaxUrl) {
+				throw new Error('no ajax');
+			}
+			var body = new window.FormData();
+			body.append('action', 'b4u_lead');
+			body.append('payload', JSON.stringify(data));
+			return fetch(cfg.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: body
+			}).then(json);
+		};
+
+		return viaRest()
+			.catch(function () {
+				return viaAjax();
+			})
+			.catch(function () {
+				if (window.console && console.info) {
+					console.info('[Build4U Audit] No server endpoint reachable; nothing was sent.');
+				}
+				return { ok: true, mode: 'preview', message: 'preview' };
+			});
 	}
 
 	/* ---------------------------------------------------------------- wiring */
