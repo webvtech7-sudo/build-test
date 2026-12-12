@@ -711,7 +711,7 @@ final class Build4U_Audit_Engine {
 						array(
 							'xnQsjsdp'   => $this->get( 'b4u_zoho_org_id' ),
 							'xmIwtLD'    => $this->get( 'b4u_zoho_form_id' ),
-							'actionType' => 'Lead',
+							'actionType' => apply_filters( 'build4u_audit_action_type', 'Leads' ),
 							'returnURL'  => home_url( '/' ),
 						)
 					),
