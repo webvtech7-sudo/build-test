@@ -8,7 +8,8 @@
  * and the admin screen need.
  *
  * Filter `build4u_demo_style_presets` to add your own — the id must exist in
- * demo.css as [data-palette="id"], [data-type="id"] or [data-shape="id"].
+ * demo.css as [data-palette="id"], [data-type="id"], [data-heading="id"],
+ * [data-shape="id"] or [data-nav="id"].
  *
  * @package Build4U_Demo
  */
@@ -27,16 +28,26 @@ final class B4U_Demo_Styles {
 	 */
 	public static function palettes() {
 		$palettes = array(
-			'midnight' => 'Midnight cyan',
-			'forest'   => 'Forest light',
-			'violet'   => 'Violet night',
-			'sand'     => 'Warm sand',
-			'slate'    => 'Slate indigo',
-			'amber'    => 'Black amber',
-			'ocean'    => 'Ocean blue',
-			'crimson'  => 'Crimson ink',
-			'plum'     => 'Plum paper',
-			'ice'      => 'Ice navy',
+			// light
+			'forest'    => 'Forest light',
+			'slate'     => 'Slate indigo',
+			'ocean'     => 'Ocean teal',
+			'plum'      => 'Plum paper',
+			'sand'      => 'Warm sand',
+			'blush'     => 'Blush rose',
+			'olive'     => 'Olive field',
+			'paper'     => 'Paper black',
+			'coast'     => 'Coast blue',
+			'mustard'   => 'Mustard cream',
+			// dark
+			'ink'       => 'Ink mono',
+			'midnight'  => 'Midnight cyan',
+			'violet'    => 'Violet night',
+			'amber'     => 'Black amber',
+			'crimson'   => 'Crimson ink',
+			'ice'       => 'Ice navy',
+			'emerald'   => 'Emerald deep',
+			'tangerine' => 'Tangerine night',
 		);
 
 		return apply_filters( 'build4u_demo_style_presets', $palettes, 'palettes' );
@@ -59,6 +70,21 @@ final class B4U_Demo_Styles {
 		);
 
 		return apply_filters( 'build4u_demo_style_presets', $types, 'types' );
+	}
+
+	/**
+	 * Headline treatment id => admin label.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function headings() {
+		$headings = array(
+			'centered' => 'Centred headline',
+			'left'     => 'Left headline',
+			'display'  => 'Display headline',
+		);
+
+		return apply_filters( 'build4u_demo_style_presets', $headings, 'headings' );
 	}
 
 	/**
@@ -103,6 +129,7 @@ final class B4U_Demo_Styles {
 			'types'    => self::types(),
 			'shapes'   => self::shapes(),
 			'navs'     => self::navs(),
+			'headings' => self::headings(),
 		);
 
 		$out = array();
@@ -117,13 +144,15 @@ final class B4U_Demo_Styles {
 	}
 
 	/**
-	 * Total number of distinct visual styles (palette x type x shape).
+	 * Total number of distinct visual styles (palette x type x heading x shape
+	 * x header arrangement).
 	 *
 	 * @return int
 	 */
 	public static function count() {
 		return max( 1, count( self::palettes() ) )
 			* max( 1, count( self::types() ) )
+			* max( 1, count( self::headings() ) )
 			* max( 1, count( self::shapes() ) )
 			* max( 1, count( self::navs() ) );
 	}

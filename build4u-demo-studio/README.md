@@ -12,7 +12,8 @@ build4u-demo-studio/
 ├── includes/class-b4u-demo-admin.php        settings, lead table, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
 ├── assets/demo.js                       modal, form, request, site renderer
-├── assets/img/                          bundled industry photography (15 photos)
+├── assets/img/                          bundled industry photography (25 photos)
+├── tools/check-design.py                contrast + theme-isolation audit, no WordPress needed
 └── README.md
 ```
 
@@ -62,32 +63,43 @@ Sections 03 and 04 are fixed (they explain the business). Sections 05–09 are t
 
 ## Every lead gets a different website
 
-The demo is a **stranger's website, not your theme**. It carries its own colours, fonts and corner system, and never reads `--accent` or `--font-body` from the host theme. Only the widget around it (floating button, form, dock) follows the theme, because that part has to sit on your site.
+The demo is a **stranger's website, not your theme**. It carries its own colours, fonts, headline treatment and corner system, and never reads `--accent`, `--font-body`, `--radius-lg`, `--glass` or any other host token — a rule-level audit in the test suite fails the build if a `.b4u-site` rule touches one. Only the widget around it (floating button, form, dock) follows the theme, because that part has to sit on your site.
 
-**10 palettes × 7 type treatments × 3 corner shapes × 3 header arrangements × 3 heroes × 3 section orders = 5,670 combinations**, handed out by `B4U_Demo_Store::next_layout()`: first combination nobody has received, otherwise the least-used one.
+**18 palettes × 7 type treatments × 3 headline treatments × 3 corner shapes × 3 header arrangements × 3 heroes × 3 section orders = 30,618 combinations**, handed out by `B4U_Demo_Store::next_layout()`: first combination nobody has received, otherwise the least-used one.
 
-| Palette | | Type treatment | |
+### Palettes
+
+| Light | | Dark | |
 | --- | --- | --- | --- |
-| Midnight cyan | dark + cyan | Grotesk sans | geometric sans |
-| Forest light | paper + deep green | Editorial serif | Georgia / Iowan |
-| Violet night | dark plum + lavender | Neutral system | `system-ui` |
-| Warm sand | cream + terracotta | Technical mono | `ui-monospace` |
-| Slate indigo | cool grey + royal blue | Uppercase editorial | heavy caps |
-| Black amber | near-black + amber | Humanist sans | Segoe UI |
-| Ocean blue | light blue-grey | Condensed poster | narrow caps |
-| Crimson ink | dark red-black | | |
-| Plum paper | lilac white | | |
-| Ice navy | navy + bright blue | | |
+| Forest light | paper + deep green | Ink mono | black + off-white |
+| Slate indigo | cool grey + royal blue | Midnight cyan | navy + cyan |
+| Ocean teal | blue-grey + teal | Violet night | dark plum + lavender |
+| Plum paper | lilac white + purple | Black amber | near-black + amber |
+| Warm sand | cream + terracotta | Crimson ink | red-black + coral |
+| Blush rose | pale pink + crimson | Ice navy | navy + bright blue |
+| Olive field | sage + olive | Emerald deep | forest black + mint |
+| Paper black | white + black only | Tangerine night | espresso + orange |
+| Coast blue | sky white + ocean blue | | |
+| Mustard cream | cream + ochre | | |
 
-Corner shape: soft `22px`, sharp `4px`, or pill `30px`. Header arrangement: links inline, centred links, or a two-row header.
+### The other five axes
 
-**Loop order matters**: palette varies fastest, then hero, then header, then type, then section order, then corners. The first ten leads get ten different palettes, the first ninety cover every palette against every hero, and **no two consecutive demos share a colour**.
+| Axis | Values |
+| --- | --- |
+| Type | Grotesk sans, editorial serif, neutral system, technical mono, uppercase editorial, humanist sans, condensed poster |
+| Headline | Centred (640 px), left-aligned (680 px), display (780 px, tighter tracking, larger) |
+| Corners | Soft `22px`, sharp `4px`, pill `30px` |
+| Header | Links inline, centred links, two-row header |
+| Hero | Copy left with photo right, photo left with copy right, centred copy above a wide photo |
+| Section order | Three orders, so the blocks are never stacked in the same sequence |
 
-Contrast is audited, not eyeballed: every palette holds ≥ 7:1 body text, ≥ 4.5:1 muted text, ≥ 4.5:1 button text and ≥ 3:1 accent-on-background.
+**Loop order matters**: palette varies fastest, then hero, then header, then headline, then type, then section order, then corners. The first eighteen leads get eighteen different palettes, and **no two consecutive demos share a colour**.
 
-Fonts are system stacks, so ten palettes and seven type treatments cost **zero font requests**. Nothing is fetched from a CDN, nothing is licensed.
+Contrast and theme isolation are audited by script (`python3 tools/check-design.py`, no dependencies) across all 18 palettes: ≥ 7:1 body text, ≥ 5:1 soft text, ≥ 4.5:1 muted text, ≥ 4.5:1 button text and ≥ 3:1 accent on background.
 
-Add a preset with the `build4u_demo_style_presets` filter plus a matching `[data-palette|data-type|data-shape|data-nav="id"]` block in `assets/demo.css` — the filter only carries ids and labels, colour stays in the stylesheet.
+Fonts are system stacks, so eighteen palettes and seven type treatments cost **zero font requests**. Nothing is fetched from a CDN, nothing is licensed.
+
+Add a preset with the `build4u_demo_style_presets` filter plus a matching `[data-palette|data-type|data-heading|data-shape|data-nav="id"]` block in `assets/demo.css` — the filter only carries ids and labels, colour stays in the stylesheet.
 
 ## Content follows the visitor's details
 
@@ -151,7 +163,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 * Name, email and company are validated on both sides; industry is whitelisted against the blueprint keys.
 * Hidden honeypot field — bots that fill it get a 400.
 * Rate limit: 8 requests per IP per 15 minutes.
-* The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the 5,670-combination grid by the number of leads, so designs still differ instead of repeating the first one.
+* The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the 30,618-combination grid by the number of leads, so designs still differ instead of repeating the first one.
 * The blueprints are rendered with `textContent` only; a company name containing `<img onerror=…>` or `<script>` shows up as text, never as markup (covered by a test).
 
 ## Design notes
@@ -163,7 +175,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 * Single-file CSS/JS: no build step, no dependencies, nothing requests a third-party host.
 * Reduced-motion preference disables the pulse and spinner animations.
 * Performance: `content-visibility: auto` on each demo section so off-screen blocks skip layout and paint; grids are built in a `DocumentFragment` and attached once; the CSS is pruned of the retired bento/split rules; assets are one 39 KB stylesheet and one 28 KB script, both versioned for cache-busting and neither parser-blocking.
-* Photography: 15 industry photos (office/software, property, restaurant, clinic, classroom) are **bundled inside the plugin** under `assets/img/`, generated for Build4U — no stock licence, no CDN, no request to another host. The "who we are" panel and the three industry cards pick the set that matches the visitor's industry, are `loading="lazy"` + `decoding="async"` with real `alt` text, and drop themselves (leaving the gradient artwork) if a file is ever missing.
+* Photography: 25 industry photos (five each for office/software, property, restaurant, clinic, classroom) are **bundled inside the plugin** under `assets/img/`, generated for Build4U — no stock licence, no CDN, no request to another host. The hero takes frame 1, the "who we are" panel takes frame 2 and the three industry cards take frames 3–5, all from the visitor's own industry set, `loading="lazy"` + `decoding="async"` with real `alt` text. A photo that fails to load removes itself, leaving the gradient artwork.
 * Section visuals outside those photos are gradient and grid compositions with inline SVG glyphs, so the design still holds with photography disabled.
 * No emoji anywhere: icons are inline SVG using `currentColor`.
 

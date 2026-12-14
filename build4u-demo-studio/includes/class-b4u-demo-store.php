@@ -191,60 +191,56 @@ final class B4U_Demo_Store {
 	}
 
 	/**
-	 * Build one combination straight from its grid index.
+	 * Ordered preset lists, fetched once per call.
 	 *
-	 * The grid is ordered shape > order > type > nav > hero > palette, which
-	 * matches the loop order in next_layout(). Used as a fallback when the
-	 * usage counts cannot be read, so demos still differ instead of all
-	 * returning the first combination.
+	 * @return array<string,array<int,array{id:string,label:string}>>
+	 */
+	private static function lists() {
+		return array(
+			'palettes' => B4U_Demo_Styles::ordered( 'palettes' ),
+			'types'    => B4U_Demo_Styles::ordered( 'types' ),
+			'headings' => B4U_Demo_Styles::ordered( 'headings' ),
+			'shapes'   => B4U_Demo_Styles::ordered( 'shapes' ),
+			'navs'     => B4U_Demo_Styles::ordered( 'navs' ),
+		);
+	}
+
+	/**
+	 * Build the hash the leads table stores for one combination.
 	 *
-	 * @param int $index Grid index.
+	 * @param array<string,mixed> $i Indexes.
+	 * @return string
+	 */
+	private static function hash( array $i ) {
+		return 'P' . $i['pi'] . '-T' . $i['ti'] . '-S' . $i['si'] . '-X' . $i['xi']
+			. '-N' . $i['ni'] . '-H' . $i['h'] . '-O' . $i['oi'];
+	}
+
+	/**
+	 * Turn indexes into the payload the renderer needs.
+	 *
+	 * @param array<string,mixed> $i     Indexes.
+	 * @param array<string,mixed> $lists Preset lists.
 	 * @return array<string,mixed>
 	 */
-	public static function combination_at( $index ) {
-		$palettes = B4U_Demo_Styles::ordered( 'palettes' );
-		$types    = B4U_Demo_Styles::ordered( 'types' );
-		$shapes   = B4U_Demo_Styles::ordered( 'shapes' );
-		$navs     = B4U_Demo_Styles::ordered( 'navs' );
-
-		$pc = max( 1, count( $palettes ) );
-		$hc = self::HERO_STYLES;
-		$nc = max( 1, count( $navs ) );
-		$tc = max( 1, count( $types ) );
-		$oc = self::ORDERS;
-		$sc = max( 1, count( $shapes ) );
-
-		$index = (int) $index % ( $pc * $hc * $nc * $tc * $oc * $sc );
-		if ( $index < 0 ) {
-			$index = 0;
-		}
-
-		$pi = $index % $pc;
-		$rest = intdiv( $index, $pc );
-		$h  = ( $rest % $hc ) + 1;
-		$rest = intdiv( $rest, $hc );
-		$ni = $rest % $nc;
-		$rest = intdiv( $rest, $nc );
-		$ti = $rest % $tc;
-		$rest = intdiv( $rest, $tc );
-		$oi = $rest % $oc;
-		$rest = intdiv( $rest, $oc );
-		$si = $rest % $sc;
-
-		$palette = $palettes[ $pi ];
-		$type    = $types[ $ti ];
-		$shape   = $shapes[ $si ];
-		$nav     = $navs[ $ni ];
+	private static function build( array $i, array $lists ) {
+		$palette  = $lists['palettes'][ $i['pi'] ];
+		$type     = $lists['types'][ $i['ti'] ];
+		$heading  = $lists['headings'][ $i['xi'] ];
+		$shape    = $lists['shapes'][ $i['si'] ];
+		$nav      = $lists['navs'][ $i['ni'] ];
 
 		return array(
-			'h'     => $h,
-			't'     => $oi,
-			'hash'  => 'P' . $pi . '-T' . $ti . '-S' . $si . '-N' . $ni . '-H' . $h . '-O' . $oi,
+			'h'     => $i['h'],
+			't'     => $i['oi'],
+			'hash'  => self::hash( $i ),
 			'style' => array(
 				'palette'      => $palette['id'],
 				'paletteLabel' => $palette['label'],
 				'type'         => $type['id'],
 				'typeLabel'    => $type['label'],
+				'heading'      => $heading['id'],
+				'headingLabel' => $heading['label'],
 				'shape'        => $shape['id'],
 				'shapeLabel'   => $shape['label'],
 				'nav'          => $nav['id'],
@@ -254,12 +250,57 @@ final class B4U_Demo_Store {
 	}
 
 	/**
+	 * Build one combination straight from its grid index.
+	 *
+	 * The grid is ordered shape > order > type > heading > nav > hero > palette
+	 * (palette varies fastest), which matches the loop order in next_layout().
+	 * Used as a fallback when the usage counts cannot be read, so demos still
+	 * differ instead of all returning the first combination.
+	 *
+	 * @param int $index Grid index.
+	 * @return array<string,mixed>
+	 */
+	public static function combination_at( $index ) {
+		$lists = self::lists();
+		$pc    = max( 1, count( $lists['palettes'] ) );
+		$hc    = self::HERO_STYLES;
+		$nc    = max( 1, count( $lists['navs'] ) );
+		$xc    = max( 1, count( $lists['headings'] ) );
+		$tc    = max( 1, count( $lists['types'] ) );
+		$oc    = self::ORDERS;
+		$sc    = max( 1, count( $lists['shapes'] ) );
+
+		$total = $pc * $hc * $nc * $xc * $tc * $oc * $sc;
+		$index = (int) $index % $total;
+		if ( $index < 0 ) {
+			$index = 0;
+		}
+
+		$i    = array();
+		$rest = $index;
+
+		$i['pi'] = $rest % $pc;
+		$rest    = intdiv( $rest, $pc );
+		$i['h']  = ( $rest % $hc ) + 1;
+		$rest    = intdiv( $rest, $hc );
+		$i['ni'] = $rest % $nc;
+		$rest    = intdiv( $rest, $nc );
+		$i['xi'] = $rest % $xc;
+		$rest    = intdiv( $rest, $xc );
+		$i['ti'] = $rest % $tc;
+		$rest    = intdiv( $rest, $tc );
+		$i['oi'] = $rest % $oc;
+		$rest    = intdiv( $rest, $oc );
+		$i['si'] = $rest % $sc;
+
+		return self::build( $i, $lists );
+	}
+
+	/**
 	 * Pick the next combination of style + layout.
 	 *
-	 * Walks the full grid of palette x type x shape x hero x order, returns the
-	 * first combination nobody has received, and otherwise the least-used one.
-	 * With the shipped presets that is 540 combinations, so a busy month still
-	 * never repeats a look.
+	 * Walks the full grid, returns the first combination nobody has received,
+	 * and otherwise the least-used one.
 	 *
 	 * @return array<string,mixed>
 	 */
@@ -277,10 +318,7 @@ final class B4U_Demo_Store {
 			}
 		}
 
-		$palettes = B4U_Demo_Styles::ordered( 'palettes' );
-		$types    = B4U_Demo_Styles::ordered( 'types' );
-		$shapes   = B4U_Demo_Styles::ordered( 'shapes' );
-		$navs     = B4U_Demo_Styles::ordered( 'navs' );
+		$lists = self::lists();
 
 		if ( empty( $counts ) ) {
 			$table = self::table();
@@ -297,41 +335,37 @@ final class B4U_Demo_Store {
 		$best_rank = null;
 
 		// Loop order decides what changes between two leads. Palette varies
-		// fastest, then the hero, then the header arrangement, then type, then
-		// section order, then corners — so no two consecutive demos share a
-		// colour and the first ninety cover every colour against every hero.
-		foreach ( $shapes as $si => $shape ) {
-			for ( $t = 0; $t < self::ORDERS; $t++ ) {
-				foreach ( $types as $ti => $type ) {
-					foreach ( $navs as $ni => $nav ) {
-						for ( $h = 1; $h <= self::HERO_STYLES; $h++ ) {
-							foreach ( $palettes as $pi => $palette ) {
-								$hash = 'P' . $pi . '-T' . $ti . '-S' . $si . '-N' . $ni . '-H' . $h . '-O' . $t;
-								$used = isset( $counts[ $hash ] ) ? $counts[ $hash ] : 0;
+		// fastest, then the hero, then the header arrangement, then the
+		// headline treatment, then type, then section order, then corners — so
+		// no two consecutive demos share a colour.
+		foreach ( $lists['shapes'] as $si => $shape ) {
+			for ( $oi = 0; $oi < self::ORDERS; $oi++ ) {
+				foreach ( $lists['types'] as $ti => $type ) {
+					foreach ( $lists['headings'] as $xi => $heading ) {
+						foreach ( $lists['navs'] as $ni => $nav ) {
+							for ( $h = 1; $h <= self::HERO_STYLES; $h++ ) {
+								foreach ( $lists['palettes'] as $pi => $palette ) {
+									$i = array(
+										'pi' => $pi,
+										'ti' => $ti,
+										'si' => $si,
+										'xi' => $xi,
+										'ni' => $ni,
+										'h'  => $h,
+										'oi' => $oi,
+									);
 
-								$candidate = array(
-									'h'     => $h,
-									't'     => $t,
-									'hash'  => $hash,
-									'style' => array(
-										'palette'      => $palette['id'],
-										'paletteLabel' => $palette['label'],
-										'type'         => $type['id'],
-										'typeLabel'    => $type['label'],
-										'shape'        => $shape['id'],
-										'shapeLabel'   => $shape['label'],
-										'nav'          => $nav['id'],
-										'navLabel'     => $nav['label'],
-									),
-								);
+									$hash = self::hash( $i );
+									$used = isset( $counts[ $hash ] ) ? $counts[ $hash ] : 0;
 
-								if ( 0 === $used ) {
-									return $candidate;
-								}
+									if ( 0 === $used ) {
+										return self::build( $i, $lists );
+									}
 
-								if ( null === $best_rank || $used < $best_rank ) {
-									$best      = $candidate;
-									$best_rank = $used;
+									if ( null === $best_rank || $used < $best_rank ) {
+										$best      = self::build( $i, $lists );
+										$best_rank = $used;
+									}
 								}
 							}
 						}
@@ -344,20 +378,6 @@ final class B4U_Demo_Store {
 			return $best;
 		}
 
-		return array(
-			'h'     => 1,
-			't'     => 0,
-			'hash'  => 'P0-T0-S0-N0-H1-O0',
-			'style' => array(
-				'palette'      => 'midnight',
-				'paletteLabel' => 'Midnight cyan',
-				'type'         => 'sans',
-				'typeLabel'    => 'Grotesk sans',
-				'shape'        => 'round',
-				'shapeLabel'   => 'Soft corners',
-				'nav'          => 'inline',
-				'navLabel'     => 'Links inline',
-			),
-		);
+		return self::combination_at( 0 );
 	}
 }

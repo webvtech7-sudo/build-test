@@ -199,7 +199,7 @@
 
 		var style = data.style || {};
 		if (el.styleTag) {
-			var bits = [style.paletteLabel, style.typeLabel, style.shapeLabel, style.navLabel].filter(Boolean);
+			var bits = [style.paletteLabel, style.typeLabel, style.shapeLabel, style.headingLabel, style.navLabel].filter(Boolean);
 			el.styleTag.textContent = bits.length ? bits.join(' · ') : 'Theme default';
 			el.styleTag.hidden = false;
 			el.styleTag.title = 'This demo uses its own palette and type treatment';
@@ -267,11 +267,20 @@
 	 * All shipped inside the plugin, so no CDN, no tracking, no licensing.
 	 */
 	var INDUSTRY_MEDIA = {
-		saas: ['saas-1', 'saas-2', 'saas-3'],
-		real_estate: ['real_estate-1', 'real_estate-2', 'real_estate-3'],
-		restaurant: ['restaurant-1', 'restaurant-2', 'restaurant-3'],
-		medical: ['medical-1', 'medical-2', 'medical-3'],
-		education: ['education-1', 'education-2', 'education-3']
+		saas: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5'],
+		real_estate: ['real_estate-1', 'real_estate-2', 'real_estate-3', 'real_estate-4', 'real_estate-5'],
+		restaurant: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
+		medical: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
+		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5']
+	};
+
+	/* Short, honest descriptions for the photos - used as alt text. */
+	var INDUSTRY_ALT = {
+		saas: 'Software team at work in a bright office',
+		real_estate: 'Modern apartment interior and property handover',
+		restaurant: 'Restaurant kitchen, dining room and plated dishes',
+		medical: 'Clinic consultation and treatment room',
+		education: 'Teacher and students in a bright classroom'
 	};
 
 	function photoName(industry, index) {
@@ -372,11 +381,14 @@
 		if (style.nav) {
 			site.setAttribute('data-nav', style.nav);
 		}
+		if (style.heading) {
+			site.setAttribute('data-heading', style.heading);
+		}
 
 		var profile = profileOf(data);
 
 		site.appendChild(buildNav(bp, data.company));
-		site.appendChild(buildHero(bp, hero, profile));
+		site.appendChild(buildHero(bp, hero, profile, data.industry));
 		site.appendChild(buildProcess(bp));
 		site.appendChild(buildAbout(bp, data.company, hero, profile, data.industry));
 
@@ -432,11 +444,12 @@
 		return nav;
 	}
 
-	function buildHero(bp, hero, profile) {
+	function buildHero(bp, hero, profile, industryKey) {
 		var section = node('section', 'b4u-site-hero');
 		section.setAttribute('data-hero', String(hero));
 
 		var inner = node('div', 'b4u-site-hero-inner');
+		var copy = node('div', 'b4u-site-hero-copy');
 
 		var kicker = node('div', 'b4u-site-kicker', withCity(bp.tagline || '', profile.city));
 		var title = node('h1', '', bp.headline || '');
@@ -448,17 +461,27 @@
 		actions.appendChild(primary);
 		actions.appendChild(ghost);
 
-		inner.appendChild(kicker);
-		inner.appendChild(title);
-		inner.appendChild(sub);
+		copy.appendChild(kicker);
+		copy.appendChild(title);
+		copy.appendChild(sub);
 
 		if (profile.focus) {
-			inner.appendChild(node('p', 'b4u-site-focus', profile.focus));
+			copy.appendChild(node('p', 'b4u-site-focus', profile.focus));
 		}
 
-		inner.appendChild(actions);
+		copy.appendChild(actions);
 
-		inner.appendChild(buildPanel(bp));
+		/* the visitor's industry photo, with the four facts laid over it */
+		var media = node('div', 'b4u-site-hero-media');
+		var shot = photo(photoName(industryKey, 0), INDUSTRY_ALT[industryKey] || 'Our team at work', 'b4u-site-hero-img');
+		if (shot) {
+			media.classList.add('has-photo');
+			media.appendChild(shot);
+		}
+		media.appendChild(buildPanel(bp));
+
+		inner.appendChild(copy);
+		inner.appendChild(media);
 		section.appendChild(inner);
 
 		return section;
@@ -532,7 +555,7 @@
 		var media = node('div', 'b4u-site-media');
 		media.appendChild(node('span', 'b4u-site-media-tag', about.tag || 'Who we are'));
 		media.appendChild(icon('box', 'b4u-site-media-icon'));
-		var cover = photo(photoName(industryKey, 0), about.tag || 'Our team at work', 'b4u-site-media-img');
+		var cover = photo(photoName(industryKey, 1), INDUSTRY_ALT[industryKey] || about.tag || 'Our team at work', 'b4u-site-media-img');
 		if (cover) {
 			media.classList.add('has-photo');
 			media.appendChild(cover);
@@ -618,7 +641,7 @@
 
 			var media = node('div', 'b4u-site-card-media');
 			media.appendChild(icon(glyphs[index % glyphs.length], 'b4u-site-card-icon'));
-			var shot = photo(photoName(industryKey, index + 1), item.title || '', 'b4u-site-card-img');
+			var shot = photo(photoName(industryKey, index + 2), item.title || '', 'b4u-site-card-img');
 			if (shot) {
 				media.classList.add('has-photo');
 				media.appendChild(shot);
