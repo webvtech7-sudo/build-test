@@ -50,40 +50,48 @@ Nine sections plus a footer, in the order a buyer actually reads them:
 
 Sections 03 and 04 are fixed (they explain the business). Sections 05–09 are the part that rotates with the layout: three orders, so the same content reads differently for each lead.
 
-## Every lead gets a different look
+## Every lead gets a different website
 
-Style is a preset, not a randomiser: **6 palettes × 5 type treatments × 2 corner shapes × 3 heroes × 3 section orders = 540 combinations**. `B4U_Demo_Store::next_layout()` walks that grid and returns the first combination nobody has received, otherwise the least-used one, so a repeat needs 540 demos first.
+The demo is a **stranger's website, not your theme**. It carries its own colours, fonts and corner system, and never reads `--accent` or `--font-body` from the host theme. Only the widget around it (floating button, form, dock) follows the theme, because that part has to sit on your site.
 
-| Palette | Feel |
+**10 palettes × 7 type treatments × 3 corner shapes × 3 header arrangements × 3 heroes × 3 section orders = 5,670 combinations**, handed out by `B4U_Demo_Store::next_layout()`: first combination nobody has received, otherwise the least-used one.
+
+| Palette | | Type treatment | |
+| --- | --- | --- | --- |
+| Midnight cyan | dark + cyan | Grotesk sans | geometric sans |
+| Forest light | paper + deep green | Editorial serif | Georgia / Iowan |
+| Violet night | dark plum + lavender | Neutral system | `system-ui` |
+| Warm sand | cream + terracotta | Technical mono | `ui-monospace` |
+| Slate indigo | cool grey + royal blue | Uppercase editorial | heavy caps |
+| Black amber | near-black + amber | Humanist sans | Segoe UI |
+| Ocean blue | light blue-grey | Condensed poster | narrow caps |
+| Crimson ink | dark red-black | | |
+| Plum paper | lilac white | | |
+| Ice navy | navy + bright blue | | |
+
+Corner shape: soft `22px`, sharp `4px`, or pill `30px`. Header arrangement: links inline, centred links, or a two-row header.
+
+**Loop order matters**: palette varies fastest, then hero, then header, then type, then section order, then corners. The first ten leads get ten different palettes, the first ninety cover every palette against every hero, and **no two consecutive demos share a colour**.
+
+Contrast is audited, not eyeballed: every palette holds ≥ 7:1 body text, ≥ 4.5:1 muted text, ≥ 4.5:1 button text and ≥ 3:1 accent-on-background.
+
+Fonts are system stacks, so ten palettes and seven type treatments cost **zero font requests**. Nothing is fetched from a CDN, nothing is licensed.
+
+Add a preset with the `build4u_demo_style_presets` filter plus a matching `[data-palette|data-type|data-shape|data-nav="id"]` block in `assets/demo.css` — the filter only carries ids and labels, colour stays in the stylesheet.
+
+## Content follows the visitor's details
+
+The form asks for name, email and company; **city and "what do you sell" are optional** and change the copy:
+
+| Input | Where it lands |
 | --- | --- |
-| Midnight cyan | Dark, technical, the default Build4U accent |
-| Forest light | Paper white with a deep green accent |
-| Violet night | Dark plum with lavender |
-| Warm sand | Cream and terracotta |
-| Slate indigo | Cool light grey with royal blue |
-| Black amber | Near-black with amber |
+| Company | Logo, footer brand, closing headline, `{company}` in every blueprint string |
+| City | Hero kicker (`· Kanpur`), about paragraph, footer contact rows (adds a location row) |
+| What you sell | A focus line under the hero subhead, in the visitor's own words |
 
-| Type treatment | Font stack |
-| --- | --- |
-| Grotesk sans | Theme body + mono labels |
-| Editorial serif | Georgia / Iowan Old Style headings |
-| Neutral system | `system-ui` throughout |
-| Technical mono | `ui-monospace` headings |
-| Uppercase editorial | Heavy uppercase section headings |
+City and focus are stored on the lead and appear in the admin table, the CSV and the notification email, so the enquiry arrives with context instead of just a company name.
 
-Corner shape switches the whole system between soft (`22px`) and sharp (`4px`).
-
-The loop order is deliberate: **palette varies fastest, then hero, then type, then section order, then corners.** The first eighteen leads therefore cover every colour against every hero, and no two consecutive demos share a palette.
-
-Fonts are system stacks plus the self-hosted theme fonts — no webfont request, nothing to license, no CDN.
-
-Contrast is checked, not eyeballed: every palette holds at least 7:1 for body text, 4.5:1 for muted text, 4.5:1 for text on an accent button and 3:1 for the accent against its background.
-
-Add your own preset with the `build4u_demo_style_presets` filter *and* a matching `[data-palette="id"]` block in `assets/demo.css` — the filter only carries ids and labels, colour stays in the stylesheet.
-
-The section order rotates five blocks; process and who-we-are stay fixed because they explain the business.
-
-## Content
+## Content## Content
 
 Five industries ship with the plugin: **SaaS/agency, real estate, restaurant, medical, education**. Each has a tagline, headline, subhead, four credibility badges, four bento tiles, three features, a quote, three plans and FAQs.
 
@@ -122,7 +130,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 
 ## Lead storage
 
-* Table `{prefix}b4u_demo_leads`: name, email, company, industry, layout hash, created at.
+* Table `{prefix}b4u_demo_leads`: name, email, company, city, focus, industry, layout hash, created at. The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
 * Admin screen shows the latest 200 with a total count; **Export CSV** pulls up to 5,000 rows.
 * One notification email per request, sent to the address on the settings screen.
 
@@ -142,6 +150,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 * The theme flattens `<button>` shadows with `!important`, so states rely on borders, background and `outline`.
 * Single-file CSS/JS: no build step, no dependencies, nothing requests a third-party host.
 * Reduced-motion preference disables the pulse and spinner animations.
+* Performance: `content-visibility: auto` on each demo section so off-screen blocks skip layout and paint; grids are built in a `DocumentFragment` and attached once; the CSS is pruned of the retired bento/split rules; assets are one 39 KB stylesheet and one 28 KB script, both versioned for cache-busting and neither parser-blocking.
 * Section visuals are gradient and grid compositions with inline SVG glyphs — no stock photos, no external images, nothing to license. Swap `.b4u-site-media` for a real photo when the site goes live.
 * No emoji anywhere: icons are inline SVG using `currentColor`.
 

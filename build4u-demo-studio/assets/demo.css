@@ -221,6 +221,35 @@ body.admin-bar .b4u-demo-fab {
 	margin: 0;
 	padding: 0;
 	border: 0;
+	min-width: 0;
+}
+
+@media (min-width: 520px) {
+	.b4u-demo-form {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+
+	.b4u-demo-field.is-wide,
+	.b4u-demo-industries,
+	.b4u-demo-hp,
+	.b4u-demo-error,
+	.b4u-demo-submit,
+	.b4u-demo-fine {
+		grid-column: 1 / -1;
+	}
+}
+
+.b4u-demo-opt {
+	margin-left: 6px;
+	font-family: var(--d-mono);
+	font-size: 9.5px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--d-muted);
+	opacity: .85;
 }
 
 .b4u-demo-field label,
@@ -521,9 +550,6 @@ body.admin-bar .b4u-demo-fab {
 	display: none;
 }
 
-.b4u-demo-canvas.is-mobile .b4u-site-split,
-.b4u-demo-canvas.is-mobile .b4u-site-bento,
-.b4u-demo-canvas.is-mobile .b4u-site-features,
 .b4u-demo-canvas.is-mobile .b4u-site-pricing,
 .b4u-demo-canvas.is-mobile .b4u-site-badges,
 .b4u-demo-canvas.is-mobile .b4u-site-process,
@@ -547,23 +573,26 @@ body.admin-bar .b4u-demo-fab {
  * --------------------------------------------------------------------- */
 
 .b4u-site {
-	--p-bg: var(--bg, #070b14);
-	--p-surface: var(--surface, #0d1524);
-	--p-surface-2: var(--surface-2, #111c30);
-	--p-card: var(--card-bg, #0d1524);
-	--p-line: var(--line, #1e2d4a);
-	--p-text: var(--text, #ffffff);
-	--p-soft: var(--text-soft, #cbd5e1);
-	--p-muted: var(--muted, #94a3b8);
-	--p-accent: var(--accent, #00d2ff);
-	--p-accent-text: var(--accent-text, #00d2ff);
-	--p-on-accent: var(--on-accent, #070b14);
-	--p-tint: var(--d-tint);
-	--p-tint-strong: var(--d-tint-strong);
-	--p-shadow: var(--shadow-card, 0 20px 50px -12px rgba(0, 0, 0, .55));
-	--p-glow: var(--glow, 0 0 30px rgba(0, 210, 255, .22));
-	--p-font: var(--font-body, "Plus Jakarta Sans", system-ui, sans-serif);
-	--p-mono: var(--font-mono, "Space Grotesk", ui-monospace, monospace);
+	/* Deliberately NOT the theme's tokens: a demo is a stranger's website, so
+	   it carries its own defaults and never inherits the host theme's palette
+	   or fonts. A preset always overrides these. */
+	--p-bg: #0b1017;
+	--p-surface: #121a24;
+	--p-surface-2: #18222e;
+	--p-card: #121a24;
+	--p-line: #24313f;
+	--p-text: #ffffff;
+	--p-soft: #cbd5e1;
+	--p-muted: #9fb0c4;
+	--p-accent: #00d2ff;
+	--p-accent-text: #5ee7ff;
+	--p-on-accent: #04121a;
+	--p-tint: rgba(0, 210, 255, .1);
+	--p-tint-strong: rgba(0, 210, 255, .24);
+	--p-shadow: 0 22px 50px -18px rgba(0, 0, 0, .5);
+	--p-glow: 0 0 30px rgba(0, 210, 255, .18);
+	--p-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--p-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--p-head-weight: 800;
 	--p-head-tracking: -.02em;
 	--p-head-transform: none;
@@ -703,6 +732,76 @@ body.admin-bar .b4u-demo-fab {
 	--p-glow: 0 0 34px rgba(240, 180, 41, .18);
 }
 
+.b4u-site[data-palette="ocean"] {
+	--p-bg: #f2f7fb;
+	--p-surface: #ffffff;
+	--p-surface-2: #e5eef7;
+	--p-card: #ffffff;
+	--p-line: #d2e2ee;
+	--p-text: #0b2330;
+	--p-soft: #24485c;
+	--p-muted: #456878;
+	--p-accent: #0f7fa8;
+	--p-accent-text: #0b6a8d;
+	--p-on-accent: #ffffff;
+	--p-tint: rgba(15, 127, 168, .1);
+	--p-tint-strong: rgba(15, 127, 168, .2);
+	--p-shadow: 0 18px 40px -18px rgba(11, 35, 48, .22);
+	--p-glow: 0 0 0 1px rgba(15, 127, 168, .3);
+}
+
+.b4u-site[data-palette="crimson"] {
+	--p-bg: #140a0c;
+	--p-surface: #1e1114;
+	--p-surface-2: #271519;
+	--p-card: #1e1114;
+	--p-line: #3b2026;
+	--p-text: #fdf5f4;
+	--p-soft: #e0c9c6;
+	--p-muted: #bda29f;
+	--p-accent: #f2545b;
+	--p-accent-text: #ff8b90;
+	--p-on-accent: #21080a;
+	--p-tint: rgba(242, 84, 91, .14);
+	--p-tint-strong: rgba(242, 84, 91, .28);
+	--p-glow: 0 0 32px rgba(242, 84, 91, .2);
+}
+
+.b4u-site[data-palette="plum"] {
+	--p-bg: #faf6fb;
+	--p-surface: #ffffff;
+	--p-surface-2: #f1e8f4;
+	--p-card: #ffffff;
+	--p-line: #e2d2e7;
+	--p-text: #1f1226;
+	--p-soft: #45304f;
+	--p-muted: #6a5475;
+	--p-accent: #8b3fa8;
+	--p-accent-text: #75308f;
+	--p-on-accent: #ffffff;
+	--p-tint: rgba(139, 63, 168, .1);
+	--p-tint-strong: rgba(139, 63, 168, .2);
+	--p-shadow: 0 18px 40px -18px rgba(31, 18, 38, .22);
+	--p-glow: 0 0 0 1px rgba(139, 63, 168, .3);
+}
+
+.b4u-site[data-palette="ice"] {
+	--p-bg: #0a1018;
+	--p-surface: #101a26;
+	--p-surface-2: #16222f;
+	--p-card: #101a26;
+	--p-line: #22303f;
+	--p-text: #eef5fb;
+	--p-soft: #c3d3e0;
+	--p-muted: #9aacbb;
+	--p-accent: #6fb3ff;
+	--p-accent-text: #9ccbff;
+	--p-on-accent: #061019;
+	--p-tint: rgba(111, 179, 255, .14);
+	--p-tint-strong: rgba(111, 179, 255, .28);
+	--p-glow: 0 0 32px rgba(111, 179, 255, .2);
+}
+
 /* --------------------------------------------------------- type pairing */
 
 .b4u-site[data-type="serif"] {
@@ -729,6 +828,19 @@ body.admin-bar .b4u-demo-fab {
 	--p-head-transform: uppercase;
 }
 
+.b4u-site[data-type="humanist"] {
+	--p-font: "Segoe UI", Tahoma, Verdana, "Helvetica Neue", Arial, sans-serif;
+	--p-head-weight: 800;
+	--p-head-tracking: -.018em;
+}
+
+.b4u-site[data-type="condensed"] {
+	--p-font: "Arial Narrow", "Helvetica Neue", system-ui, Arial, sans-serif;
+	--p-head-weight: 900;
+	--p-head-tracking: .012em;
+	--p-head-transform: uppercase;
+}
+
 /* --------------------------------------------------------------- shape */
 
 .b4u-site[data-shape="round"] {
@@ -745,6 +857,42 @@ body.admin-bar .b4u-demo-fab {
 	--p-radius-sm: 4px;
 	--p-radius-xs: 3px;
 	--p-radius-pill: 4px;
+}
+
+.b4u-site[data-shape="pill"] {
+	--p-radius: 30px;
+	--p-radius-md: 26px;
+	--p-radius-sm: 22px;
+	--p-radius-xs: 12px;
+	--p-radius-pill: 999px;
+}
+
+/* ----------------------------------------------------------- header layout */
+
+.b4u-site[data-nav="centered"] .b4u-site-nav {
+	justify-content: flex-start;
+}
+
+.b4u-site[data-nav="centered"] .b4u-site-nav-links {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.b4u-site[data-nav="stacked"] .b4u-site-nav {
+	flex-wrap: wrap;
+	row-gap: 12px;
+}
+
+.b4u-site[data-nav="stacked"] .b4u-site-nav-links {
+	order: 3;
+	width: 100%;
+	margin: 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--p-line);
+}
+
+.b4u-site[data-nav="stacked"] .b4u-site-nav-cta {
+	margin-left: auto;
 }
 
 .b4u-site a {
@@ -900,6 +1048,21 @@ body.admin-bar .b4u-demo-fab {
 
 /* hero variants */
 
+.b4u-site-focus {
+	margin-top: 12px;
+	font-family: var(--p-mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--p-accent-text);
+}
+
+.b4u-site-hero[data-hero="2"] .b4u-site-focus,
+.b4u-site-hero[data-hero="3"] .b4u-site-focus {
+	margin-left: 0;
+}
+
 .b4u-site-hero[data-hero="2"] {
 	padding: 56px 24px;
 }
@@ -1026,6 +1189,8 @@ body.admin-bar .b4u-demo-fab {
 .b4u-site-section {
 	padding: var(--p-section-pad) 24px;
 	border-bottom: 1px solid var(--s-line);
+	content-visibility: auto;
+	contain-intrinsic-size: auto 640px;
 }
 
 .b4u-site-section.is-band {
@@ -1060,26 +1225,8 @@ body.admin-bar .b4u-demo-fab {
 	color: var(--s-muted);
 }
 
-.b4u-site-bento {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 14px;
-	max-width: 1000px;
-	margin: 0 auto;
-}
 
-.b4u-site-tile {
-	padding: 22px;
-	border-radius: var(--p-radius-md);
-	border: 1px solid var(--s-line);
-	background: var(--s-card);
-	transition: border-color .2s var(--d-ease), transform .2s var(--d-ease);
-}
 
-.b4u-site-tile:hover {
-	border-color: var(--s-accent);
-	transform: translateY(-2px);
-}
 
 .b4u-site-chip {
 	display: inline-block;
@@ -1095,63 +1242,15 @@ body.admin-bar .b4u-demo-fab {
 	color: var(--s-accent-text);
 }
 
-.b4u-site-tile h3 {
-	margin-top: 12px;
-	font-size: 16px;
-}
 
-.b4u-site-tile p {
-	margin-top: 7px;
-	font-size: 13px;
-	color: var(--s-muted);
-}
 
 /* split feature */
 
-.b4u-site-split {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 34px;
-	align-items: center;
-	max-width: 1000px;
-	margin: 0 auto;
-}
 
-.b4u-site-features {
-	display: grid;
-	gap: 12px;
-}
 
-.b4u-site-feature {
-	padding: 16px 18px;
-	border-radius: var(--p-radius-sm);
-	border: 1px solid var(--s-line);
-	background: var(--s-card);
-}
 
-.b4u-site-feature h3 {
-	display: flex;
-	align-items: flex-start;
-	gap: 9px;
-	font-size: 14px;
-}
 
-.b4u-site-feature h3::before {
-	content: "";
-	flex: 0 0 auto;
-	width: 16px;
-	height: 16px;
-	margin-top: 2px;
-	border-radius: 50%;
-	background: var(--p-tint-strong);
-	box-shadow: inset 0 0 0 1.5px var(--s-accent);
-}
 
-.b4u-site-feature p {
-	margin-top: 6px;
-	font-size: 12.5px;
-	color: var(--s-muted);
-}
 
 /* process steps */
 
@@ -1940,7 +2039,6 @@ body.admin-bar .b4u-demo-fab {
 		padding-right: 16px;
 	}
 
-	.b4u-site-bento,
 	.b4u-site-pricing,
 	.b4u-site-badges,
 	.b4u-site-process,

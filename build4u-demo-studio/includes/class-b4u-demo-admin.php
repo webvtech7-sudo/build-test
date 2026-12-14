@@ -94,6 +94,7 @@ final class B4U_Demo_Admin {
 						<th>Name</th>
 						<th>Email</th>
 						<th>Company</th>
+						<th style="width:120px">City</th>
 						<th style="width:150px">Industry</th>
 						<th style="width:110px">Layout</th>
 						<th style="width:170px">When</th>
@@ -101,7 +102,7 @@ final class B4U_Demo_Admin {
 				</thead>
 				<tbody>
 					<?php if ( empty( $leads ) ) : ?>
-						<tr><td colspan="7">No demo requests yet. The table appears once the first visitor submits the form.</td></tr>
+						<tr><td colspan="8">No demo requests yet. The table appears once the first visitor submits the form.</td></tr>
 					<?php else : ?>
 						<?php foreach ( $leads as $lead ) : ?>
 							<tr>
@@ -109,6 +110,7 @@ final class B4U_Demo_Admin {
 								<td><strong><?php echo esc_html( $lead->name ); ?></strong></td>
 								<td><a href="mailto:<?php echo esc_attr( $lead->email ); ?>"><?php echo esc_html( $lead->email ); ?></a></td>
 								<td><?php echo esc_html( $lead->company ); ?></td>
+								<td><?php echo esc_html( isset( $lead->city ) ? (string) $lead->city : '' ); ?></td>
 								<td><?php echo esc_html( $lead->industry ); ?></td>
 								<td><code><?php echo esc_html( $lead->layout_hash ); ?></code></td>
 								<td><?php echo esc_html( $lead->created_at ); ?></td>
@@ -122,7 +124,7 @@ final class B4U_Demo_Admin {
 			<hr />
 			<h2>How the demo varies</h2>
 			<p style="max-width:720px;color:#646970">
-				Three hero treatments × three section orders = nine layouts. The store hands out the first combination nobody has received, then the least-used one, so demos do not repeat until the pool cycles — and colour is never randomised, because every demo uses your theme accent.
+				Ten palettes × seven type treatments × three corner shapes × three header arrangements × three hero treatments × three section orders = 5,670 combinations. The store hands out the first combination nobody has received, then the least-used one, so no two leads see the same design. Palette varies fastest, so consecutive demos never repeat a colour. The demo carries its own colours and fonts — it never inherits the site theme.
 			</p>
 			<p><code>[build4u_demo]</code> places an extra trigger wherever you need one. <code>[build4u_demo label="Try a demo"]</code> overrides the label.</p>
 		</div>

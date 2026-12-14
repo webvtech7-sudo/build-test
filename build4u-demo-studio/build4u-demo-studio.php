@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen, theme-matched preview. No CDN, no framework — every colour and font comes from the active Build4U theme tokens.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.3.0' );
+define( 'B4U_DEMO_VERSION', '1.4.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -58,6 +58,7 @@ final class B4U_Demo_Plugin {
 
 	private function __construct() {
 		add_action( 'init', array( $this, 'register_shortcode' ) );
+		add_action( 'plugins_loaded', array( 'B4U_Demo_Store', 'maybe_upgrade' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_assets' ) );
 		add_action( 'wp_footer', array( $this, 'print_app' ), 5 );
 
@@ -148,11 +149,11 @@ final class B4U_Demo_Plugin {
 		header( 'Content-Disposition: attachment; filename=build4u-demo-leads-' . gmdate( 'Y-m-d' ) . '.csv' );
 
 		$out = fopen( 'php://output', 'w' );
-		fputcsv( $out, array( 'ID', 'Name', 'Email', 'Company', 'Industry', 'Layout', 'Created' ) );
+		fputcsv( $out, array( 'ID', 'Name', 'Email', 'Company', 'City', 'Focus', 'Industry', 'Layout', 'Created' ) );
 		foreach ( $rows as $row ) {
 			fputcsv(
 				$out,
-				array( $row->id, $row->name, $row->email, $row->company, $row->industry, $row->layout_hash, $row->created_at )
+				array( $row->id, $row->name, $row->email, $row->company, $row->city, $row->focus, $row->industry, $row->layout_hash, $row->created_at )
 			);
 		}
 		fclose( $out );
@@ -286,6 +287,14 @@ final class B4U_Demo_Plugin {
 						<div class="b4u-demo-field">
 							<label for="b4u-demo-company">Company or brand</label>
 							<input type="text" id="b4u-demo-company" name="company" required autocomplete="organization" placeholder="Skyline Logistics" />
+						</div>
+						<div class="b4u-demo-field">
+							<label for="b4u-demo-city">City <span class="b4u-demo-opt">optional</span></label>
+							<input type="text" id="b4u-demo-city" name="city" autocomplete="address-level2" maxlength="80" placeholder="Kanpur" />
+						</div>
+						<div class="b4u-demo-field is-wide">
+							<label for="b4u-demo-focus">What do you sell? <span class="b4u-demo-opt">optional</span></label>
+							<input type="text" id="b4u-demo-focus" name="focus" maxlength="160" placeholder="Polymer raw material distribution" />
 						</div>
 
 						<fieldset class="b4u-demo-field b4u-demo-industries">
@@ -433,6 +442,11 @@ final class B4U_Demo_Plugin {
 			$industry = 'saas';
 		}
 
+		$city  = isset( $payload['city'] ) ? sanitize_text_field( (string) $payload['city'] ) : '';
+		$focus = isset( $payload['focus'] ) ? sanitize_text_field( (string) $payload['focus'] ) : '';
+		$city  = mb_substr( $city, 0, 80 );
+		$focus = mb_substr( $focus, 0, 160 );
+
 		if ( mb_strlen( $name ) < 2 || ! is_email( $email ) || mb_strlen( $company ) < 2 ) {
 			return array(
 				'ok'      => false,
@@ -448,6 +462,8 @@ final class B4U_Demo_Plugin {
 				'email'       => $email,
 				'company'     => $company,
 				'industry'    => $industry,
+				'city'        => $city,
+				'focus'       => $focus,
 				'layout_hash' => $layout['hash'],
 			)
 		);
@@ -457,7 +473,7 @@ final class B4U_Demo_Plugin {
 			wp_mail(
 				$notify,
 				'New demo request: ' . $company,
-				"Name: {$name}\nEmail: {$email}\nCompany: {$company}\nIndustry: {$industry}\nLayout: {$layout['hash']}\n\nOpen Demo Studio in wp-admin for the full list."
+				"Name: {$name}\nEmail: {$email}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$layout['hash']}\n\nOpen Demo Studio in wp-admin for the full list."
 			);
 		}
 
@@ -473,6 +489,12 @@ final class B4U_Demo_Plugin {
 				'hash' => $layout['hash'],
 			),
 			'style'    => isset( $layout['style'] ) ? $layout['style'] : array(),
+			'profile'  => array(
+				'name'    => $name,
+				'city'    => $city,
+				'focus'   => $focus,
+				'company' => $company,
+			),
 			'blueprint' => B4U_Demo_Blueprints::build( $industry, $company ),
 		);
 	}
