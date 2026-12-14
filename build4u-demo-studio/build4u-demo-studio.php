@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen, theme-matched preview. No CDN, no framework — every colour and font comes from the active Build4U theme tokens.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.1.0' );
+define( 'B4U_DEMO_VERSION', '1.2.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -260,7 +260,7 @@ final class B4U_Demo_Plugin {
 
 			<div class="b4u-demo-scrim" data-b4u-demo-scrim hidden></div>
 
-			<div class="b4u-demo-dialog" id="b4u-demo-dialog" role="dialog" aria-modal="true" aria-labelledby="b4u-demo-title" hidden>
+			<div class="b4u-demo-dialog" id="b4u-demo-dialog" role="dialog" aria-modal="true" aria-labelledby="b4u-demo-title" data-lenis-prevent="true" hidden>
 				<button type="button" class="b4u-demo-close" data-b4u-demo-close aria-label="Close">
 					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6l12 12"></path></svg>
 				</button>
@@ -310,7 +310,7 @@ final class B4U_Demo_Plugin {
 				</div>
 			</div>
 
-			<div class="b4u-demo-preview" id="b4u-demo-preview" role="dialog" aria-modal="true" aria-label="Demo preview" hidden>
+			<div class="b4u-demo-preview" id="b4u-demo-preview" data-lenis-prevent="true" role="dialog" aria-modal="true" aria-label="Demo preview" hidden>
 				<div class="b4u-demo-dock">
 					<div class="b4u-demo-dock-left">
 						<span class="b4u-demo-tag">Layout <strong data-b4u-demo-layout>—</strong></span>
@@ -326,7 +326,7 @@ final class B4U_Demo_Plugin {
 						</button>
 					</div>
 				</div>
-				<div class="b4u-demo-scroll" data-b4u-demo-scroll>
+				<div class="b4u-demo-scroll" data-b4u-demo-scroll data-lenis-prevent="true">
 					<div class="b4u-demo-canvas" data-b4u-demo-canvas></div>
 				</div>
 			</div>

@@ -59,11 +59,12 @@ final class B4U_Demo_Blueprints {
 		$data = $all[ $key ];
 		$name = '' !== $company ? $company : 'Your Company';
 
-		$replacer = static function ( $value ) use ( $name ) {
+		$replacer = static function ( $value ) use ( &$replacer, $name ) {
 			if ( is_array( $value ) ) {
-				return array_map( static function ( $item ) use ( $name ) {
-					return is_string( $item ) ? str_replace( '{company}', $name, $item ) : $item;
-				}, $value );
+				foreach ( $value as $field => $item ) {
+					$value[ $field ] = $replacer( $item );
+				}
+				return $value;
 			}
 			return is_string( $value ) ? str_replace( '{company}', $name, $value ) : $value;
 		};
@@ -102,6 +103,23 @@ final class B4U_Demo_Blueprints {
 				array( 'badge' => 'Follow-up', 'title' => 'Reminders that do not depend on memory', 'desc' => 'Every lead gets a next-action date, so a quiet week is visible before it becomes a lost quarter.' ),
 				array( 'badge' => 'Reporting', 'title' => 'Answers, not dashboards', 'desc' => 'How many enquiries, how fast the first reply, where deals stall. Three numbers your team reviews weekly.' ),
 				array( 'badge' => 'Handover', 'title' => 'Everything stays with the company', 'desc' => 'Notes, quotes and call history live in the workspace, not on a salesperson’s phone.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Share the workflow', 'desc' => 'Tell us how an enquiry reaches you today — website form, WhatsApp, phone or referral — and who answers it.' ),
+				array( 'title' => 'Map stages and owners', 'desc' => 'We agree the few stages that actually matter and name one person accountable for each.' ),
+				array( 'title' => 'Connect your forms', 'desc' => 'Existing forms keep their design and push leads into the workspace with source and page attached.' ),
+				array( 'title' => 'Review and hand over', 'desc' => 'Your team walks through a live week of data, then owns the workspace with a written handover.' ),
+			),
+			'about'    => array(
+				'title'  => 'Built by people who run the follow-up, not just the software',
+				'body'   => '{company} works with owner-led businesses that have outgrown spreadsheets and WhatsApp forwards. We map the process first, then fit the system around it, so the team keeps using it after the launch week.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Process mapped before any setup', 'Your existing website stays as it is', 'Written handover for the team' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Agencies', 'title' => 'Design and marketing studios', 'desc' => 'Enquiries, proposals and retainers in one queue, with follow-up dates that do not live in someone’s inbox.' ),
+				array( 'tag' => 'IT services', 'title' => 'Software and support teams', 'desc' => 'Support tickets and new enquiries share one record, so a service call can turn into a scoped project.' ),
+				array( 'tag' => 'Manufacturing', 'title' => 'Industrial suppliers', 'desc' => 'Long cycles with several decision-makers, tracked stage by stage instead of by memory.' ),
 			),
 			'features' => array(
 				array( 'title' => 'Lead capture that fits your current forms', 'desc' => 'Keep the website you have. Enquiries are pushed into the workspace with source and page attached.' ),
@@ -150,6 +168,23 @@ final class B4U_Demo_Blueprints {
 				array( 'badge' => 'Walkthrough', 'title' => 'Photos, dimensions and honest notes', 'desc' => 'Room dimensions, facing, parking and known issues recorded at the visit, not remembered later.' ),
 				array( 'badge' => 'Closure', 'title' => 'Registry and loan coordination', 'desc' => 'Documentation, stamp duty and bank paperwork tracked in one checklist until handover.' ),
 			),
+			'process'  => array(
+				array( 'title' => 'Understand the brief', 'desc' => 'Budget, location, timeline and who decides — recorded in one place instead of five WhatsApp threads.' ),
+				array( 'title' => 'Shortlist with reasons', 'desc' => 'Three to five options with the trade-offs written down, so visits are not spent ruling things out.' ),
+				array( 'title' => 'Visit and note', 'desc' => 'Every visit gets a record: what was seen, what the buyer liked, what needs a second look.' ),
+				array( 'title' => 'Close with paperwork in order', 'desc' => 'Document checklist, loan coordination and registration dates tracked until handover.' ),
+			),
+			'about'    => array(
+				'title'  => 'Local knowledge, written down for every buyer',
+				'body'   => '{company} works with buyers and sellers across the city. Every requirement, visit note and document is recorded, so the advice you get on a call matches what you were told at the site.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Verified listings, no time-wasting visits', 'Loan and documentation support in house', 'One point of contact until handover' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Residential', 'title' => 'First-time home buyers', 'desc' => 'Budget-first shortlists, loan guidance and visits that answer the questions buyers actually ask.' ),
+				array( 'tag' => 'Commercial', 'title' => 'Offices and retail spaces', 'desc' => 'Footfall, lease terms and fit-out cost compared side by side before you commit.' ),
+				array( 'tag' => 'NRI buyers', 'title' => 'Buyers outside India', 'desc' => 'Video walkthroughs, document checks and a single contact across time zones.' ),
+			),
 			'features' => array(
 				array( 'title' => 'Documents before emotions', 'desc' => 'Every shortlisted property arrives with the same document pack, so comparisons are like for like.' ),
 				array( 'title' => 'NRI-friendly coordination', 'desc' => 'Video walkthroughs, time-zone aware calls and power-of-attorney guidance for buyers abroad.' ),
@@ -195,6 +230,23 @@ final class B4U_Demo_Blueprints {
 				array( 'badge' => 'Room', 'title' => 'Built for conversation', 'desc' => 'Soft lighting, upholstered seating and acoustic panels so a table of six is not shouting.' ),
 				array( 'badge' => 'Bar', 'title' => 'House cocktails, short wine list', 'desc' => 'A dozen labels chosen for pairing rather than a book nobody reads.' ),
 				array( 'badge' => 'Events', 'title' => 'Private room with its own service', 'desc' => 'Set menus, printed cards and a dedicated captain for birthdays and small corporate dinners.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Book or walk in', 'desc' => 'Reservations from phone, WhatsApp or the website reach one host desk, not two people taking the same table.' ),
+				array( 'title' => 'Seat and brief', 'desc' => 'Dietary notes and the occasion reach the table before the first order, so the kitchen is never guessing.' ),
+				array( 'title' => 'Serve consistently', 'desc' => 'Standard recipes and portion checks keep the same dish the same on a Tuesday and a Saturday.' ),
+				array( 'title' => 'Follow up after', 'desc' => 'Feedback and a reason to return go out the next day, not a month later.' ),
+			),
+			'about'    => array(
+				'title'  => 'A kitchen that runs on routine, not rush',
+				'body'   => '{company} serves a short menu built around what the kitchen can do well in every single service. Ingredients are bought fresh, prep is planned a day ahead, and the floor team knows what is running low before a guest asks.',
+				'tag'    => 'Our kitchen',
+				'points' => array( 'Short menu, cooked to order', 'Vegetarian and Jain options marked clearly', 'Same kitchen, same recipe every service' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Dine-in', 'title' => 'Family and group dining', 'desc' => 'Tables that fit the group, a menu that covers children and elders, and service that never rushes a table.' ),
+				array( 'tag' => 'Celebrations', 'title' => 'Birthdays and small events', 'desc' => 'Set menus, timing and a dedicated host, planned in one conversation instead of ten messages.' ),
+				array( 'tag' => 'Corporate', 'title' => 'Team lunches and client dinners', 'desc' => 'Pre-ordered menus, separate billing and a quiet corner when the conversation matters.' ),
 			),
 			'features' => array(
 				array( 'title' => 'Written allergen notes', 'desc' => 'Vegetarian, Jain and gluten-sensitive dishes are marked on the menu, not guessed at the table.' ),
@@ -242,6 +294,23 @@ final class B4U_Demo_Blueprints {
 				array( 'badge' => 'Comfort', 'title' => 'Rooms built for nervous patients', 'desc' => 'Quieter operatories, numbing checked before starting, and permission to pause at any point.' ),
 				array( 'badge' => 'Paperwork', 'title' => 'Insurance and estimates handled', 'desc' => 'A written estimate is issued before treatment and claims are filed at the front desk.' ),
 			),
+			'process'  => array(
+				array( 'title' => 'Book with context', 'desc' => 'The reason for the visit is recorded at booking, so the appointment length matches the problem.' ),
+				array( 'title' => 'Examine and explain', 'desc' => 'Findings, options and costs explained in plain language before anything is scheduled.' ),
+				array( 'title' => 'Treat with a written plan', 'desc' => 'Every patient leaves with the plan, the aftercare steps and who to call if something changes.' ),
+				array( 'title' => 'Review and follow up', 'desc' => 'The review appointment is booked before you leave, and records stay with the clinic for next time.' ),
+			),
+			'about'    => array(
+				'title'  => 'Clinical care with the paperwork in order',
+				'body'   => '{company} keeps consultations unhurried and records complete. Sterilisation, consent and aftercare follow written protocols, and the same notes are available at every follow-up visit.',
+				'tag'    => 'Our clinic',
+				'points' => array( 'Written protocols for sterilisation and consent', 'Estimates given before treatment starts', 'Your records available at every visit' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Preventive', 'title' => 'Routine and preventive care', 'desc' => 'Check-ups and screening that catch small problems before they become expensive ones.' ),
+				array( 'tag' => 'Procedures', 'title' => 'Planned procedures', 'desc' => 'Written estimates, consent and aftercare explained ahead of the day, with the review booked in advance.' ),
+				array( 'tag' => 'Second opinion', 'title' => 'Second opinions', 'desc' => 'Bring your reports and scans. We review them and say plainly what we would and would not change.' ),
+			),
 			'features' => array(
 				array( 'title' => 'Appointments that start on time', 'desc' => 'Slot-based scheduling with buffer for cases that run long — and a message if the clinic is behind.' ),
 				array( 'title' => 'One treating doctor per case', 'desc' => 'You are not re-explaining history at every visit; notes live with the case.' ),
@@ -287,6 +356,23 @@ final class B4U_Demo_Blueprints {
 				array( 'badge' => 'Assessment', 'title' => 'A test every fortnight', 'desc' => 'Short assessments with a written breakdown of what improved and what is still weak.' ),
 				array( 'badge' => 'Doubt support', 'title' => 'Doubt slots outside class', 'desc' => 'Fixed hours each week when any student can walk in with questions and no appointment.' ),
 				array( 'badge' => 'Parents', 'title' => 'A monthly note home', 'desc' => 'Attendance, test trend and one concrete suggestion — not a marketing circular.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Assess the current level', 'desc' => 'A short written test and a conversation show which topics are weak, not just which class the student is in.' ),
+				array( 'title' => 'Set a term plan', 'desc' => 'A week-by-week plan mapped to the exam or school syllabus, shared with the student and the parent.' ),
+				array( 'title' => 'Teach in small batches', 'desc' => 'Live classes with doubt slots, so questions are answered the week they come up.' ),
+				array( 'title' => 'Test and report', 'desc' => 'Fortnightly tests and a short parent note that says what improved and what still needs work.' ),
+			),
+			'about'    => array(
+				'title'  => 'Teaching that shows its work',
+				'body'   => '{company} keeps batches small enough that every student is asked something in each class. Parents get a plain-language note every fortnight, and revision is built into the term instead of saved for the last week.',
+				'tag'    => 'Our classroom',
+				'points' => array( 'Small batches, not recorded lectures', 'Fortnightly tests with written feedback', 'Parent updates every two weeks' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'School', 'title' => 'School students, Class 8 to 12', 'desc' => 'Board syllabus support with tests aligned to the school’s own schedule.' ),
+				array( 'tag' => 'Competitive', 'title' => 'Competitive exam aspirants', 'desc' => 'Concept-first teaching, weekly mocks and an honest review of where the score is leaking.' ),
+				array( 'tag' => 'Skills', 'title' => 'Skill and language courses', 'desc' => 'Practical, portfolio-based courses for students and working professionals.' ),
 			),
 			'features' => array(
 				array( 'title' => 'A free trial class, no deposit', 'desc' => 'Attend a real class with the batch, meet the teacher, then decide.' ),
