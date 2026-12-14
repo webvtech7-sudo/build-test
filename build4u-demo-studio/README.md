@@ -140,6 +140,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 
 ## Lead storage
 
+* Both entry points (the REST route and the `admin-ajax` fallback) forward name, email, company, **city**, **focus** and industry into `process()`; 1.4.2 dropped city/focus in the REST adapter, so leads from the main path were saved without them.
 * Table `{prefix}b4u_demo_leads`: name, email, company, city, focus, industry, layout hash, created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
 * Admin screen shows the latest 200 with a total count; **Export CSV** pulls up to 5,000 rows.
 * One notification email per request, sent to the address on the settings screen.
