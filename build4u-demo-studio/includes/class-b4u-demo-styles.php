@@ -144,6 +144,67 @@ final class B4U_Demo_Styles {
 	}
 
 	/**
+	 * Structural layout axes.
+	 *
+	 * A layout is how the page is built, not how it is coloured: where the
+	 * hero photo sits, the order of the variable sections, and the shape of
+	 * the about block, the cards, the process, the pricing, the proof block
+	 * and the footer. 5 heroes x 6 orders x 3 abouts x 3 card styles x 3 processes x 2 pricings
+	 * x 2 proof blocks x 2 footers = 6,480 layouts, and every
+	 * one of them renders with any of the styles.
+	 *
+	 * Order matters: the first axis varies fastest, so two consecutive leads
+	 * never look like the same page even when the palette repeats.
+	 *
+	 * @return array<string,array<int,string>>
+	 */
+	public static function layout_axes() {
+		$axes = array(
+			// how the hero is composed (index + 1 becomes [data-hero])
+			'hero'    => array( 'split-right', 'split-left', 'centered-wide', 'cover', 'inset' ),
+			// order of the five variable sections — second fastest on purpose,
+			// because a reordered page is the most obvious structural change
+			'order'   => array(
+				'commits,industries,proof,pricing,faq',
+				'industries,commits,pricing,proof,faq',
+				'commits,proof,industries,faq,pricing',
+				'industries,pricing,commits,proof,faq',
+				'proof,commits,industries,pricing,faq',
+				'pricing,industries,commits,faq,proof',
+			),
+			// about block
+			'about'   => array( 'media-right', 'media-left', 'stacked' ),
+			// industry cards
+			'cards'   => array( 'grid', 'asymmetric', 'rows' ),
+			// how it works
+			'process' => array( 'row', 'grid', 'timeline' ),
+			// testimonial + faq (before pricing: the split proof is the more
+			// visible change, so it should come round more often)
+			'proof'   => array( 'stack', 'split' ),
+			// pricing
+			'pricing' => array( 'cards', 'spotlight' ),
+			// footer
+			'footer'  => array( 'columns', 'centered' ),
+		);
+
+		return apply_filters( 'build4u_demo_layout_axes', $axes );
+	}
+
+	/**
+	 * Number of structural layouts.
+	 *
+	 * @return int
+	 */
+	public static function layout_count() {
+		$total = 1;
+		foreach ( self::layout_axes() as $values ) {
+			$total *= max( 1, count( $values ) );
+		}
+
+		return max( 1, $total );
+	}
+
+	/**
 	 * Total number of distinct visual styles (palette x type x heading x shape
 	 * x header arrangement).
 	 *

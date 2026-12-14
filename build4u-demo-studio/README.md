@@ -8,7 +8,7 @@ No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file a
 build4u-demo-studio/
 ├── build4u-demo-studio.php              bootstrap, options, REST + admin-ajax, footer shell
 ├── includes/class-b4u-demo-blueprints.php   five industry content sets
-├── includes/class-b4u-demo-store.php        leads table + non-repeating layout picker
+├── includes/class-b4u-demo-store.php        leads table + style/layout picker
 ├── includes/class-b4u-demo-admin.php        settings, lead table, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
 ├── assets/demo.js                       modal, form, request, site renderer
@@ -65,7 +65,7 @@ Sections 03 and 04 are fixed (they explain the business). Sections 05–09 are t
 
 The demo is a **stranger's website, not your theme**. It carries its own colours, fonts, headline treatment and corner system, and never reads `--accent`, `--font-body`, `--radius-lg`, `--glass` or any other host token — a rule-level audit in the test suite fails the build if a `.b4u-site` rule touches one. Only the widget around it (floating button, form, dock) follows the theme, because that part has to sit on your site.
 
-**18 palettes × 7 type treatments × 3 headline treatments × 3 corner shapes × 3 header arrangements × 3 heroes × 3 section orders = 30,618 combinations**, handed out by `B4U_Demo_Store::next_layout()`: first combination nobody has received, otherwise the least-used one.
+**Two grids, rotated together.** The *style* grid is 18 palettes × 7 type treatments × 3 headline treatments × 3 corner shapes × 3 header arrangements = **3,402 styles**. The *layout* grid is 5 heroes × 6 section orders × 3 about blocks × 3 card styles × 3 process styles × 2 proof styles × 2 pricing styles × 2 footers = **6,480 layouts**. `B4U_Demo_Store::next_layout()` walks both from the lead count (the layout grid with a ×37 stride so the two never line up), which makes 3,402 × 6,480 = **22,044,960 possible pages** and guarantees that two consecutive leads differ in both colour and structure.
 
 ### Palettes
 
@@ -82,7 +82,20 @@ The demo is a **stranger's website, not your theme**. It carries its own colours
 | Coast blue | sky white + ocean blue | | |
 | Mustard cream | cream + ochre | | |
 
-### The other five axes
+### Layout axes
+
+| Axis | Values |
+| --- | --- |
+| Hero | copy left / photo right, photo left / copy right, centred above a wide photo, full-bleed photo band with the copy over it, photo with the facts card overlapping its edge |
+| Section order | six orders of commitments, industries, proof, pricing and questions |
+| About | media right, media left, media stacked above the copy |
+| Cards | 3-up grid, asymmetric first card, horizontal rows with the photo at the side |
+| Process | four across, 2 × 2, vertical timeline |
+| Proof | quote band, or quote beside the questions (merges two sections into one) |
+| Pricing | even cards, or the picked plan lifted out of the row |
+| Footer | four columns, or centred |
+
+### The style axes
 
 | Axis | Values |
 | --- | --- |
@@ -153,7 +166,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 ## Lead storage
 
 * Both entry points (the REST route and the `admin-ajax` fallback) forward name, email, company, **city**, **focus** and industry into `process()`; 1.4.2 dropped city/focus in the REST adapter, so leads from the main path were saved without them.
-* Table `{prefix}b4u_demo_leads`: name, email, company, city, focus, industry, layout hash, created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
+* Table `{prefix}b4u_demo_leads`: name, email, company, city, focus, industry, layout hash (up to 80 characters: it carries the style, hero, section order and layout id), created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
 * Admin screen shows the latest 200 with a total count; **Export CSV** pulls up to 5,000 rows.
 * One notification email per request, sent to the address on the settings screen.
 
@@ -163,7 +176,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 * Name, email and company are validated on both sides; industry is whitelisted against the blueprint keys.
 * Hidden honeypot field — bots that fill it get a 400.
 * Rate limit: 8 requests per IP per 15 minutes.
-* The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the 30,618-combination grid by the number of leads, so designs still differ instead of repeating the first one.
+* The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the style and layout grids by the number of leads, so designs still differ instead of repeating the first one.
 * The blueprints are rendered with `textContent` only; a company name containing `<img onerror=…>` or `<script>` shows up as text, never as markup (covered by a test).
 
 ## Design notes
