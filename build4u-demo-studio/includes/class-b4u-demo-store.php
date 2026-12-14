@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class B4U_Demo_Store {
 
 	/** Schema version. */
-	const DB_VERSION = '1.0.0';
+	const DB_VERSION = '1.1.0';
 
 	/** Hero variants. */
 	const HERO_STYLES = 3;
@@ -45,6 +45,8 @@ final class B4U_Demo_Store {
 			name varchar(120) NOT NULL,
 			email varchar(160) NOT NULL,
 			company varchar(160) NOT NULL,
+			city varchar(80) NOT NULL DEFAULT '',
+			focus varchar(160) NOT NULL DEFAULT '',
 			industry varchar(40) NOT NULL,
 			layout_hash varchar(40) NOT NULL,
 			created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -53,10 +55,45 @@ final class B4U_Demo_Store {
 			KEY layout_hash (layout_hash)
 		) {$charset};";
 
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		dbDelta( $sql );
+		// dbDelta lives in wp-admin; guard both the file and the function so a
+		// hardened host cannot turn the activation into a fatal error.
+		$upgrade = ABSPATH . 'wp-admin/includes/upgrade.php';
+		if ( is_readable( $upgrade ) ) {
+			require_once $upgrade;
+		}
+
+		if ( function_exists( 'dbDelta' ) ) {
+			dbDelta( $sql );
+		} else {
+			$wpdb->query( "CREATE TABLE IF NOT EXISTS {$table} (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				name varchar(120) NOT NULL,
+				email varchar(160) NOT NULL,
+				company varchar(160) NOT NULL,
+				city varchar(80) NOT NULL DEFAULT '',
+				focus varchar(160) NOT NULL DEFAULT '',
+				industry varchar(40) NOT NULL,
+				layout_hash varchar(40) NOT NULL,
+				created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+				PRIMARY KEY  (id)
+			) {$charset}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		}
 
 		update_option( 'b4u_demo_db_version', self::DB_VERSION );
+	}
+
+	/**
+	 * Bring an existing table up to the current schema.
+	 *
+	 * 1.4.0 registered this method on plugins_loaded but never defined it, so
+	 * every page load after activation died with "Call to undefined method".
+	 */
+	public static function maybe_upgrade() {
+		if ( self::DB_VERSION === (string) get_option( 'b4u_demo_db_version', '' ) ) {
+			return;
+		}
+
+		self::install();
 	}
 
 	/**

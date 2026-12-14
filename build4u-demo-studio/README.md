@@ -25,6 +25,9 @@ build4u-demo-studio/
 
 ### If you see “There has been a critical error”
 
+0. **Fixed in 1.4.2:** 1.4.0/1.4.1 registered `B4U_Demo_Store::maybe_upgrade()` on `plugins_loaded` without ever defining that method, so every page load after activation died with *Call to undefined method*. The method now exists, the table gains its `city` / `focus` columns through it (`DB_VERSION` 1.1.0), the registration is wrapped in `method_exists()`, activation is wrapped in `try/catch`, and the whole bootstrap is wrapped in `try/catch` — a runtime error is written to an option and shown as an admin notice instead of white-screening the site.
+
+
 1. The admin notice names any missing file — re-upload those first.
 2. Turn on `WP_DEBUG` in `wp-config.php` and reload; the fatal line is then in `wp-content/debug.log`.
 3. Nothing in the plugin needs a PHP extension beyond the WordPress minimum. String trimming runs on `mbstring` when present and falls back to plain PCRE when it is not, so a host without `mbstring` can no longer break the demo form.
