@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen, theme-matched preview. No CDN, no framework — every colour and font comes from the active Build4U theme tokens.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,12 +15,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.2.0' );
+define( 'B4U_DEMO_VERSION', '1.3.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
 
 require_once B4U_DEMO_DIR . 'includes/class-b4u-demo-blueprints.php';
+require_once B4U_DEMO_DIR . 'includes/class-b4u-demo-styles.php';
 require_once B4U_DEMO_DIR . 'includes/class-b4u-demo-store.php';
 require_once B4U_DEMO_DIR . 'includes/class-b4u-demo-admin.php';
 
@@ -314,6 +315,7 @@ final class B4U_Demo_Plugin {
 				<div class="b4u-demo-dock">
 					<div class="b4u-demo-dock-left">
 						<span class="b4u-demo-tag">Layout <strong data-b4u-demo-layout>—</strong></span>
+						<span class="b4u-demo-tag is-style" data-b4u-demo-style hidden>—</span>
 						<span class="b4u-demo-dock-name">Preview for <strong data-b4u-demo-company>—</strong></span>
 					</div>
 					<div class="b4u-demo-dock-right">
@@ -470,6 +472,7 @@ final class B4U_Demo_Plugin {
 				't'    => (int) $layout['t'],
 				'hash' => $layout['hash'],
 			),
+			'style'    => isset( $layout['style'] ) ? $layout['style'] : array(),
 			'blueprint' => B4U_Demo_Blueprints::build( $industry, $company ),
 		);
 	}

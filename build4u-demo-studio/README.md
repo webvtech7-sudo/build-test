@@ -28,7 +28,7 @@ build4u-demo-studio/
 | --- | --- |
 | Click | A dialog opens with three fields and an industry picker. Focus moves into the dialog, Escape and backdrop close it, body scroll is locked. |
 | Submit | The lead is stored, you get one email, and the demo payload comes back. |
-| Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, layout hash in the dock, and a close button. The demo scrolls inside its own container — the page behind it is locked. |
+| Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, the combination hash and preset names in the dock, and a close button. The demo scrolls inside its own container — the page behind it is locked. |
 
 ## The generated site
 
@@ -50,17 +50,38 @@ Nine sections plus a footer, in the order a buyer actually reads them:
 
 Sections 03 and 04 are fixed (they explain the business). Sections 05–09 are the part that rotates with the layout: three orders, so the same content reads differently for each lead.
 
-## Layout variety without colour roulette
+## Every lead gets a different look
 
-Three hero treatments × three section orders = **nine layouts**, handed out by `B4U_Demo_Store::next_layout()`: the first combination nobody has received, otherwise the least-used one. Colour never changes — every demo uses the theme accent, because changing brand colour per visitor is the fastest way to look untrustworthy.
+Style is a preset, not a randomiser: **6 palettes × 5 type treatments × 2 corner shapes × 3 heroes × 3 section orders = 540 combinations**. `B4U_Demo_Store::next_layout()` walks that grid and returns the first combination nobody has received, otherwise the least-used one, so a repeat needs 540 demos first.
 
-| Hero | Treatment |
+| Palette | Feel |
 | --- | --- |
-| 1 | Centred copy, dashboard panel below |
-| 2 | Split: copy left, panel right |
-| 3 | Editorial: large left-aligned headline, panel below |
+| Midnight cyan | Dark, technical, the default Build4U accent |
+| Forest light | Paper white with a deep green accent |
+| Violet night | Dark plum with lavender |
+| Warm sand | Cream and terracotta |
+| Slate indigo | Cool light grey with royal blue |
+| Black amber | Near-black with amber |
 
-Section orders rotate bento → features → proof → pricing → FAQ.
+| Type treatment | Font stack |
+| --- | --- |
+| Grotesk sans | Theme body + mono labels |
+| Editorial serif | Georgia / Iowan Old Style headings |
+| Neutral system | `system-ui` throughout |
+| Technical mono | `ui-monospace` headings |
+| Uppercase editorial | Heavy uppercase section headings |
+
+Corner shape switches the whole system between soft (`22px`) and sharp (`4px`).
+
+The loop order is deliberate: **palette varies fastest, then hero, then type, then section order, then corners.** The first eighteen leads therefore cover every colour against every hero, and no two consecutive demos share a palette.
+
+Fonts are system stacks plus the self-hosted theme fonts — no webfont request, nothing to license, no CDN.
+
+Contrast is checked, not eyeballed: every palette holds at least 7:1 for body text, 4.5:1 for muted text, 4.5:1 for text on an accent button and 3:1 for the accent against its background.
+
+Add your own preset with the `build4u_demo_style_presets` filter *and* a matching `[data-palette="id"]` block in `assets/demo.css` — the filter only carries ids and labels, colour stays in the stylesheet.
+
+The section order rotates five blocks; process and who-we-are stay fixed because they explain the business.
 
 ## Content
 
@@ -115,7 +136,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 
 ## Design notes
 
-* Every colour, radius, font and shadow reads a theme token (`--accent`, `--on-accent`, `--text`, `--muted`, `--line`, `--surface`, `--surface-2`, `--card-bg`, `--radius-lg`, `--shadow-card`, `--glow`, `--font-body`, `--font-mono`), with fallbacks.
+* The plugin chrome (trigger, dialog, dock) reads the theme tokens, so the widget always belongs on the site. The generated demo resolves its own `--p-*` preset first and falls back to the same tokens when no preset is sent.
 * Accent tints use `color-mix()` where supported.
 * Dialog inputs are scoped with `#b4u-demo-dialog` so the theme's global field styling does not fight the local one.
 * The theme flattens `<button>` shadows with `!important`, so states rely on borders, background and `outline`.
