@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen, theme-matched preview. No CDN, no framework — every colour and font comes from the active Build4U theme tokens.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.0.0' );
+define( 'B4U_DEMO_VERSION', '1.1.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -58,7 +58,7 @@ final class B4U_Demo_Plugin {
 	private function __construct() {
 		add_action( 'init', array( $this, 'register_shortcode' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_assets' ) );
-		add_action( 'wp_footer', array( $this, 'print_app' ), 30 );
+		add_action( 'wp_footer', array( $this, 'print_app' ), 5 );
 
 		add_action( 'rest_api_init', array( $this, 'register_rest_route' ) );
 		add_action( 'wp_ajax_b4u_demo_generate', array( $this, 'handle_ajax' ) );
