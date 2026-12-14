@@ -28,7 +28,27 @@ build4u-demo-studio/
 | --- | --- |
 | Click | A dialog opens with three fields and an industry picker. Focus moves into the dialog, Escape and backdrop close it, body scroll is locked. |
 | Submit | The lead is stored, you get one email, and the demo payload comes back. |
-| Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, layout hash in the dock, and a close button. |
+| Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, layout hash in the dock, and a close button. The demo scrolls inside its own container — the page behind it is locked. |
+
+## The generated site
+
+Nine sections plus a footer, in the order a buyer actually reads them:
+
+| # | Section | Content |
+| --- | --- | --- |
+| 01 | Nav | Company name, five links, the industry CTA |
+| 02 | Hero | Headline, subhead, two buttons, live-workspace panel with four commitments |
+| 03 | Process | Four numbered steps (`01`–`04`) from enquiry to handover |
+| 04 | Who we are | Media panel with tag and a small card, heading, paragraph, five checklist points |
+| 05 | Commitments | Four icon cards — the promises a buyer checks first |
+| 06 | Industries | Three cards with a glyph, a tag chip and a one-line description |
+| 07 | Quote | One customer line with author and role |
+| 08 | Pricing | Three plans, clearly labelled *sample* |
+| 09 | FAQ | Accordion, one open by default |
+| 10 | Closing | Call to action with the honest "this is a sample" line |
+| 11 | Footer | Brand and blurb, three contact rows, two link columns, a quote card, and a legal bar |
+
+Sections 03 and 04 are fixed (they explain the business). Sections 05–09 are the part that rotates with the layout: three orders, so the same content reads differently for each lead.
 
 ## Layout variety without colour roulette
 
@@ -56,23 +76,28 @@ Add your own industry:
 ```php
 add_filter( 'build4u_demo_blueprints', function ( $all ) {
 	$all['logistics'] = array(
-		'label'    => 'Logistics & transport',
-		'tagline'  => 'Dispatch, tracking and proof of delivery',
-		'headline' => 'Every truck accounted for',
-		'subhead'  => '{company} runs dispatch and delivery proof in one board.',
-		'cta'      => 'Book a dispatch walkthrough',
-		'badges'   => array( /* four */ ),
-		'bento'    => array( /* four */ ),
-		'features' => array( /* three */ ),
-		'proof'    => array( 'quote' => '…', 'author' => '…', 'role' => '…' ),
-		'pricing'  => array( /* three */ ),
-		'faqs'     => array( /* two or more */ ),
+		'label'      => 'Logistics & transport',
+		'tagline'    => 'Dispatch, tracking and proof of delivery',
+		'headline'   => 'Every truck accounted for',
+		'subhead'    => '{company} runs dispatch and delivery proof in one board.',
+		'cta'        => 'Book a dispatch walkthrough',
+		'badges'     => array( /* four: value + label */ ),
+		'bento'      => array( /* four: badge, title, desc — becomes the commitment cards */ ),
+		'features'   => array( /* three: title, desc — the first two become about bullets */ ),
+		'process'    => array( /* four: title, desc — the numbered steps */ ),
+		'about'      => array( 'title' => '…', 'body' => '{company} …', 'tag' => 'Who we are', 'points' => array( /* three */ ) ),
+		'industries' => array( /* three: tag, title, desc */ ),
+		'proof'      => array( 'quote' => '…', 'author' => '…', 'role' => '…' ),
+		'pricing'    => array( /* three: name, price, period, popular, features[] */ ),
+		'faqs'       => array( /* two or more: q, a */ ),
 	);
 	return $all;
 } );
 ```
 
-`{company}` in any string is replaced with the visitor's company name.
+`{company}` is replaced with the visitor's company name in every string, including nested arrays.
+
+The footer builds itself from the blueprint: the brand blurb is the tagline, and the contact rows use a derived `hello@company.in` with masked placeholders for the phone and WhatsApp — a demo should never invent a working number.
 
 ## Lead storage
 
@@ -96,3 +121,17 @@ add_filter( 'build4u_demo_blueprints', function ( $all ) {
 * The theme flattens `<button>` shadows with `!important`, so states rely on borders, background and `outline`.
 * Single-file CSS/JS: no build step, no dependencies, nothing requests a third-party host.
 * Reduced-motion preference disables the pulse and spinner animations.
+* Section visuals are gradient and grid compositions with inline SVG glyphs — no stock photos, no external images, nothing to license. Swap `.b4u-site-media` for a real photo when the site goes live.
+* No emoji anywhere: icons are inline SVG using `currentColor`.
+
+## Scrolling (important)
+
+The Build4U theme runs Lenis for smooth page scroll, and Lenis cancels native wheel events at the window. A fixed overlay with its own scroll container therefore appears frozen — the demo looked correct and refused to scroll.
+
+Three defences, all in place:
+
+1. `data-lenis-prevent="true"` on the scroll container, the dialog and the preview shell, which is Lenis's own documented opt-out (the theme already uses it on the mobile drawer).
+2. A capture-phase `wheel` / `touchstart` / `touchmove` listener on the container that stops propagation, so a page-level scroll handler never sees the event.
+3. `min-height: 0` on the flex child, so the container can actually shrink below its content height and produce an overflow.
+
+`touch-action: pan-y` and `overscroll-behavior: contain` finish the job on mobile.

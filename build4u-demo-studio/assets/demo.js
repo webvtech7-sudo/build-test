@@ -221,6 +221,67 @@
 
 	/* ----------------------------------------------------------- site build */
 
+	var ICON_PATHS = {
+		flow: 'M3 7h11a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h12',
+		chart: 'M4 19V5M4 19h16M8 15l3-4 3 3 4-6',
+		layers: 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5',
+		home: 'M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.5zM9.5 21v-6h5v6',
+		building: 'M4 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M14 10h4a2 2 0 0 1 2 2v9M8 8h2M8 12h2M8 16h2M17 14h1M17 18h1M3 21h18',
+		globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z',
+		plate: 'M4 13a8 8 0 0 1 16 0M3 13h18M7 18h10',
+		users: 'M15 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 20v-1.5a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6',
+		clock: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+		pulse: 'M3 12h4l2-5 3 10 2.5-5H21',
+		shield: 'M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6l7-3zM9 12l2 2 4-4',
+		calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15h3',
+		book: 'M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM8 4v16',
+		cap: 'M3 9l9-4 9 4-9 4-9-4zM7 11v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5',
+		target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+		bolt: 'M13 3L5 14h6l-1 7 8-11h-6l1-7z',
+		box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9',
+		pin: 'M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+		check: 'M20 6L9 17l-5-5',
+		spark: 'M12 3l2.1 5.1L20 10l-5.9 1.9L12 17l-2.1-5.1L4 10l5.9-1.9L12 3z'
+	};
+
+	var INDUSTRY_GLYPHS = {
+		saas: ['flow', 'chart', 'layers'],
+		real_estate: ['home', 'building', 'globe'],
+		restaurant: ['plate', 'users', 'clock'],
+		medical: ['pulse', 'shield', 'calendar'],
+		education: ['book', 'cap', 'target']
+	};
+
+	var COMMIT_GLYPHS = ['shield', 'globe', 'layers', 'bolt'];
+
+	var SVG_NS = 'http://www.w3.org/2000/svg';
+
+	function icon(name, cls) {
+		var svg = document.createElementNS(SVG_NS, 'svg');
+		svg.setAttribute('viewBox', '0 0 24 24');
+		svg.setAttribute('aria-hidden', 'true');
+		svg.setAttribute('focusable', 'false');
+		svg.setAttribute('fill', 'none');
+		svg.setAttribute('stroke', 'currentColor');
+		svg.setAttribute('stroke-width', '1.6');
+		svg.setAttribute('stroke-linecap', 'round');
+		svg.setAttribute('stroke-linejoin', 'round');
+		if (cls) {
+			svg.setAttribute('class', cls);
+		}
+		var path = document.createElementNS(SVG_NS, 'path');
+		path.setAttribute('d', ICON_PATHS[name] || ICON_PATHS.spark);
+		svg.appendChild(path);
+		return svg;
+	}
+
+	function slugOf(value) {
+		return String(value || 'yourcompany')
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, '')
+			.slice(0, 24) || 'yourcompany';
+	}
+
 	function renderSite(data) {
 		var bp = data.blueprint || {};
 		var layout = data.layout || { h: 1, t: 0 };
@@ -234,19 +295,21 @@
 
 		site.appendChild(buildNav(bp, data.company));
 		site.appendChild(buildHero(bp, hero));
+		site.appendChild(buildProcess(bp));
+		site.appendChild(buildAbout(bp, data.company, hero));
 
 		var sections = {
-			bento: buildBento(bp),
-			features: buildFeatures(bp),
+			commits: buildCommitments(bp),
+			industries: buildIndustries(bp, data.industry),
 			proof: buildProof(bp),
 			pricing: buildPricing(bp),
 			faq: buildFaq(bp)
 		};
 
 		var orders = {
-			0: ['bento', 'features', 'proof', 'pricing', 'faq'],
-			1: ['features', 'bento', 'pricing', 'proof', 'faq'],
-			2: ['bento', 'pricing', 'features', 'faq', 'proof']
+			0: ['commits', 'industries', 'proof', 'pricing', 'faq'],
+			1: ['industries', 'commits', 'pricing', 'proof', 'faq'],
+			2: ['commits', 'proof', 'industries', 'faq', 'pricing']
 		};
 
 		var sequence = orders[order] || orders[0];
@@ -262,7 +325,7 @@
 		});
 
 		site.appendChild(buildClosing(bp, data));
-		site.appendChild(buildFooter(data.company));
+		site.appendChild(buildFooter(bp, data.company));
 
 		el.canvas.appendChild(site);
 	}
@@ -274,7 +337,7 @@
 		logo.appendChild(node('span', '', '.'));
 
 		var links = node('div', 'b4u-site-nav-links');
-		['Platform', 'Features', 'Pricing', 'FAQ'].forEach(function (label) {
+		['Home', 'About', 'Solutions', 'Pricing', 'Contact'].forEach(function (label) {
 			links.appendChild(node('span', '', label));
 		});
 
@@ -350,50 +413,126 @@
 		return head;
 	}
 
-	function buildBento(bp) {
+	/* 03 — how the work actually runs, four numbered steps */
+	function buildProcess(bp) {
 		var section = node('section', 'b4u-site-section');
 		section.appendChild(
-			buildHead('Built for the day to day', 'What you actually get', 'Four pieces of the system, in the order they matter.')
+			buildHead('How it works', 'Four steps, no guesswork', 'What happens after you get in touch, in the order it happens.')
 		);
 
-		var grid = node('div', 'b4u-site-bento');
-		(bp.bento || []).forEach(function (item) {
-			var tile = node('article', 'b4u-site-tile');
-			tile.appendChild(node('span', 'b4u-site-chip', item.badge || ''));
-			tile.appendChild(node('h3', '', item.title || ''));
-			tile.appendChild(node('p', '', item.desc || ''));
-			grid.appendChild(tile);
+		var grid = node('div', 'b4u-site-process');
+		(bp.process || []).forEach(function (step, index) {
+			var card = node('article', 'b4u-site-step');
+			card.appendChild(node('span', 'b4u-site-step-num', ('0' + (index + 1)).slice(-2)));
+			card.appendChild(node('h3', '', step.title || ''));
+			card.appendChild(node('p', '', step.desc || ''));
+			grid.appendChild(card);
 		});
 
 		section.appendChild(grid);
 		return section;
 	}
 
-	function buildFeatures(bp) {
+	/* 04 — who we are: media panel + copy + the three promises */
+	function buildAbout(bp, company, hero) {
+		var about = bp.about || {};
 		var section = node('section', 'b4u-site-section');
-		var split = node('div', 'b4u-site-split');
 
-		var copy = node('div');
-		copy.appendChild(node('span', 'b4u-site-eyebrow', 'Why teams pick this'));
-		var heading = node('h2', '', 'Less theatre, more follow-through');
-		heading.style.fontSize = 'clamp(22px, 2.6vw, 32px)';
-		heading.style.marginTop = '10px';
-		copy.appendChild(heading);
+		var split = node('div', 'b4u-site-about' + (hero === 2 ? ' is-reverse' : ''));
 
-		var list = node('div', 'b4u-site-features');
-		list.style.marginTop = '20px';
-		(bp.features || []).forEach(function (item) {
-			var feature = node('div', 'b4u-site-feature');
-			feature.appendChild(node('h3', '', item.title || ''));
-			feature.appendChild(node('p', '', item.desc || ''));
-			list.appendChild(feature);
+		var media = node('div', 'b4u-site-media');
+		media.appendChild(node('span', 'b4u-site-media-tag', about.tag || 'Who we are'));
+		media.appendChild(icon('box', 'b4u-site-media-icon'));
+
+		var mediaCard = node('div', 'b4u-site-media-card');
+		var left = node('div');
+		left.appendChild(node('strong', '', (company || 'Your company')));
+		left.appendChild(node('span', '', 'Sample preview layout'));
+		var right = node('div', 'b4u-site-media-pip');
+		right.appendChild(icon('check'));
+		mediaCard.appendChild(left);
+		mediaCard.appendChild(right);
+		media.appendChild(mediaCard);
+
+		var copy = node('div', 'b4u-site-about-copy');
+		copy.appendChild(node('span', 'b4u-site-eyebrow', about.tag || 'Who we are'));
+		copy.appendChild(node('h2', '', about.title || 'Built around how you already work'));
+		copy.appendChild(node('p', '', about.body || ''));
+
+		var points = node('ul', 'b4u-site-points');
+		(about.points || []).forEach(function (line) {
+			points.appendChild(node('li', '', line));
 		});
-		copy.appendChild(list);
 
-		split.appendChild(copy);
-		split.appendChild(node('div', 'b4u-site-visual', ''));
+		var features = (bp.features || []).slice(0, 2);
+		features.forEach(function (item) {
+			points.appendChild(node('li', '', item.title || ''));
+		});
+
+		copy.appendChild(points);
+
+		if (hero === 2) {
+			split.appendChild(copy);
+			split.appendChild(media);
+		} else {
+			split.appendChild(media);
+			split.appendChild(copy);
+		}
 
 		section.appendChild(split);
+		return section;
+	}
+
+	/* 05 — four commitments, icon cards */
+	function buildCommitments(bp) {
+		var section = node('section', 'b4u-site-section');
+		section.appendChild(
+			buildHead('Why buyers work with us', 'Four commitments behind every order', 'What clients rely on when they hand over a requirement.')
+		);
+
+		var grid = node('div', 'b4u-site-commits');
+		(bp.bento || []).forEach(function (item, index) {
+			var card = node('article', 'b4u-site-commit');
+			var badge = node('span', 'b4u-site-commit-icon');
+			badge.appendChild(icon(COMMIT_GLYPHS[index % COMMIT_GLYPHS.length]));
+			card.appendChild(badge);
+			card.appendChild(node('h3', '', item.title || ''));
+			card.appendChild(node('p', '', item.desc || ''));
+			grid.appendChild(card);
+		});
+
+		section.appendChild(grid);
+		return section;
+	}
+
+	/* 06 — who we serve, three visual cards */
+	function buildIndustries(bp, industryKey) {
+		var section = node('section', 'b4u-site-section');
+		section.appendChild(
+			buildHead('Who we serve', 'Built for these teams', 'Different buyers, the same discipline: understand the requirement, then deliver.')
+		);
+
+		var glyphs = INDUSTRY_GLYPHS[industryKey] || INDUSTRY_GLYPHS.saas;
+		var grid = node('div', 'b4u-site-cards');
+
+		(bp.industries || []).forEach(function (item, index) {
+			var card = node('article', 'b4u-site-card');
+
+			var media = node('div', 'b4u-site-card-media');
+			media.appendChild(icon(glyphs[index % glyphs.length], 'b4u-site-card-icon'));
+			media.appendChild(node('span', 'b4u-site-chip', item.tag || ''));
+
+			var body = node('div', 'b4u-site-card-body');
+			body.appendChild(node('h3', '', item.title || ''));
+			body.appendChild(node('p', '', item.desc || ''));
+			body.appendChild(node('span', 'b4u-site-card-link', 'Explore →'));
+
+			card.appendChild(media);
+			card.appendChild(body);
+			grid.appendChild(card);
+		});
+
+		section.appendChild(grid);
 		return section;
 	}
 
@@ -453,9 +592,9 @@
 			var button = node('button', 'b4u-site-faq-q');
 			button.type = 'button';
 			var label = node('span', '', item.q || '');
-			var icon = document.createElement('i');
+			var mark = document.createElement('i');
 			button.appendChild(label);
-			button.appendChild(icon);
+			button.appendChild(mark);
 
 			button.addEventListener('click', function () {
 				var open = wrap.classList.contains('is-open');
@@ -488,16 +627,69 @@
 		);
 
 		var actions = node('div', 'b4u-site-actions');
-		actions.appendChild(node('span', 'b4u-site-btn is-primary', 'Send this to my inbox'));
+		actions.appendChild(node('span', 'b4u-site-btn is-primary', bp.cta || 'Send this to my inbox'));
 		section.appendChild(actions);
 
 		return section;
 	}
 
-	function buildFooter(company) {
+	function buildFooter(bp, company) {
+		var name = company || 'Your Company';
+		var slug = slugOf(company);
 		var footer = node('footer', 'b4u-site-footer');
-		footer.appendChild(node('span', '', '© ' + new Date().getFullYear() + ' ' + (company || '')));
-		footer.appendChild(node('span', '', 'Sample preview · Build4U'));
+
+		var grid = node('div', 'b4u-site-footer-grid');
+
+		var brand = node('div', 'b4u-site-footer-brand');
+		var logo = node('div', 'b4u-site-logo', name);
+		logo.appendChild(node('span', '', '.'));
+		brand.appendChild(logo);
+		brand.appendChild(node('p', 'b4u-site-footer-blurb', bp.tagline || ''));
+
+		var contact = node('ul', 'b4u-site-contact');
+		var rows = [
+			['mail', 'hello@' + slug + '.in'],
+			['call', '+91 •••• •••••'],
+			['wa', 'WhatsApp ••• ••• ••••']
+		];
+		rows.forEach(function (row) {
+			var li = node('li');
+			li.appendChild(node('i', 'b4u-site-contact-dot'));
+			li.appendChild(node('span', '', row[1]));
+			contact.appendChild(li);
+		});
+		brand.appendChild(contact);
+
+		var cols = [
+			['Company', ['Home', 'About us', 'Products', 'Contact us']],
+			['Important links', ['Support', 'FAQs', 'Privacy policy', 'Terms & conditions']]
+		];
+		cols.forEach(function (col) {
+			var wrap = node('div', 'b4u-site-footer-col');
+			wrap.appendChild(node('h4', '', col[0]));
+			var list = node('ul');
+			col[1].forEach(function (label) {
+				list.appendChild(node('li', '', label));
+			});
+			wrap.appendChild(list);
+			grid.appendChild(wrap);
+		});
+
+		var card = node('div', 'b4u-site-footer-card');
+		card.appendChild(node('span', 'b4u-site-eyebrow', 'Get a quote'));
+		card.appendChild(node('p', '', 'Share your requirement and we reply within one working day.'));
+		card.appendChild(node('span', 'b4u-site-btn is-primary', bp.cta || 'Request a quote'));
+
+		grid.insertBefore(brand, grid.firstChild);
+		grid.appendChild(card);
+
+		var bottom = node('div', 'b4u-site-footer-bottom');
+		bottom.appendChild(node('span', '', '© ' + new Date().getFullYear() + ' ' + name + '. All rights reserved.'));
+		bottom.appendChild(node('span', '', 'Sample preview · built by Build4U'));
+
+		footer.appendChild(grid);
+		footer.appendChild(bottom);
+
 		return footer;
 	}
 
@@ -606,6 +798,15 @@
 	/* -------------------------------------------------------------- wiring */
 
 	function bind() {
+		// Themes that smooth-scroll the page (Lenis and similar) listen for
+		// wheel/touch at the window and cancel the native scroll. Keep our own
+		// scroll container out of their hands so the preview always scrolls.
+		['wheel', 'touchstart', 'touchmove'].forEach(function (type) {
+			el.scroll.addEventListener(type, function (event) {
+				event.stopPropagation();
+			}, { capture: true, passive: true });
+		});
+
 		renderChips();
 
 		Array.prototype.forEach.call(root.querySelectorAll('[data-b4u-demo-open]'), function (trigger) {
