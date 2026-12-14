@@ -1,0 +1,131 @@
+<?php
+/**
+ * Demo Studio admin screen: settings and captured leads.
+ *
+ * @package Build4U_Demo
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Admin UI.
+ */
+final class B4U_Demo_Admin {
+
+	/**
+	 * Render the page.
+	 */
+	public static function render() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to view this page.', 'build4u-demo' ) );
+		}
+
+		$leads   = B4U_Demo_Store::all( 200 );
+		$total   = B4U_Demo_Store::total();
+		$export  = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_export' ), 'b4u_demo_export' );
+		$float   = '1' === B4U_Demo_Plugin::opt( 'show_float' );
+		?>
+		<div class="wrap" style="max-width:1100px">
+			<h1 style="display:flex;align-items:center;gap:10px">
+				<span class="dashicons dashicons-layout" style="font-size:26px;width:26px;height:26px;color:#0096c7"></span>
+				Demo Studio
+			</h1>
+			<p style="color:#646970;max-width:720px">
+				The floating button opens a three-field form, saves the lead here, and builds a nine-section demo from the visitor's industry. The preview inherits your theme colours and fonts.
+			</p>
+
+			<h2 style="margin-top:24px">Settings</h2>
+			<form method="post" action="options.php">
+				<?php settings_fields( 'b4u_demo_group' ); ?>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="b4u_demo_button_label">Button label</label></th>
+						<td>
+							<input type="text" class="regular-text" id="b4u_demo_button_label" name="b4u_demo_button_label"
+								value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'button_label' ) ); ?>" />
+							<p class="description">Used by the floating button and by <code>[build4u_demo]</code> when no label is passed.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Floating button</th>
+						<td>
+							<input type="hidden" name="b4u_demo_show_float" value="0" />
+							<label>
+								<input type="checkbox" name="b4u_demo_show_float" value="1" <?php checked( $float ); ?> />
+								Show the trigger on every page
+							</label>
+							<p class="description">Turn this off to place <code>[build4u_demo]</code> only where you want it.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_headline">Dialog headline</label></th>
+						<td><input type="text" class="large-text" id="b4u_demo_headline" name="b4u_demo_headline"
+							value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'headline' ) ); ?>" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_subline">Dialog subline</label></th>
+						<td><input type="text" class="large-text" id="b4u_demo_subline" name="b4u_demo_subline"
+							value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'subline' ) ); ?>" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_notify_email">Notification email</label></th>
+						<td>
+							<input type="email" class="regular-text" id="b4u_demo_notify_email" name="b4u_demo_notify_email"
+								value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'notify_email' ) ); ?>" />
+							<p class="description">One mail per demo request. Leave the site admin address if you are unsure.</p>
+						</td>
+					</tr>
+				</table>
+				<?php submit_button( 'Save settings' ); ?>
+			</form>
+
+			<hr />
+
+			<h2 style="display:flex;align-items:center;gap:12px">
+				Captured leads
+				<span style="font-size:13px;font-weight:400;color:#646970"><?php echo esc_html( (string) $total ); ?> total</span>
+				<a class="button" href="<?php echo esc_url( $export ); ?>" style="margin-left:auto">Export CSV</a>
+			</h2>
+
+			<table class="widefat fixed striped" style="margin-top:12px">
+				<thead>
+					<tr>
+						<th style="width:60px">ID</th>
+						<th>Name</th>
+						<th>Email</th>
+						<th>Company</th>
+						<th style="width:150px">Industry</th>
+						<th style="width:110px">Layout</th>
+						<th style="width:170px">When</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php if ( empty( $leads ) ) : ?>
+						<tr><td colspan="7">No demo requests yet. The table appears once the first visitor submits the form.</td></tr>
+					<?php else : ?>
+						<?php foreach ( $leads as $lead ) : ?>
+							<tr>
+								<td><?php echo esc_html( (string) $lead->id ); ?></td>
+								<td><strong><?php echo esc_html( $lead->name ); ?></strong></td>
+								<td><a href="mailto:<?php echo esc_attr( $lead->email ); ?>"><?php echo esc_html( $lead->email ); ?></a></td>
+								<td><?php echo esc_html( $lead->company ); ?></td>
+								<td><?php echo esc_html( $lead->industry ); ?></td>
+								<td><code><?php echo esc_html( $lead->layout_hash ); ?></code></td>
+								<td><?php echo esc_html( $lead->created_at ); ?></td>
+							</tr>
+						<?php endforeach; ?>
+					<?php endif; ?>
+				</tbody>
+			</table>
+			<p class="description" style="margin-top:10px">Showing the latest 200. The CSV export includes up to 5,000 rows.</p>
+
+			<hr />
+			<h2>How the demo varies</h2>
+			<p style="max-width:720px;color:#646970">
+				Three hero treatments × three section orders = nine layouts. The store hands out the first combination nobody has received, then the least-used one, so demos do not repeat until the pool cycles — and colour is never randomised, because every demo uses your theme accent.
+			</p>
+			<p><code>[build4u_demo]</code> places an extra trigger wherever you need one. <code>[build4u_demo label="Try a demo"]</code> overrides the label.</p>
+		</div>
+		<?php
+	}
+}
