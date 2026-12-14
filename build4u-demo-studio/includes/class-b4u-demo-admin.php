@@ -31,7 +31,7 @@ final class B4U_Demo_Admin {
 				Demo Studio
 			</h1>
 			<p style="color:#646970;max-width:720px">
-				The floating button opens a three-field form, saves the lead here, and builds a nine-section demo from the visitor's industry. The preview inherits your theme colours and fonts.
+				The floating button opens a three-field form, saves the lead here, and builds a nine-section demo from the visitor's industry. The preview carries its own colours, fonts and layout — it never inherits this theme.
 			</p>
 
 			<h2 style="margin-top:24px">Settings</h2>

@@ -138,10 +138,82 @@ final class B4U_Demo_Store {
 		}
 
 		$table  = self::table();
-		$found  = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
+		$found  = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
 		$cached = ( $found === $table );
 
 		return $cached;
+	}
+
+	/**
+	 * Number of layout combinations (styles x heroes x section orders).
+	 *
+	 * @return int
+	 */
+	public static function combinations() {
+		return B4U_Demo_Styles::count() * self::HERO_STYLES * self::ORDERS;
+	}
+
+	/**
+	 * Build one combination straight from its grid index.
+	 *
+	 * The grid is ordered shape > order > type > nav > hero > palette, which
+	 * matches the loop order in next_layout(). Used as a fallback when the
+	 * usage counts cannot be read, so demos still differ instead of all
+	 * returning the first combination.
+	 *
+	 * @param int $index Grid index.
+	 * @return array<string,mixed>
+	 */
+	public static function combination_at( $index ) {
+		$palettes = B4U_Demo_Styles::ordered( 'palettes' );
+		$types    = B4U_Demo_Styles::ordered( 'types' );
+		$shapes   = B4U_Demo_Styles::ordered( 'shapes' );
+		$navs     = B4U_Demo_Styles::ordered( 'navs' );
+
+		$pc = max( 1, count( $palettes ) );
+		$hc = self::HERO_STYLES;
+		$nc = max( 1, count( $navs ) );
+		$tc = max( 1, count( $types ) );
+		$oc = self::ORDERS;
+		$sc = max( 1, count( $shapes ) );
+
+		$index = (int) $index % ( $pc * $hc * $nc * $tc * $oc * $sc );
+		if ( $index < 0 ) {
+			$index = 0;
+		}
+
+		$pi = $index % $pc;
+		$rest = intdiv( $index, $pc );
+		$h  = ( $rest % $hc ) + 1;
+		$rest = intdiv( $rest, $hc );
+		$ni = $rest % $nc;
+		$rest = intdiv( $rest, $nc );
+		$ti = $rest % $tc;
+		$rest = intdiv( $rest, $tc );
+		$oi = $rest % $oc;
+		$rest = intdiv( $rest, $oc );
+		$si = $rest % $sc;
+
+		$palette = $palettes[ $pi ];
+		$type    = $types[ $ti ];
+		$shape   = $shapes[ $si ];
+		$nav     = $navs[ $ni ];
+
+		return array(
+			'h'     => $h,
+			't'     => $oi,
+			'hash'  => 'P' . $pi . '-T' . $ti . '-S' . $si . '-N' . $ni . '-H' . $h . '-O' . $oi,
+			'style' => array(
+				'palette'      => $palette['id'],
+				'paletteLabel' => $palette['label'],
+				'type'         => $type['id'],
+				'typeLabel'    => $type['label'],
+				'shape'        => $shape['id'],
+				'shapeLabel'   => $shape['label'],
+				'nav'          => $nav['id'],
+				'navLabel'     => $nav['label'],
+			),
+		);
 	}
 
 	/**
@@ -172,6 +244,17 @@ final class B4U_Demo_Store {
 		$types    = B4U_Demo_Styles::ordered( 'types' );
 		$shapes   = B4U_Demo_Styles::ordered( 'shapes' );
 		$navs     = B4U_Demo_Styles::ordered( 'navs' );
+
+		if ( empty( $counts ) ) {
+			$table = self::table();
+			$rows  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			if ( $rows > 0 ) {
+				// Counts could not be grouped, but leads exist: rotate the grid
+				// by the number of leads so the next visitor still gets a
+				// different design instead of the same one every time.
+				return self::combination_at( $rows );
+			}
+		}
 
 		$best      = null;
 		$best_rank = null;
