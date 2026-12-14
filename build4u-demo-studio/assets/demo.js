@@ -8,15 +8,23 @@
 (function () {
 	'use strict';
 
-	var root = document.querySelector('.b4u-demo');
-	if (!root) {
-		return;
-	}
+	var root = null;
+	var el = {};
+	var booted = false;
 
 	var cfg = window.B4U_DEMO_CONFIG || {};
 	var industries = Array.isArray(cfg.industries) ? cfg.industries : [];
 
-	var el = {
+	/**
+	 * Locate the footer shell. It may be printed after this script.
+	 */
+	function resolve() {
+		root = document.querySelector('.b4u-demo');
+		if (!root) {
+			return false;
+		}
+
+		el = {
 		fab: root.querySelector('.b4u-demo-fab'),
 		scrim: root.querySelector('[data-b4u-demo-scrim]'),
 		dialog: root.querySelector('#b4u-demo-dialog'),
@@ -33,7 +41,10 @@
 		company: root.querySelector('[data-b4u-demo-company]'),
 		exit: root.querySelector('[data-b4u-demo-exit]'),
 		devices: Array.prototype.slice.call(root.querySelectorAll('[data-b4u-demo-device]'))
-	};
+		};
+
+		return true;
+	}
 
 	var state = {
 		industry: industries.length ? industries[0].key : 'saas',
@@ -594,54 +605,97 @@
 
 	/* -------------------------------------------------------------- wiring */
 
-	renderChips();
+	function bind() {
+		renderChips();
 
-	Array.prototype.forEach.call(root.querySelectorAll('[data-b4u-demo-open]'), function (trigger) {
-		trigger.addEventListener('click', function () {
-			openDialog(trigger);
-		});
-	});
-
-	if (el.close) {
-		el.close.addEventListener('click', closeDialog);
-	}
-
-	if (el.scrim) {
-		el.scrim.addEventListener('click', closeDialog);
-	}
-
-	if (el.exit) {
-		el.exit.addEventListener('click', closePreview);
-	}
-
-	el.devices.forEach(function (button) {
-		button.addEventListener('click', function () {
-			var mode = button.getAttribute('data-b4u-demo-device');
-			el.devices.forEach(function (other) {
-				other.classList.toggle('is-active', other === button);
+		Array.prototype.forEach.call(root.querySelectorAll('[data-b4u-demo-open]'), function (trigger) {
+			trigger.addEventListener('click', function () {
+				openDialog(trigger);
 			});
-			el.canvas.classList.toggle('is-mobile', mode === 'mobile');
 		});
-	});
 
-	if (el.form) {
-		el.form.addEventListener('submit', submit);
+		if (el.close) {
+			el.close.addEventListener('click', closeDialog);
+		}
+
+		if (el.scrim) {
+			el.scrim.addEventListener('click', closeDialog);
+		}
+
+		if (el.exit) {
+			el.exit.addEventListener('click', closePreview);
+		}
+
+		el.devices.forEach(function (button) {
+			button.addEventListener('click', function () {
+				var mode = button.getAttribute('data-b4u-demo-device');
+				el.devices.forEach(function (other) {
+					other.classList.toggle('is-active', other === button);
+				});
+				el.canvas.classList.toggle('is-mobile', mode === 'mobile');
+			});
+		});
+
+		if (el.form) {
+			el.form.addEventListener('submit', submit);
+		}
+
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape') {
+				if (!el.preview.hidden) {
+					closePreview();
+				} else if (!el.dialog.hidden) {
+					closeDialog();
+				}
+				return;
+			}
+
+			if (!el.dialog.hidden && el.dialog.contains(document.activeElement)) {
+				trap(event, el.dialog);
+			} else if (!el.preview.hidden && el.preview.contains(document.activeElement)) {
+				trap(event, el.preview);
+			}
+		});
 	}
 
-	document.addEventListener('keydown', function (event) {
-		if (event.key === 'Escape') {
-			if (!el.preview.hidden) {
-				closePreview();
-			} else if (!el.dialog.hidden) {
-				closeDialog();
-			}
+	/**
+	 * Start once, and only when the shell exists. If the script is parsed
+	 * before the footer markup (WordPress prints footer scripts at
+	 * wp_footer 20), wait for the DOM instead of giving up.
+	 */
+	function boot() {
+		if (booted) {
+			return true;
+		}
+		if (!resolve()) {
+			return false;
+		}
+
+		booted = true;
+		bind();
+
+		return true;
+	}
+
+	function start() {
+		if (boot()) {
 			return;
 		}
 
-		if (!el.dialog.hidden && el.dialog.contains(document.activeElement)) {
-			trap(event, el.dialog);
-		} else if (!el.preview.hidden && el.preview.contains(document.activeElement)) {
-			trap(event, el.preview);
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', boot);
 		}
-	});
+
+		window.addEventListener('load', boot);
+
+		var tries = 0;
+		var timer = window.setInterval(function () {
+			tries += 1;
+			if (boot() || tries > 50) {
+				window.clearInterval(timer);
+			}
+		}, 100);
+	}
+
+	start();
 })();
