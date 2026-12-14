@@ -75,10 +75,12 @@ final class B4U_Demo_Store {
 				'email'       => $row['email'],
 				'company'     => $row['company'],
 				'industry'    => $row['industry'],
+				'city'        => isset( $row['city'] ) ? $row['city'] : '',
+				'focus'       => isset( $row['focus'] ) ? $row['focus'] : '',
 				'layout_hash' => $row['layout_hash'],
 				'created_at'  => current_time( 'mysql' ),
 			),
-			array( '%s', '%s', '%s', '%s', '%s', '%s' )
+			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
 
 		return $ok ? (int) $wpdb->insert_id : 0;
@@ -169,43 +171,48 @@ final class B4U_Demo_Store {
 		$palettes = B4U_Demo_Styles::ordered( 'palettes' );
 		$types    = B4U_Demo_Styles::ordered( 'types' );
 		$shapes   = B4U_Demo_Styles::ordered( 'shapes' );
+		$navs     = B4U_Demo_Styles::ordered( 'navs' );
 
 		$best      = null;
 		$best_rank = null;
 
 		// Loop order decides what changes between two leads. Palette varies
-		// fastest, then the hero treatment, then type, then section order, then
-		// corners — so the first eighteen demos cover every colour against
-		// every hero before any font repeats.
+		// fastest, then the hero, then the header arrangement, then type, then
+		// section order, then corners — so no two consecutive demos share a
+		// colour and the first ninety cover every colour against every hero.
 		foreach ( $shapes as $si => $shape ) {
 			for ( $t = 0; $t < self::ORDERS; $t++ ) {
 				foreach ( $types as $ti => $type ) {
-					for ( $h = 1; $h <= self::HERO_STYLES; $h++ ) {
-						foreach ( $palettes as $pi => $palette ) {
-							$hash = 'P' . $pi . '-T' . $ti . '-S' . $si . '-H' . $h . '-O' . $t;
-							$used = isset( $counts[ $hash ] ) ? $counts[ $hash ] : 0;
+					foreach ( $navs as $ni => $nav ) {
+						for ( $h = 1; $h <= self::HERO_STYLES; $h++ ) {
+							foreach ( $palettes as $pi => $palette ) {
+								$hash = 'P' . $pi . '-T' . $ti . '-S' . $si . '-N' . $ni . '-H' . $h . '-O' . $t;
+								$used = isset( $counts[ $hash ] ) ? $counts[ $hash ] : 0;
 
-							$candidate = array(
-								'h'     => $h,
-								't'     => $t,
-								'hash'  => $hash,
-								'style' => array(
-									'palette'      => $palette['id'],
-									'paletteLabel' => $palette['label'],
-									'type'         => $type['id'],
-									'typeLabel'    => $type['label'],
-									'shape'        => $shape['id'],
-									'shapeLabel'   => $shape['label'],
-								),
-							);
+								$candidate = array(
+									'h'     => $h,
+									't'     => $t,
+									'hash'  => $hash,
+									'style' => array(
+										'palette'      => $palette['id'],
+										'paletteLabel' => $palette['label'],
+										'type'         => $type['id'],
+										'typeLabel'    => $type['label'],
+										'shape'        => $shape['id'],
+										'shapeLabel'   => $shape['label'],
+										'nav'          => $nav['id'],
+										'navLabel'     => $nav['label'],
+									),
+								);
 
-							if ( 0 === $used ) {
-								return $candidate;
-							}
+								if ( 0 === $used ) {
+									return $candidate;
+								}
 
-							if ( null === $best_rank || $used < $best_rank ) {
-								$best      = $candidate;
-								$best_rank = $used;
+								if ( null === $best_rank || $used < $best_rank ) {
+									$best      = $candidate;
+									$best_rank = $used;
+								}
 							}
 						}
 					}
@@ -220,7 +227,7 @@ final class B4U_Demo_Store {
 		return array(
 			'h'     => 1,
 			't'     => 0,
-			'hash'  => 'P0-T0-S0-H1-O0',
+			'hash'  => 'P0-T0-S0-N0-H1-O0',
 			'style' => array(
 				'palette'      => 'midnight',
 				'paletteLabel' => 'Midnight cyan',
@@ -228,6 +235,8 @@ final class B4U_Demo_Store {
 				'typeLabel'    => 'Grotesk sans',
 				'shape'        => 'round',
 				'shapeLabel'   => 'Soft corners',
+				'nav'          => 'inline',
+				'navLabel'     => 'Links inline',
 			),
 		);
 	}

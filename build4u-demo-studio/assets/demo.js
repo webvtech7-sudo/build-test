@@ -199,7 +199,7 @@
 
 		var style = data.style || {};
 		if (el.styleTag) {
-			var bits = [style.paletteLabel, style.typeLabel, style.shapeLabel].filter(Boolean);
+			var bits = [style.paletteLabel, style.typeLabel, style.shapeLabel, style.navLabel].filter(Boolean);
 			el.styleTag.textContent = bits.length ? bits.join(' · ') : 'Theme default';
 			el.styleTag.hidden = false;
 			el.styleTag.title = 'This demo uses its own palette and type treatment';
@@ -284,6 +284,21 @@
 		return svg;
 	}
 
+	function profileOf(data) {
+		var p = data.profile || {};
+		return {
+			city: typeof p.city === 'string' ? p.city.trim() : '',
+			focus: typeof p.focus === 'string' ? p.focus.trim() : ''
+		};
+	}
+
+	function withCity(text, city) {
+		if (!city) {
+			return text;
+		}
+		return text ? text + ' · ' + city : city;
+	}
+
 	function slugOf(value) {
 		return String(value || 'yourcompany')
 			.toLowerCase()
@@ -312,11 +327,16 @@
 		if (style.shape) {
 			site.setAttribute('data-shape', style.shape);
 		}
+		if (style.nav) {
+			site.setAttribute('data-nav', style.nav);
+		}
+
+		var profile = profileOf(data);
 
 		site.appendChild(buildNav(bp, data.company));
-		site.appendChild(buildHero(bp, hero));
+		site.appendChild(buildHero(bp, hero, profile));
 		site.appendChild(buildProcess(bp));
-		site.appendChild(buildAbout(bp, data.company, hero));
+		site.appendChild(buildAbout(bp, data.company, hero, profile));
 
 		var sections = {
 			commits: buildCommitments(bp),
@@ -345,7 +365,7 @@
 		});
 
 		site.appendChild(buildClosing(bp, data));
-		site.appendChild(buildFooter(bp, data.company));
+		site.appendChild(buildFooter(bp, data.company, profile));
 
 		el.canvas.appendChild(site);
 	}
@@ -370,13 +390,13 @@
 		return nav;
 	}
 
-	function buildHero(bp, hero) {
+	function buildHero(bp, hero, profile) {
 		var section = node('section', 'b4u-site-hero');
 		section.setAttribute('data-hero', String(hero));
 
 		var inner = node('div', 'b4u-site-hero-inner');
 
-		var kicker = node('div', 'b4u-site-kicker', bp.tagline || '');
+		var kicker = node('div', 'b4u-site-kicker', withCity(bp.tagline || '', profile.city));
 		var title = node('h1', '', bp.headline || '');
 		var sub = node('p', 'b4u-site-sub', bp.subhead || '');
 
@@ -389,6 +409,11 @@
 		inner.appendChild(kicker);
 		inner.appendChild(title);
 		inner.appendChild(sub);
+
+		if (profile.focus) {
+			inner.appendChild(node('p', 'b4u-site-focus', profile.focus));
+		}
+
 		inner.appendChild(actions);
 
 		inner.appendChild(buildPanel(bp));
@@ -441,20 +466,22 @@
 		);
 
 		var grid = node('div', 'b4u-site-process');
+		var steps = document.createDocumentFragment();
 		(bp.process || []).forEach(function (step, index) {
 			var card = node('article', 'b4u-site-step');
 			card.appendChild(node('span', 'b4u-site-step-num', ('0' + (index + 1)).slice(-2)));
 			card.appendChild(node('h3', '', step.title || ''));
 			card.appendChild(node('p', '', step.desc || ''));
-			grid.appendChild(card);
+			steps.appendChild(card);
 		});
+		grid.appendChild(steps);
 
 		section.appendChild(grid);
 		return section;
 	}
 
 	/* 04 — who we are: media panel + copy + the three promises */
-	function buildAbout(bp, company, hero) {
+	function buildAbout(bp, company, hero, profile) {
 		var about = bp.about || {};
 		var section = node('section', 'b4u-site-section');
 
@@ -477,7 +504,11 @@
 		var copy = node('div', 'b4u-site-about-copy');
 		copy.appendChild(node('span', 'b4u-site-eyebrow', about.tag || 'Who we are'));
 		copy.appendChild(node('h2', '', about.title || 'Built around how you already work'));
-		copy.appendChild(node('p', '', about.body || ''));
+		var body = about.body || '';
+		if (profile.city) {
+			body = body ? body + ' Based in ' + profile.city + ', working with clients across the region.' : 'Based in ' + profile.city + '.';
+		}
+		copy.appendChild(node('p', '', body));
 
 		var points = node('ul', 'b4u-site-points');
 		(about.points || []).forEach(function (line) {
@@ -653,7 +684,7 @@
 		return section;
 	}
 
-	function buildFooter(bp, company) {
+	function buildFooter(bp, company, profile) {
 		var name = company || 'Your Company';
 		var slug = slugOf(company);
 		var footer = node('footer', 'b4u-site-footer');
@@ -672,6 +703,9 @@
 			['call', '+91 •••• •••••'],
 			['wa', 'WhatsApp ••• ••• ••••']
 		];
+		if (profile.city) {
+			rows.unshift(['pin', profile.city]);
+		}
 		rows.forEach(function (row) {
 			var li = node('li');
 			li.appendChild(node('i', 'b4u-site-contact-dot'));
@@ -791,6 +825,8 @@
 			email: email,
 			company: company,
 			industry: state.industry,
+			city: form.elements.city ? form.elements.city.value.trim() : '',
+			focus: form.elements.focus ? form.elements.focus.value.trim() : '',
 			b4u_hp: hp
 		}).then(function (res) {
 			state.sending = false;

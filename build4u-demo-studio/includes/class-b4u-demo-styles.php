@@ -33,6 +33,10 @@ final class B4U_Demo_Styles {
 			'sand'     => 'Warm sand',
 			'slate'    => 'Slate indigo',
 			'amber'    => 'Black amber',
+			'ocean'    => 'Ocean blue',
+			'crimson'  => 'Crimson ink',
+			'plum'     => 'Plum paper',
+			'ice'      => 'Ice navy',
 		);
 
 		return apply_filters( 'build4u_demo_style_presets', $palettes, 'palettes' );
@@ -50,6 +54,8 @@ final class B4U_Demo_Styles {
 			'system'    => 'Neutral system',
 			'mono'      => 'Technical mono',
 			'editorial' => 'Uppercase editorial',
+			'humanist'  => 'Humanist sans',
+			'condensed' => 'Condensed poster',
 		);
 
 		return apply_filters( 'build4u_demo_style_presets', $types, 'types' );
@@ -64,9 +70,25 @@ final class B4U_Demo_Styles {
 		$shapes = array(
 			'round' => 'Soft corners',
 			'sharp' => 'Sharp corners',
+			'pill'  => 'Pill corners',
 		);
 
 		return apply_filters( 'build4u_demo_style_presets', $shapes, 'shapes' );
+	}
+
+	/**
+	 * Navigation arrangement id => admin label.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function navs() {
+		$navs = array(
+			'inline'   => 'Links inline',
+			'centered' => 'Centred links',
+			'stacked'  => 'Two-row header',
+		);
+
+		return apply_filters( 'build4u_demo_style_presets', $navs, 'navs' );
 	}
 
 	/**
@@ -80,6 +102,7 @@ final class B4U_Demo_Styles {
 			'palettes' => self::palettes(),
 			'types'    => self::types(),
 			'shapes'   => self::shapes(),
+			'navs'     => self::navs(),
 		);
 
 		$out = array();
@@ -99,6 +122,9 @@ final class B4U_Demo_Styles {
 	 * @return int
 	 */
 	public static function count() {
-		return max( 1, count( self::palettes() ) ) * max( 1, count( self::types() ) ) * max( 1, count( self::shapes() ) );
+		return max( 1, count( self::palettes() ) )
+			* max( 1, count( self::types() ) )
+			* max( 1, count( self::shapes() ) )
+			* max( 1, count( self::navs() ) );
 	}
 }
