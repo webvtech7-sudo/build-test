@@ -22,6 +22,8 @@ final class B4U_Demo_Admin {
 
 		$leads   = B4U_Demo_Store::all( 200 );
 		$total   = B4U_Demo_Store::total();
+		$picks   = B4U_Demo_Store::picks( 50 );
+		$picked  = B4U_Demo_Store::picks_total();
 		$export  = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_export' ), 'b4u_demo_export' );
 		$float   = '1' === B4U_Demo_Plugin::opt( 'show_float' );
 		?>
@@ -31,7 +33,7 @@ final class B4U_Demo_Admin {
 				Demo Studio
 			</h1>
 			<p style="color:#646970;max-width:720px">
-				The floating button opens a three-field form, saves the lead here, and builds a nine-section demo from the visitor's industry. The preview carries its own colours, fonts and layout — it never inherits this theme.
+				The floating button opens a three-field form, saves the lead here, and builds a long demos page from the visitor's industry. The preview carries its own colours, fonts and layout — it never inherits this theme.
 			</p>
 
 			<h2 style="margin-top:24px">Settings</h2>
@@ -121,10 +123,62 @@ final class B4U_Demo_Admin {
 			</table>
 			<p class="description" style="margin-top:10px">Showing the latest 200. The CSV export includes up to 5,000 rows.</p>
 
+			<h2 id="b4u-demo-picks" style="margin-top:28px;display:flex;align-items:center;gap:10px">
+				Selected templates
+				<span style="font-size:13px;font-weight:400;color:#646970"><?php echo esc_html( (string) $picked ); ?> total</span>
+			</h2>
+			<p class="description" style="max-width:760px;margin-top:4px">
+				Every time a visitor presses <strong>Select this template</strong> in the preview, the page they were looking at is stored here as a full HTML snapshot, next to their lead details.
+			</p>
+
+			<table class="widefat fixed striped" style="margin-top:12px">
+				<thead>
+					<tr>
+						<th style="width:60px">ID</th>
+						<th>Who</th>
+						<th>Company</th>
+						<th style="width:120px">City</th>
+						<th style="width:150px">Industry</th>
+						<th style="width:140px">Template</th>
+						<th style="width:170px">When</th>
+						<th style="width:110px">Snapshot</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php if ( empty( $picks ) ) : ?>
+						<tr><td colspan="8">No template picked yet. The snapshot lands here the first time a visitor presses the select button.</td></tr>
+					<?php else : ?>
+						<?php
+						foreach ( $picks as $pick ) :
+							$view = wp_nonce_url(
+								admin_url( 'admin-post.php?action=b4u_demo_snapshot&id=' . (int) $pick->id ),
+								'b4u_demo_snapshot'
+							);
+							?>
+							<tr>
+								<td><?php echo esc_html( (string) $pick->id ); ?></td>
+								<td>
+									<strong><?php echo esc_html( isset( $pick->name ) ? (string) $pick->name : '' ); ?></strong>
+									<?php if ( ! empty( $pick->email ) ) : ?>
+										<br /><a href="mailto:<?php echo esc_attr( $pick->email ); ?>"><?php echo esc_html( $pick->email ); ?></a>
+									<?php endif; ?>
+								</td>
+								<td><?php echo esc_html( isset( $pick->company ) ? (string) $pick->company : '' ); ?></td>
+								<td><?php echo esc_html( isset( $pick->city ) ? (string) $pick->city : '' ); ?></td>
+								<td><?php echo esc_html( isset( $pick->industry ) ? (string) $pick->industry : '' ); ?></td>
+								<td><code><?php echo esc_html( ! empty( $pick->template_id ) ? (string) $pick->template_id : ( isset( $pick->layout_hash ) ? (string) $pick->layout_hash : '' ) ); ?></code></td>
+								<td><?php echo esc_html( isset( $pick->created_at ) ? (string) $pick->created_at : '' ); ?></td>
+								<td><a class="button button-small" href="<?php echo esc_url( $view ); ?>" target="_blank" rel="noopener">View page</a></td>
+							</tr>
+						<?php endforeach; ?>
+					<?php endif; ?>
+				</tbody>
+			</table>
+
 			<hr />
 			<h2>How the demo varies</h2>
 			<p style="max-width:720px;color:#646970">
-				Ten palettes × seven type treatments × three corner shapes × three header arrangements × three hero treatments × three section orders = 5,670 combinations. The store hands out the first combination nobody has received, then the least-used one, so no two leads see the same design. Palette varies fastest, so consecutive demos never repeat a colour. The demo carries its own colours and fonts — it never inherits the site theme.
+				Eighteen palettes × seven type treatments × three corner shapes × three header arrangements × three navs = 3,402 style combinations, and 1,399,680 structural layouts on top of that, so no two leads ever see the same page. The store hands out the first combination nobody has received, then the least-used one, so no two leads see the same design. Palette varies fastest, so consecutive demos never repeat a colour. The demo carries its own colours and fonts — it never inherits the site theme.
 			</p>
 			<p><code>[build4u_demo]</code> places an extra trigger wherever you need one. <code>[build4u_demo label="Try a demo"]</code> overrides the label.</p>
 		</div>

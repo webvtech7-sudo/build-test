@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. No CDN, no framework, no external requests. No CDN, no framework, no external requests.
- * Version:           1.6.0
+ * Version:           1.7.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.6.0' );
+define( 'B4U_DEMO_VERSION', '1.7.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -103,10 +103,13 @@ final class B4U_Demo_Plugin {
 		add_action( 'rest_api_init', array( $this, 'register_rest_route' ) );
 		add_action( 'wp_ajax_b4u_demo_generate', array( $this, 'handle_ajax' ) );
 		add_action( 'wp_ajax_nopriv_b4u_demo_generate', array( $this, 'handle_ajax' ) );
+		add_action( 'wp_ajax_b4u_demo_select', array( $this, 'handle_select_ajax' ) );
+		add_action( 'wp_ajax_nopriv_b4u_demo_select', array( $this, 'handle_select_ajax' ) );
 
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_post_b4u_demo_export', array( $this, 'export_csv' ) );
+		add_action( 'admin_post_b4u_demo_snapshot', array( $this, 'view_snapshot' ) );
 	}
 
 	/* ------------------------------------------------------------------
@@ -175,6 +178,37 @@ final class B4U_Demo_Plugin {
 	/**
 	 * CSV export handler.
 	 */
+	/**
+	 * Show a stored page snapshot on its own, stylesheet included.
+	 */
+	public function view_snapshot() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
+		}
+		check_admin_referer( 'b4u_demo_snapshot' );
+
+		$id   = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		$pick = B4U_Demo_Store::pick( $id );
+
+		if ( ! $pick ) {
+			wp_die( esc_html__( 'That snapshot no longer exists.', 'build4u-demo' ) );
+		}
+
+		$html = $this->clean_snapshot( $pick->snapshot );
+		$css  = B4U_DEMO_URL . 'assets/demo.css?ver=' . B4U_DEMO_VERSION;
+
+		header( 'Content-Type: text/html; charset=utf-8' );
+		header( "Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" );
+
+		echo '<!doctype html><html lang="en"><head><meta charset="utf-8">';
+		echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
+		echo '<title>Snapshot #' . esc_html( (string) $pick->id ) . '</title>';
+		echo '<link rel="stylesheet" href="' . esc_url( $css ) . '">';
+		echo '<style>html,body{margin:0;padding:0;background:#0b1017}.b4u-site{border-radius:0;border:0;min-height:100vh}.b4u-site-nav{position:static}</style>';
+		echo '</head><body>' . $html . '</body></html>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitised at write time and again above.
+		exit;
+	}
+
 	public function export_csv() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
@@ -245,6 +279,7 @@ final class B4U_Demo_Plugin {
 			'B4U_DEMO_CONFIG',
 			array(
 				'restUrl'    => esc_url_raw( rest_url( 'build4u-demo/v1/generate' ) ),
+				'selectUrl'  => esc_url_raw( rest_url( 'build4u-demo/v1/select' ) ),
 				'ajaxUrl'    => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'industries' => $industries,
 				'imgBase'    => esc_url_raw( B4U_DEMO_URL . 'assets/img/' ),
@@ -355,7 +390,7 @@ final class B4U_Demo_Plugin {
 
 				<div class="b4u-demo-loading" data-b4u-demo-loading hidden>
 					<span class="b4u-demo-spinner" aria-hidden="true"></span>
-					<p>Assembling your nine-section demo…</p>
+					<p>Assembling your demo page…</p>
 				</div>
 			</div>
 
@@ -371,6 +406,10 @@ final class B4U_Demo_Plugin {
 							<button type="button" class="is-active" data-b4u-demo-device="desktop">Desktop</button>
 							<button type="button" data-b4u-demo-device="mobile">Mobile</button>
 						</div>
+						<button type="button" class="b4u-demo-select" data-b4u-demo-select>
+							<span>Select this template</span>
+							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5 9 17.5 20 6.5"></path></svg>
+						</button>
 						<button type="button" class="b4u-demo-exit" data-b4u-demo-exit>
 							Close preview
 						</button>
@@ -378,6 +417,16 @@ final class B4U_Demo_Plugin {
 				</div>
 				<div class="b4u-demo-scroll" data-b4u-demo-scroll data-lenis-prevent="true">
 					<div class="b4u-demo-canvas" data-b4u-demo-canvas></div>
+				</div>
+				<div class="b4u-demo-thanks" data-b4u-demo-thanks hidden>
+					<div class="b4u-demo-thanks-card" role="dialog" aria-live="polite" aria-label="Template selected">
+						<span class="b4u-demo-thanks-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" focusable="false"><path d="M4 12.5 9 17.5 20 6.5"></path></svg>
+						</span>
+						<p class="b4u-demo-thanks-title" data-b4u-demo-thanks-title>Great! Our team will get back to you soon.</p>
+						<p class="b4u-demo-thanks-note" data-b4u-demo-thanks-note>We saved this exact page with your details.</p>
+						<button type="button" class="b4u-demo-thanks-close" data-b4u-demo-thanks-close>Back to the preview</button>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -400,6 +449,155 @@ final class B4U_Demo_Plugin {
 				'callback'            => array( $this, 'handle_generate' ),
 				'permission_callback' => '__return_true',
 			)
+		);
+
+		register_rest_route(
+			'build4u-demo/v1',
+			'/select',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( $this, 'handle_select' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+	}
+
+	/**
+	 * REST handler for "Select this template".
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function handle_select( WP_REST_Request $request ) {
+		$result = $this->process_select(
+			array(
+				'lead_id'     => $request->get_param( 'lead_id' ),
+				'name'        => $request->get_param( 'name' ),
+				'email'       => $request->get_param( 'email' ),
+				'company'     => $request->get_param( 'company' ),
+				'city'        => $request->get_param( 'city' ),
+				'industry'    => $request->get_param( 'industry' ),
+				'layout_hash' => $request->get_param( 'layout_hash' ),
+				'template_id' => $request->get_param( 'template_id' ),
+				'snapshot'    => $request->get_param( 'snapshot' ),
+			)
+		);
+
+		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
+		unset( $result['status'] );
+
+		return new WP_REST_Response( $result, $status );
+	}
+
+	/**
+	 * admin-ajax fallback for the select button.
+	 */
+	public function handle_select_ajax() {
+		$raw     = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : '';
+		$decoded = json_decode( (string) $raw, true );
+
+		if ( ! is_array( $decoded ) ) {
+			wp_send_json( array( 'ok' => false, 'message' => 'Malformed request.' ), 400 );
+		}
+
+		$result = $this->process_select( $decoded );
+		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
+		unset( $result['status'] );
+
+		wp_send_json( $result, $status );
+	}
+
+	/**
+	 * Keep a page snapshot safe to store and re-serve.
+	 *
+	 * @param string $html Raw markup.
+	 * @return string
+	 */
+	private function clean_snapshot( $html ) {
+		$html = (string) $html;
+
+		if ( '' === trim( $html ) || strlen( $html ) > 700000 ) {
+			return '';
+		}
+
+		$html = preg_replace( '#<(script|iframe|object|embed|style|link|meta)\b[^>]*>.*?</\1>#is', '', $html );
+		$html = preg_replace( '#</?(script|iframe|object|embed|style|link|meta)\b[^>]*>#i', '', (string) $html );
+		$html = preg_replace( "#\son[a-z]+\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+)#i", '', (string) $html );
+		$html = preg_replace( '#(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2#i', '$1="#placeholder"', (string) $html );
+
+		return trim( (string) $html );
+	}
+
+	/**
+	 * Store a selected template plus the page snapshot the visitor saw.
+	 *
+	 * @param array<string,mixed> $params Raw parameters.
+	 * @return array<string,mixed>
+	 */
+	private function process_select( array $params ) {
+		$snapshot = $this->clean_snapshot( isset( $params['snapshot'] ) ? $params['snapshot'] : '' );
+
+		if ( '' === $snapshot ) {
+			return array( 'ok' => false, 'message' => 'The preview was empty. Reload the page and try again.', 'status' => 400 );
+		}
+
+		$company  = isset( $params['company'] ) ? sanitize_text_field( (string) $params['company'] ) : '';
+		$name     = isset( $params['name'] ) ? sanitize_text_field( (string) $params['name'] ) : '';
+		$email    = isset( $params['email'] ) ? sanitize_email( (string) $params['email'] ) : '';
+		$city     = isset( $params['city'] ) ? sanitize_text_field( (string) $params['city'] ) : '';
+		$industry = isset( $params['industry'] ) ? sanitize_key( (string) $params['industry'] ) : '';
+		$hash     = isset( $params['layout_hash'] ) ? sanitize_text_field( (string) $params['layout_hash'] ) : '';
+		$tpl      = isset( $params['template_id'] ) ? sanitize_text_field( (string) $params['template_id'] ) : '';
+		$lead_id  = isset( $params['lead_id'] ) ? absint( $params['lead_id'] ) : 0;
+
+		if ( strlen( $hash ) > 80 ) {
+			$hash = substr( $hash, 0, 80 );
+		}
+		if ( strlen( $tpl ) > 40 ) {
+			$tpl = substr( $tpl, 0, 40 );
+		}
+
+		$throttle = 'b4u_demo_pick_' . md5( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'cli' );
+		$hits     = (int) get_transient( $throttle );
+
+		if ( $hits > 20 ) {
+			return array( 'ok' => false, 'message' => 'Too many attempts just now. Please try again in a few minutes.', 'status' => 429 );
+		}
+
+		set_transient( $throttle, $hits + 1, 15 * MINUTE_IN_SECONDS );
+
+		$id = B4U_Demo_Store::insert_pick(
+			array(
+				'lead_id'     => $lead_id,
+				'name'        => $name,
+				'email'       => $email,
+				'company'     => $company,
+				'city'        => $city,
+				'industry'    => $industry,
+				'layout_hash' => $hash,
+				'template_id' => $tpl,
+				'snapshot'    => $snapshot,
+			)
+		);
+
+		if ( ! $id ) {
+			return array( 'ok' => false, 'message' => 'We could not save that just now. Please try again.', 'status' => 500 );
+		}
+
+		$notify = (string) self::opt( 'notify_email' );
+		if ( is_email( $notify ) ) {
+			$link = admin_url( 'admin.php?page=build4u-demo#b4u-demo-picks' );
+			wp_mail(
+				$notify,
+				'Template selected: ' . ( '' !== $company ? $company : ( '' !== $name ? $name : 'demo visitor' ) ),
+				"Someone picked a demo template.\n\nName: {$name}\nEmail: {$email}\nCompany: {$company}\nCity: {$city}\nIndustry: {$industry}\nTemplate: {$tpl}\nLayout: {$hash}\n\nThe full page snapshot is saved in Demo Studio:\n{$link}"
+			);
+		}
+
+		return array(
+			'ok'      => true,
+			'id'      => (int) $id,
+			'message' => 'Great! Our team will get back to you soon.',
 		);
 	}
 
@@ -565,12 +763,14 @@ final class B4U_Demo_Plugin {
 			'ok'       => true,
 			'id'       => (int) $id,
 			'name'     => $name,
+			'email'    => $email,
 			'company'  => $company,
 			'industry' => $industry,
 			'layout'   => array(
 				'h'    => (int) $layout['h'],
 				't'    => (int) $layout['t'],
 				'hash' => $layout['hash'],
+				'id'   => isset( $layout['layout_id'] ) ? (string) $layout['layout_id'] : '',
 			),
 			'style'    => isset( $layout['style'] ) ? $layout['style'] : array(),
 			'profile'  => array(
