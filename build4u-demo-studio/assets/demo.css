@@ -427,10 +427,12 @@ body.admin-bar .b4u-demo-fab {
 	background: var(--d-bg);
 }
 
-.b4u-demo-preview[hidden],
-.b4u-demo-dialog[hidden],
-.b4u-demo-scrim[hidden] {
-	display: none;
+/* The hidden attribute always wins. Anything the script toggles with
+   `hidden` (dialog, scrim, preview, the thanks card) sets its own display,
+   and an author `display` rule beats the browser's [hidden] rule — so the
+   guard has to cover every descendant, not a hand-kept list. */
+.b4u-demo [hidden] {
+	display: none !important;
 }
 
 .b4u-demo-dock {
