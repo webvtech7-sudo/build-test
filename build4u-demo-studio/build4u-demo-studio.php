@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
- * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen, theme-matched preview. No CDN, no framework — every colour and font comes from the active Build4U theme tokens.
- * Version:           1.4.1
+ * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen preview with its own palette, fonts and bundled photography. No CDN, no framework, no external requests.
+ * Version:           1.4.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.4.1' );
+define( 'B4U_DEMO_VERSION', '1.4.2' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -94,7 +94,9 @@ final class B4U_Demo_Plugin {
 
 	private function __construct() {
 		add_action( 'init', array( $this, 'register_shortcode' ) );
-		add_action( 'plugins_loaded', array( 'B4U_Demo_Store', 'maybe_upgrade' ) );
+		if ( method_exists( 'B4U_Demo_Store', 'maybe_upgrade' ) ) {
+			add_action( 'plugins_loaded', array( 'B4U_Demo_Store', 'maybe_upgrade' ) );
+		}
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_assets' ) );
 		add_action( 'wp_footer', array( $this, 'print_app' ), 5 );
 
@@ -584,7 +586,22 @@ final class B4U_Demo_Plugin {
  * Activation: create the leads table.
  */
 function b4u_demo_activate() {
-	B4U_Demo_Store::install();
+	if ( ! class_exists( 'B4U_Demo_Store' ) ) {
+		return;
+	}
+
+	try {
+		B4U_Demo_Store::install();
+	} catch ( \Throwable $e ) {
+		update_option(
+			'b4u_demo_install_error',
+			array(
+				'message' => $e->getMessage(),
+				'file'    => $e->getFile(),
+				'line'    => $e->getLine(),
+			)
+		);
+	}
 }
 register_activation_hook( __FILE__, 'b4u_demo_activate' );
 
@@ -605,5 +622,42 @@ function b4u_demo_uninstall() {
 register_uninstall_hook( __FILE__, 'b4u_demo_uninstall' );
 
 if ( class_exists( 'B4U_Demo_Plugin' ) ) {
-	B4U_Demo_Plugin::instance();
+	try {
+		B4U_Demo_Plugin::instance();
+	} catch ( \Throwable $e ) {
+		// A runtime error used to white-screen the whole site. Record it and
+		// show it to the admin instead.
+		update_option(
+			'b4u_demo_boot_error',
+			array(
+				'message' => $e->getMessage(),
+				'file'    => $e->getFile(),
+				'line'    => $e->getLine(),
+			)
+		);
+	}
 }
+
+/*
+ * Surface any captured boot/activation error to the admin, then clear it so it
+ * does not linger after the cause is fixed.
+ */
+add_action(
+	'admin_notices',
+	static function () {
+		foreach ( array( 'b4u_boot_error' => 'b4u_demo_boot_error', 'b4u_install_error' => 'b4u_demo_install_error' ) as $notice => $option ) {
+			$error = get_option( $option );
+			if ( empty( $error ) ) {
+				continue;
+			}
+			$message = is_array( $error ) ? ( isset( $error['message'] ) ? $error['message'] : '' ) : (string) $error;
+			$where   = is_array( $error ) && ! empty( $error['file'] ) ? ' in ' . $error['file'] . ':' . (int) $error['line'] : '';
+			printf(
+				'<div class="notice notice-error"><p><strong>Build4U Demo Studio:</strong> %s%s</p></div>',
+				esc_html( $message ),
+				esc_html( $where )
+			);
+			delete_option( $option );
+		}
+	}
+);
