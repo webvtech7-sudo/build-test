@@ -24,6 +24,10 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 1.7.1
+
+- **The thanks card no longer covers the preview.** 1.7.0 gave `.b4u-demo-thanks` a `display: flex` with no `[hidden]` guard, and an author `display` rule beats the browser's own `[hidden]` rule — so the “Great! Our team will get back to you soon.” card was painted over the demo from the moment it opened, before anyone pressed the select button. The stylesheet now carries one guard for every shell element that ships hidden (`.b4u-demo [hidden] { display: none !important }`) instead of a hand-kept list of three, and `tools/check-design.py` fails the build if a future element repeats the mistake. The card also closes on Escape and on a click on its backdrop.
+
 ### What is new in 1.7.0
 
 - **Select this template.** The preview dock carries a primary button. Pressing it stores the full page snapshot the visitor is looking at — the entire `.b4u-site` markup — in `wp_b4u_demo_picks`, keyed to their lead, and answers with *“Great! Our team will get back to you soon.”* Each pick shows up beside the leads under **Demo Studio → Selected templates**, with a **View page** button that renders that exact snapshot (own stylesheet, sandboxing headers, no host theme around it).

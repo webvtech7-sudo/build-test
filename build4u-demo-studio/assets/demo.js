@@ -1274,6 +1274,15 @@
 			el.thanksClose.addEventListener('click', hideThanks);
 		}
 
+		if (el.thanks) {
+			// clicking the dimmed background dismisses the card, like the dialog
+			el.thanks.addEventListener('click', function (event) {
+				if (event.target === el.thanks) {
+					hideThanks();
+				}
+			});
+		}
+
 		el.devices.forEach(function (button) {
 			button.addEventListener('click', function () {
 				var mode = button.getAttribute('data-b4u-demo-device');
@@ -1290,6 +1299,10 @@
 
 		document.addEventListener('keydown', function (event) {
 			if (event.key === 'Escape') {
+				if (el.thanks && !el.thanks.hidden) {
+					hideThanks();
+					return;
+				}
 				if (!el.preview.hidden) {
 					closePreview();
 				} else if (!el.dialog.hidden) {

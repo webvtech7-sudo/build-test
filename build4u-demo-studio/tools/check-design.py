@@ -2,7 +2,7 @@
 """
 Design audit for the generated demo.
 
-Two checks, both against assets/demo.css only — no WordPress, no browser:
+Three checks, no WordPress and no browser:
 
 1. Contrast. Every palette must hold at least
      7.0  body text on background and on surface
@@ -14,6 +14,11 @@ Two checks, both against assets/demo.css only — no WordPress, no browser:
    chrome or host theme tokens (`--d-*`, `--glass`, `--bg`, `--accent`,
    `--radius-lg`, …). The demo must be a stranger's website, so the only
    colour it may use is its own `--p-*` / `--s-*` set.
+3. Hidden guard. Any shell element that ships with `hidden` in the markup
+   and gets a `display:` rule in the stylesheet needs a `[hidden]` guard,
+   because an author `display` beats the browser's own `[hidden]` rule.
+   This is exactly the bug that shipped in 1.7.0: the thanks card had
+   `display: flex` and no guard, so it covered the preview from the start.
 
 Usage:  python3 tools/check-design.py [path/to/demo.css]
 Exit code 0 = clean, 1 = something to fix.
@@ -94,6 +99,28 @@ def main():
         for match in LEAK.finditer(body):
             leaks.append('%s -> %s' % (' '.join(selector.split())[:60], match.group(0)))
 
+    # 3. hidden guard
+    shell = (root / 'build4u-demo-studio.php').read_text(encoding='utf-8')
+    hidden_classes = set()
+    for tag in re.findall(r'<[a-z][^>]*\shidden(?=[\s>=/])[^>]*>', shell, re.I):
+        for cls in re.findall(r'class="([^"]+)"', tag):
+            hidden_classes.update(cls.split())
+    display_classes = set()
+    for selector, body in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
+        if not re.search(r'display:\s*(?!none)[a-z-]+', body):
+            continue
+        for cls in re.findall(r'\.(b4u-demo[a-z0-9-]*)', selector):
+            display_classes.add(cls)
+    guarded = re.findall(r'([^{}]*\[hidden\][^{}]*)\{([^{}]*)\}', css)
+    guarded = [sel for sel, body in guarded if re.search(r'display:\s*none', body)]
+    guard_covers = lambda cls: any(
+        ('.' + cls + '[hidden]') in sel or (' .b4u-demo [hidden]' in sel) or ('.b4u-demo [hidden]' in sel)
+        for sel in guarded
+    )
+    unguarded = sorted(cls for cls in (hidden_classes & display_classes) if not guard_covers(cls))
+    for cls in unguarded:
+        failures.append('hidden: %s ships hidden but a display rule wins — add a [hidden] guard' % cls)
+
     headings = re.findall(r'\.b4u-site\[data-heading="([a-z]+)"\]', css)
     heroes = sorted(set(re.findall(r'\.b4u-site-hero\[data-hero="(\d)"\]', css)))
     if heroes and '1' not in heroes:
@@ -103,8 +130,10 @@ def main():
     print('palettes:            %d' % len(palettes))
     print('heading treatments:  %d (%s)' % (len(headings), ', '.join(headings) or 'none'))
     print('hero variants:       %d (%s)' % (len(heroes), ', '.join(heroes) or 'none'))
-    print('contrast failures:   %d' % len([f for f in failures if 'missing' not in f]))
+    contrast_failures = [f for f in failures if not f.startswith('hidden: ') and 'missing' not in f]
+    print('contrast failures:   %d' % len(contrast_failures))
     print('theme token leaks:   %d' % len(leaks))
+    print('hidden guard:        %d guarded, %d unguarded' % (len(hidden_classes & display_classes) - len(unguarded), len(unguarded)))
 
     for failure in failures:
         print('  FAIL  ' + failure)
