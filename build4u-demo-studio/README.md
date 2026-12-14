@@ -1,8 +1,8 @@
 # Build4U Demo Studio
 
-A floating **“Preview a free demo”** button. A visitor gives three details and picks an industry; the plugin saves the lead, mails you, and builds a nine-section demo site in a full-screen preview that uses **your theme's own colours and fonts**.
+A floating **“Preview a free demo”** button. A visitor gives a few details and picks an industry; the plugin saves the lead, mails you, and builds a nine-section demo site in a full-screen preview with **its own colours, fonts and layout** — deliberately unlike the host theme, and different for every lead.
 
-No React, no Tailwind, no CDN, no external images. One CSS file and one JS file, both scoped under `.b4u-demo`.
+No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file and a small set of bundled photos.
 
 ```
 build4u-demo-studio/
@@ -12,15 +12,22 @@ build4u-demo-studio/
 ├── includes/class-b4u-demo-admin.php        settings, lead table, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
 ├── assets/demo.js                       modal, form, request, site renderer
+├── assets/img/                          bundled industry photography (15 photos)
 └── README.md
 ```
 
 ## Install
 
-1. Copy `build4u-demo-studio/` into `wp-content/plugins/`.
+1. Upload the **whole** `build4u-demo-studio` folder — every PHP file, both assets files **and** `assets/img/` — into `wp-content/plugins/`. A partial upload is the one way to see a WordPress “critical error”, and the plugin now spots it: the demo button simply stays off and wp-admin lists the missing files.
 2. Activate **Build4U Demo Studio**. The leads table is created on activation.
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### If you see “There has been a critical error”
+
+1. The admin notice names any missing file — re-upload those first.
+2. Turn on `WP_DEBUG` in `wp-config.php` and reload; the fatal line is then in `wp-content/debug.log`.
+3. Nothing in the plugin needs a PHP extension beyond the WordPress minimum. String trimming runs on `mbstring` when present and falls back to plain PCRE when it is not, so a host without `mbstring` can no longer break the demo form.
 
 ## What the visitor gets
 
@@ -130,7 +137,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 
 ## Lead storage
 
-* Table `{prefix}b4u_demo_leads`: name, email, company, city, focus, industry, layout hash, created at. The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
+* Table `{prefix}b4u_demo_leads`: name, email, company, city, focus, industry, layout hash, created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
 * Admin screen shows the latest 200 with a total count; **Export CSV** pulls up to 5,000 rows.
 * One notification email per request, sent to the address on the settings screen.
 
@@ -140,6 +147,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 * Name, email and company are validated on both sides; industry is whitelisted against the blueprint keys.
 * Hidden honeypot field — bots that fill it get a 400.
 * Rate limit: 8 requests per IP per 15 minutes.
+* The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the 5,670-combination grid by the number of leads, so designs still differ instead of repeating the first one.
 * The blueprints are rendered with `textContent` only; a company name containing `<img onerror=…>` or `<script>` shows up as text, never as markup (covered by a test).
 
 ## Design notes
@@ -151,7 +159,8 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 * Single-file CSS/JS: no build step, no dependencies, nothing requests a third-party host.
 * Reduced-motion preference disables the pulse and spinner animations.
 * Performance: `content-visibility: auto` on each demo section so off-screen blocks skip layout and paint; grids are built in a `DocumentFragment` and attached once; the CSS is pruned of the retired bento/split rules; assets are one 39 KB stylesheet and one 28 KB script, both versioned for cache-busting and neither parser-blocking.
-* Section visuals are gradient and grid compositions with inline SVG glyphs — no stock photos, no external images, nothing to license. Swap `.b4u-site-media` for a real photo when the site goes live.
+* Photography: 15 industry photos (office/software, property, restaurant, clinic, classroom) are **bundled inside the plugin** under `assets/img/`, generated for Build4U — no stock licence, no CDN, no request to another host. The "who we are" panel and the three industry cards pick the set that matches the visitor's industry, are `loading="lazy"` + `decoding="async"` with real `alt` text, and drop themselves (leaving the gradient artwork) if a file is ever missing.
+* Section visuals outside those photos are gradient and grid compositions with inline SVG glyphs, so the design still holds with photography disabled.
 * No emoji anywhere: icons are inline SVG using `currentColor`.
 
 ## Scrolling (important)

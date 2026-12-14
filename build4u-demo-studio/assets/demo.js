@@ -261,6 +261,48 @@
 		education: ['book', 'cap', 'target']
 	};
 
+	/*
+	 * Bundled industry photography (assets/img). Three frames per industry:
+	 * [0] is the wide "who we are" panel, [1..2] fill the industry cards.
+	 * All shipped inside the plugin, so no CDN, no tracking, no licensing.
+	 */
+	var INDUSTRY_MEDIA = {
+		saas: ['saas-1', 'saas-2', 'saas-3'],
+		real_estate: ['real_estate-1', 'real_estate-2', 'real_estate-3'],
+		restaurant: ['restaurant-1', 'restaurant-2', 'restaurant-3'],
+		medical: ['medical-1', 'medical-2', 'medical-3'],
+		education: ['education-1', 'education-2', 'education-3']
+	};
+
+	function photoName(industry, index) {
+		var list = INDUSTRY_MEDIA[industry] || INDUSTRY_MEDIA.saas;
+		return list[index % list.length];
+	}
+
+	/* A lazy photo that removes itself if the file is absent, so the gradient
+	   artwork underneath stays as the fallback. */
+	function photo(file, alt, className) {
+		if (!file || !cfg.imgBase) {
+			return null;
+		}
+		var img = document.createElement('img');
+		img.className = className;
+		img.src = cfg.imgBase + file + '.jpg';
+		img.alt = alt || '';
+		img.setAttribute('loading', 'lazy');
+		img.setAttribute('decoding', 'async');
+		img.width = 1200;
+		img.height = 800;
+		img.addEventListener('error', function () {
+			var host = img.parentNode;
+			if (host) {
+				host.classList.remove('has-photo');
+				host.removeChild(img);
+			}
+		});
+		return img;
+	}
+
 	var COMMIT_GLYPHS = ['shield', 'globe', 'layers', 'bolt'];
 
 	var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -336,7 +378,7 @@
 		site.appendChild(buildNav(bp, data.company));
 		site.appendChild(buildHero(bp, hero, profile));
 		site.appendChild(buildProcess(bp));
-		site.appendChild(buildAbout(bp, data.company, hero, profile));
+		site.appendChild(buildAbout(bp, data.company, hero, profile, data.industry));
 
 		var sections = {
 			commits: buildCommitments(bp),
@@ -481,7 +523,7 @@
 	}
 
 	/* 04 — who we are: media panel + copy + the three promises */
-	function buildAbout(bp, company, hero, profile) {
+	function buildAbout(bp, company, hero, profile, industryKey) {
 		var about = bp.about || {};
 		var section = node('section', 'b4u-site-section');
 
@@ -490,6 +532,11 @@
 		var media = node('div', 'b4u-site-media');
 		media.appendChild(node('span', 'b4u-site-media-tag', about.tag || 'Who we are'));
 		media.appendChild(icon('box', 'b4u-site-media-icon'));
+		var cover = photo(photoName(industryKey, 0), about.tag || 'Our team at work', 'b4u-site-media-img');
+		if (cover) {
+			media.classList.add('has-photo');
+			media.appendChild(cover);
+		}
 
 		var mediaCard = node('div', 'b4u-site-media-card');
 		var left = node('div');
@@ -571,6 +618,11 @@
 
 			var media = node('div', 'b4u-site-card-media');
 			media.appendChild(icon(glyphs[index % glyphs.length], 'b4u-site-card-icon'));
+			var shot = photo(photoName(industryKey, index + 1), item.title || '', 'b4u-site-card-img');
+			if (shot) {
+				media.classList.add('has-photo');
+				media.appendChild(shot);
+			}
 			media.appendChild(node('span', 'b4u-site-chip', item.tag || ''));
 
 			var body = node('div', 'b4u-site-card-body');

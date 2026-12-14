@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen, theme-matched preview. No CDN, no framework — every colour and font comes from the active Build4U theme tokens.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,15 +15,51 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.4.0' );
+define( 'B4U_DEMO_VERSION', '1.4.1' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
 
-require_once B4U_DEMO_DIR . 'includes/class-b4u-demo-blueprints.php';
-require_once B4U_DEMO_DIR . 'includes/class-b4u-demo-styles.php';
-require_once B4U_DEMO_DIR . 'includes/class-b4u-demo-store.php';
-require_once B4U_DEMO_DIR . 'includes/class-b4u-demo-admin.php';
+/*
+ * Load the classes defensively. A half-uploaded plugin folder used to mean a
+ * site-wide fatal ("critical error") with no explanation; now a missing file
+ * stops this plugin only and tells the admin what to re-upload.
+ */
+$b4u_demo_files = array(
+	'includes/class-b4u-demo-blueprints.php' => 'B4U_Demo_Blueprints',
+	'includes/class-b4u-demo-styles.php'     => 'B4U_Demo_Styles',
+	'includes/class-b4u-demo-store.php'      => 'B4U_Demo_Store',
+	'includes/class-b4u-demo-admin.php'      => 'B4U_Demo_Admin',
+);
+
+$b4u_demo_missing = array();
+foreach ( $b4u_demo_files as $b4u_demo_file => $b4u_demo_class ) {
+	$b4u_demo_path = B4U_DEMO_DIR . $b4u_demo_file;
+	if ( ! is_readable( $b4u_demo_path ) ) {
+		$b4u_demo_missing[] = $b4u_demo_file;
+		continue;
+	}
+	require_once $b4u_demo_path;
+	if ( ! class_exists( $b4u_demo_class, false ) ) {
+		$b4u_demo_missing[] = $b4u_demo_file;
+	}
+}
+
+if ( ! empty( $b4u_demo_missing ) ) {
+	add_action(
+		'admin_notices',
+		static function () use ( $b4u_demo_missing ) {
+			printf(
+				'<div class="notice notice-error"><p><strong>Build4U Demo Studio:</strong> %s %s missing or unreadable. Re-upload the whole <code>build4u-demo-studio</code> folder — the demo button stays off until then.</p></div>',
+				esc_html( implode( ', ', $b4u_demo_missing ) ),
+				count( $b4u_demo_missing ) > 1 ? 'are' : 'is'
+			);
+		}
+	);
+	return;
+}
+
+unset( $b4u_demo_files, $b4u_demo_missing, $b4u_demo_file, $b4u_demo_class, $b4u_demo_path );
 
 /**
  * Bootstrap.
@@ -209,6 +245,7 @@ final class B4U_Demo_Plugin {
 				'restUrl'    => esc_url_raw( rest_url( 'build4u-demo/v1/generate' ) ),
 				'ajaxUrl'    => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'industries' => $industries,
+				'imgBase'    => esc_url_raw( B4U_DEMO_URL . 'assets/img/' ),
 				'path'       => wp_parse_url( home_url(), PHP_URL_PATH ) ? wp_parse_url( home_url(), PHP_URL_PATH ) : '/',
 			)
 		);
@@ -405,6 +442,49 @@ final class B4U_Demo_Plugin {
 	}
 
 	/**
+	 * Trim a string to a character limit without requiring mbstring.
+	 *
+	 * Some shared hosts run PHP without the mbstring extension; an
+	 * unconditional mb_substr() there turns the demo form into a fatal error.
+	 *
+	 * @param mixed $value Raw value.
+	 * @param int   $limit Maximum characters.
+	 * @return string
+	 */
+	private static function clip( $value, $limit ) {
+		$value = (string) $value;
+		$limit = max( 0, (int) $limit );
+
+		if ( function_exists( 'mb_substr' ) ) {
+			return mb_substr( $value, 0, $limit );
+		}
+
+		if ( preg_match( '/^.{0,' . $limit . '}/us', $value, $match ) ) {
+			return $match[0];
+		}
+
+		return substr( $value, 0, $limit );
+	}
+
+	/**
+	 * Character count with a plain-PHP fallback.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return int
+	 */
+	private static function length( $value ) {
+		$value = (string) $value;
+
+		if ( function_exists( 'mb_strlen' ) ) {
+			return mb_strlen( $value );
+		}
+
+		$count = preg_match_all( '/./us', $value );
+
+		return false === $count ? strlen( $value ) : $count;
+	}
+
+	/**
 	 * Validate, store, notify and build the demo payload.
 	 *
 	 * @param array<string,mixed> $p Raw values.
@@ -442,12 +522,12 @@ final class B4U_Demo_Plugin {
 			$industry = 'saas';
 		}
 
-		$city  = isset( $payload['city'] ) ? sanitize_text_field( (string) $payload['city'] ) : '';
-		$focus = isset( $payload['focus'] ) ? sanitize_text_field( (string) $payload['focus'] ) : '';
-		$city  = mb_substr( $city, 0, 80 );
-		$focus = mb_substr( $focus, 0, 160 );
+		$city  = isset( $p['city'] ) ? sanitize_text_field( (string) $p['city'] ) : '';
+		$focus = isset( $p['focus'] ) ? sanitize_text_field( (string) $p['focus'] ) : '';
+		$city  = self::clip( $city, 80 );
+		$focus = self::clip( $focus, 160 );
 
-		if ( mb_strlen( $name ) < 2 || ! is_email( $email ) || mb_strlen( $company ) < 2 ) {
+		if ( self::length( $name ) < 2 || ! is_email( $email ) || self::length( $company ) < 2 ) {
 			return array(
 				'ok'      => false,
 				'message' => 'Please check your name, email and company name.',
@@ -524,4 +604,6 @@ function b4u_demo_uninstall() {
 }
 register_uninstall_hook( __FILE__, 'b4u_demo_uninstall' );
 
-B4U_Demo_Plugin::instance();
+if ( class_exists( 'B4U_Demo_Plugin' ) ) {
+	B4U_Demo_Plugin::instance();
+}
