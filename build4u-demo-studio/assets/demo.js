@@ -38,6 +38,7 @@
 		scroll: root.querySelector('[data-b4u-demo-scroll]'),
 		canvas: root.querySelector('[data-b4u-demo-canvas]'),
 		layout: root.querySelector('[data-b4u-demo-layout]'),
+		styleTag: root.querySelector('[data-b4u-demo-style]'),
 		company: root.querySelector('[data-b4u-demo-company]'),
 		exit: root.querySelector('[data-b4u-demo-exit]'),
 		devices: Array.prototype.slice.call(root.querySelectorAll('[data-b4u-demo-device]'))
@@ -195,6 +196,14 @@
 		if (el.layout) {
 			el.layout.textContent = data.layout && data.layout.hash ? data.layout.hash : '—';
 		}
+
+		var style = data.style || {};
+		if (el.styleTag) {
+			var bits = [style.paletteLabel, style.typeLabel, style.shapeLabel].filter(Boolean);
+			el.styleTag.textContent = bits.length ? bits.join(' · ') : 'Theme default';
+			el.styleTag.hidden = false;
+			el.styleTag.title = 'This demo uses its own palette and type treatment';
+		}
 		if (el.company) {
 			el.company.textContent = data.company || '';
 		}
@@ -292,6 +301,17 @@
 		el.canvas.className = 'b4u-demo-canvas';
 
 		var site = node('div', 'b4u-site');
+
+		var style = data.style || {};
+		if (style.palette) {
+			site.setAttribute('data-palette', style.palette);
+		}
+		if (style.type) {
+			site.setAttribute('data-type', style.type);
+		}
+		if (style.shape) {
+			site.setAttribute('data-shape', style.shape);
+		}
 
 		site.appendChild(buildNav(bp, data.company));
 		site.appendChild(buildHero(bp, hero));

@@ -143,11 +143,14 @@ final class B4U_Demo_Store {
 	}
 
 	/**
-	 * Pick the next layout: the first combination never used, otherwise the
-	 * least-used one. This cycles evenly instead of falling back to random
-	 * hashes once the pool is exhausted.
+	 * Pick the next combination of style + layout.
 	 *
-	 * @return array{h:int,t:int,hash:string}
+	 * Walks the full grid of palette x type x shape x hero x order, returns the
+	 * first combination nobody has received, and otherwise the least-used one.
+	 * With the shipped presets that is 540 combinations, so a busy month still
+	 * never repeats a look.
+	 *
+	 * @return array<string,mixed>
 	 */
 	public static function next_layout() {
 		global $wpdb;
@@ -163,37 +166,69 @@ final class B4U_Demo_Store {
 			}
 		}
 
+		$palettes = B4U_Demo_Styles::ordered( 'palettes' );
+		$types    = B4U_Demo_Styles::ordered( 'types' );
+		$shapes   = B4U_Demo_Styles::ordered( 'shapes' );
+
 		$best      = null;
 		$best_rank = null;
 
-		for ( $h = 1; $h <= self::HERO_STYLES; $h++ ) {
+		// Loop order decides what changes between two leads. Palette varies
+		// fastest, then the hero treatment, then type, then section order, then
+		// corners — so the first eighteen demos cover every colour against
+		// every hero before any font repeats.
+		foreach ( $shapes as $si => $shape ) {
 			for ( $t = 0; $t < self::ORDERS; $t++ ) {
-				$hash = 'H' . $h . '-O' . $t;
-				$used = isset( $counts[ $hash ] ) ? $counts[ $hash ] : 0;
+				foreach ( $types as $ti => $type ) {
+					for ( $h = 1; $h <= self::HERO_STYLES; $h++ ) {
+						foreach ( $palettes as $pi => $palette ) {
+							$hash = 'P' . $pi . '-T' . $ti . '-S' . $si . '-H' . $h . '-O' . $t;
+							$used = isset( $counts[ $hash ] ) ? $counts[ $hash ] : 0;
 
-				if ( null === $best_rank || $used < $best_rank ) {
-					$best      = array(
-						'h'    => $h,
-						't'    => $t,
-						'hash' => $hash,
-					);
-					$best_rank = $used;
-				}
+							$candidate = array(
+								'h'     => $h,
+								't'     => $t,
+								'hash'  => $hash,
+								'style' => array(
+									'palette'      => $palette['id'],
+									'paletteLabel' => $palette['label'],
+									'type'         => $type['id'],
+									'typeLabel'    => $type['label'],
+									'shape'        => $shape['id'],
+									'shapeLabel'   => $shape['label'],
+								),
+							);
 
-				if ( 0 === $used ) {
-					return array(
-						'h'    => $h,
-						't'    => $t,
-						'hash' => $hash,
-					);
+							if ( 0 === $used ) {
+								return $candidate;
+							}
+
+							if ( null === $best_rank || $used < $best_rank ) {
+								$best      = $candidate;
+								$best_rank = $used;
+							}
+						}
+					}
 				}
 			}
 		}
 
-		return null !== $best ? $best : array(
-			'h'    => 1,
-			't'    => 0,
-			'hash' => 'H1-O0',
+		if ( null !== $best ) {
+			return $best;
+		}
+
+		return array(
+			'h'     => 1,
+			't'     => 0,
+			'hash'  => 'P0-T0-S0-H1-O0',
+			'style' => array(
+				'palette'      => 'midnight',
+				'paletteLabel' => 'Midnight cyan',
+				'type'         => 'sans',
+				'typeLabel'    => 'Grotesk sans',
+				'shape'        => 'round',
+				'shapeLabel'   => 'Soft corners',
+			),
 		);
 	}
 }
