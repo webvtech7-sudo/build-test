@@ -41,6 +41,11 @@
 		styleTag: root.querySelector('[data-b4u-demo-style]'),
 		company: root.querySelector('[data-b4u-demo-company]'),
 		exit: root.querySelector('[data-b4u-demo-exit]'),
+		select: root.querySelector('[data-b4u-demo-select]'),
+		thanks: root.querySelector('[data-b4u-demo-thanks]'),
+		thanksTitle: root.querySelector('[data-b4u-demo-thanks-title]'),
+		thanksNote: root.querySelector('[data-b4u-demo-thanks-note]'),
+		thanksClose: root.querySelector('[data-b4u-demo-thanks-close]'),
 		devices: Array.prototype.slice.call(root.querySelectorAll('[data-b4u-demo-device]'))
 		};
 
@@ -50,6 +55,9 @@
 	var state = {
 		industry: industries.length ? industries[0].key : 'saas',
 		sending: false,
+		selecting: false,
+		selected: false,
+		current: null,
 		lastFocus: null,
 		lockCount: 0
 	};
@@ -187,6 +195,16 @@
 	/* ------------------------------------------------------------- preview */
 
 	function openPreview(data) {
+		state.current = data;
+		state.selected = false;
+		if (el.thanks) {
+			el.thanks.hidden = true;
+		}
+		if (el.select) {
+			el.select.disabled = false;
+			el.select.classList.remove('is-done');
+			el.select.querySelector('span').textContent = 'Select this template';
+		}
 		el.dialog.hidden = true;
 		el.scrim.hidden = true;
 		el.preview.hidden = false;
@@ -396,20 +414,22 @@
 		var inlineFaq = spec.proof === 'split';
 
 		var sections = {
-			commits: buildCommitments(bp),
+			commits: buildCommitments(bp, spec.commits),
+			deliverables: buildDeliverables(bp, spec.deliverables),
 			industries: buildIndustries(bp, data.industry, spec.cards),
+			coverage: buildCoverage(bp, profile, spec.coverage),
 			proof: buildProof(bp, spec.proof),
 			pricing: buildPricing(bp, spec.pricing),
-			faq: inlineFaq ? null : buildFaq(bp)
+			faq: inlineFaq ? null : buildFaq(bp, spec.faq)
 		};
 
 		var orders = {
-			0: ['commits', 'industries', 'proof', 'pricing', 'faq'],
-			1: ['industries', 'commits', 'pricing', 'proof', 'faq'],
-			2: ['commits', 'proof', 'industries', 'faq', 'pricing'],
-			3: ['industries', 'pricing', 'commits', 'proof', 'faq'],
-			4: ['proof', 'commits', 'industries', 'pricing', 'faq'],
-			5: ['pricing', 'industries', 'commits', 'faq', 'proof']
+			0: ['commits', 'deliverables', 'industries', 'coverage', 'proof', 'pricing', 'faq'],
+			1: ['deliverables', 'industries', 'coverage', 'commits', 'pricing', 'proof', 'faq'],
+			2: ['industries', 'coverage', 'commits', 'deliverables', 'proof', 'faq', 'pricing'],
+			3: ['coverage', 'proof', 'pricing', 'commits', 'industries', 'deliverables', 'faq'],
+			4: ['deliverables', 'coverage', 'proof', 'industries', 'commits', 'faq', 'pricing'],
+			5: ['pricing', 'faq', 'industries', 'deliverables', 'commits', 'coverage', 'proof']
 		};
 
 		var sequence = Array.isArray(spec.order) && spec.order.length ? spec.order : (orders[order] || orders[0]);
@@ -424,7 +444,7 @@
 			site.appendChild(section);
 		});
 
-		site.appendChild(buildClosing(bp, data));
+		site.appendChild(buildClosing(bp, data, data.industry, spec.closing));
 		site.appendChild(buildFooter(bp, data.company, profile, spec.footer));
 
 		el.canvas.appendChild(site);
@@ -593,7 +613,7 @@
 			points.appendChild(node('li', '', line));
 		});
 
-		var features = (bp.features || []).slice(0, 2);
+		var features = [];
 		features.forEach(function (item) {
 			points.appendChild(node('li', '', item.title || ''));
 		});
@@ -613,13 +633,13 @@
 	}
 
 	/* 05 — four commitments, icon cards */
-	function buildCommitments(bp) {
+	function buildCommitments(bp, mode) {
 		var section = node('section', 'b4u-site-section');
 		section.appendChild(
 			buildHead('Why buyers work with us', 'Four commitments behind every order', 'What clients rely on when they hand over a requirement.')
 		);
 
-		var grid = node('div', 'b4u-site-commits');
+		var grid = node('div', 'b4u-site-commits' + (mode === 'rows' ? ' is-rows' : (mode === 'list' ? ' is-list' : '')));
 		(bp.bento || []).forEach(function (item, index) {
 			var card = node('article', 'b4u-site-commit');
 			var badge = node('span', 'b4u-site-commit-icon');
@@ -633,8 +653,50 @@
 		section.appendChild(grid);
 		return section;
 	}
+	function buildDeliverables(bp, mode) {
+		var section = node('section', 'b4u-site-section');
+		var items = (bp.features || []).slice(0, 3).map(function (item) {
+			return item.title || '';
+		}).concat(((bp.about && bp.about.points) || []).slice(0, 3));
 
-	/* 06 — who we serve, three visual cards */
+		if (mode === 'chips') {
+			var layout = node('div', 'b4u-site-deliverables is-chips');
+			var copy = node('div', 'b4u-site-deliverables-copy');
+			copy.appendChild(node('span', 'b4u-site-eyebrow', 'What you get'));
+			copy.appendChild(node('h2', '', 'Included, written down'));
+			copy.appendChild(node('p', '', 'The parts of the engagement agreed before the invoice, not after.'));
+			layout.appendChild(copy);
+
+			var chips = node('div', 'b4u-site-deliverables-chips');
+			items.forEach(function (line) {
+				if (!line) {
+					return;
+				}
+				var chip = node('span', 'b4u-site-check is-chip');
+				chip.appendChild(icon('check'));
+				chip.appendChild(node('span', '', line));
+				chips.appendChild(chip);
+			});
+			layout.appendChild(chips);
+			section.appendChild(layout);
+			return section;
+		}
+
+		section.appendChild(buildHead('What you get', 'Included, written down', 'The parts of the engagement agreed before the invoice, not after.'));
+		var list = node('div', 'b4u-site-deliverables is-checklist');
+		items.forEach(function (line) {
+			if (!line) {
+				return;
+			}
+			var row = node('div', 'b4u-site-check');
+			row.appendChild(icon('check'));
+			row.appendChild(node('span', '', line));
+			list.appendChild(row);
+		});
+		section.appendChild(list);
+		return section;
+	}
+
 	function buildIndustries(bp, industryKey, mode) {
 		var section = node('section', 'b4u-site-section');
 		section.appendChild(
@@ -642,7 +704,7 @@
 		);
 
 		var glyphs = INDUSTRY_GLYPHS[industryKey] || INDUSTRY_GLYPHS.saas;
-		var cardsMode = mode === 'asymmetric' ? ' is-asymmetric' : (mode === 'rows' ? ' is-rows' : '');
+		var cardsMode = mode === 'asymmetric' ? ' is-asymmetric' : (mode === 'rows' ? ' is-rows' : (mode === 'mosaic' ? ' is-mosaic' : ''));
 		var grid = node('div', 'b4u-site-cards' + cardsMode);
 
 		(bp.industries || []).forEach(function (item, index) {
@@ -668,6 +730,62 @@
 		});
 
 		section.appendChild(grid);
+		return section;
+	}
+
+	function buildCoverage(bp, profile, mode) {
+		var section = node('section', 'b4u-site-section');
+		var city = profile.city || '';
+		var sectors = (bp.industries || []).slice(0, 3).map(function (item) {
+			return item.title || '';
+		}).filter(Boolean);
+
+		if (mode === 'strip') {
+			section.classList.add('is-strip');
+			section.appendChild(proof);
+			var author = node('div', 'b4u-site-proof-strip');
+			author.appendChild(node('div', 'b4u-site-author', (bp.proof && bp.proof.author) || ''));
+			author.appendChild(node('div', 'b4u-site-role', (bp.proof && bp.proof.role) || ''));
+			section.appendChild(author);
+			return section;
+		}
+
+		if (mode === 'split') {
+			var split = node('div', 'b4u-site-coverage is-split');
+			var copy = node('div', 'b4u-site-coverage-copy');
+			copy.appendChild(node('span', 'b4u-site-eyebrow', 'Where we work'));
+			copy.appendChild(node('h2', '', city ? 'Working out of ' + city : 'Where we work'));
+			copy.appendChild(node('p', '', city
+				? 'One team in ' + city + ', handling site visits, delivery and support without passing you between departments.'
+				: 'One team handling site visits, delivery and support without passing you between departments.'));
+			split.appendChild(copy);
+
+			var rows = node('div', 'b4u-site-coverage-rows');
+			var list = city ? [city + ' and nearby'] : ['Local'];
+			sectors.forEach(function (title) {
+				list.push(title);
+			});
+			list.forEach(function (line) {
+				var row = node('div', 'b4u-site-coverage-row');
+				row.appendChild(node('i', 'b4u-site-coverage-pin'));
+				row.appendChild(node('span', '', line));
+				rows.appendChild(row);
+			});
+			split.appendChild(rows);
+			section.appendChild(split);
+			return section;
+		}
+
+		var band = node('div', 'b4u-site-coverage is-band');
+		band.appendChild(node('span', 'b4u-site-eyebrow', 'Where we work'));
+		band.appendChild(node('h2', '', city ? 'Serving ' + city + ' and nearby' : 'Local, not remote'));
+		band.appendChild(node('p', '', 'Site visits, delivery and support from the same team that quoted you.'));
+		var chips = node('div', 'b4u-site-coverage-chips');
+		(city ? [city] : []).concat(sectors).forEach(function (line) {
+			chips.appendChild(node('span', 'b4u-site-coverage-chip', line));
+		});
+		band.appendChild(chips);
+		section.appendChild(band);
 		return section;
 	}
 
@@ -729,10 +847,14 @@
 		return list;
 	}
 
-	function buildFaq(bp) {
+	function buildFaq(bp, mode) {
 		var section = node('section', 'b4u-site-section');
 		section.appendChild(buildHead('Questions', 'Before you ask', ''));
-		section.appendChild(buildFaqList(bp));
+		var list = buildFaqList(bp);
+		if (mode === 'grid') {
+			section.classList.add('is-faq-grid');
+		}
+		section.appendChild(list);
 		return section;
 	}
 
@@ -741,6 +863,22 @@
 		section.appendChild(
 			buildHead('Sample pricing', 'Packages, written down', 'Placeholder amounts — the demo shows structure, not final rates.')
 		);
+
+		if (mode === 'table') {
+			var table = node('div', 'b4u-site-pricing is-table');
+			(bp.pricing || []).forEach(function (plan) {
+				var row = node('div', 'b4u-site-plan-row' + (plan.popular ? ' is-popular' : ''));
+				var name = node('div', 'b4u-site-plan-row-name');
+				name.appendChild(node('strong', '', plan.name || ''));
+				name.appendChild(node('span', '', (plan.features || []).join(' · ')));
+				row.appendChild(name);
+				row.appendChild(node('div', 'b4u-site-plan-row-price', (plan.price || '') + ' ' + (plan.period || '')));
+				row.appendChild(node('span', 'b4u-site-btn is-ghost', 'Choose'));
+				table.appendChild(row);
+			});
+			section.appendChild(table);
+			return section;
+		}
 
 		var grid = node('div', 'b4u-site-pricing' + (mode === 'spotlight' ? ' is-spotlight' : ''));
 		(bp.pricing || []).forEach(function (plan) {
@@ -768,28 +906,39 @@
 		return section;
 	}
 
-	function buildClosing(bp, data) {
-		var section = node('section', 'b4u-site-close');
-		section.appendChild(node('h2', '', 'Ready to talk about ' + (data.company || 'your business') + '?'));
-		section.appendChild(
-			node(
-				'p',
-				'',
-				'This is a sample built from your industry. The real site would use your copy, your photos and your pricing.'
-			)
-		);
+	function buildClosing(bp, data, industryKey, mode) {
+		var section = node('section', 'b4u-site-closing');
+		var inner = node('div', 'b4u-site-closing-inner');
 
+		var copy = node('div', 'b4u-site-closing-copy');
+		copy.appendChild(node('span', 'b4u-site-eyebrow', 'Next step'));
+		copy.appendChild(node('h2', '', 'Ready to talk about ' + (data.company || 'your business') + '?'));
+		copy.appendChild(node('p', '', 'Tell us what you need and we will come back with a written scope, timeline and price.'));
 		var actions = node('div', 'b4u-site-actions');
-		actions.appendChild(node('span', 'b4u-site-btn is-primary', bp.cta || 'Send this to my inbox'));
-		section.appendChild(actions);
+		actions.appendChild(node('span', 'b4u-site-btn is-primary', (bp.cta || 'Get in touch') + ' →'));
+		actions.appendChild(node('span', 'b4u-site-btn is-ghost', 'Call the team'));
+		copy.appendChild(actions);
+		inner.appendChild(copy);
 
+		if (mode === 'split') {
+			section.classList.add('is-split');
+			var media = node('div', 'b4u-site-closing-media');
+			var shot = photo(photoName(industryKey, 2), INDUSTRY_ALT[industryKey] || 'Our team', 'b4u-site-closing-img');
+			if (shot) {
+				media.classList.add('has-photo');
+				media.appendChild(shot);
+			}
+			inner.appendChild(media);
+		}
+
+		section.appendChild(inner);
 		return section;
 	}
 
 	function buildFooter(bp, company, profile, mode) {
 		var name = company || 'Your Company';
 		var slug = slugOf(company);
-		var footer = node('footer', 'b4u-site-footer' + (mode === 'centered' ? ' is-centered' : ''));
+		var footer = node('footer', 'b4u-site-footer' + (mode === 'centered' ? ' is-centered' : (mode === 'compact' ? ' is-compact' : '')));
 
 		var grid = node('div', 'b4u-site-footer-grid');
 
@@ -847,6 +996,138 @@
 		footer.appendChild(bottom);
 
 		return footer;
+	}
+
+	/* ------------------------------------------------------ select template */
+
+	function siteMarkup() {
+		var site = el.canvas.querySelector('.b4u-site') || el.canvas.firstElementChild;
+		return site ? site.outerHTML : '';
+	}
+
+	function showThanks(title, note) {
+		if (!el.thanks) {
+			return;
+		}
+		el.thanksTitle.textContent = title;
+		el.thanksNote.textContent = note;
+		el.thanks.hidden = false;
+		if (el.thanksClose) {
+			el.thanksClose.focus();
+		}
+	}
+
+	function hideThanks() {
+		if (el.thanks) {
+			el.thanks.hidden = true;
+		}
+		if (el.select) {
+			el.select.focus();
+		}
+	}
+
+	function sendSelection(payload) {
+		var parse = function (res) {
+			return res.json().catch(function () {
+				return null;
+			}).then(function (body) {
+				if (body && typeof body.ok === 'boolean') {
+					return body;
+				}
+				throw new Error('bad-response');
+			});
+		};
+
+		var viaRest = function () {
+			if (!cfg.selectUrl) {
+				throw new Error('no-rest');
+			}
+			return fetch(cfg.selectUrl, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(payload)
+			}).then(parse);
+		};
+
+		var viaAjax = function () {
+			if (!cfg.ajaxUrl) {
+				throw new Error('no-ajax');
+			}
+			var body = new window.FormData();
+			body.append('action', 'b4u_demo_select');
+			body.append('payload', JSON.stringify(payload));
+			return fetch(cfg.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: body
+			}).then(parse);
+		};
+
+		return viaRest().catch(viaAjax);
+	}
+
+	function selectTemplate() {
+		if (state.selecting || !state.current) {
+			return;
+		}
+
+		var snapshot = siteMarkup();
+		if (!snapshot) {
+			showThanks('That page is still building.', 'Wait for the preview to finish, then press select again.');
+			return;
+		}
+
+		var data = state.current;
+		var label = el.select ? el.select.querySelector('span') : null;
+
+		state.selecting = true;
+		if (el.select) {
+			el.select.disabled = true;
+		}
+		if (label) {
+			label.textContent = 'Saving…';
+		}
+
+		sendSelection({
+			lead_id: data.id || 0,
+			name: data.name || '',
+			email: data.email || '',
+			company: data.company || '',
+			city: data.profile && data.profile.city ? data.profile.city : '',
+			industry: data.industry || '',
+			layout_hash: data.layout && data.layout.hash ? data.layout.hash : '',
+			template_id: data.layout ? (data.layout.id || data.layout.layout_id || '') : '',
+			snapshot: snapshot
+		}).then(function (res) {
+			state.selecting = false;
+			if (el.select) {
+				el.select.disabled = false;
+			}
+			if (!res || !res.ok) {
+				if (label) {
+					label.textContent = 'Select this template';
+				}
+				showThanks('We could not save that just now.', (res && res.message) || 'Please try once more in a moment.');
+				return;
+			}
+			state.selected = true;
+			if (el.select) {
+				el.select.classList.add('is-done');
+			}
+			if (label) {
+				label.textContent = 'Template selected';
+			}
+			showThanks(res.message || 'Great! Our team will get back to you soon.', 'We saved this exact page with your details.');
+		}).catch(function () {
+			state.selecting = false;
+			if (el.select) {
+				el.select.disabled = false;
+			}
+			if (label) {
+				label.textContent = 'Select this template';
+			}
+			showThanks('We could not reach the server.', 'Check your connection and press select again.');
+		});
 	}
 
 	/* ------------------------------------------------------------- request */
@@ -983,6 +1264,14 @@
 
 		if (el.exit) {
 			el.exit.addEventListener('click', closePreview);
+		}
+
+		if (el.select) {
+			el.select.addEventListener('click', selectTemplate);
+		}
+
+		if (el.thanksClose) {
+			el.thanksClose.addEventListener('click', hideThanks);
 		}
 
 		el.devices.forEach(function (button) {

@@ -1,6 +1,6 @@
 # Build4U Demo Studio
 
-A floating **“Preview a free demo”** button. A visitor gives a few details and picks an industry; the plugin saves the lead, mails you, and builds a nine-section demo site in a full-screen preview with **its own colours, fonts and layout** — deliberately unlike the host theme, and different for every lead.
+A floating **“Preview a free demo”** button. A visitor gives a few details and picks an industry; the plugin saves the lead, mails you, and builds an eleven-section demo site in a full-screen preview with **its own colours, fonts and layout** — deliberately unlike the host theme, and different for every lead.
 
 No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file and a small set of bundled photos.
 
@@ -8,8 +8,8 @@ No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file a
 build4u-demo-studio/
 ├── build4u-demo-studio.php              bootstrap, options, REST + admin-ajax, footer shell
 ├── includes/class-b4u-demo-blueprints.php   five industry content sets
-├── includes/class-b4u-demo-store.php        leads table + style/layout picker
-├── includes/class-b4u-demo-admin.php        settings, lead table, CSV export
+├── includes/class-b4u-demo-store.php        leads + picks tables, style/layout picker
+├── includes/class-b4u-demo-admin.php        settings, lead table, selected templates, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
 ├── assets/demo.js                       modal, form, request, site renderer
 ├── assets/img/                          bundled industry photography (25 photos)
@@ -20,9 +20,16 @@ build4u-demo-studio/
 ## Install
 
 1. Upload the **whole** `build4u-demo-studio` folder — every PHP file, both assets files **and** `assets/img/` — into `wp-content/plugins/`. A partial upload is the one way to see a WordPress “critical error”, and the plugin now spots it: the demo button simply stays off and wp-admin lists the missing files.
-2. Activate **Build4U Demo Studio**. The leads table is created on activation.
+2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.3.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### What is new in 1.7.0
+
+- **Select this template.** The preview dock carries a primary button. Pressing it stores the full page snapshot the visitor is looking at — the entire `.b4u-site` markup — in `wp_b4u_demo_picks`, keyed to their lead, and answers with *“Great! Our team will get back to you soon.”* Each pick shows up beside the leads under **Demo Studio → Selected templates**, with a **View page** button that renders that exact snapshot (own stylesheet, sandboxing headers, no host theme around it).
+- **Thirteen layout axes.** Commitments, deliverables, coverage, questions, closing and cards all gained structural variants, so the layout grid grew from 6,480 to **1,399,680** and every axis now moves on every lead.
+- **Two more sections** — deliverables and coverage — so the page carries eleven sections plus the footer.
+- **Mobile pass** over every new variant: the 860 px breakpoint and the in-preview *Mobile* toggle both collapse the new splits, mosaics and tables.
 
 ### If you see “There has been a critical error”
 
@@ -39,33 +46,36 @@ build4u-demo-studio/
 | --- | --- |
 | Click | A dialog opens with three fields and an industry picker. Focus moves into the dialog, Escape and backdrop close it, body scroll is locked. |
 | Submit | The lead is stored, you get one email, and the demo payload comes back. |
-| Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, the combination hash and preset names in the dock, and a close button. The demo scrolls inside its own container — the page behind it is locked. |
+| Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, the combination hash and preset names in the dock, a **Select this template** button and a close button. The demo scrolls inside its own container — the page behind it is locked. |
+| Select | Pressing *Select this template* stores the **whole page the visitor is looking at** — the full `.b4u-site` markup — in `wp_b4u_demo_picks`, next to the lead that asked for it, and confirms with *“Great! Our team will get back to you soon.”* Every pick is listed under **Demo Studio → Selected templates**, with a **View page** button that opens that exact snapshot. |
 
 ## The generated site
 
-Nine sections plus a footer, in the order a buyer actually reads them:
+Eleven sections plus a footer, in the order a buyer actually reads them:
 
 | # | Section | Content |
 | --- | --- | --- |
 | 01 | Nav | Company name, five links, the industry CTA |
 | 02 | Hero | Headline, subhead, two buttons, live-workspace panel with four commitments |
 | 03 | Process | Four numbered steps (`01`–`04`) from enquiry to handover |
-| 04 | Who we are | Media panel with tag and a small card, heading, paragraph, five checklist points |
+| 04 | Who we are | Media panel with tag and a small card, heading, paragraph, three outcome points |
 | 05 | Commitments | Four icon cards — the promises a buyer checks first |
 | 06 | Industries | Three cards with a glyph, a tag chip and a one-line description |
 | 07 | Quote | One customer line with author and role |
 | 08 | Pricing | Three plans, clearly labelled *sample* |
-| 09 | FAQ | Accordion, one open by default |
-| 10 | Closing | Call to action with the honest "this is a sample" line |
-| 11 | Footer | Brand and blurb, three contact rows, two link columns, a quote card, and a legal bar |
+| 09 | Deliverables | What is handed over, as a two-column checklist or a chip wall |
+| 10 | Coverage | Service area and response times, as a band or a split with rows |
+| 11 | FAQ | Accordion, or a two-column grid |
+| 12 | Closing | Call to action with the honest "this is a sample" line — a band, or copy beside a photo |
+| 13 | Footer | Brand and blurb, three contact rows, two link columns, a quote card, and a legal bar |
 
-Sections 03 and 04 are fixed (they explain the business). Sections 05–09 are the part that rotates with the layout: three orders, so the same content reads differently for each lead.
+Sections 03 and 04 stay put (they explain the business). The other seven — commitments, deliverables, industries, coverage, proof, pricing and questions — rotate through six different orders, so the same content reads differently for every lead, and each of them has its own structural variants on top of that.
 
 ## Every lead gets a different website
 
 The demo is a **stranger's website, not your theme**. It carries its own colours, fonts, headline treatment and corner system, and never reads `--accent`, `--font-body`, `--radius-lg`, `--glass` or any other host token — a rule-level audit in the test suite fails the build if a `.b4u-site` rule touches one. Only the widget around it (floating button, form, dock) follows the theme, because that part has to sit on your site.
 
-**Two grids, rotated together.** The *style* grid is 18 palettes × 7 type treatments × 3 headline treatments × 3 corner shapes × 3 header arrangements = **3,402 styles**. The *layout* grid is 5 heroes × 6 section orders × 3 about blocks × 3 card styles × 3 process styles × 2 proof styles × 2 pricing styles × 2 footers = **6,480 layouts**. `B4U_Demo_Store::next_layout()` walks both from the lead count (the layout grid with a ×37 stride so the two never line up), which makes 3,402 × 6,480 = **22,044,960 possible pages** and guarantees that two consecutive leads differ in both colour and structure.
+**Two grids, rotated together.** The *style* grid is 18 palettes × 7 type treatments × 3 headline treatments × 3 corner shapes × 3 header arrangements = **3,402 styles**. The *layout* grid is 5 heroes × 6 section orders × 3 about blocks × 4 card styles × 3 process styles × 3 commitment styles × 2 deliverables × 2 coverage × 3 proof styles × 3 pricing styles × 2 FAQ styles × 2 closings × 3 footers = **1,399,680 layouts**. `B4U_Demo_Store::next_layout()` walks both from the lead count — and every layout axis steps by a number coprime with its own size, so *all thirteen* axes move on every single lead instead of only the fastest ones. 3,402 × 1,399,680 = **4,761,711,360 possible pages**, and two consecutive leads always differ in both colour and structure.
 
 ### Palettes
 
@@ -87,13 +97,18 @@ The demo is a **stranger's website, not your theme**. It carries its own colours
 | Axis | Values |
 | --- | --- |
 | Hero | copy left / photo right, photo left / copy right, centred above a wide photo, full-bleed photo band with the copy over it, photo with the facts card overlapping its edge |
-| Section order | six orders of commitments, industries, proof, pricing and questions |
+| Section order | six orders of commitments, deliverables, industries, coverage, proof, pricing and questions |
 | About | media right, media left, media stacked above the copy |
-| Cards | 3-up grid, asymmetric first card, horizontal rows with the photo at the side |
+| Cards | 3-up grid, asymmetric first card, horizontal rows with the photo at the side, mosaic (one tall card beside two) |
 | Process | four across, 2 × 2, vertical timeline |
-| Proof | quote band, or quote beside the questions (merges two sections into one) |
-| Pricing | even cards, or the picked plan lifted out of the row |
-| Footer | four columns, or centred |
+| Commitments | four icon cards, two-up rows, single-column list |
+| Deliverables | two-column checklist, chip wall beside the copy |
+| Coverage | full-width band with chips, split with a pinned row list |
+| Proof | quote band, quote beside the questions (merges two sections into one), wide quote strip with the author on the same line |
+| Pricing | even cards, the picked plan lifted out of the row, a comparison table of rows |
+| Questions | accordion, two-column grid |
+| Closing | call-to-action band, copy beside a photo |
+| Footer | four columns, centred, single compact row |
 
 ### The style axes
 
@@ -104,7 +119,7 @@ The demo is a **stranger's website, not your theme**. It carries its own colours
 | Corners | Soft `22px`, sharp `4px`, pill `30px` |
 | Header | Links inline, centred links, two-row header |
 | Hero | Copy left with photo right, photo left with copy right, centred copy above a wide photo |
-| Section order | Three orders, so the blocks are never stacked in the same sequence |
+| Section order | Six orders, so the blocks are never stacked in the same sequence |
 
 **Loop order matters**: palette varies fastest, then hero, then header, then headline, then type, then section order, then corners. The first eighteen leads get eighteen different palettes, and **no two consecutive demos share a colour**.
 

@@ -160,31 +160,28 @@ final class B4U_Demo_Styles {
 	 */
 	public static function layout_axes() {
 		$axes = array(
-			// how the hero is composed (index + 1 becomes [data-hero])
-			'hero'    => array( 'split-right', 'split-left', 'centered-wide', 'cover', 'inset' ),
-			// order of the five variable sections — second fastest on purpose,
-			// because a reordered page is the most obvious structural change
-			'order'   => array(
-				'commits,industries,proof,pricing,faq',
-				'industries,commits,pricing,proof,faq',
-				'commits,proof,industries,faq,pricing',
-				'industries,pricing,commits,proof,faq',
-				'proof,commits,industries,pricing,faq',
-				'pricing,industries,commits,faq,proof',
+			// hero composition (index + 1 becomes [data-hero])
+			'hero'         => array( 'split-right', 'split-left', 'centered-wide', 'cover', 'inset' ),
+			// order of the variable sections
+			'order'        => array(
+				'commits,deliverables,industries,coverage,proof,pricing,faq',
+				'deliverables,industries,coverage,commits,pricing,proof,faq',
+				'industries,coverage,commits,deliverables,proof,faq,pricing',
+				'coverage,proof,pricing,commits,industries,deliverables,faq',
+				'deliverables,coverage,proof,industries,commits,faq,pricing',
+				'pricing,faq,industries,deliverables,commits,coverage,proof',
 			),
-			// about block
-			'about'   => array( 'media-right', 'media-left', 'stacked' ),
-			// industry cards
-			'cards'   => array( 'grid', 'asymmetric', 'rows' ),
-			// how it works
-			'process' => array( 'row', 'grid', 'timeline' ),
-			// testimonial + faq (before pricing: the split proof is the more
-			// visible change, so it should come round more often)
-			'proof'   => array( 'stack', 'split' ),
-			// pricing
-			'pricing' => array( 'cards', 'spotlight' ),
-			// footer
-			'footer'  => array( 'columns', 'centered' ),
+			'about'        => array( 'media-right', 'media-left', 'stacked' ),
+			'cards'        => array( 'grid', 'asymmetric', 'rows', 'mosaic' ),
+			'process'      => array( 'row', 'grid', 'timeline' ),
+			'commits'      => array( 'grid', 'rows', 'list' ),
+			'deliverables' => array( 'checklist', 'chips' ),
+			'coverage'     => array( 'band', 'split' ),
+			'proof'        => array( 'stack', 'split', 'strip' ),
+			'pricing'      => array( 'cards', 'spotlight', 'table' ),
+			'faq'          => array( 'accordion', 'grid' ),
+			'closing'      => array( 'band', 'split' ),
+			'footer'       => array( 'columns', 'centered', 'compact' ),
 		);
 
 		return apply_filters( 'build4u_demo_layout_axes', $axes );

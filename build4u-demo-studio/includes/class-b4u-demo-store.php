@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class B4U_Demo_Store {
 
 	/** Schema version. */
-	const DB_VERSION = '1.2.0';
+	const DB_VERSION = '1.3.0';
 
 	/** Hero variants. */
 	const HERO_STYLES = 3;
@@ -77,6 +77,29 @@ final class B4U_Demo_Store {
 				created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 				PRIMARY KEY  (id)
 			) {$charset}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		}
+
+		$picks = self::picks_table();
+
+		$picks_sql = "CREATE TABLE {$picks} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			lead_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			name varchar(120) NOT NULL DEFAULT '',
+			email varchar(160) NOT NULL DEFAULT '',
+			company varchar(160) NOT NULL DEFAULT '',
+			city varchar(80) NOT NULL DEFAULT '',
+			industry varchar(40) NOT NULL DEFAULT '',
+			layout_hash varchar(80) NOT NULL DEFAULT '',
+			template_id varchar(40) NOT NULL DEFAULT '',
+			snapshot longtext NOT NULL,
+			created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY  (id),
+			KEY created_at (created_at),
+			KEY lead_id (lead_id)
+		) {$charset};";
+
+		if ( function_exists( 'dbDelta' ) ) {
+			dbDelta( $picks_sql );
 		}
 
 		update_option( 'b4u_demo_db_version', self::DB_VERSION );
@@ -299,23 +322,16 @@ final class B4U_Demo_Store {
 	 */
 	public static function layout_at( $index ) {
 		$axes   = B4U_Demo_Styles::layout_axes();
-		$counts = array();
-		$total  = 1;
-		foreach ( $axes as $key => $values ) {
-			$counts[ $key ] = max( 1, count( $values ) );
-			$total         *= $counts[ $key ];
-		}
-
-		$index = (int) $index % max( 1, $total );
-		if ( $index < 0 ) {
-			$index = 0;
-		}
-
+		$index  = max( 0, (int) $index );
 		$picked = array();
-		$rest   = $index;
-		foreach ( $counts as $key => $size ) {
-			$picked[ $key ] = $rest % $size;
-			$rest           = intdiv( $rest, $size );
+		$pos    = 0;
+
+		// Every axis steps by a number coprime with its own size, so all
+		// thirteen axes move on every lead instead of only the fast ones.
+		foreach ( $axes as $key => $values ) {
+			$count          = max( 1, count( $values ) );
+			$picked[ $key ] = ( $index * self::step_for( $count ) + $pos * 7 ) % $count;
+			$pos++;
 		}
 
 		$spec = array();
@@ -332,6 +348,40 @@ final class B4U_Demo_Store {
 			'order' => $picked['order'],
 			'spec'  => $spec,
 		);
+	}
+
+	/**
+	 * Smallest prime that is coprime with the axis size, so a step of that
+	 * size walks every value of the axis in turn.
+	 *
+	 * @param int $count Axis size.
+	 * @return int
+	 */
+	private static function step_for( $count ) {
+		foreach ( array( 2, 3, 5, 7, 11, 13 ) as $prime ) {
+			if ( 1 === self::gcd( $prime, $count ) ) {
+				return $prime;
+			}
+		}
+
+		return 1;
+	}
+
+	/**
+	 * Greatest common divisor.
+	 *
+	 * @param int $a First number.
+	 * @param int $b Second number.
+	 * @return int
+	 */
+	private static function gcd( $a, $b ) {
+		while ( $b ) {
+			$swap = $a % $b;
+			$a    = $b;
+			$b    = $swap;
+		}
+
+		return $a;
 	}
 
 	/**
@@ -369,7 +419,7 @@ final class B4U_Demo_Store {
 		}
 
 		$style  = self::combination_at( $leads );
-		$layout = self::layout_at( ( $leads * 37 ) % max( 1, B4U_Demo_Styles::layout_count() ) );
+		$layout = self::layout_at( $leads );
 
 		$style['h']         = $layout['hero'];
 		$style['t']         = $layout['order'];
@@ -378,5 +428,91 @@ final class B4U_Demo_Store {
 		$style['hash']      = $style['hash'] . '-H' . $layout['hero'] . '-O' . $layout['order'] . '-L' . $layout['id'];
 
 		return $style;
+	}
+
+	/**
+	 * Selected-template table name.
+	 *
+	 * @return string
+	 */
+	public static function picks_table() {
+		global $wpdb;
+		return $wpdb->prefix . 'b4u_demo_picks';
+	}
+
+	/**
+	 * Store a selected template: who picked it and the page they saw.
+	 *
+	 * @param array<string,mixed> $row Row data.
+	 * @return int Insert id, 0 on failure.
+	 */
+	public static function insert_pick( array $row ) {
+		global $wpdb;
+
+		$ok = $wpdb->insert(
+			self::picks_table(),
+			array(
+				'lead_id'     => isset( $row['lead_id'] ) ? (int) $row['lead_id'] : 0,
+				'name'        => isset( $row['name'] ) ? $row['name'] : '',
+				'email'       => isset( $row['email'] ) ? $row['email'] : '',
+				'company'     => isset( $row['company'] ) ? $row['company'] : '',
+				'city'        => isset( $row['city'] ) ? $row['city'] : '',
+				'industry'    => isset( $row['industry'] ) ? $row['industry'] : '',
+				'layout_hash' => isset( $row['layout_hash'] ) ? $row['layout_hash'] : '',
+				'template_id' => isset( $row['template_id'] ) ? $row['template_id'] : '',
+				'snapshot'    => isset( $row['snapshot'] ) ? $row['snapshot'] : '',
+				'created_at'  => current_time( 'mysql' ),
+			),
+			array( '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
+		);
+
+		return $ok ? (int) $wpdb->insert_id : 0;
+	}
+
+	/**
+	 * Latest selected templates.
+	 *
+	 * @param int $limit How many.
+	 * @return array<int,object>
+	 */
+	public static function picks( $limit = 50 ) {
+		global $wpdb;
+
+		$table = self::picks_table();
+		$rows  = $wpdb->get_results(
+			$wpdb->prepare( "SELECT id, lead_id, name, email, company, city, industry, layout_hash, template_id, created_at FROM {$table} ORDER BY id DESC LIMIT %d", max( 1, (int) $limit ) ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		);
+
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * One selected template, snapshot included.
+	 *
+	 * @param int $id Row id.
+	 * @return object|null
+	 */
+	public static function pick( $id ) {
+		global $wpdb;
+
+		$table = self::picks_table();
+		$row   = $wpdb->get_row(
+			$wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", (int) $id ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		);
+
+		return $row ? $row : null;
+	}
+
+	/**
+	 * How many templates have been picked.
+	 *
+	 * @return int
+	 */
+	public static function picks_total() {
+		global $wpdb;
+
+		$table = self::picks_table();
+
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 }
