@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Suite
  * Plugin URI:        https://build4u.in/
  * Description:       Refined release of the Build4U demo button — floating “preview a free demo” trigger that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           3.0.2
+ * Version:           3.0.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -42,7 +42,7 @@ if ( defined( 'B4U_DEMO_VERSION' ) ) {
 	return;
 }
 
-define( 'B4U_DEMO_VERSION', '3.0.2' );
+define( 'B4U_DEMO_VERSION', '3.0.3' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -447,6 +447,14 @@ final class B4U_Demo_Plugin {
 		wp_register_style( 'build4u-demo-suite', B4U_DEMO_URL . 'assets/demo.css', array(), B4U_DEMO_VERSION );
 		wp_register_script( 'build4u-demo-suite', B4U_DEMO_URL . 'assets/demo.js', array(), B4U_DEMO_VERSION, true );
 
+		// Cache plugins (LiteSpeed, WP Rocket, Autoptimize) combine, move and
+		// delay scripts. A delayed or re-ordered copy of this file is the one
+		// thing that silently breaks the demo, so both files ask to be left
+		// alone. LiteSpeed reads data-no-optimize / data-no-defer /
+		// data-no-delay, the others skip anything with data-no-optimize.
+		add_filter( 'script_loader_tag', array( $this, 'protect_script' ), 10, 2 );
+		add_filter( 'style_loader_tag', array( $this, 'protect_style' ), 10, 2 );
+
 		$show = '1' === self::opt( 'show_float' );
 		if ( $show || is_singular() ) {
 			$post = is_singular() ? get_post() : null;
@@ -608,6 +616,7 @@ final class B4U_Demo_Plugin {
 							<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
 						</button>
 						<p class="b4u-demo-fine">Sample copy, built from your industry. No payment, no obligation.</p>
+						<p class="b4u-demo-build" data-b4u-demo-build></p>
 					</form>
 				</div>
 
@@ -1512,6 +1521,36 @@ final class B4U_Demo_Plugin {
 
 	/** @var callable[] Work that must never delay the demo response. */
 	private $later = array();
+
+	/**
+	 * Keep the demo script out of cache plugins' optimisers.
+	 *
+	 * @param string $tag    Script tag.
+	 * @param string $handle Registered handle.
+	 * @return string
+	 */
+	public function protect_script( $tag, $handle ) {
+		if ( 'build4u-demo-suite' !== $handle || false !== strpos( $tag, 'data-no-optimize' ) ) {
+			return $tag;
+		}
+
+		return str_replace( ' src=', ' data-no-optimize="1" data-no-defer="1" data-no-delay="1" src=', $tag );
+	}
+
+	/**
+	 * Keep the demo stylesheet out of cache plugins' optimisers.
+	 *
+	 * @param string $tag    Style tag.
+	 * @param string $handle Registered handle.
+	 * @return string
+	 */
+	public function protect_style( $tag, $handle ) {
+		if ( 'build4u-demo-suite' !== $handle || false !== strpos( $tag, 'data-no-optimize' ) ) {
+			return $tag;
+		}
+
+		return str_replace( ' href=', ' data-no-optimize="1" href=', $tag );
+	}
 
 	/**
 	 * Queue work for after the response has been handed to the browser.

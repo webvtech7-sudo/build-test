@@ -87,6 +87,17 @@ final class B4U_Demo_Admin {
 				The floating button opens a short form, saves the lead here with a phone number, pushes it to Zoho CRM, and builds a long demo page from the visitor's industry. The preview carries its own colours, fonts and layout — it never inherits this theme.
 			</p>
 
+			<?php if ( defined( 'LSCWP_V' ) || class_exists( '\\LiteSpeed\\Core' ) ) : ?>
+				<div class="notice notice-info inline" style="margin:14px 0 0;max-width:820px">
+					<p>
+						<strong>LiteSpeed Cache is active on this site.</strong>
+						After every plugin update, cached pages keep pointing at the old files until you purge:
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=litespeed-toolbox' ) ); ?>">LiteSpeed Cache → Toolbox → Purge All</a>.
+						This plugin's stylesheet and script are marked <code>data-no-optimize</code> / <code>data-no-defer</code> / <code>data-no-delay</code>, so LiteSpeed will not combine, move or delay them.
+					</p>
+				</div>
+			<?php endif; ?>
+
 			<h2 style="margin-top:24px">Settings</h2>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'b4u_demo_group' ); ?>
