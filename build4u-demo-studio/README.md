@@ -26,6 +26,20 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.11.0
+
+**More copy, on every industry.** Each of the eleven blueprints gained two features, a fourth "who we serve" card, two more FAQs, a fourth proof point and one more line on every price plan — merged in `B4U_Demo_Blueprints::enrich()`, so the hand-written blueprints stay readable. A demo page now carries five features, four audience cards, four FAQs, four proof points and five bullets per plan (about 700 words of copy). Four of those blocks show more than before: deliverables list four features plus four proof points, and the showcase gallery shows four frames.
+
+**Every breakpoint, no broken layout.** The demo is shown on a phone far more often than on a monitor, so the responsive layer was rebuilt around intrinsic sizing instead of a list of breakpoints:
+
+- Card collections (audience cards, commitments, pricing, showcase, footer) use `repeat(auto-fit, minmax(min(100%, 240px), 1fr))`, so a four-card row becomes three, two or one by itself — no orphan card stranded on its own line.
+- `min-width: 0` and `overflow-wrap: break-word` across the site, so one long word can no longer push the page sideways.
+- The hero keeps content left / photo right on desktop and stacks content-first on a phone; the new `split-badges` and `split-chips` variants drop to two facts per row at 560px and one at 340px.
+- Explicit passes at 1024 / 860 / 720 / 560 / 420 / 340: nav links fold away at 720, buttons go full width at 560, the thanks card stacks its two buttons, the dialog becomes a full-width sheet at 420 and the floating trigger spans the bottom.
+- The preview's own "Mobile" switch keeps all twelve blocks, the hero facts and the gallery.
+
+Verified by two new harnesses: a CSS parse (`rrweb-cssom`, 499 rules / 2034 declarations, none empty or `undefined`) and a responsive audit that fails if any multi-column grid rule has no narrow-screen fallback.
+
 ### What is new in 1.10.2
 
 - **E-commerce and hospitality complete the set.** `ecommerce-1…5` (a packing bench, a doorstep handover, a warehouse scan, a product-photography setup, a van being loaded) and `hospitality-1…5` (a lobby, a made-up room, a dining room in service, the terrace at sunset, a front-desk check-in).

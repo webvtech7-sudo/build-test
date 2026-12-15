@@ -686,7 +686,7 @@
 		);
 
 		var grid = node('div', 'b4u-site-shots');
-		(bp.industries || []).slice(0, 3).forEach(function (item, index) {
+		(bp.industries || []).slice(0, 4).forEach(function (item, index) {
 			var card = node('figure', 'b4u-site-shot');
 			var shot = photo(photoName(industryKey, 2 + (index % 3)), INDUSTRY_ALT[industryKey] || 'Work in the field', 'b4u-site-shot-img');
 			if (shot) {
@@ -726,9 +726,9 @@
 	}
 	function buildDeliverables(bp, mode) {
 		var section = node('section', 'b4u-site-section');
-		var items = (bp.features || []).slice(0, 3).map(function (item) {
+		var items = (bp.features || []).slice(0, 4).map(function (item) {
 			return item.title || '';
-		}).concat(((bp.about && bp.about.points) || []).slice(0, 3));
+		}).concat(((bp.about && bp.about.points) || []).slice(0, 4));
 
 		if (mode === 'chips') {
 			var layout = node('div', 'b4u-site-deliverables is-chips');
@@ -783,7 +783,7 @@
 
 			var media = node('div', 'b4u-site-card-media');
 			media.appendChild(icon(glyphs[index % glyphs.length], 'b4u-site-card-icon'));
-			var shot = photo(photoName(industryKey, index + 2), item.title || '', 'b4u-site-card-img');
+			var shot = photo(photoName(industryKey, index + 1), item.title || '', 'b4u-site-card-img');
 			if (shot) {
 				media.classList.add('has-photo');
 				media.appendChild(shot);
