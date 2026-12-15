@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. No CDN, no framework, no external requests. No CDN, no framework, no external requests.
- * Version:           1.8.0
+ * Version:           1.8.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.8.0' );
+define( 'B4U_DEMO_VERSION', '1.8.1' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -114,6 +114,8 @@ final class B4U_Demo_Plugin {
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_post_b4u_demo_export', array( $this, 'export_csv' ) );
 		add_action( 'admin_post_b4u_demo_snapshot', array( $this, 'view_snapshot' ) );
+		add_action( 'admin_post_b4u_demo_mailtest', array( $this, 'send_test_mail' ) );
+		add_action( 'wp_mail_failed', array( $this, 'log_mail_failure' ) );
 	}
 
 	/* ------------------------------------------------------------------
@@ -432,7 +434,7 @@ final class B4U_Demo_Plugin {
 						<button type="button" class="b4u-demo-otp-link" data-b4u-demo-otp-resend disabled>Resend code</button>
 						<button type="button" class="b4u-demo-otp-link" data-b4u-demo-otp-back>Change details</button>
 					</div>
-					<p class="b4u-demo-fine">Only a working address gets a demo — no wrong inbox, no wasted follow-up.</p>
+					<p class="b4u-demo-fine">Not there yet? Check the spam folder first, then press Resend. Use <strong>Change details</strong> if the address was mistyped.</p>
 				</div>
 			</div>
 
@@ -524,6 +526,141 @@ final class B4U_Demo_Plugin {
 		);
 	}
 
+
+
+	/**
+	 * Remember why a wp_mail() call failed, for the diagnostics panel.
+	 *
+	 * @param WP_Error $error Failure object.
+	 */
+	public function log_mail_failure( $error ) {
+		if ( is_object( $error ) && method_exists( $error, 'get_error_message' ) ) {
+			$GLOBALS['b4u_demo_last_mail_error'] = (string) $error->get_error_message();
+		}
+	}
+
+	/**
+	 * Where the demo mail is sent from: the site's own domain, never wordpress@.
+	 *
+	 * @return string
+	 */
+	private function mail_from() {
+		$host = wp_parse_url( home_url(), PHP_URL_HOST );
+		$host = $host ? preg_replace( '/^www\./i', '', (string) $host ) : '';
+
+		if ( '' !== $host ) {
+			return 'noreply@' . $host;
+		}
+
+		$admin = (string) get_option( 'admin_email' );
+		return is_email( $admin ) ? $admin : 'noreply@example.com';
+	}
+
+	/**
+	 * Ring buffer of the last mail attempts, shown in wp-admin.
+	 *
+	 * @param array<string,mixed> $entry Entry.
+	 */
+	private function log_mail( array $entry ) {
+		$log = get_option( 'b4u_demo_mail_log', array() );
+		if ( ! is_array( $log ) ) {
+			$log = array();
+		}
+		array_unshift( $log, $entry );
+		update_option( 'b4u_demo_mail_log', array_slice( $log, 0, 8 ), false );
+	}
+
+	/**
+	 * Every plugin mail goes through here: domain-matched From, plain text,
+	 * Reply-To the studio, and a log entry whether it worked or not.
+	 *
+	 * @param string $to      Recipient.
+	 * @param string $subject Subject.
+	 * @param string $body    Plain-text body.
+	 * @param string $context Short label for the log ('code', 'lead', 'test').
+	 * @return bool
+	 */
+	private function send_mail( $to, $subject, $body, $context = '' ) {
+		$from = $this->mail_from();
+		$name = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$name = $name ? preg_replace( '/^www\./i', '', $name ) : 'Build4U Demo';
+		$notify = (string) self::opt( 'notify_email' );
+
+		$from_cb = static function () use ( $from ) {
+			return $from;
+		};
+		$name_cb = static function () use ( $name ) {
+			return $name;
+		};
+		$type_cb = static function () {
+			return 'text/plain';
+		};
+
+		add_filter( 'wp_mail_from', $from_cb, 99 );
+		add_filter( 'wp_mail_from_name', $name_cb, 99 );
+		add_filter( 'wp_mail_content_type', $type_cb, 99 );
+
+		$headers = array();
+		if ( is_email( $notify ) ) {
+			$headers[] = 'Reply-To: ' . $notify;
+		}
+
+		$GLOBALS['b4u_demo_last_mail_error'] = '';
+		$sent = wp_mail( $to, $subject, $body, $headers );
+		$error = isset( $GLOBALS['b4u_demo_last_mail_error'] ) ? (string) $GLOBALS['b4u_demo_last_mail_error'] : '';
+
+		remove_filter( 'wp_mail_from', $from_cb, 99 );
+		remove_filter( 'wp_mail_from_name', $name_cb, 99 );
+		remove_filter( 'wp_mail_content_type', $type_cb, 99 );
+
+		$this->log_mail(
+			array(
+				'at'      => current_time( 'mysql' ),
+				'to'      => $to,
+				'context' => $context,
+				'ok'      => (bool) $sent,
+				'error'   => $error,
+				'from'    => $from,
+			)
+		);
+
+		return (bool) $sent;
+	}
+
+	/**
+	 * Admin action: send one test message and report what happened.
+	 */
+	public function send_test_mail() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
+		}
+		check_admin_referer( 'b4u_demo_mailtest' );
+
+		$to = (string) self::opt( 'notify_email' );
+		if ( ! is_email( $to ) ) {
+			$to = (string) get_option( 'admin_email' );
+		}
+
+		$sent  = $this->send_mail(
+			$to,
+			'Build4U Demo Studio: test message',
+			"This is a test from Build4U Demo Studio.\n\nIf you can read this, the site can send mail and the six-digit codes will reach your visitors.\n\nSent from " . home_url(),
+			'test'
+		);
+		$error = isset( $GLOBALS['b4u_demo_last_mail_error'] ) ? (string) $GLOBALS['b4u_demo_last_mail_error'] : '';
+
+		$args = array(
+			'page'        => 'build4u-demo',
+			'b4u_mail'    => $sent ? 'ok' : 'fail',
+			'b4u_mail_to' => rawurlencode( $to ),
+		);
+		if ( $error ) {
+			$args['b4u_mail_err'] = rawurlencode( wp_strip_all_tags( $error ) );
+		}
+
+		wp_safe_redirect( add_query_arg( $args, admin_url( 'admin.php' ) ) );
+		exit;
+	}
 
 	/**
 	 * REST handler: send a verification code.
@@ -625,6 +762,79 @@ final class B4U_Demo_Plugin {
 	}
 
 	/**
+	 * True when this host can actually resolve DNS. Hosts that block outbound
+	 * DNS answers "no records" for everything, and must not reject every
+	 * visitor, so a dead resolver turns the domain check off.
+	 *
+	 * @return bool
+	 */
+	private function resolver_works() {
+		static $works = null;
+
+		if ( null !== $works ) {
+			return $works;
+		}
+
+		$works = false;
+
+		if ( function_exists( 'dns_get_record' ) && defined( 'DNS_MX' ) ) {
+			$probe = @dns_get_record( 'example.com', DNS_MX ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			$works = is_array( $probe ) && ! empty( $probe );
+			return $works;
+		}
+
+		if ( function_exists( 'checkdnsrr' ) ) {
+			$works = (bool) @checkdnsrr( 'example.com', 'MX' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		}
+
+		return $works;
+	}
+
+	/**
+	 * Reject domains that cannot receive mail at all (a typo like gmial.com).
+	 * Unknown DNS is treated as "allowed" — a wrong reject blocks a real lead.
+	 *
+	 * @param string $email Address.
+	 * @return bool
+	 */
+	private function domain_accepts_mail( $email ) {
+		$at = strrpos( (string) $email, '@' );
+		if ( false === $at ) {
+			return false;
+		}
+
+		$domain = strtolower( substr( (string) $email, $at + 1 ) );
+		if ( '' === $domain ) {
+			return false;
+		}
+
+		if ( ! $this->resolver_works() ) {
+			return true;
+		}
+
+		if ( function_exists( 'dns_get_record' ) && defined( 'DNS_MX' ) ) {
+			$mx = @dns_get_record( $domain, DNS_MX ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( ! empty( $mx ) ) {
+				return true;
+			}
+			if ( defined( 'DNS_A' ) ) {
+				$address = @dns_get_record( $domain, DNS_A ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				return ! empty( $address );
+			}
+			return true;
+		}
+
+		if ( function_exists( 'checkdnsrr' ) ) {
+			if ( @checkdnsrr( $domain, 'MX' ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				return true;
+			}
+			return (bool) @checkdnsrr( $domain, 'A' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		}
+
+		return true;
+	}
+
+	/**
 	 * Throttle key for one IP address.
 	 *
 	 * @param string $bucket Bucket name.
@@ -651,6 +861,15 @@ final class B4U_Demo_Plugin {
 
 		if ( ! empty( $params['hp'] ) ) {
 			return array( 'ok' => false, 'code' => 'hp', 'message' => 'That request looked automated. Please reload the page.', 'status' => 400 );
+		}
+
+		if ( ! $this->domain_accepts_mail( $email ) ) {
+			return array(
+				'ok'      => false,
+				'code'    => 'domain',
+				'message' => 'That email domain cannot receive mail. Please check the spelling.',
+				'status'  => 400,
+			);
 		}
 
 		$ip_key    = $this->throttle_key( 'otp' );
@@ -691,7 +910,7 @@ final class B4U_Demo_Plugin {
 "
 			. "If you did not ask for a demo, you can ignore this mail.";
 
-		$sent = wp_mail( $email, 'Your demo code: ' . $code, $body );
+		$sent = $this->send_mail( $email, 'Your demo code: ' . $code, $body, 'code' );
 
 		if ( ! $sent ) {
 			delete_transient( $code_key );
@@ -930,10 +1149,11 @@ final class B4U_Demo_Plugin {
 		$notify = (string) self::opt( 'notify_email' );
 		if ( is_email( $notify ) ) {
 			$link = admin_url( 'admin.php?page=build4u-demo#b4u-demo-picks' );
-			wp_mail(
+			$this->send_mail(
 				$notify,
 				'Template selected: ' . ( '' !== $company ? $company : ( '' !== $name ? $name : 'demo visitor' ) ),
-				"Someone picked a demo template.\n\nName: {$name}\nEmail: {$email}\nCompany: {$company}\nCity: {$city}\nIndustry: {$industry}\nTemplate: {$tpl}\nLayout: {$hash}\n\nThe full page snapshot is saved in Demo Studio:\n{$link}"
+				"Someone picked a demo template.\n\nName: {$name}\nEmail: {$email}\nCompany: {$company}\nCity: {$city}\nIndustry: {$industry}\nTemplate: {$tpl}\nLayout: {$hash}\n\nThe full page snapshot is saved in Demo Studio:\n{$link}",
+				'select'
 			);
 		}
 
@@ -1110,10 +1330,11 @@ final class B4U_Demo_Plugin {
 
 		$notify = (string) self::opt( 'notify_email' );
 		if ( is_email( $notify ) ) {
-			wp_mail(
+			$this->send_mail(
 				$notify,
 				'New demo request: ' . $company,
-				"Name: {$name}\nEmail: {$email}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$layout['hash']}\n\nOpen Demo Studio in wp-admin for the full list."
+				"Name: {$name}\nEmail: {$email}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$layout['hash']}\n\nOpen Demo Studio in wp-admin for the full list.",
+				'lead'
 			);
 		}
 

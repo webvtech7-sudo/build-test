@@ -24,6 +24,13 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 1.8.1
+
+- **Codes that never arrive are now diagnosable.** Every message the plugin sends goes through one mail path: `From: noreply@<your-domain>` (never `wordpress@`), `Reply-To` set to the notification address, `Content-Type: text/plain`, and a **log entry whether it worked or not** — failures carry the exact `wp_mail_failed` message. **Demo Studio → Email delivery** lists the last eight attempts and has a **Send a test email** button, so a silent host is visible in one click instead of guessed at.
+- **Dead domains are refused before a code is sent.** The address's domain is checked for an MX (or A) record, which catches the classic `gmial.com` / `gmail.co` typos. A host that cannot resolve DNS at all is detected first, and the check is skipped there rather than blocking every visitor.
+- **Clearer code panel.** The fine print now says what to do when the mail is slow: check spam, press Resend after the countdown, or Change details if the address was mistyped.
+- If the log says *handed over* and nothing arrives, WordPress has done its part and the host or receiving mailbox dropped it: install an SMTP plugin (WP Mail SMTP / Post SMTP / FluentSMTP) with your mailbox credentials, or untick **Email verification** until mail works.
+
 ### What is new in 1.8.0
 
 - **Email verification (OTP) before a demo is built.** The form now sends a six-digit code to the address the visitor typed. Nothing is built, stored or counted until that code comes back: `/otp` mails it (10-minute expiry, hashed, five attempts, resend on a 45-second countdown), `/verify` returns a single-use ticket, and `/generate` refuses a build without a matching ticket (`403 otp-required`). The offer is rate limited per IP and per inbox, the honeypot is checked at both steps, and **Demo Studio → Email verification** turns the whole step off if the site cannot send mail.
