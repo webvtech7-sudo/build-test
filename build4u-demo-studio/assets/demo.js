@@ -46,6 +46,13 @@
 		thanksTitle: root.querySelector('[data-b4u-demo-thanks-title]'),
 		thanksNote: root.querySelector('[data-b4u-demo-thanks-note]'),
 		thanksClose: root.querySelector('[data-b4u-demo-thanks-close]'),
+		otp: root.querySelector('[data-b4u-demo-otp]'),
+		otpMail: root.querySelector('[data-b4u-demo-otp-mail]'),
+		otpInput: root.querySelector('[data-b4u-demo-otp-input]'),
+		otpError: root.querySelector('[data-b4u-demo-otp-error]'),
+		otpVerify: root.querySelector('[data-b4u-demo-otp-verify]'),
+		otpResend: root.querySelector('[data-b4u-demo-otp-resend]'),
+		otpBack: root.querySelector('[data-b4u-demo-otp-back]'),
 		devices: Array.prototype.slice.call(root.querySelectorAll('[data-b4u-demo-device]'))
 		};
 
@@ -58,6 +65,10 @@
 		selecting: false,
 		selected: false,
 		current: null,
+		ticket: '',
+		pending: null,
+		resendTimer: 0,
+		resendLeft: 0,
 		lastFocus: null,
 		lockCount: 0
 	};
@@ -148,6 +159,10 @@
 			return;
 		}
 		state.lastFocus = trigger || document.activeElement;
+		if (el.otp) {
+			el.otp.hidden = true;
+		}
+		otpError('');
 		el.scrim.hidden = false;
 		el.dialog.hidden = false;
 		el.preview.hidden = true;
@@ -169,6 +184,18 @@
 		el.scrim.hidden = true;
 		unlockScroll();
 		resetForm();
+
+		// A closed dialog starts clean: no stale ticket, no pending details.
+		state.ticket = '';
+		state.pending = null;
+		if (state.resendTimer) {
+			window.clearInterval(state.resendTimer);
+			state.resendTimer = 0;
+		}
+		if (el.otp) {
+			el.otp.hidden = true;
+		}
+		otpError('');
 
 		if (state.lastFocus && state.lastFocus.focus) {
 			state.lastFocus.focus();
@@ -289,7 +316,17 @@
 		real_estate: ['real_estate-1', 'real_estate-2', 'real_estate-3', 'real_estate-4', 'real_estate-5'],
 		restaurant: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
 		medical: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
-		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5']
+		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5'],
+		retail: ['retail-1', 'retail-2', 'retail-3', 'retail-4', 'retail-5'],
+		logistics: ['logistics-1', 'logistics-2', 'logistics-3', 'logistics-4', 'logistics-5']
+	};
+
+	/* Related trades share one bundled photo pool rather than pull a new set
+	   from a CDN: partner sectors read correctly with the frames we already ship. */
+	var PHOTO_POOLS = {
+		construction: INDUSTRY_MEDIA.real_estate,
+		hospitality: INDUSTRY_MEDIA.restaurant,
+		legal: INDUSTRY_MEDIA.saas
 	};
 
 	/* Short, honest descriptions for the photos - used as alt text. */
@@ -298,11 +335,16 @@
 		real_estate: 'Modern apartment interior and property handover',
 		restaurant: 'Restaurant kitchen, dining room and plated dishes',
 		medical: 'Clinic consultation and treatment room',
-		education: 'Teacher and students in a bright classroom'
+		education: 'Teacher and students in a bright classroom',
+		retail: 'Shop counter, shelves and online packing desk',
+		logistics: 'Warehouse racking, loading dock and dispatch desk',
+		construction: 'Building site, finished interiors and handover walkthrough',
+		hospitality: 'Hotel dining room, guest table and kitchen service',
+		legal: 'Advisory team reviewing documents in a quiet office'
 	};
 
 	function photoName(industry, index) {
-		var list = INDUSTRY_MEDIA[industry] || INDUSTRY_MEDIA.saas;
+		var list = INDUSTRY_MEDIA[industry] || PHOTO_POOLS[industry] || INDUSTRY_MEDIA.saas;
 		return list[index % list.length];
 	}
 
@@ -1132,7 +1174,7 @@
 
 	/* ------------------------------------------------------------- request */
 
-	function request(data) {
+	function postJson(restUrl, ajaxAction, data) {
 		var parse = function (res) {
 			return res.json().catch(function () {
 				return null;
@@ -1145,10 +1187,10 @@
 		};
 
 		var viaRest = function () {
-			if (!cfg.restUrl) {
+			if (!restUrl) {
 				throw new Error('no-rest');
 			}
-			return fetch(cfg.restUrl, {
+			return fetch(restUrl, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(data)
@@ -1160,7 +1202,7 @@
 				throw new Error('no-ajax');
 			}
 			var body = new window.FormData();
-			body.append('action', 'b4u_demo_generate');
+			body.append('action', ajaxAction);
 			body.append('payload', JSON.stringify(data));
 			return fetch(cfg.ajaxUrl, {
 				method: 'POST',
@@ -1172,9 +1214,274 @@
 		return viaRest().catch(viaAjax);
 	}
 
+	function request(data) {
+		return postJson(cfg.restUrl, 'b4u_demo_generate', data);
+	}
+
 	function showError(message) {
 		el.error.textContent = message;
 		el.error.hidden = false;
+	}
+
+	function showFormError(message) {
+		el.loading.hidden = true;
+		el.formWrap.hidden = false;
+		if (el.otp) {
+			el.otp.hidden = true;
+		}
+		state.sending = false;
+		var btn = el.form.querySelector('.b4u-demo-submit');
+		if (btn) {
+			btn.disabled = false;
+			btn.querySelector('span').textContent = 'Build my demo';
+		}
+		showError(message);
+	}
+
+	function otpError(message) {
+		if (!el.otpError) {
+			return;
+		}
+		el.otpError.textContent = message;
+		el.otpError.hidden = !message;
+		if (el.otpInput) {
+			el.otpInput.classList.toggle('is-wrong', !!message);
+		}
+	}
+
+	function otpBusy(busy, label) {
+		if (el.otpVerify) {
+			el.otpVerify.disabled = busy;
+			el.otpVerify.querySelector('span').textContent = busy ? (label || 'Checking…') : 'Verify and build my demo';
+		}
+		if (el.otpInput) {
+			el.otpInput.disabled = busy;
+		}
+	}
+
+	function startResendCountdown(seconds) {
+		state.resendLeft = Math.max(0, Number(seconds) || 0);
+		if (state.resendTimer) {
+			window.clearInterval(state.resendTimer);
+			state.resendTimer = 0;
+		}
+
+		var paint = function () {
+			if (!el.otpResend) {
+				return;
+			}
+			if (state.resendLeft > 0) {
+				el.otpResend.disabled = true;
+				el.otpResend.textContent = 'Resend code (' + state.resendLeft + 's)';
+			} else {
+				el.otpResend.disabled = false;
+				el.otpResend.textContent = 'Resend code';
+			}
+		};
+
+		paint();
+
+		state.resendTimer = window.setInterval(function () {
+			state.resendLeft -= 1;
+			paint();
+			if (state.resendLeft <= 0) {
+				window.clearInterval(state.resendTimer);
+				state.resendTimer = 0;
+			}
+		}, 1000);
+	}
+
+	function showOtpStep(res, email) {
+		el.loading.hidden = true;
+		el.formWrap.hidden = true;
+		if (!el.otp) {
+			// No markup for the step: build straight away rather than trap the visitor.
+			buildDemo(state.pending || {});
+			return;
+		}
+		el.otp.hidden = false;
+		if (el.otpMail) {
+			el.otpMail.textContent = (res && res.email) || email || 'your email';
+		}
+		if (el.otpInput) {
+			el.otpInput.value = '';
+			el.otpInput.disabled = false;
+		}
+		otpError('');
+		otpBusy(false);
+		startResendCountdown(res && res.resend ? res.resend : 45);
+		el.otp.hidden = false;
+		if (el.otpInput) {
+			window.setTimeout(function () {
+				el.otpInput.focus();
+			}, 40);
+		}
+	}
+
+	function requestCode(details) {
+		state.sending = true;
+		var submitBtn = el.form.querySelector('.b4u-demo-submit');
+		if (submitBtn) {
+			submitBtn.disabled = true;
+			submitBtn.querySelector('span').textContent = 'Sending code…';
+		}
+		el.error.hidden = true;
+		el.formWrap.hidden = true;
+		el.loading.hidden = false;
+
+		postJson(cfg.otpUrl, 'b4u_demo_otp', details).then(function (res) {
+			state.sending = false;
+			if (submitBtn) {
+				submitBtn.disabled = false;
+				submitBtn.querySelector('span').textContent = 'Build my demo';
+			}
+
+			if (!res || !res.ok) {
+				showFormError((res && res.message) || 'We could not send the code. Please try again.');
+				return;
+			}
+
+			showOtpStep(res, details.email);
+		}).catch(function () {
+			showFormError('Could not reach the server. Please try again in a moment.');
+		});
+	}
+
+	function verifyCode() {
+		if (state.sending || !state.pending) {
+			return;
+		}
+
+		var code = el.otpInput ? el.otpInput.value.replace(/[^0-9]/g, '') : '';
+
+		if (code.length !== 6) {
+			otpError('Enter the six digits from the email.');
+			if (el.otpInput) {
+				el.otpInput.focus();
+			}
+			return;
+		}
+
+		state.sending = true;
+		otpError('');
+		otpBusy(true);
+
+		postJson(cfg.verifyUrl, 'b4u_demo_verify', {
+			email: state.pending.email,
+			code: code
+		}).then(function (res) {
+			state.sending = false;
+
+			if (!res || !res.ok) {
+				otpBusy(false);
+				otpError((res && res.message) || 'That code did not work. Try again.');
+				if (res && (res.code === 'expired' || res.code === 'locked')) {
+					startResendCountdown(0);
+				}
+				return;
+			}
+
+			state.ticket = res.ticket || '';
+			otpBusy(false);
+			if (el.otp) {
+				el.otp.hidden = true;
+			}
+			buildDemo(state.pending);
+		}).catch(function () {
+			state.sending = false;
+			otpBusy(false);
+			otpError('Could not reach the server. Please try again.');
+		});
+	}
+
+	function resendCode() {
+		if (!state.pending || state.sending || state.resendLeft > 0) {
+			return;
+		}
+		otpError('');
+		postJson(cfg.otpUrl, 'b4u_demo_otp', state.pending).then(function (res) {
+			if (!res || !res.ok) {
+				otpError((res && res.message) || 'We could not send another code.');
+				return;
+			}
+			showOtpStep(res, state.pending.email);
+		}).catch(function () {
+			otpError('Could not reach the server. Please try again.');
+		});
+	}
+
+	function backToForm() {
+		state.pending = null;
+		state.ticket = '';
+		otpError('');
+		if (state.resendTimer) {
+			window.clearInterval(state.resendTimer);
+			state.resendTimer = 0;
+		}
+		if (el.otp) {
+			el.otp.hidden = true;
+		}
+		el.loading.hidden = true;
+		el.formWrap.hidden = false;
+		var btn = el.form.querySelector('.b4u-demo-submit');
+		if (btn) {
+			btn.disabled = false;
+			btn.querySelector('span').textContent = 'Build my demo';
+		}
+		if (el.form && el.form.elements.email) {
+			el.form.elements.email.focus();
+		}
+	}
+
+	function buildDemo(details) {
+		state.sending = true;
+		var submitBtn = el.form.querySelector('.b4u-demo-submit');
+		if (submitBtn) {
+			submitBtn.disabled = true;
+			submitBtn.querySelector('span').textContent = 'Building…';
+		}
+		el.formWrap.hidden = true;
+		if (el.otp) {
+			el.otp.hidden = true;
+		}
+		el.loading.hidden = false;
+
+		var payload = {
+			name: details.name,
+			email: details.email,
+			company: details.company,
+			industry: details.industry || state.industry,
+			city: details.city || '',
+			focus: details.focus || '',
+			b4u_hp: details.b4u_hp || ''
+		};
+
+		if (state.ticket) {
+			payload.ticket = state.ticket;
+		}
+
+		request(payload).then(function (res) {
+			state.sending = false;
+			submitBtn.disabled = false;
+			submitBtn.querySelector('span').textContent = 'Build my demo';
+			el.loading.hidden = true;
+
+			if (!res || !res.ok) {
+				if (res && res.code === 'otp-required') {
+					state.ticket = '';
+					state.pending = details;
+					requestCode(details);
+					return;
+				}
+				showFormError((res && res.message) || 'Could not build the demo. Please try again.');
+				return;
+			}
+
+			state.ticket = '';
+			openPreview(res);
+		}).catch(function () {
+			showFormError('Could not reach the server. Please try again in a moment.');
+		});
 	}
 
 	function submit(event) {
@@ -1190,20 +1497,14 @@
 		var hp = form.elements.b4u_hp ? form.elements.b4u_hp.value : '';
 
 		el.error.hidden = true;
+		otpError('');
 
 		if (name.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 			showError('Please add your name, a valid email and your company name.');
 			return;
 		}
 
-		state.sending = true;
-		var submitBtn = form.querySelector('.b4u-demo-submit');
-		submitBtn.disabled = true;
-		submitBtn.querySelector('span').textContent = 'Building…';
-		el.formWrap.hidden = true;
-		el.loading.hidden = false;
-
-		request({
+		var details = {
 			name: name,
 			email: email,
 			company: company,
@@ -1211,27 +1512,17 @@
 			city: form.elements.city ? form.elements.city.value.trim() : '',
 			focus: form.elements.focus ? form.elements.focus.value.trim() : '',
 			b4u_hp: hp
-		}).then(function (res) {
-			state.sending = false;
-			submitBtn.disabled = false;
-			submitBtn.querySelector('span').textContent = 'Build my demo';
-			el.loading.hidden = true;
+		};
 
-			if (!res || !res.ok) {
-				el.formWrap.hidden = false;
-				showError((res && res.message) || 'Could not build the demo. Please try again.');
-				return;
-			}
+		state.pending = details;
 
-			openPreview(res);
-		}).catch(function () {
-			state.sending = false;
-			submitBtn.disabled = false;
-			submitBtn.querySelector('span').textContent = 'Build my demo';
-			el.loading.hidden = true;
-			el.formWrap.hidden = false;
-			showError('Could not reach the server. Please try again in a moment.');
-		});
+		// Verified already, or verification turned off: build immediately.
+		if (!cfg.requireOtp || state.ticket) {
+			buildDemo(details);
+			return;
+		}
+
+		requestCode(details);
 	}
 
 	/* -------------------------------------------------------------- wiring */
@@ -1272,6 +1563,33 @@
 
 		if (el.thanksClose) {
 			el.thanksClose.addEventListener('click', hideThanks);
+		}
+
+		if (el.otpVerify) {
+			el.otpVerify.addEventListener('click', verifyCode);
+		}
+
+		if (el.otpResend) {
+			el.otpResend.addEventListener('click', resendCode);
+		}
+
+		if (el.otpBack) {
+			el.otpBack.addEventListener('click', backToForm);
+		}
+
+		if (el.otpInput) {
+			el.otpInput.addEventListener('input', function () {
+				el.otpInput.value = el.otpInput.value.replace(/[^0-9]/g, '').slice(0, 6);
+				if (el.otpInput.value.length === 6) {
+					otpError('');
+				}
+			});
+			el.otpInput.addEventListener('keydown', function (event) {
+				if (event.key === 'Enter') {
+					event.preventDefault();
+					verifyCode();
+				}
+			});
 		}
 
 		if (el.thanks) {

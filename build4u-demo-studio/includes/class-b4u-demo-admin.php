@@ -26,6 +26,7 @@ final class B4U_Demo_Admin {
 		$picked  = B4U_Demo_Store::picks_total();
 		$export  = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_export' ), 'b4u_demo_export' );
 		$float   = '1' === B4U_Demo_Plugin::opt( 'show_float' );
+		$otp     = '1' === B4U_Demo_Plugin::opt( 'require_otp' );
 		?>
 		<div class="wrap" style="max-width:1100px">
 			<h1 style="display:flex;align-items:center;gap:10px">
@@ -33,7 +34,7 @@ final class B4U_Demo_Admin {
 				Demo Studio
 			</h1>
 			<p style="color:#646970;max-width:720px">
-				The floating button opens a three-field form, saves the lead here, and builds a long demos page from the visitor's industry. The preview carries its own colours, fonts and layout — it never inherits this theme.
+				The floating button opens a three-field form, mails a six-digit code, saves the verified lead here, and builds a long demo page from the visitor's industry. The preview carries its own colours, fonts and layout — it never inherits this theme.
 			</p>
 
 			<h2 style="margin-top:24px">Settings</h2>
@@ -57,6 +58,20 @@ final class B4U_Demo_Admin {
 								Show the trigger on every page
 							</label>
 							<p class="description">Turn this off to place <code>[build4u_demo]</code> only where you want it.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Email verification</th>
+						<td>
+							<input type="hidden" name="b4u_demo_require_otp" value="0" />
+							<label>
+								<input type="checkbox" name="b4u_demo_require_otp" value="1" <?php checked( $otp ); ?> />
+								Ask for a six-digit code before building a demo
+							</label>
+							<p class="description">
+								The code is mailed with <code>wp_mail()</code> and expires in ten minutes. Only a working address gets a demo, so the leads table stays clean and follow-up does not bounce.
+								Turn this off if the site cannot send email — the demo then builds without a code.
+							</p>
 						</td>
 					</tr>
 					<tr>

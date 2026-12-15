@@ -525,6 +525,117 @@ body.admin-bar .b4u-demo-fab {
 	color: var(--d-text);
 }
 
+
+/* ---- email verification */
+
+.b4u-demo-otp {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 6px 2px 2px;
+}
+
+.b4u-demo-otp-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 999px;
+	background: var(--d-tint);
+	color: var(--d-accent);
+}
+
+.b4u-demo-otp-badge svg {
+	width: 23px;
+	height: 23px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.9;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.b4u-demo-otp-title {
+	margin: 2px 0 0;
+	font-family: var(--d-serif);
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--d-text);
+}
+
+.b4u-demo-otp-note {
+	margin: 0;
+	color: var(--d-muted);
+	font-size: 13.5px;
+	line-height: 1.55;
+}
+
+.b4u-demo-otp-note strong {
+	color: var(--d-text);
+	font-weight: 700;
+}
+
+.b4u-demo-otp-label {
+	margin-top: 6px;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--d-muted);
+}
+
+.b4u-demo-otp-input {
+	width: 100%;
+	padding: 12px 14px;
+	border-radius: 12px;
+	border: 1px solid var(--d-line);
+	background: var(--d-surface-2);
+	color: var(--d-text);
+	font-family: var(--d-mono);
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: 0.32em;
+	text-align: center;
+}
+
+.b4u-demo-otp-input:focus-visible {
+	outline: 2px solid var(--d-accent);
+	outline-offset: 2px;
+}
+
+.b4u-demo-otp-input.is-wrong {
+	border-color: #dc2626;
+}
+
+.b4u-demo-otp-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.b4u-demo-otp-link {
+	padding: 6px 0;
+	border: 0;
+	background: transparent;
+	color: var(--d-accent-text);
+	font-family: var(--d-sans);
+	font-size: 12.5px;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.b4u-demo-otp-link:disabled {
+	color: var(--d-muted);
+	text-decoration: none;
+	cursor: default;
+}
+
 /* ---- select this template */
 
 .b4u-demo-select {
@@ -3269,6 +3380,16 @@ body.admin-bar .b4u-demo-fab {
 
 	.b4u-demo-thanks-title {
 		font-size: 17px;
+	}
+
+	.b4u-demo-otp-title {
+		font-size: 18px;
+	}
+
+	.b4u-demo-otp-input {
+		font-size: 20px;
+		letter-spacing: 0.26em;
+		padding: 11px 10px;
 	}
 
 	.b4u-site-hero,
