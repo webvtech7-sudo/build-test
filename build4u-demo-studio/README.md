@@ -22,9 +22,16 @@ build4u-demo-studio/
 ## Install
 
 1. Upload the **whole** `build4u-demo-studio` folder — every PHP file, both assets files **and** `assets/img/` — into `wp-content/plugins/`. A partial upload is the one way to see a WordPress “critical error”, and the plugin now spots it: the demo button simply stays off and wp-admin lists the missing files.
-2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.5.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
+2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.6.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### What is new in 1.9.0
+
+- **First name and last name, front to back.** The dialog now asks for them separately (autofill hints `given-name` / `family-name`, both required), the request carries `firstName` and `lastName`, the leads table stores them in their own columns, and the CSV export gained *First name* / *Last name* next to the composed name. The composed `name` column is still written (`Priya Nair`), so every older feature — the mail, the pick snapshots, the admin table — keeps working untouched. A request that still sends a single `name` is split on the last space, and a lead stored before 1.9.0 is split on the fly when it goes to Zoho.
+- **Lead source: “Demo Preview Form”.** Zoho's `Lead_Source` is now mapped and filled with a fixed marker, not with visitor input. It is editable on the Integrations screen (*Lead source value*) — every demo lead arrives in CRM already tagged, so the CRM view can tell demo-form contacts from everything else without a custom field.
+- **DB `1.6.0`.** `first_name` and `last_name` join `wp_b4u_demo_leads` (`dbDelta`, plus the same explicit `ALTER TABLE` guard the other columns use).
+- **Validation** is now two checks instead of one: both name parts must be present, then email and company. The messages say exactly which part is missing.
 
 ### Fixed in 1.8.2
 
@@ -224,7 +231,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 ## Lead storage
 
 * Both entry points (the REST route and the `admin-ajax` fallback) forward name, email, **phone**, company, **city**, **focus** and industry into `process()`; 1.4.2 dropped city/focus in the REST adapter, so leads from the main path were saved without them.
-* Table `{prefix}b4u_demo_leads`: name, email, phone, company, city, focus, industry, layout hash, Zoho status and record id (up to 80 characters: it carries the style, hero, section order and layout id), created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
+* Table `{prefix}b4u_demo_leads`: name, first name, last name, email, phone, company, city, focus, industry, layout hash, Zoho status and record id (up to 80 characters: it carries the style, hero, section order and layout id), created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
 * Admin screen shows the latest 200 with a total count; **Export CSV** pulls up to 5,000 rows.
 * One notification email per request, sent to the address on the settings screen.
 

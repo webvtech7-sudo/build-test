@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class B4U_Demo_Store {
 
 	/** Schema version. */
-	const DB_VERSION = '1.5.0';
+	const DB_VERSION = '1.6.0';
 
 	/** Hero variants. */
 	const HERO_STYLES = 3;
@@ -43,6 +43,8 @@ final class B4U_Demo_Store {
 		$sql = "CREATE TABLE {$table} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			name varchar(120) NOT NULL,
+			first_name varchar(80) NOT NULL DEFAULT '',
+			last_name varchar(80) NOT NULL DEFAULT '',
 			email varchar(160) NOT NULL,
 			phone varchar(24) NOT NULL DEFAULT '',
 			company varchar(160) NOT NULL,
@@ -71,6 +73,8 @@ final class B4U_Demo_Store {
 			$wpdb->query( "CREATE TABLE IF NOT EXISTS {$table} (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				name varchar(120) NOT NULL,
+				first_name varchar(80) NOT NULL DEFAULT '',
+				last_name varchar(80) NOT NULL DEFAULT '',
 				email varchar(160) NOT NULL,
 				phone varchar(24) NOT NULL DEFAULT '',
 				company varchar(160) NOT NULL,
@@ -136,7 +140,7 @@ final class B4U_Demo_Store {
 
 			// The Zoho hand-off columns: dbDelta adds them too, this is the
 			// belt-and-braces path for hosts where dbDelta does not run.
-			foreach ( array( 'zoho_status' => 'varchar(16)', 'zoho_ref' => 'varchar(64)' ) as $b4u_demo_col => $b4u_demo_type ) {
+			foreach ( array( 'first_name' => 'varchar(80)', 'last_name' => 'varchar(80)', 'zoho_status' => 'varchar(16)', 'zoho_ref' => 'varchar(64)' ) as $b4u_demo_col => $b4u_demo_type ) {
 				$found = $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM ' . $table . ' LIKE %s', $b4u_demo_col ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 				if ( ! $found ) {
 					$wpdb->query( 'ALTER TABLE ' . $table . " ADD COLUMN {$b4u_demo_col} {$b4u_demo_type} NOT NULL DEFAULT ''" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
@@ -160,6 +164,8 @@ final class B4U_Demo_Store {
 			self::table(),
 			array(
 				'name'        => $row['name'],
+				'first_name'  => isset( $row['first_name'] ) ? substr( (string) $row['first_name'], 0, 80 ) : '',
+				'last_name'   => isset( $row['last_name'] ) ? substr( (string) $row['last_name'], 0, 80 ) : '',
 				'email'       => $row['email'],
 				'company'     => $row['company'],
 				'phone'       => isset( $row['phone'] ) ? substr( (string) $row['phone'], 0, 24 ) : '',
@@ -169,7 +175,7 @@ final class B4U_Demo_Store {
 				'layout_hash' => $row['layout_hash'],
 				'created_at'  => current_time( 'mysql' ),
 			),
-			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
+			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
 
 		return $ok ? (int) $wpdb->insert_id : 0;

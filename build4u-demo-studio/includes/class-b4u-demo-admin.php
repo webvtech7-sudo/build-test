@@ -24,11 +24,12 @@ final class B4U_Demo_Admin {
 		$mode    = $zoho ? B4U_Demo_Zoho::mode() : 'none';
 		$map     = $zoho ? B4U_Demo_Zoho::map( 'api' ) : array();
 		$labels  = array(
-			'first_name' => 'First name',
-			'last_name'  => 'Last name',
-			'email'      => 'Email',
-			'phone'      => 'Phone',
-			'company'    => 'Company',
+			'first_name'  => 'First name',
+			'last_name'   => 'Last name',
+			'email'       => 'Email',
+			'phone'       => 'Phone',
+			'company'     => 'Company',
+			'lead_source' => 'Lead source',
 		);
 		$last_zoho    = (string) get_option( 'b4u_demo_zoho_last_error', '' );
 		$last_captcha = (string) get_option( 'b4u_demo_captcha_last_error', '' );
@@ -204,7 +205,11 @@ final class B4U_Demo_Admin {
 								<?php endforeach; ?>
 							</tbody>
 						</table>
-						<p class="description">Only these five contact fields are ever sent. Leave a box empty to skip that field.</p>
+						<p class="description">Only these contact fields are ever sent. Leave a box empty to skip that field.</p>
+						<p style="margin:12px 0 4px"><label for="b4u_demo_zoho_lead_source"><strong>Lead source value</strong></label></p>
+						<input type="text" class="regular-text" id="b4u_demo_zoho_lead_source" name="b4u_demo_zoho_lead_source"
+							value="<?php echo esc_attr( '' !== (string) get_option( 'b4u_demo_zoho_lead_source', '' ) ? (string) get_option( 'b4u_demo_zoho_lead_source', '' ) : B4U_Demo_Zoho::DEFAULT_LEAD_SOURCE ); ?>" />
+						<p class="description">A fixed label, not visitor input — this is what every demo lead is tagged with in Zoho.</p>
 					</td>
 				</tr>
 			</table>
