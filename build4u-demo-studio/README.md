@@ -26,6 +26,10 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 1.8.1
+
+- **The phone field is required, nothing more.** 1.7.2 asked for at least seven digits and named a `+91` example, so a visitor who typed their number in their own format — or just `+91` — was stopped by a red line that would not go away. Both sides now only check that the field is not empty. Whatever the visitor writes is stored as written (`+91 98765 43210`, `(020) 7946 0958`, `98765-43210`), trimmed and capped at the column width, and it is Zoho's `Phone` field as-is.
+
 ### What is new in 1.8.0
 
 - **A Zoho pipeline that only carries contact details.** The moment a lead is stored, a single cron job (`b4u_demo_zoho_send`) is queued for that lead and `spawn_cron()` is poked, so the visitor gets the demo without waiting on Zoho. The job maps **first name, last name, email, phone and company** into a Zoho Lead and nothing else — industry, city, what the visitor does, the layout code and the demo itself stay on this site. The name is split on the last space (`Rahul Kumar Sharma` → `Rahul Kumar` / `Sharma`, and a one-word name becomes the last name, because Zoho insists on one).
@@ -219,7 +223,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 ## Requests and safety
 
 * REST route `POST /wp-json/build4u-demo/v1/generate`, with an `admin-ajax.php` fallback for sites where `wp-json` is blocked. Same server handler either way.
-* Name, email, phone and company are validated on both sides; **reCAPTCHA** (when on) is verified server-side before the row is written; industry is whitelisted against the blueprint keys.
+* Name, email and company are validated on both sides; phone is required but never re-formatted; **reCAPTCHA** (when on) is verified server-side before the row is written; industry is whitelisted against the blueprint keys.
 * Hidden honeypot field — bots that fill it get a 400.
 * Rate limit: 8 requests per IP per 15 minutes.
 * The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the style and layout grids by the number of leads, so designs still differ instead of repeating the first one.
