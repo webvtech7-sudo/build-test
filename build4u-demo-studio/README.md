@@ -26,6 +26,16 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 2.2.2
+
+**“Connect to Zoho” answered *Invalid Redirect Uri* / *invalid url* and the consent screen never appeared.** Zoho only shows the consent screen when the `redirect_uri` we send is byte-for-byte one of the URIs saved on that exact client, in that exact data centre. Three changes make that diagnosable and give a path that always works:
+
+- **The redirect URI is copyable.** The panel now shows it in a read-only field with a **Copy** button (and select-on-focus as a fallback), next to the exact scope. No more re-typing `?action=b4u_demo_zoho_callback` by hand and losing a character.
+- **A temporary-host warning.** When the site runs on a build host such as `*.hostingersite.com`, the panel says so plainly: a client created for the real domain will never match this host, and the URI has to be added to the same client that owns the Client ID.
+- **Connect with a grant code — no redirect URI at all.** New *Trouble connecting?* block: API console → **Self Client** → scope `ZohoCRM.modules.leads.CREATE`, 10 minutes → *Generate Code* → paste the code here. The token request sends `grant_type`, `client_id`, `client_secret` and `code` and **no `redirect_uri`**, so a mismatch cannot happen. Pasted codes are cleaned of quotes, spaces and newlines before the exchange.
+- The refresh token, API domain and connection time are stored exactly as on the OAuth path, so lead delivery, **Send a test lead** and the field map behave identically. The *denied* notice now names the two real causes (URI not identical, or Client ID from another data centre) and points at the grant-code block.
+- Both paths are filterable/unchanged for existing installs: `b4u_demo_zoho_redirect_uri` overrides the URI, and the old `admin-post.php?action=b4u_demo_zoho_callback` route still handles a return from Zoho.
+
 ### Fixed in 2.2.1
 
 - **The preview now opens on a phone.** Three things could leave the visitor staring at the page after a successful submit, and all three are handled:

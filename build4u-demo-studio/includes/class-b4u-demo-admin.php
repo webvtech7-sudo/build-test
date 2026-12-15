@@ -62,8 +62,13 @@ final class B4U_Demo_Admin {
 		$zoho_connect = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_connect' ), 'b4u_demo_zoho_connect' );
 		$zoho_off     = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_disconnect' ), 'b4u_demo_zoho_disconnect' );
 		$zoho_try     = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_test' ), 'b4u_demo_zoho_test' );
+		$zoho_post    = admin_url( 'admin-post.php' );
 		$mailtest = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_mailtest' ), 'b4u_demo_mailtest' );
 		$site_host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$temp_site = ( false !== strpos( $site_host, 'hostingersite' ) || false !== strpos( $site_host, 'wpengine' )
+			|| false !== strpos( $site_host, 'localhost' ) || false !== strpos( $site_host, '127.0.0.1' )
+			|| false !== strpos( $site_host, '.test' ) || false !== strpos( $site_host, '.local' )
+			|| (bool) preg_match( '/^\d{1,3}(\.\d{1,3}){3}$/', $site_host ) );
 		$from_addr = B4U_Demo_Plugin::mail_from_preview();
 		$from_host = (string) substr( (string) $from_addr, (int) strrpos( (string) $from_addr, '@' ) + 1 );
 		$temp_from = false !== strpos( $from_host, 'hostingersite' ) || false !== strpos( $from_host, 'wpengine' ) || false !== strpos( $from_host, 'localhost' );
@@ -157,13 +162,14 @@ final class B4U_Demo_Admin {
 			<h2 style="margin-top:28px">Zoho CRM</h2>
 
 			<?php if ( 'connected' === $notice ) : ?>
-				<div class="notice notice-success is-dismissible"><p><strong>Zoho connected.</strong> The refresh token is stored on this server; new demo leads now go straight into the Leads module.</p></div>
+				<div class="notice notice-success is-dismissible"><p><strong>Zoho connected.</strong> The refresh token is stored on this server; new demo leads now go straight into the Leads module.<?php echo '' !== $notice_msg ? ' ' . esc_html( $notice_msg ) : ''; ?></p></div>
 			<?php elseif ( 'disconnected' === $notice ) : ?>
 				<div class="notice notice-warning is-dismissible"><p>Zoho disconnected and the stored token was removed.</p></div>
 			<?php elseif ( 'state' === $notice ) : ?>
 				<div class="notice notice-error"><p>The OAuth state check failed. Press <strong>Connect to Zoho</strong> again from this screen.</p></div>
 			<?php elseif ( 'denied' === $notice ) : ?>
-				<div class="notice notice-error"><p>Zoho did not return an authorisation code (access denied or redirect URI mismatch).<?php echo '' !== $notice_msg ? ' ' . esc_html( $notice_msg ) : ''; ?></p></div>
+				<div class="notice notice-error"><p>Zoho did not return an authorisation code (access denied or redirect URI mismatch).<?php echo '' !== $notice_msg ? ' ' . esc_html( $notice_msg ) : ''; ?></p>
+					<p>Most often the redirect URI in the API console is not byte-identical to the one above, or the Client ID belongs to a different data centre. Use <strong>Connect with a grant code</strong> below to skip the redirect entirely.</p></div>
 			<?php elseif ( 'sent' === $notice ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php echo esc_html( '' !== $notice_msg ? $notice_msg : 'Zoho accepted the test lead.' ); ?></p></div>
 			<?php elseif ( 'error' === $notice ) : ?>
@@ -234,8 +240,26 @@ final class B4U_Demo_Admin {
 					<tr>
 						<th scope="row">Redirect URI</th>
 						<td>
-							<code style="display:inline-block;padding:6px 10px;background:#f6f7f7;border:1px solid #dcdcde;border-radius:4px"><?php echo esc_html( $zoho_uri ); ?></code>
-							<p class="description">Paste this into the Zoho API console as the authorised redirect URI. It must match character for character.</p>
+							<div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap">
+								<input type="text" readonly="readonly" id="b4u_demo_zoho_redirect_uri" class="large-text code"
+									style="max-width:520px;background:#f6f7f7" value="<?php echo esc_attr( $zoho_uri ); ?>"
+									onfocus="this.select();" />
+								<button type="button" class="button" data-b4u-copy="<?php echo esc_attr( $zoho_uri ); ?>">Copy</button>
+							</div>
+							<p class="description" style="max-width:640px">
+								Paste this into the Zoho API console (<strong>Server-based Application</strong>) as the authorised redirect URI, using the console's green <em>Add</em> button, then click <em>Update</em>.
+								Zoho compares the two strings character for character: no trailing slash, keep <code>https://</code>, keep <code>?action=b4u_demo_zoho_callback</code>.
+							</p>
+							<?php if ( $temp_site ) : ?>
+								<div class="notice notice-warning inline" style="margin:10px 0 0;max-width:680px">
+									<p>
+										<strong>This site runs on a temporary host: <code><?php echo esc_html( $site_host ); ?></code></strong><br />
+										If your Zoho client was created for your real domain, its redirect URI does not match this one and Zoho answers
+										<em>Invalid Redirect Uri</em> before the consent screen ever appears. Either add the URI above to that same client,
+										or create the client while this host is live — and re-add the URI when you move to the real domain.
+									</p>
+								</div>
+							<?php endif; ?>
 						</td>
 					</tr>
 					<tr>
@@ -289,6 +313,24 @@ final class B4U_Demo_Admin {
 				</table>
 
 				<?php submit_button( 'Save connection settings' ); ?>
+			</form>
+
+			<h2 style="margin:24px 0 4px">Trouble connecting?</h2>
+			<p class="description" style="max-width:680px">
+				The consent screen only appears when the redirect URI above is registered on the <em>same</em> client and the <em>same</em> data centre
+				as the Client ID. If Zoho shows <em>Invalid Redirect Uri</em> or <em>invalid url</em>, skip OAuth and use a grant code instead — it needs no redirect URI at all:
+			</p>
+			<ol style="max-width:680px;color:#646970;font-size:13px;margin:0 0 10px 18px">
+				<li>Open <a href="https://api-console.zoho.<?php echo esc_html( B4U_Demo_Zoho::dc() ); ?>" target="_blank" rel="noopener noreferrer">the Zoho API console</a> → your client → <strong>Self Client</strong> tab.</li>
+				<li>Scope: <code><?php echo esc_html( $zoho_scope ); ?></code>, time duration <strong>10 minutes</strong> → <em>Generate Code</em>.</li>
+				<li>Paste the code below within the 10 minutes and submit — it works once.</li>
+			</ol>
+			<form method="post" action="<?php echo esc_url( $zoho_post ); ?>" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+				<input type="hidden" name="action" value="b4u_demo_zoho_code" />
+				<?php wp_nonce_field( 'b4u_demo_zoho_code' ); ?>
+				<input type="text" class="large-text code" style="max-width:420px" name="code" id="b4u_demo_zoho_code"
+					placeholder="1000.abc123…" autocomplete="off" />
+				<button type="submit" class="button">Connect with a grant code</button>
 			</form>
 
 			<h2 style="margin-top:28px">Field mapping</h2>
@@ -604,6 +646,27 @@ final class B4U_Demo_Admin {
 			</p>
 			<p><code>[build4u_demo]</code> places an extra trigger wherever you need one. <code>[build4u_demo label="Try a demo"]</code> overrides the label.</p>
 		</div>
+		<script>
+			( function () {
+				var buttons = document.querySelectorAll( '[data-b4u-copy]' );
+				Array.prototype.forEach.call( buttons, function ( button ) {
+					button.addEventListener( 'click', function () {
+						var value = button.getAttribute( 'data-b4u-copy' ) || '';
+						var label = button.textContent;
+						var done  = function () {
+							button.textContent = 'Copied';
+							window.setTimeout( function () { button.textContent = label; }, 1500 );
+						};
+						var fallback = function () { window.prompt( 'Copy this value:', value ); };
+						if ( navigator.clipboard && navigator.clipboard.writeText ) {
+							navigator.clipboard.writeText( value ).then( done, fallback );
+						} else {
+							fallback();
+						}
+					} );
+				} );
+			}() );
+		</script>
 		<?php
 	}
 }

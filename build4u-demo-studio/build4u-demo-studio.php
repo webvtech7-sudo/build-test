@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           2.2.1
+ * Version:           2.2.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '2.2.1' );
+define( 'B4U_DEMO_VERSION', '2.2.2' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -121,6 +121,7 @@ final class B4U_Demo_Plugin {
 		add_action( 'wp_ajax_nopriv_b4u_demo_select', array( $this, 'handle_select_ajax' ) );
 		add_action( 'admin_post_b4u_demo_zoho_connect', array( $this, 'zoho_connect' ) );
 		add_action( 'admin_post_b4u_demo_zoho_callback', array( $this, 'zoho_callback' ) );
+		add_action( 'admin_post_b4u_demo_zoho_code', array( $this, 'zoho_code' ) );
 		add_action( 'admin_post_b4u_demo_zoho_disconnect', array( $this, 'zoho_disconnect' ) );
 		add_action( 'admin_post_b4u_demo_zoho_push', array( $this, 'zoho_push' ) );
 		add_action( 'admin_post_b4u_demo_zoho_test', array( $this, 'zoho_test' ) );
@@ -936,6 +937,43 @@ final class B4U_Demo_Plugin {
 		}
 
 		$this->zoho_redirect( $notice, $extra );
+	}
+
+	/**
+	 * Admin action: connect with a grant code from the API console's Self Client tab.
+	 *
+	 * This path sends no redirect URI at all, so it works when OAuth keeps
+	 * answering "Invalid Redirect Uri" because the console entry and this site
+	 * do not match.
+	 */
+	public function zoho_code() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
+		}
+		check_admin_referer( 'b4u_demo_zoho_code' );
+
+		if ( ! class_exists( 'B4U_Demo_Zoho' ) ) {
+			$this->zoho_redirect( 'denied', 'The Zoho class file is missing. Upload the whole plugin folder.' );
+		}
+
+		$raw  = isset( $_POST['code'] ) ? sanitize_text_field( wp_unslash( $_POST['code'] ) ) : '';
+		$code = method_exists( 'B4U_Demo_Zoho', 'clean_code' ) ? B4U_Demo_Zoho::clean_code( $raw ) : trim( $raw );
+
+		if ( '' === $code ) {
+			$this->zoho_redirect( 'denied', 'Paste the grant code from the API console first.' );
+		}
+
+		if ( '' === (string) B4U_Demo_Plugin::opt( 'zoho_client_id' ) || '' === (string) B4U_Demo_Plugin::opt( 'zoho_client_secret' ) ) {
+			$this->zoho_redirect( 'denied', 'Save the Client ID and Client Secret, then generate a new grant code — the old one expires in 10 minutes.' );
+		}
+
+		$result = B4U_Demo_Zoho::exchange_code( $code, true );
+
+		if ( is_wp_error( $result ) ) {
+			$this->zoho_redirect( 'denied', $result->get_error_message() );
+		}
+
+		$this->zoho_redirect( 'connected', 'Connected with a grant code — no redirect URI needed.' );
 	}
 
 	/**
