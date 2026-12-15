@@ -27,6 +27,18 @@ build4u-demo-suite/
 3. Open **Demo Suite** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 3.0.2 — an interrupted submit reports itself
+
+A page load in the middle of a submit leaves **no error message**: the visitor only sees the site again, which is impossible to diagnose from a screenshot. The form now leaves a breadcrumb trail (`submit → captcha → request → response → overlay`) in `sessionStorage`; if the next page load finds a trail that never reached `overlay`, it shows a red card at the top of the page:
+
+> **Demo request interrupted** — the page reloaded before the demo could open. Build 3.0.2, last step: `request`.
+> `submit → request`
+> Please screenshot this card and send it to us.
+
+The card is appended to `<body>` with its own CSS (no theme CSS applies), it can be dismissed, and the trail is cleared as soon as it is reported — so a normal visit stays quiet. Every step is also logged to the console as `[build4u] <step>`.
+
+The submit button now also carries its own click handler (`preventDefault` + the same submit path), so a theme that swallows the form's `submit` event cannot fall back to a native POST.
+
 ### What is new in 3.0.1 — Zoho push moved to 3 minutes later
 
 **The form no longer talks to Zoho at all.** If the CRM is slow, firewalled or the host kills long requests, that used to sit between the visitor and their demo. Now:

@@ -15,6 +15,105 @@
 	var cfg = window.B4U_DEMO_CONFIG || {};
 	var cap = cfg.captcha || {};
 	var industries = Array.isArray(cfg.industries) ? cfg.industries : [];
+	var submission = 0;
+
+	/* ------------------------------------------------------- diagnostics */
+
+	var TRACE_KEY = 'b4u_demo_trace';
+
+	/**
+	 * Leave a breadcrumb for every step of a submission.
+	 *
+	 * A page that reloads in the middle of a submit leaves no error message
+	 * behind — the visitor just sees the site again. The trail survives the
+	 * reload in sessionStorage, so the next page load can say exactly how far
+	 * the request got instead of guessing.
+	 */
+	function trace(step) {
+		try {
+			var list = readTrace();
+			list.push({ s: String(step), t: Date.now() });
+			if (list.length > 24) {
+				list = list.slice(-24);
+			}
+			window.sessionStorage.setItem(TRACE_KEY, JSON.stringify(list));
+		} catch (e) {
+			// Private mode or a blocked storage API: carry on silently.
+		}
+
+		if (window.console && window.console.info) {
+			window.console.info('[build4u] ' + step);
+		}
+	}
+
+	function readTrace() {
+		try {
+			var raw = window.sessionStorage.getItem(TRACE_KEY);
+			var list = raw ? JSON.parse(raw) : [];
+			return Array.isArray(list) ? list : [];
+		} catch (e) {
+			return [];
+		}
+	}
+
+	function clearTrace() {
+		try {
+			window.sessionStorage.removeItem(TRACE_KEY);
+		} catch (e) {}
+	}
+
+	/**
+	 * Report a submission that was cut off by a page load.
+	 *
+	 * Shows a small card at the top of the page: the last step reached, the
+	 * plugin build and the trail itself. It is the only way to make a reload
+	 * visible, and it is what makes this fixable without a browser console.
+	 */
+	function reportInterrupted() {
+		var list = readTrace();
+
+		if (!list.length) {
+			return;
+		}
+
+		var last = list[list.length - 1] || {};
+		var age = Date.now() - (Number(last.t) || 0);
+
+		clearTrace();
+
+		// Older than five minutes, or the demo did open: nothing to report.
+		if (age > 5 * 60 * 1000 || 0 === String(last.s || '').indexOf('overlay')) {
+			return;
+		}
+
+		var steps = list.map(function (item) {
+			return item.s;
+		}).join(' → ');
+
+		var card = document.createElement('div');
+		card.className = 'b4u-demo-report';
+		card.setAttribute('role', 'alert');
+		card.innerHTML =
+			'<strong>Demo request interrupted</strong>' +
+			'<span>The page reloaded before the demo could open. Build ' + (cfg.version || '?') + ', last step: <code>' + (last.s || '?') + '</code>.</span>' +
+			'<span class="b4u-demo-report-trail">' + steps + '</span>' +
+			'<span>Please screenshot this card and send it to us.</span>';
+
+		var close = document.createElement('button');
+		close.type = 'button';
+		close.className = 'b4u-demo-report-close';
+		close.textContent = 'Dismiss';
+		close.addEventListener('click', function () {
+			card.parentNode.removeChild(card);
+		});
+		card.appendChild(close);
+
+		document.body.appendChild(card);
+
+		if (window.console && window.console.warn) {
+			window.console.warn('[build4u] submission interrupted at step: ' + (last.s || '?') + ' | ' + steps);
+		}
+	}
 
 	/**
 	 * Locate the footer shell. It may be printed after this script.
@@ -495,6 +594,9 @@
 		} else {
 			window.setTimeout(settle, 40);
 		}
+
+		trace('overlay');
+		clearTrace();
 
 		var exit = el.exit || el.preview.querySelector('button');
 		if (exit) {
@@ -1645,6 +1747,7 @@
 		}
 		el.formWrap.hidden = true;
 		el.loading.hidden = false;
+		trace('request');
 
 		var payload = {
 			name: details.name,
@@ -1661,6 +1764,7 @@
 		};
 
 		request(payload).then(function (res) {
+			trace(res && res.ok ? 'response' : 'response-' + ((res && res.code) || 'bad'));
 			state.sending = false;
 			submitBtn.disabled = false;
 			submitBtn.querySelector('span').textContent = 'Build my demo';
@@ -1700,6 +1804,9 @@
 			return;
 		}
 		state.busy = true;
+		submission += 1;
+		clearTrace();
+		trace('submit');
 
 		var form = el.form;
 		var first = form.elements.firstName ? form.elements.firstName.value.trim() : '';
@@ -1718,6 +1825,7 @@
 
 		if (first.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 			state.busy = false;
+			trace('invalid-form');
 			showError('Please add your first name, a valid email and your company name.');
 			if (first.length < 2 && form.elements.firstName) {
 				form.elements.firstName.focus();
@@ -1727,6 +1835,7 @@
 
 		if (cfg.requirePhone !== false && digits.length < 7) {
 			state.busy = false;
+			trace('invalid-phone');
 			showError('Please add a phone number with its country code, for example +91 98765 43210.');
 			if (form.elements.phone) {
 				form.elements.phone.focus();
@@ -1738,6 +1847,8 @@
 		if (submitBtn) {
 			submitBtn.disabled = true;
 		}
+
+		trace('captcha');
 
 		getCaptcha().then(function (token) {
 			if (cap.enabled && cap.required && !token) {
@@ -1850,6 +1961,16 @@
 
 		if (el.form) {
 			el.form.addEventListener('submit', submit);
+
+			// The button itself is the last place a click can be intercepted:
+			// some themes stop the submit event but not this one.
+			var button = el.form.querySelector('.b4u-demo-submit');
+			if (button) {
+				button.addEventListener('click', function (event) {
+					event.preventDefault();
+					submit(event);
+				});
+			}
 		}
 
 		// Themes and page builders sometimes re-render or re-parent the form,
@@ -1904,6 +2025,7 @@
 
 		booted = true;
 		bind();
+		reportInterrupted();
 
 		return true;
 	}

@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Suite
  * Plugin URI:        https://build4u.in/
  * Description:       Refined release of the Build4U demo button — floating “preview a free demo” trigger that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           3.0.1
+ * Version:           3.0.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -42,7 +42,7 @@ if ( defined( 'B4U_DEMO_VERSION' ) ) {
 	return;
 }
 
-define( 'B4U_DEMO_VERSION', '3.0.1' );
+define( 'B4U_DEMO_VERSION', '3.0.2' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -488,6 +488,7 @@ final class B4U_Demo_Plugin {
 				'restUrl'      => esc_url_raw( rest_url( 'build4u-demo-suite/v1/generate' ) ),
 				'selectUrl'    => esc_url_raw( rest_url( 'build4u-demo-suite/v1/select' ) ),
 				'requirePhone' => '1' === self::opt( 'require_phone' ),
+				'version'      => B4U_DEMO_VERSION,
 				'ajaxUrl'    => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'industries' => $industries,
 				'imgBase'    => esc_url_raw( B4U_DEMO_URL . 'assets/img/' ),
