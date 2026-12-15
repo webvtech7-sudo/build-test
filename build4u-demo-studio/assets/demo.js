@@ -1278,35 +1278,58 @@
 	 */
 	function getCaptcha() {
 		return new Promise(function (resolve) {
+			// A blocked or half-loaded reCAPTCHA script leaves grecaptcha.ready
+			// waiting forever; without this timer the form would sit there with
+			// a disabled button and never ask the server for a demo.
+			var settled = false;
+			var done = function (value) {
+				if (settled) {
+					return;
+				}
+				settled = true;
+				resolve(value || '');
+			};
+			window.setTimeout(function () {
+				done('');
+			}, Number(cfg.captchaTimeout) > 0 ? Number(cfg.captchaTimeout) : 8000);
+
 			if (!cap.enabled || !cap.siteKey) {
-				resolve('');
+				done('');
 				return;
 			}
 
 			if (cap.version === 'v2') {
 				if (window.grecaptcha && window.grecaptcha.getResponse && state.captchaWidget !== null) {
-					resolve(window.grecaptcha.getResponse(state.captchaWidget) || '');
+					done(window.grecaptcha.getResponse(state.captchaWidget) || '');
 					return;
 				}
-				resolve('');
+				done('');
 				return;
 			}
 
 			if (!window.grecaptcha || !window.grecaptcha.execute || !window.grecaptcha.ready) {
-				resolve('');
+				done('');
 				return;
 			}
 
-			window.grecaptcha.ready(function () {
-				window.grecaptcha
-					.execute(cap.siteKey, { action: cap.action || 'b4u_demo' })
-					.then(function (token) {
-						resolve(token || '');
-					})
-					.catch(function () {
-						resolve('');
-					});
-			});
+			try {
+				window.grecaptcha.ready(function () {
+					try {
+						window.grecaptcha
+							.execute(cap.siteKey, { action: cap.action || 'b4u_demo' })
+							.then(function (token) {
+								done(token || '');
+							})
+							.catch(function () {
+								done('');
+							});
+					} catch (e) {
+						done('');
+					}
+				});
+			} catch (e) {
+				done('');
+			}
 		});
 	}
 
@@ -1332,11 +1355,30 @@
 			});
 		};
 
+		// A host that never answers must not leave the visitor on a spinner:
+		// each attempt gets its own abort timer and is retried over admin-ajax.
+		var timer = null;
+		var post = function (url, options) {
+			var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+			if (controller) {
+				options.signal = controller.signal;
+			}
+			window.clearTimeout(timer);
+			timer = window.setTimeout(function () {
+				if (controller) {
+					try {
+						controller.abort();
+					} catch (e) {}
+				}
+			}, 75000);
+			return fetch(url, options);
+		};
+
 		var viaRest = function () {
 			if (!restUrl) {
 				throw new Error('no-rest');
 			}
-			return fetch(restUrl, {
+			return post(restUrl, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(data)
@@ -1350,14 +1392,25 @@
 			var body = new window.FormData();
 			body.append('action', ajaxAction);
 			body.append('payload', JSON.stringify(data));
-			return fetch(cfg.ajaxUrl, {
+			return post(cfg.ajaxUrl, {
 				method: 'POST',
 				credentials: 'same-origin',
 				body: body
 			}).then(parse);
 		};
 
-		return viaRest().catch(viaAjax);
+		return viaRest()
+			.catch(viaAjax)
+			.then(
+				function (value) {
+					window.clearTimeout(timer);
+					return value;
+				},
+				function (error) {
+					window.clearTimeout(timer);
+					throw error;
+				}
+			);
 	}
 
 	function request(data) {
@@ -1421,9 +1474,21 @@
 				return;
 			}
 
-			openPreview(res);
-		}).catch(function () {
-			showFormError('Could not reach the server. Please try again in a moment.');
+			try {
+				openPreview(res);
+			} catch (e) {
+				if (window.console && window.console.error) {
+					window.console.error('[build4u] preview failed', e);
+				}
+				showFormError('The demo was saved but could not be drawn. Please reload the page and try again.');
+			}
+		}).catch(function (error) {
+			var aborted = error && 'AbortError' === error.name;
+			showFormError(
+				aborted
+					? 'The server took too long to answer. Your lead may be saved — please reload and try again.'
+					: 'Could not reach the server. Please try again in a moment.'
+			);
 		});
 	}
 
@@ -1495,6 +1560,11 @@
 				b4u_hp: hp,
 				captchaToken: token
 			});
+		}).catch(function () {
+			if (submitBtn) {
+				submitBtn.disabled = false;
+			}
+			showError('Something went wrong before we could build the demo. Please reload the page and try again.');
 		});
 	}
 

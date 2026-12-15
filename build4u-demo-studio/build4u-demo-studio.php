@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           2.2.2
+ * Version:           2.2.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '2.2.2' );
+define( 'B4U_DEMO_VERSION', '2.2.3' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -1386,6 +1386,65 @@ final class B4U_Demo_Plugin {
 		wp_send_json( $result, $status );
 	}
 
+	/** @var callable[] Work that must never delay the demo response. */
+	private $later = array();
+
+	/**
+	 * Queue work for after the response has been handed to the browser.
+	 *
+	 * Zoho and the notification email used to run before the JSON was
+	 * returned, so a slow or blocked outbound connection kept the visitor on
+	 * a spinner (and could hit the host's execution limit, which looked like
+	 * "the demo never appears"). The lead row is already saved when this is
+	 * queued, so nothing is lost if the job never completes.
+	 *
+	 * @param callable $job Work to run at shutdown.
+	 * @return void
+	 */
+	private function defer( callable $job ) {
+		$this->later[] = $job;
+
+		if ( ! has_action( 'shutdown', array( $this, 'run_later' ) ) ) {
+			add_action( 'shutdown', array( $this, 'run_later' ), 1 );
+		}
+	}
+
+	/**
+	 * Run queued work, after flushing the response where the SAPI allows it.
+	 *
+	 * @return void
+	 */
+	public function run_later() {
+		if ( ! $this->later ) {
+			return;
+		}
+
+		$jobs       = $this->later;
+		$this->later = array();
+
+		// PHP-FPM only: the JSON is on its way to the browser from here on.
+		if ( function_exists( 'fastcgi_finish_request' ) ) {
+			fastcgi_finish_request();
+		}
+
+		if ( function_exists( 'ignore_user_abort' ) ) {
+			ignore_user_abort( true );
+		}
+
+		$limit = (int) ini_get( 'max_execution_time' );
+		if ( $limit > 0 && $limit < 60 && function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 60 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		}
+
+		foreach ( $jobs as $job ) {
+			try {
+				$job();
+			} catch ( \Throwable $e ) {
+				// A CRM or mail failure must never break the page.
+			}
+		}
+	}
+
 	/**
 	 * Trim a string to a character limit without requiring mbstring.
 	 *
@@ -1533,33 +1592,42 @@ final class B4U_Demo_Plugin {
 			)
 		);
 
-		// Zoho first: the lead is already stored, so a CRM hiccup never costs a
-		// visitor their demo and the admin can push it again from the table.
-		$zoho_note = $this->push_to_zoho(
-			(int) $id,
-			array(
-				'name'       => $name,
-				'first_name' => $first,
-				'last_name'  => $last,
-				'email'      => $email,
-				'phone'      => $phone,
-				'company'    => $company,
-				'city'       => $city,
-				'focus'      => $focus,
-				'industry'   => $industry,
-				'layout'     => isset( $layout['hash'] ) ? $layout['hash'] : '',
-			)
-		);
+		// The visitor gets the demo first; Zoho and the notification email run
+		// after the response is flushed. The lead is already in the table, so a
+		// slow CRM can neither delay the demo nor lose the lead — the admin can
+		// push it again from the table.
+		$zoho_note = 'queued';
 
-		$notify = (string) self::opt( 'notify_email' );
-		if ( is_email( $notify ) ) {
-			$this->send_mail(
-				$notify,
-				'New demo request: ' . $company,
-				"Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$layout['hash']}\nZoho: {$zoho_note}\n\nOpen Demo Studio in wp-admin for the full list.",
-				'lead'
-			);
-		}
+		$this->defer(
+			function () use ( $id, $name, $first, $last, $email, $phone, $company, $city, $focus, $industry, $layout ) {
+				$note = $this->push_to_zoho(
+					(int) $id,
+					array(
+						'name'       => $name,
+						'first_name' => $first,
+						'last_name'  => $last,
+						'email'      => $email,
+						'phone'      => $phone,
+						'company'    => $company,
+						'city'       => $city,
+						'focus'      => $focus,
+						'industry'   => $industry,
+						'layout'     => isset( $layout['hash'] ) ? $layout['hash'] : '',
+					)
+				);
+
+				$notify = (string) self::opt( 'notify_email' );
+				if ( is_email( $notify ) ) {
+					$hash = isset( $layout['hash'] ) ? $layout['hash'] : '';
+					$this->send_mail(
+						$notify,
+						'New demo request: ' . $company,
+						"Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$hash}\nZoho: {$note}\n\nOpen Demo Studio in wp-admin for the full list.",
+						'lead'
+					);
+				}
+			}
+		);
 
 		return array(
 			'ok'       => true,
