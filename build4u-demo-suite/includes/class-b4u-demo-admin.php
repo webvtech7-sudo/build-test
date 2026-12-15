@@ -217,6 +217,18 @@ final class B4U_Demo_Admin {
 							<p class="description">Automatic uses whichever method is configured, in that order.</p>
 						</td>
 					</tr>
+					<tr>
+						<th scope="row">When the push happens</th>
+						<td>
+							<p class="description" style="max-width:700px">
+								<strong>Three minutes after the visitor submits</strong> — never while they are waiting. The lead is saved immediately and the demo opens at once;
+								a cron event (<code>b4u_demo_push_lead</code>) pushes it to Zoho <?php echo esc_html( (string) (int) B4U_Demo_Plugin::PUSH_DELAY ); ?> seconds later.
+								Until then the lead row reads <em>queued</em>. If WP-Cron is disabled on this host, the first wp-admin page load after the delay pushes one queued lead,
+								and every row in the lead table has its own <strong>Push</strong> button.
+								Change the delay with the <code>b4u_demo_zoho_delay</code> filter (seconds, <code>0</code> = next cron run).
+							</p>
+						</td>
+					</tr>
 				</table>
 
 				<h2 style="margin-bottom:4px">2. Zoho CRM API (OAuth)</h2>

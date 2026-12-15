@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Suite
  * Plugin URI:        https://build4u.in/
  * Description:       Refined release of the Build4U demo button — floating “preview a free demo” trigger that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           3.0.0
+ * Version:           3.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -42,7 +42,7 @@ if ( defined( 'B4U_DEMO_VERSION' ) ) {
 	return;
 }
 
-define( 'B4U_DEMO_VERSION', '3.0.0' );
+define( 'B4U_DEMO_VERSION', '3.0.1' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -108,6 +108,16 @@ final class B4U_Demo_Plugin {
 	const CAPTCHA_GROUP = 'b4u_demo_captcha';
 
 	/**
+	 * Cron hook that pushes one stored lead to Zoho.
+	 */
+	const PUSH_HOOK = 'b4u_demo_push_lead';
+
+	/**
+	 * Seconds a lead waits in the table before the CRM push is attempted.
+	 */
+	const PUSH_DELAY = 180;
+
+	/**
 	 * Singleton.
 	 *
 	 * @var B4U_Demo_Plugin|null
@@ -151,6 +161,8 @@ final class B4U_Demo_Plugin {
 		add_action( 'admin_post_b4u_demo_zoho_code', array( $this, 'zoho_code' ) );
 		add_action( 'admin_post_b4u_demo_zoho_disconnect', array( $this, 'zoho_disconnect' ) );
 		add_action( 'admin_post_b4u_demo_zoho_push', array( $this, 'zoho_push' ) );
+		add_action( self::PUSH_HOOK, array( $this, 'push_lead_job' ) );
+		add_action( 'admin_init', array( $this, 'maybe_push_queued' ) );
 		add_action( 'admin_post_b4u_demo_zoho_test', array( $this, 'zoho_test' ) );
 
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
@@ -1059,6 +1071,90 @@ final class B4U_Demo_Plugin {
 	}
 
 	/**
+	 * Cron / safety-net job: push one stored lead to Zoho.
+	 *
+	 * Runs without a visitor waiting, which is why the form no longer touches
+	 * the CRM at all.
+	 *
+	 * @param int $id Lead id.
+	 * @return void
+	 */
+	public function push_lead_job( $id = 0 ) {
+		$id = (int) $id;
+
+		if ( ! $id || ! class_exists( 'B4U_Demo_Store' ) || ! class_exists( 'B4U_Demo_Zoho' ) ) {
+			return;
+		}
+
+		$lead = B4U_Demo_Store::lead( $id );
+
+		if ( ! $lead ) {
+			return;
+		}
+
+		$parts = B4U_Demo_Zoho::split_name( (string) $lead->name );
+
+		$this->push_to_zoho(
+			$id,
+			array(
+				'name'       => (string) $lead->name,
+				'first_name' => $parts['first'],
+				'last_name'  => $parts['last'],
+				'email'      => (string) $lead->email,
+				'phone'      => isset( $lead->phone ) ? (string) $lead->phone : '',
+				'company'    => (string) $lead->company,
+				'city'       => isset( $lead->city ) ? (string) $lead->city : '',
+				'focus'      => isset( $lead->focus ) ? (string) $lead->focus : '',
+				'industry'   => isset( $lead->industry ) ? (string) $lead->industry : '',
+				'layout'     => isset( $lead->layout_hash ) ? (string) $lead->layout_hash : '',
+			)
+		);
+	}
+
+	/**
+	 * Safety net for hosts where WP-Cron is switched off.
+	 *
+	 * One due lead is pushed when an admin opens wp-admin, at most once a
+	 * minute. The lead table also has a Push button for every row.
+	 *
+	 * @return void
+	 */
+	public function maybe_push_queued() {
+		if ( ! current_user_can( 'manage_options' ) || ! class_exists( 'B4U_Demo_Store' ) || ! class_exists( 'B4U_Demo_Zoho' ) ) {
+			return;
+		}
+
+		if ( 'none' === B4U_Demo_Zoho::mode() || get_transient( 'b4u_demo_queue_lock' ) ) {
+			return;
+		}
+
+		try {
+			$rows = B4U_Demo_Store::queued( 1, $this->push_delay() );
+		} catch ( \Throwable $e ) {
+			return;
+		}
+
+		if ( ! $rows ) {
+			return;
+		}
+
+		set_transient( 'b4u_demo_queue_lock', 1, MINUTE_IN_SECONDS );
+
+		foreach ( $rows as $row ) {
+			$this->push_lead_job( (int) $row->id );
+		}
+	}
+
+	/**
+	 * How long a lead waits before the CRM push, in seconds.
+	 *
+	 * @return int
+	 */
+	public function push_delay() {
+		return max( 0, (int) apply_filters( 'b4u_demo_zoho_delay', self::PUSH_DELAY ) );
+	}
+
+	/**
 	 * Admin action: send one sample lead to Zoho and report the answer.
 	 */
 	public function zoho_test() {
@@ -1605,6 +1701,8 @@ final class B4U_Demo_Plugin {
 			);
 		}
 
+		$zoho_mode = class_exists( 'B4U_Demo_Zoho' ) ? B4U_Demo_Zoho::mode() : 'none';
+
 		$layout = B4U_Demo_Store::next_layout();
 		$id     = B4U_Demo_Store::insert(
 			array(
@@ -1616,36 +1714,44 @@ final class B4U_Demo_Plugin {
 				'focus'       => $focus,
 				'phone'       => $phone,
 				'layout_hash' => $layout['hash'],
+				// The row says out loud that a push is still coming, so the
+				// lead table never shows a silent blank for three minutes.
+				'zoho_status' => 'none' === $zoho_mode ? '' : 'queued',
 			)
 		);
 
-		// The visitor gets the demo first; Zoho and the notification email run
-		// after the response is flushed. The lead is already in the table, so a
-		// slow CRM can neither delay the demo nor lose the lead — the admin can
-		// push it again from the table.
+		// Nothing at all runs against Zoho while the visitor is waiting: the
+		// lead is stored, the demo is returned, and the CRM push is handed to a
+		// cron event a few minutes later. That is the whole point — a slow or
+		// firewalled CRM can no longer sit between the form and the demo.
 		$zoho_note = 'queued';
 
-		$this->defer(
-			function () use ( $id, $name, $first, $last, $email, $phone, $company, $city, $focus, $industry, $layout ) {
-				$note = $this->push_to_zoho(
-					(int) $id,
-					array(
-						'name'       => $name,
-						'first_name' => $first,
-						'last_name'  => $last,
-						'email'      => $email,
-						'phone'      => $phone,
-						'company'    => $company,
-						'city'       => $city,
-						'focus'      => $focus,
-						'industry'   => $industry,
-						'layout'     => isset( $layout['hash'] ) ? $layout['hash'] : '',
-					)
-				);
+		if ( 'none' !== $zoho_mode && $id ) {
+			$delay = $this->push_delay();
+			$args  = array( (int) $id );
 
+			if ( ! wp_next_scheduled( self::PUSH_HOOK, $args ) ) {
+				wp_schedule_single_event( time() + $delay, self::PUSH_HOOK, $args );
+			}
+
+			// Kick the runner once, after the response is out, so a busy site
+			// does not wait for the next unrelated page view.
+			$this->defer(
+				static function () {
+					if ( function_exists( 'spawn_cron' ) ) {
+						spawn_cron();
+					}
+				}
+			);
+		}
+
+		// The notification email stays behind the response, as before.
+		$this->defer(
+			function () use ( $name, $email, $phone, $company, $city, $focus, $industry, $layout ) {
 				$notify = (string) self::opt( 'notify_email' );
 				if ( is_email( $notify ) ) {
 					$hash = isset( $layout['hash'] ) ? $layout['hash'] : '';
+					$note = 'queued, pushed to Zoho a few minutes later';
 					$this->send_mail(
 						$notify,
 						'New demo request: ' . $company,
