@@ -34,6 +34,22 @@ build4u-demo-builder/
 - **The saving is still behind the response** (`fastcgi_finish_request` where available), so the demo appears without waiting for the mail server.
 - Everything else is unchanged: the nine-section renderer, 18 looks / 10 industries, template picking, reCAPTCHA v3/v2, the health check, the boot marker and the build chip.
 
+## What is new in 2.0.2 — stale cached pages are purged, not explained
+
+The health check that reported `last event: [rendered]` and **2 leads stored** also reported, in the same breath:
+
+```
+home page                  : 200 · 133 KB · cache: hit
+demo.js in that page       : yes
+demo markup in that page   : NO — the footer shell is missing
+```
+
+That is the classic half-updated site: the logged-in admin bypasses the page cache and gets the new HTML (so the demo works and leads arrive), while **visitors receive yesterday's cached copy**, which still points at the old files. It looks like "works for me, broken for everyone".
+
+- **The plugin purges once per build, automatically.** On activation, and on the first request after any version change, it fires `litespeed_purge_all`, `rocket_clean_domain`, `w3tc_flush_all`, `wp_cache_clear_cache`, `wpfc_clear_all_cache` and `wp_cache_flush` — whichever exist.
+- **Demo Builder → Purge every cache** does the same on demand and tells you what it purged.
+- **The probe now names the verdict.** It looks for *our* script path (not any `assets/demo.js`), lists scripts from Suite/Studio/audit engine if an old page still carries them, shows the `age` header, and prints one line: `STALE PAGE CACHE`, `re-upload the folder`, or `the page carries the current build`.
+
 ## What is new in 2.0.1 — the health check reads the real page
 
 The 2.0.0 report showed `script registered: no` and nothing else, which is exactly the ambiguity that wastes a day. Both are now answered with evidence:

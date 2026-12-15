@@ -374,10 +374,25 @@ final class B4U_DB_Admin {
 				A mail failure never blocks a visitor: the lead is saved first, so a broken mailbox costs you only the notification.
 			</p>
 
+			<?php $purged = isset( $_GET['b4u_purged'] ) ? sanitize_text_field( wp_unslash( $_GET['b4u_purged'] ) ) : ''; ?>
+			<?php if ( '' !== $purged ) : ?>
+				<div class="notice notice-success is-dismissible"><p><strong>Caches purged:</strong> <?php echo esc_html( $purged ); ?>. Reload the site with Ctrl+Shift+R before testing again.</p></div>
+			<?php endif; ?>
+
 			<hr />
-			<h2>Demo health check</h2>
+			<h2>Purge and health check</h2>
+			<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px">
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="b4u_db_purge" />
+					<?php wp_nonce_field( 'b4u_db_purge' ); ?>
+					<button type="submit" class="button button-primary">Purge every cache</button>
+				</form>
+				<span class="description" style="max-width:620px">
+					LiteSpeed, WP Rocket, W3TC, WP Super Cache, WP Fastest Cache and the object cache — in one click. The plugin already does this once automatically after every update; press it if a visitor still sees the old page.
+				</span>
+			</div>
 			<p style="max-width:760px;color:#646970">
-				If the button does nothing, or the preview stays empty, run this before anything else and keep the text it prints. It reports the two asset files, the REST routes, the tables, the cron event and every cache plugin on the site — the five things that decide whether a demo can open. The page itself also says so: a red strip appears if <code>demo.js</code> never starts.
+				If the button does nothing, or the preview stays empty, run this before anything else and keep the text it prints. It also fetches the home page over HTTP — the copy a visitor gets, cache included — and shows whether our script, shell and button are in it. It reports the two asset files, the REST routes, the tables, the cron event and every cache plugin on the site — the five things that decide whether a demo can open. The page itself also says so: a red strip appears if <code>demo.js</code> never starts.
 			</p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" target="_blank">
 				<input type="hidden" name="action" value="b4u_db_selftest" />
