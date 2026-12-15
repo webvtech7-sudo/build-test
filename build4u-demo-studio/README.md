@@ -26,6 +26,16 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 2.2.4
+
+**Loading finished and the visitor landed back on the site's home page.** The request was fine — the overlay was the problem. `openPreview()` hid the dialog and showed the preview *before* drawing the demo, so anything that went wrong in between left a transparent, empty full-screen layer over the page: the visitor saw the site behind it and read that as "the demo never opened". Four guards now make that impossible:
+
+- **Draw first, cover second.** The demo page is built while the form is still on screen. If the render throws, or the canvas comes back empty, the overlay is never shown: the dialog stays, the loading panel goes, the button is enabled and the visitor reads *"The demo could not be drawn. Please reload the page and try again."* The same restore path runs for every failure (`restoreForm()`).
+- **The overlay carries its own geometry.** `position`, all four offsets, `width`/`height`, `display:flex`, `overflow`, `z-index: 2147483000` and an opaque background are set **inline** when the preview opens (and cleared on close). A stale cached stylesheet, a stylesheet that failed to load, or a theme header with a bigger `z-index` can no longer leave the preview invisible behind the page.
+- **Native submit can't take over.** The form carries `onsubmit="return false"` and a document-level *capture* submit listener cancels the event, calls the same handler and sends exactly one request. Before this, a theme or page builder that re-rendered the form dropped our listener, the browser did a real POST and the page reloaded to the home page.
+- **A detached shell is detected.** If the theme replaced the markup (or an old cached HTML is paired with the new script), `openPreview()` sees the canvas is no longer in the document and reports *"This page is running a different version of the demo… reload (Ctrl+F5)"* instead of drawing into a node nobody can see.
+- `bind()` guards the scroll container, so a stale shell can no longer abort the whole binding and leave the submit button dead.
+
 ### Fixed in 2.2.3
 
 **The form was filled in and the demo never appeared.** The lead was saved, but the visitor's browser sat on a spinner: Zoho and the notification email ran *before* the JSON was returned, so one slow (or firewalled) outbound call to `zohoapis` held the whole request — and on a shared host that can also hit the PHP time limit, which looks exactly like "the demo page never comes".

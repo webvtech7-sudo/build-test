@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           2.2.3
+ * Version:           2.2.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '2.2.3' );
+define( 'B4U_DEMO_VERSION', '2.2.4' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -519,7 +519,7 @@ final class B4U_Demo_Plugin {
 					<h2 class="b4u-demo-title" id="b4u-demo-title"><?php echo esc_html( self::opt( 'headline' ) ); ?></h2>
 					<p class="b4u-demo-sub"><?php echo esc_html( self::opt( 'subline' ) ); ?></p>
 
-					<form class="b4u-demo-form" data-b4u-demo-form novalidate>
+					<form class="b4u-demo-form" data-b4u-demo-form novalidate onsubmit="return false">
 						<div class="b4u-demo-field">
 							<label for="b4u-demo-first">First name</label>
 							<input type="text" id="b4u-demo-first" name="firstName" required autocomplete="given-name" placeholder="Rahul" />

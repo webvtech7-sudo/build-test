@@ -64,6 +64,7 @@
 	}
 
 	var state = {
+		busy: false,
 		industry: industries.length ? industries[0].key : 'saas',
 		sending: false,
 		selecting: false,
@@ -245,16 +246,133 @@
 		}
 	}
 
+	/**
+	 * Put the visitor back on the form they can still use.
+	 *
+	 * Every failure path ends here: the overlay is closed, the dialog is shown
+	 * again and the loading panel goes away. Without it a thrown error after
+	 * `dialog.hidden = true` left a transparent, empty layer over the page —
+	 * which looks exactly like "the demo never opened, the site is just there".
+	 */
+	function restoreForm() {
+		if (el.preview) {
+			el.preview.hidden = true;
+		}
+		if (el.loading) {
+			el.loading.hidden = true;
+		}
+		if (el.formWrap) {
+			el.formWrap.hidden = false;
+		}
+		if (el.dialog) {
+			el.dialog.hidden = false;
+		}
+		state.sending = false;
+		state.busy = false;
+		var button = el.form ? el.form.querySelector('.b4u-demo-submit') : null;
+		if (button) {
+			button.disabled = false;
+			if (button.querySelector('span')) {
+				button.querySelector('span').textContent = 'Build my demo';
+			}
+		}
+		if (el.scrim) {
+			el.scrim.hidden = false;
+		}
+		if (el.error) {
+			el.error.hidden = false;
+		}
+	}
+
+	/**
+	 * Inline geometry that the stylesheet would normally provide.
+	 *
+	 * A stale cached stylesheet, a theme that outranks our z-index or a
+	 * stylesheet that failed to load used to mean "preview open, nothing on
+	 * screen". These pixel values are the CSS rules, applied directly, so the
+	 * overlay is on top of the page even when our stylesheet is not.
+	 */
+	function showOverlay() {
+		var box = {
+			position: 'fixed',
+			top: '0px',
+			right: '0px',
+			bottom: '0px',
+			left: '0px',
+			width: '100%',
+			height: '100%',
+			maxHeight: 'none',
+			display: 'flex',
+			flexDirection: 'column',
+			overflow: 'auto',
+			margin: '0',
+			padding: '0',
+			zIndex: '2147483000',
+			background: '#0b1017'
+		};
+
+		Object.keys(box).forEach(function (key) {
+			el.preview.style[key] = box[key];
+		});
+	}
+
+	function clearOverlay() {
+		if (!el.preview) {
+			return;
+		}
+		[
+			'position', 'top', 'right', 'bottom', 'left', 'width', 'height',
+			'maxHeight', 'display', 'flexDirection', 'overflow', 'margin',
+			'padding', 'zIndex', 'background'
+		].forEach(function (key) {
+			el.preview.style[key] = '';
+		});
+	}
+
 	function openPreview(data) {
+		// Nothing may be hidden before the demo exists: build it first, and
+		// only then cover the page with it.
+		// A shell that was replaced by the theme (or an old cached markup file)
+		// leaves these detached: drawing into them would show nothing at all.
+		if (!el.preview || !el.canvas || false === el.canvas.isConnected || false === el.preview.isConnected) {
+			showFormError('This page is running a different version of the demo. Please reload the page (Ctrl+F5) and try again.');
+			return;
+		}
+
+		var drawn = true;
+
+		try {
+			renderSite(data);
+		} catch (e) {
+			drawn = false;
+			if (window.console && window.console.error) {
+				window.console.error('[build4u] render failed', e);
+			}
+		}
+
+		if (!el.canvas.firstElementChild) {
+			drawn = false;
+		}
+
+		if (!drawn) {
+			restoreForm();
+			showError('The demo could not be drawn. Please reload the page and try again.');
+			return;
+		}
+
 		state.current = data;
 		state.selected = false;
+		state.busy = false;
 		if (el.thanks) {
 			el.thanks.hidden = true;
 		}
 		if (el.select) {
 			el.select.disabled = false;
 			el.select.classList.remove('is-done');
-			el.select.querySelector('span').textContent = 'Select this template';
+			var label = el.select.querySelector('span');
+			if (label) {
+				label.textContent = 'Select this template';
+			}
 		}
 		// On a phone the keyboard is usually still open at this point; the
 		// visual viewport has shifted and a fixed overlay can paint off-screen
@@ -266,6 +384,7 @@
 		el.dialog.hidden = true;
 		el.scrim.hidden = true;
 		el.preview.hidden = false;
+		showOverlay();
 		state.lockCount = 1;
 		document.body.style.overflow = 'hidden';
 
@@ -284,8 +403,9 @@
 			el.company.textContent = data.company || '';
 		}
 
-		renderSite(data);
-		el.scroll.scrollTop = 0;
+		if (el.scroll) {
+			el.scroll.scrollTop = 0;
+		}
 
 		// One frame later the viewport is settled (keyboard closed, URL bar
 		// back), so pin the scroll to the top again and focus the exit button
@@ -314,10 +434,11 @@
 	}
 
 	function closePreview() {
-		if (el.preview) {
+		if (el.preview && el.preview.style) {
 			el.preview.style.top = '';
 			el.preview.style.left = '';
 			el.preview.style.height = '';
+			clearOverlay();
 		}
 		if (el.preview.hidden) {
 			return;
@@ -1425,7 +1546,14 @@
 	function showFormError(message) {
 		el.loading.hidden = true;
 		el.formWrap.hidden = false;
+		if (el.dialog) {
+			el.dialog.hidden = false;
+		}
+		if (el.scrim) {
+			el.scrim.hidden = false;
+		}
 		state.sending = false;
+		state.busy = false;
 		var btn = el.form.querySelector('.b4u-demo-submit');
 		if (btn) {
 			btn.disabled = false;
@@ -1494,9 +1622,10 @@
 
 	function submit(event) {
 		event.preventDefault();
-		if (state.sending) {
+		if (state.sending || state.busy) {
 			return;
 		}
+		state.busy = true;
 
 		var form = el.form;
 		var first = form.elements.firstName ? form.elements.firstName.value.trim() : '';
@@ -1514,6 +1643,7 @@
 		el.error.hidden = true;
 
 		if (first.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			state.busy = false;
 			showError('Please add your first name, a valid email and your company name.');
 			if (first.length < 2 && form.elements.firstName) {
 				form.elements.firstName.focus();
@@ -1522,6 +1652,7 @@
 		}
 
 		if (cfg.requirePhone !== false && digits.length < 7) {
+			state.busy = false;
 			showError('Please add a phone number with its country code, for example +91 98765 43210.');
 			if (form.elements.phone) {
 				form.elements.phone.focus();
@@ -1536,6 +1667,7 @@
 
 		getCaptcha().then(function (token) {
 			if (cap.enabled && cap.required && !token) {
+				state.busy = false;
 				if (submitBtn) {
 					submitBtn.disabled = false;
 				}
@@ -1561,6 +1693,7 @@
 				captchaToken: token
 			});
 		}).catch(function () {
+			state.busy = false;
 			if (submitBtn) {
 				submitBtn.disabled = false;
 			}
@@ -1574,11 +1707,13 @@
 		// Themes that smooth-scroll the page (Lenis and similar) listen for
 		// wheel/touch at the window and cancel the native scroll. Keep our own
 		// scroll container out of their hands so the preview always scrolls.
-		['wheel', 'touchstart', 'touchmove'].forEach(function (type) {
-			el.scroll.addEventListener(type, function (event) {
-				event.stopPropagation();
-			}, { capture: true, passive: true });
-		});
+		if (el.scroll) {
+			['wheel', 'touchstart', 'touchmove'].forEach(function (type) {
+				el.scroll.addEventListener(type, function (event) {
+					event.stopPropagation();
+				}, { capture: true, passive: true });
+			});
+		}
 
 		var repin = function () {
 			if (!el.preview || el.preview.hidden) {
@@ -1642,6 +1777,21 @@
 		if (el.form) {
 			el.form.addEventListener('submit', submit);
 		}
+
+		// Themes and page builders sometimes re-render or re-parent the form,
+		// which drops the listener above and lets the browser do a native POST
+		// (the page reloads and the visitor lands back on the home page). The
+		// document-level capture listener fires first and cancels that.
+		document.addEventListener(
+			'submit',
+			function (event) {
+				var form = event.target;
+				if (form && form.closest && form.closest('[data-b4u-demo-form]')) {
+					submit(event);
+				}
+			},
+			true
+		);
 
 		document.addEventListener('keydown', function (event) {
 			if (event.key === 'Escape') {
