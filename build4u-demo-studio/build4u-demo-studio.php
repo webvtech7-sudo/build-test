@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number and builds an eleven-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. Hands only the contact details to Zoho CRM in the background and can put reCAPTCHA v2/v3 in front of the form. No CDN of its own, no framework, no external request unless you switch Zoho or reCAPTCHA on.
- * Version:           1.8.1
+ * Version:           1.8.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.8.1' );
+define( 'B4U_DEMO_VERSION', '1.8.2' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -118,6 +118,8 @@ final class B4U_Demo_Plugin {
 		add_action( 'b4u_demo_zoho_send', array( $this, 'zoho_send_lead' ) );
 		add_action( 'admin_post_b4u_demo_zoho_connect', array( $this, 'zoho_connect' ) );
 		add_action( 'admin_post_b4u_demo_zoho_callback', array( $this, 'zoho_callback' ) );
+		add_action( 'admin_init', array( $this, 'zoho_maybe_callback' ) );
+		add_action( 'admin_post_b4u_demo_zoho_code', array( $this, 'zoho_code' ) );
 		add_action( 'admin_post_b4u_demo_zoho_disconnect', array( $this, 'zoho_disconnect' ) );
 		add_action( 'admin_post_b4u_demo_zoho_test', array( $this, 'zoho_test' ) );
 		add_action( 'admin_post_b4u_demo_zoho_push', array( $this, 'zoho_push' ) );
@@ -167,6 +169,8 @@ final class B4U_Demo_Plugin {
 			'b4u_demo_zoho_org_id'        => 'sanitize_text_field',
 			'b4u_demo_zoho_form_id'       => 'sanitize_text_field',
 			'b4u_demo_zoho_webhook'       => 'esc_url_raw',
+			'b4u_demo_zoho_redirect_mode' => array( $this, 'sanitize_redirect_mode' ),
+			'b4u_demo_zoho_redirect_uri'  => array( $this, 'sanitize_redirect_uri' ),
 			'b4u_demo_map_api'            => array( $this, 'sanitize_map' ),
 			'b4u_demo_map_webform'        => array( $this, 'sanitize_map' ),
 			'b4u_demo_captcha_enabled'    => array( $this, 'sanitize_flag' ),
@@ -208,6 +212,31 @@ final class B4U_Demo_Plugin {
 	public function sanitize_delivery( $value ) {
 		$value = (string) $value;
 		return in_array( $value, array( 'auto', 'api', 'webform', 'webhook' ), true ) ? $value : 'auto';
+	}
+
+	/**
+	 * Keep the two callback entry points we actually handle.
+	 *
+	 * @param mixed $value Raw.
+	 * @return string
+	 */
+	public function sanitize_redirect_mode( $value ) {
+		return 'admin' === (string) $value ? 'admin' : 'admin-post';
+	}
+
+	/**
+	 * An override is only kept when it is a plain http(s) URL.
+	 *
+	 * @param mixed $value Raw.
+	 * @return string
+	 */
+	public function sanitize_redirect_uri( $value ) {
+		$value = trim( (string) $value );
+		if ( '' === $value ) {
+			return '';
+		}
+
+		return preg_match( '#^https?://[^\s]+$#i', $value ) ? $value : '';
 	}
 
 	/**
@@ -885,7 +914,19 @@ final class B4U_Demo_Plugin {
 			$this->zoho_redirect( 'error', $url->get_error_message() );
 		}
 
-		wp_safe_redirect( $url );
+		// Zoho lives on another host, and wp_safe_redirect() silently rewrites
+		// external URLs back to wp-admin — the button looked like it did
+		// nothing at all. A plain redirect is the only thing that leaves the site.
+		if ( ! headers_sent() ) {
+			wp_redirect( $url ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
+			exit;
+		}
+
+		printf(
+			'<div class="wrap"><h1>Connect Zoho</h1><p>%s</p><p><a class="button" href="%s">Continue to Zoho</a></p></div>',
+			esc_html__( 'Your server sent its headers early, so the redirect has to be clicked.', 'build4u-demo' ),
+			esc_url( $url )
+		);
 		exit;
 	}
 
@@ -911,6 +952,48 @@ final class B4U_Demo_Plugin {
 
 		if ( '' === $code ) {
 			$this->zoho_redirect( 'error', 'Zoho did not send an authorisation code.' );
+		}
+
+		$result = B4U_Demo_Zoho::exchange_code( $code );
+		if ( is_wp_error( $result ) ) {
+			$this->zoho_redirect( 'error', $result->get_error_message() );
+		}
+
+		$this->zoho_redirect( 'connected', 'Zoho is connected. New demo requests will land in CRM as leads.' );
+	}
+
+	/**
+	 * Receive the OAuth redirect on the admin page instead of admin-post.php.
+	 *
+	 * A host that blocks admin-post.php with a WAF gets the same result this
+	 * way: Zoho sends the browser to Demo Studio itself.
+	 */
+	public function zoho_maybe_callback() {
+		if ( ! isset( $_GET['b4u_demo_zoho'] ) || 'callback' !== sanitize_key( wp_unslash( $_GET['b4u_demo_zoho'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		$this->zoho_callback();
+	}
+
+	/**
+	 * Admin-post: finish the connection with a pasted authorisation code.
+	 *
+	 * For the cases where the browser never comes back — a closed tab, a host
+	 * that mangles the query string — the admin can copy the whole redirect URL
+	 * out of Zoho and paste it here.
+	 */
+	public function zoho_code() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do that.', 'build4u-demo' ) );
+		}
+		check_admin_referer( 'b4u_demo_zoho_code' );
+
+		$raw  = isset( $_POST['b4u_demo_code'] ) ? (string) wp_unslash( $_POST['b4u_demo_code'] ) : '';
+		$code = B4U_Demo_Zoho::parse_code( $raw );
+
+		if ( '' === $code ) {
+			$this->zoho_redirect( 'error', 'Paste the whole redirect URL Zoho sent you — it contains the code.' );
 		}
 
 		$result = B4U_Demo_Zoho::exchange_code( $code );

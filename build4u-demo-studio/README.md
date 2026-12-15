@@ -26,6 +26,14 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 1.8.2
+
+- **“Connect Zoho” did nothing.** The button sent the browser to Zoho with `wp_safe_redirect()`, and WordPress silently rewrites any URL that is not on this site's own host — so the request never left wp-admin. It now uses a plain `wp_redirect()`, with a clickable fallback link if the server has already sent headers.
+- **The callback URL is yours to pick.** *Zoho CRM & reCAPTCHA → Callback URL* offers both entry points: `admin-post.php?action=b4u_demo_zoho_callback` (default) and `admin.php?page=build4u-demo&b4u_demo_zoho=callback`, for hosts and WAFs that answer `admin-post.php` with a 403 or a blank page. Both are handled, and the scheme follows the site (a proxy that reports `http` in `admin_url()` is corrected to `https`).
+- **Advanced override.** Paste the exact redirect URI registered in the Zoho console into *Override* and the plugin uses that string verbatim — for the consent request **and** for the token exchange, which is where a mismatch shows up as `invalid_code` / `invalid redirect uri`. The screen warns when the saved URI points at a different host, because no redirect can ever come back from there.
+- **Connect with a code.** If the browser still never returns, paste the whole URL Zoho sent you (it carries `?code=…`) into the new box and press *Finish connection*. The code is parsed out of the URL, and a bare code works too.
+- Version `1.8.2`. Nothing about the demo, the form or the Zoho hand-off itself changed.
+
 ### Fixed in 1.8.1
 
 - **The phone field is required, nothing more.** 1.7.2 asked for at least seven digits and named a `+91` example, so a visitor who typed their number in their own format — or just `+91` — was stopped by a red line that would not go away. Both sides now only check that the field is not empty. Whatever the visitor writes is stored as written (`+91 98765 43210`, `(020) 7946 0958`, `98765-43210`), trimmed and capped at the column width, and it is Zoho's `Phone` field as-is.
