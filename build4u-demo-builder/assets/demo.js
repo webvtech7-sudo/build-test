@@ -46,6 +46,7 @@
 		}
 
 		fatalShown = true;
+		ping('fatal', title + ': ' + message);
 
 		if (window.console && window.console.error) {
 			window.console.error('[build4u] ' + title + ': ' + message + ' ' + (detail || ''));
@@ -145,6 +146,49 @@
 		if (window.console && window.console.info) {
 			window.console.info('[build4u] ' + step);
 		}
+	}
+
+	/**
+	 * Leave a breadcrumb on the server: "the script started", "a form was
+	 * submitted", "the request failed", "the demo was drawn". wp-admin then
+	 * shows the last one with a timestamp, so a failure that never reaches a
+	 * screenshot still has a name and a place.
+	 */
+	function ping(event, message) {
+		try {
+			if ( 'boot' === event) {
+				// once per tab is enough to prove the file runs
+				if ( window.sessionStorage.getItem('b4u_db_pinged') ) {
+					return;
+				}
+				window.sessionStorage.setItem('b4u_db_pinged', '1');
+			}
+
+			if ( ! cfg.ajaxUrl ) {
+				return;
+			}
+
+			var data = new window.FormData();
+			data.append('action', 'b4u_db_ping');
+			data.append('ev', event);
+			data.append('msg', message || '');
+			data.append('url', String(window.location.href).slice(0, 300));
+
+			if ( window.navigator && typeof window.navigator.sendBeacon === 'function' ) {
+				window.navigator.sendBeacon(cfg.ajaxUrl, data);
+				return;
+			}
+
+			// An image request cannot fail loudly, cannot be blocked by CORS
+			// and never interferes with the real submission.
+			var probe = new window.Image();
+			probe.src = cfg.ajaxUrl +
+				(cfg.ajaxUrl.indexOf('?') === -1 ? '?' : '&') +
+				'action=b4u_db_ping' +
+				'&ev=' + encodeURIComponent(event) +
+				'&msg=' + encodeURIComponent(String(message || '').slice(0, 200)) +
+				'&url=' + encodeURIComponent(String(window.location.href).slice(0, 300));
+		} catch (e) {}
 	}
 
 	function readTrace() {
@@ -611,6 +655,7 @@
 
 		state.current = data;
 		state.selected = false;
+		ping('rendered', 'industry: ' + (data && data.industry ? data.industry : '?'));
 		state.busy = false;
 		if (el.thanks) {
 			el.thanks.hidden = true;
@@ -1838,6 +1883,7 @@
 			btn.querySelector('span').textContent = 'Build my demo';
 		}
 		showError(message);
+		ping('form-error', message);
 	}
 
 	function buildDemo(details) {
@@ -1892,6 +1938,7 @@
 			}
 		}).catch(function (error) {
 			var aborted = error && 'AbortError' === error.name;
+			ping('request-failed', (aborted ? 'timeout' : 'network') + ' ' + ((error && error.message) || ''));
 			showFormError(
 				aborted
 					? 'The server took too long to answer. Your lead may be saved — please reload and try again.'
@@ -1922,6 +1969,8 @@
 		var company = form.elements.company.value.trim();
 		var hp = form.elements.b4u_hp ? form.elements.b4u_hp.value : '';
 		var digits = phone.replace(/[^0-9]/g, '');
+
+		ping('submit', 'industry: ' + (state.industry || '?') + ' · phone: ' + (digits.length >= 7 ? 'given' : 'missing'));
 
 		el.error.hidden = true;
 
