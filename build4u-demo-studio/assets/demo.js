@@ -25,6 +25,16 @@
 			return false;
 		}
 
+		// A theme that wraps the page in a transformed container (Lenis, a
+		// parallax shell, an off-canvas menu) makes position:fixed behave like
+		// position:absolute inside that wrapper — the preview then opens at the
+		// top of the document instead of on the screen, which is exactly the
+		// "nothing happens" a phone at scroll position 900 sees. Move the whole
+		// shell to <body> once, before anything is measured.
+		if (root.parentNode && root.parentNode !== document.body) {
+			document.body.appendChild(root);
+		}
+
 		el = {
 		fab: root.querySelector('.b4u-demo-fab'),
 		scrim: root.querySelector('[data-b4u-demo-scrim]'),
@@ -199,6 +209,42 @@
 
 	/* ------------------------------------------------------------- preview */
 
+	/**
+	 * Last line of defence for the overlay.
+	 *
+	 * A transformed ancestor (Lenis, a parallax shell, an off-canvas menu) or
+	 * an iOS keyboard that is still closing can make a `position: fixed`
+	 * element land somewhere other than the viewport — the preview is open but
+	 * the visitor sees the page behind it. Measure once, and if the overlay is
+	 * not where it belongs, correct the offset in pixels.
+	 */
+	function pinPreview() {
+		if (!el.preview || el.preview.hidden) {
+			return;
+		}
+
+		el.preview.style.top = '';
+		el.preview.style.left = '';
+		el.preview.style.height = '';
+
+		var rect = el.preview.getBoundingClientRect ? el.preview.getBoundingClientRect() : null;
+		var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+
+		if (!rect || !vh) {
+			return;
+		}
+
+		if (Math.abs(rect.top) > 2) {
+			el.preview.style.top = (-rect.top) + 'px';
+		}
+		if (Math.abs(rect.left) > 2) {
+			el.preview.style.left = (-rect.left) + 'px';
+		}
+		if (rect.height < vh - 4) {
+			el.preview.style.height = vh + 'px';
+		}
+	}
+
 	function openPreview(data) {
 		state.current = data;
 		state.selected = false;
@@ -210,6 +256,13 @@
 			el.select.classList.remove('is-done');
 			el.select.querySelector('span').textContent = 'Select this template';
 		}
+		// On a phone the keyboard is usually still open at this point; the
+		// visual viewport has shifted and a fixed overlay can paint off-screen
+		// until it closes. Blur first, then show.
+		if (document.activeElement && document.activeElement.blur) {
+			document.activeElement.blur();
+		}
+
 		el.dialog.hidden = true;
 		el.scrim.hidden = true;
 		el.preview.hidden = false;
@@ -234,13 +287,38 @@
 		renderSite(data);
 		el.scroll.scrollTop = 0;
 
+		// One frame later the viewport is settled (keyboard closed, URL bar
+		// back), so pin the scroll to the top again and focus the exit button
+		// without scrolling the page behind the overlay.
+		var settle = function () {
+			pinPreview();
+			el.scroll.scrollTop = 0;
+			if (el.preview) {
+				el.preview.scrollTop = 0;
+			}
+		};
+		if (window.requestAnimationFrame) {
+			window.requestAnimationFrame(settle);
+		} else {
+			window.setTimeout(settle, 40);
+		}
+
 		var exit = el.exit || el.preview.querySelector('button');
 		if (exit) {
-			exit.focus();
+			try {
+				exit.focus({ preventScroll: true });
+			} catch (e) {
+				exit.focus();
+			}
 		}
 	}
 
 	function closePreview() {
+		if (el.preview) {
+			el.preview.style.top = '';
+			el.preview.style.left = '';
+			el.preview.style.height = '';
+		}
 		if (el.preview.hidden) {
 			return;
 		}
@@ -1431,6 +1509,18 @@
 				event.stopPropagation();
 			}, { capture: true, passive: true });
 		});
+
+		var repin = function () {
+			if (!el.preview || el.preview.hidden) {
+				return;
+			}
+			pinPreview();
+		};
+		window.addEventListener('resize', repin, { passive: true });
+		window.addEventListener('orientationchange', repin, { passive: true });
+		if (window.visualViewport && window.visualViewport.addEventListener) {
+			window.visualViewport.addEventListener('resize', repin, { passive: true });
+		}
 
 		renderChips();
 

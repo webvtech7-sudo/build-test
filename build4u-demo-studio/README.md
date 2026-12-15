@@ -26,6 +26,14 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 2.2.1
+
+- **The preview now opens on a phone.** Three things could leave the visitor staring at the page after a successful submit, and all three are handled:
+  - **A transformed ancestor.** Themes that wrap the page for smooth scrolling (Lenis), parallax or an off-canvas menu turn `position: fixed` into `position: absolute` inside that wrapper — the overlay opened at the top of the *document*, not the screen, so a phone scrolled to the form saw nothing. The shell is now moved to `<body>` before anything is measured.
+  - **The keyboard.** The field stayed focused, so the visual viewport was still shifted when the overlay painted. Focus is released first, then the preview is shown, then a frame later the scroll is pinned to the top.
+  - **Odd viewports.** After opening, the overlay is measured; if it is not covering the viewport (off by more than 2px or shorter than the screen) the offset and height are corrected in pixels. `resize`, `orientationchange` and `visualViewport` re-run the check, and closing clears it.
+- **`inset` was replaced with `top` / `right` / `bottom` / `left`** everywhere in `demo.css` — iOS Safari before 14.1 and older Android WebViews ignore the shorthand, which left the scrim and the preview without offsets at all. The preview also takes `100dvh` where supported so a mobile URL bar cannot eat its bottom edge.
+
 ### What is new in 2.2.0
 
 - **The form now asks for a first name and a last name**, matching the Zoho field map. Two half-width fields (`firstName`, `lastName`) sit where the single "Your name" box used to be; the last name is optional, the first name is required.
