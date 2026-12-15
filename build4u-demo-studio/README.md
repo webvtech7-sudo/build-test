@@ -26,6 +26,10 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.10.1
+
+- **Fitness and finance ship their own photography.** `fitness-1…5` (dumbbell rack, a coached squat, a yoga studio, the front desk, an assessment on the body-composition scale) and `finance-1…5` (advisors with a client, returns on a desk, an insurance briefing, an accounting team, papers being signed). A fitness demo no longer shows dental instruments or a physio bench. Seven of eleven industries now carry their own set; e-commerce and hospitality follow.
+
 ### What is new in 1.10.0
 
 - **The photos finally match the industry.** Construction and manufacturing now ship their own five-frame sets (`construction-1…5`, `manufacturing-1…5`) instead of borrowing the property and office pictures — a construction demo shows site work, finished interiors, a modular kitchen fit-out, a commercial fit-out and plans on a desk; a manufacturing demo shows a machining centre, machined parts, inspection, racking and an engineering desk. E-commerce, hospitality, fitness and finance keep the closest existing set until their own frames land.
