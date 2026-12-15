@@ -37,24 +37,29 @@ final class B4U_Demo_Zoho {
 	 *
 	 * @var array<int,string>
 	 */
-	const CONTACT_KEYS = array( 'first_name', 'last_name', 'email', 'phone', 'company' );
+	const CONTACT_KEYS = array( 'first_name', 'last_name', 'email', 'phone', 'company', 'lead_source' );
+
+	/** Default Lead_Source value — a fixed marker, never visitor data. */
+	const DEFAULT_LEAD_SOURCE = 'Demo Preview Form';
 
 	/** Logical field => default Zoho API name. */
 	const DEFAULT_API_MAP = array(
-		'first_name' => 'First_Name',
-		'last_name'  => 'Last_Name',
-		'email'      => 'Email',
-		'phone'      => 'Phone',
-		'company'    => 'Company',
+		'first_name'  => 'First_Name',
+		'last_name'   => 'Last_Name',
+		'email'       => 'Email',
+		'phone'       => 'Phone',
+		'company'     => 'Company',
+		'lead_source' => 'Lead_Source',
 	);
 
 	/** Logical field => default web-to-lead input name. */
 	const DEFAULT_WEBFORM_MAP = array(
-		'first_name' => 'First Name',
-		'last_name'  => 'Last Name',
-		'email'      => 'Email',
-		'phone'      => 'Phone',
-		'company'    => 'Company',
+		'first_name'  => 'First Name',
+		'last_name'   => 'Last Name',
+		'email'       => 'Email',
+		'phone'       => 'Phone',
+		'company'     => 'Company',
+		'lead_source' => 'Lead Source',
 	);
 
 	/**
@@ -239,26 +244,42 @@ final class B4U_Demo_Zoho {
 	 * @return array<string,string>
 	 */
 	public static function contact_values( array $lead ) {
-		$name  = trim( (string) ( $lead['name'] ?? '' ) );
-		$parts = preg_split( '/\s+/u', $name, -1, PREG_SPLIT_NO_EMPTY );
-		$parts = is_array( $parts ) ? $parts : array();
+		$first = trim( (string) ( $lead['first_name'] ?? '' ) );
+		$last  = trim( (string) ( $lead['last_name'] ?? '' ) );
 
-		// Zoho insists on a Last_Name, so a single-word name becomes the last
-		// name instead of being repeated in both fields.
-		if ( count( $parts ) > 1 ) {
-			$last  = (string) array_pop( $parts );
-			$first = implode( ' ', $parts );
-		} else {
-			$first = '';
-			$last  = $parts ? (string) $parts[0] : '';
+		// A lead stored before 1.9.0 only has one name column; split it so old
+		// rows still produce a sensible Zoho record.
+		if ( '' === $first && '' === $last ) {
+			$name  = trim( (string) ( $lead['name'] ?? '' ) );
+			$parts = preg_split( '/\s+/u', $name, -1, PREG_SPLIT_NO_EMPTY );
+			$parts = is_array( $parts ) ? $parts : array();
+
+			// Zoho insists on a Last_Name, so a single-word name becomes the
+			// last name instead of being repeated in both fields.
+			if ( count( $parts ) > 1 ) {
+				$last  = (string) array_pop( $parts );
+				$first = implode( ' ', $parts );
+			} else {
+				$first = '';
+				$last  = $parts ? (string) $parts[0] : '';
+			}
+		}
+
+		$source = trim( (string) ( $lead['lead_source'] ?? '' ) );
+		if ( '' === $source ) {
+			$source = trim( self::opt( 'lead_source' ) );
+		}
+		if ( '' === $source ) {
+			$source = self::DEFAULT_LEAD_SOURCE;
 		}
 
 		$values = array(
-			'first_name' => $first,
-			'last_name'  => $last,
-			'email'      => (string) ( $lead['email'] ?? '' ),
-			'phone'      => (string) ( $lead['phone'] ?? '' ),
-			'company'    => (string) ( $lead['company'] ?? '' ),
+			'first_name'  => $first,
+			'last_name'   => $last,
+			'email'       => (string) ( $lead['email'] ?? '' ),
+			'phone'       => (string) ( $lead['phone'] ?? '' ),
+			'company'     => (string) ( $lead['company'] ?? '' ),
+			'lead_source' => $source,
 		);
 
 		/**

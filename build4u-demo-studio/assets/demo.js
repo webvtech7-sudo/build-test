@@ -1296,7 +1296,18 @@
 		}
 
 		var form = el.form;
-		var name = form.elements.name.value.trim();
+		// Two name fields since 1.9.0. A page still carrying the single "name"
+		// input keeps working: it is split on the last space.
+		var first = form.elements.firstName ? form.elements.firstName.value.trim() : '';
+		var last = form.elements.lastName ? form.elements.lastName.value.trim() : '';
+
+		if ((!first && !last) && form.elements.name && form.elements.name.value.trim()) {
+			var whole = form.elements.name.value.trim().split(/\s+/);
+			last = whole.length > 1 ? whole.pop() : whole[0] || '';
+			first = whole.join(' ');
+		}
+
+		var name = (first + ' ' + last).trim();
 		var email = form.elements.email.value.trim();
 		var company = form.elements.company.value.trim();
 		var phone = form.elements.phone ? form.elements.phone.value.trim() : '';
@@ -1304,8 +1315,17 @@
 
 		el.error.hidden = true;
 
-		if (name.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-			showError('Please add your name, a valid email and your company name.');
+		if (!first || !last) {
+			showError('Please add your first and last name.');
+			var missing = !first ? form.elements.firstName : form.elements.lastName;
+			if (missing) {
+				missing.focus();
+			}
+			return;
+		}
+
+		if (company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			showError('Please add a valid email and your company name.');
 			return;
 		}
 
@@ -1321,6 +1341,8 @@
 
 		var payload = {
 			name: name,
+			firstName: first,
+			lastName: last,
 			email: email,
 			company: company,
 			phone: phone,
