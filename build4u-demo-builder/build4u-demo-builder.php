@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Builder
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” trigger that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, and can put reCAPTCHA in front of the form. Fresh install with its own settings, tables and leads. No CDN, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           2.0.2
+ * Version:           2.0.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -30,7 +30,7 @@ if ( defined( 'B4U_DB_VERSION' ) ) {
 	return;
 }
 
-define( 'B4U_DB_VERSION', '2.0.2' );
+define( 'B4U_DB_VERSION', '2.0.3' );
 define( 'B4U_DB_FILE', __FILE__ );
 define( 'B4U_DB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DB_URL', plugin_dir_url( __FILE__ ) );
@@ -528,11 +528,26 @@ final class B4U_DB_Plugin {
 
 		$add( '--- demo.js on the page ---', '' );
 		if ( is_array( $boot ) && ! empty( $boot['t'] ) ) {
-			$add( 'last event', '[' . ( isset( $boot['ev'] ) ? $boot['ev'] : '?' ) . '] ' . human_time_diff( (int) $boot['t'], time() ) . ' ago' );
+			$event = isset( $boot['ev'] ) ? (string) $boot['ev'] : '?';
+
+			$add( 'last event', '[' . $event . '] ' . human_time_diff( (int) $boot['t'], time() ) . ' ago' );
 			$add( 'on page', ( isset( $boot['url'] ) ? $boot['url'] : '-' ) . ' \n' . str_repeat( ' ', 32 ) . 'build ' . ( isset( $boot['ver'] ) ? $boot['ver'] : '?' ) );
 			if ( ! empty( $boot['msg'] ) ) {
-				$add( 'message', (string) $boot['msg'] );
+				$add( 'detail', (string) $boot['msg'] );
 			}
+
+			$verdicts = array(
+				'rendered'        => 'the demo was drawn and measured on screen (box, viewport and topmost element in detail)',
+				'not-visible'     => 'the demo was drawn but the box was not on screen — the numbers in detail say why',
+				'closed-early'    => 'the demo opened and was closed again within three seconds',
+				'boot'            => 'the script is running; no form has been submitted since',
+				'submit'          => 'a form was submitted and the request has not answered yet',
+				'request-failed'  => 'the request did not complete — network, timeout or a security plugin',
+				'form-error'      => 'the form was refused (captcha, phone, or the server said no)',
+				'fatal'           => 'the script threw an error — detail has the message',
+			);
+
+			$add( 'verdict', isset( $verdicts[ $event ] ) ? $verdicts[ $event ] : 'unknown event' );
 		} else {
 			$add( 'last event', 'NEVER — demo.js has not started since this build was installed' );
 			$add( 'what that means', 'open the site in a normal browser tab, then run this again' );

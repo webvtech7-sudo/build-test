@@ -622,6 +622,89 @@
 		return false;
 	}
 
+	/**
+	 * Is the preview actually the thing on the screen?
+	 *
+	 * "Rendered" only means the canvas has children. A preview can be drawn
+	 * and still be invisible — zero height, off-viewport, or covered by a
+	 * theme header. These numbers are what tell the two apart, and they are
+	 * sent to wp-admin with every demo.
+	 */
+	function measurePreview() {
+		var rect = el.preview && el.preview.getBoundingClientRect
+			? el.preview.getBoundingClientRect()
+			: { top: 0, left: 0, width: 0, height: 0, bottom: 0, right: 0 };
+		var vw = window.innerWidth || 0;
+		var vh = window.innerHeight || 0;
+		var hit = null;
+		var inside = false;
+
+		if (typeof document.elementFromPoint === 'function' && vw && vh) {
+			try {
+				hit = document.elementFromPoint(Math.round(vw / 2), Math.round(vh / 2));
+			} catch (e) {
+				hit = null;
+			}
+			inside = !!(hit && el.preview && el.preview.contains(hit));
+		}
+
+		var cs = window.getComputedStyle ? window.getComputedStyle(el.preview) : null;
+
+		return {
+			rect: rect,
+			vw: vw,
+			vh: vh,
+			measured: typeof document.elementFromPoint === 'function',
+			inside: inside,
+			hit: hit ? String(hit.tagName || '?').toLowerCase() + '.' + String(hit.className || '').split(' ')[0] : 'none',
+			tone: cs ? [cs.display, cs.opacity, cs.visibility].join('/') : '',
+			top: inTopLayer ? 'popover' : 'inline'
+		};
+	}
+
+	function describePreview(info) {
+		// What is inside matters as much as the box: a canvas with zero
+		// height, or a demo with no sections, looks the same to a visitor.
+		var sections = 0;
+		var contentHeight = 0;
+
+		if (el.canvas) {
+			sections = el.canvas.querySelectorAll('.b4u-site-section').length;
+			contentHeight = el.canvas.getBoundingClientRect ? Math.round(el.canvas.getBoundingClientRect().height) : 0;
+		}
+
+		return Math.round(info.rect.width) + 'x' + Math.round(info.rect.height) +
+			'@' + Math.round(info.rect.left) + ',' + Math.round(info.rect.top) +
+			' · viewport ' + info.vw + 'x' + info.vh +
+			' · topmost ' + (info.measured ? (info.inside ? 'inside the preview' : info.hit) : 'not measured') +
+			' · ' + info.tone + ' · ' + info.top +
+			' · content ' + sections + ' sections / ' + contentHeight + 'px';
+	}
+
+	/**
+	 * Last resort when the preview is on the page but not on the screen:
+	 * lift it out of the theme's wrapper and put it on top by hand.
+	 */
+	function rescuePreview() {
+		if (!el.preview) {
+			return false;
+		}
+
+		try {
+			if (el.preview.parentNode !== document.body) {
+				document.body.appendChild(el.preview);
+			}
+			el.preview.hidden = false;
+			showOverlay();
+			topLayer(true);
+			pinPreview();
+
+			return true;
+		} catch (e) {
+			return false;
+		}
+	}
+
 	function openPreview(data) {
 		// Nothing may be hidden before the demo exists: build it first, and
 		// only then cover the page with it.
@@ -655,7 +738,6 @@
 
 		state.current = data;
 		state.selected = false;
-		ping('rendered', 'industry: ' + (data && data.industry ? data.industry : '?'));
 		state.busy = false;
 		if (el.thanks) {
 			el.thanks.hidden = true;
@@ -731,10 +813,25 @@
 					if (window.console && window.console.warn) {
 						window.console.warn('[build4u] the preview is on the page but not visible', rect);
 					}
+					// One deliberate attempt before giving up: lift the
+					// overlay out of whatever wrapper the theme put it in.
+					rescuePreview();
+					rect = el.preview.getBoundingClientRect();
+				}
+
+				if (rect.height < 40 || rect.bottom < 40) {
+					ping('not-visible', describePreview(measurePreview()));
 					restoreForm();
 					showError('The demo could not be shown on this page. Please reload (Ctrl+F5) and try again.');
+					return;
 				}
 			}
+
+			// The overlay has settled. Record what is actually on screen, so
+			// "I still cannot see it" has numbers behind it.
+			var info = measurePreview();
+			state.openedAt = Date.now();
+			ping(info.rect.height >= 40 || !info.vh ? 'rendered' : 'not-visible', describePreview(info));
 		};
 		if (window.requestAnimationFrame) {
 			window.requestAnimationFrame(settle);
@@ -756,6 +853,11 @@
 	}
 
 	function closePreview() {
+		// A demo that closes itself a second after opening looks exactly like
+		// a demo that never opened. Name it.
+		if (state.openedAt && Date.now() - state.openedAt < 3000) {
+			ping('closed-early', 'after ' + (Date.now() - state.openedAt) + 'ms');
+		}
 		topLayer(false);
 		if (el.preview && el.preview.style) {
 			el.preview.style.top = '';

@@ -481,6 +481,17 @@ body.admin-bar .b4udb-fab {
 	display: none !important;
 }
 
+/* The preview can be lifted out of .b4udb to escape a transformed theme
+   wrapper (the rescue path in demo.js), so the hidden guard has to hold for
+   it on its own. Without this a reparented preview could not be closed. */
+.b4udb-preview[hidden],
+.b4udb-scrim[hidden],
+.b4udb-dialog[hidden],
+.b4udb-thanks[hidden],
+.b4udb-loading[hidden] {
+	display: none !important;
+}
+
 /* Card shown when a submission was cut off by a page load. It lives outside
    .b4udb (it is appended to <body>) so it is styled on its own and cannot
    be hidden by the theme. */
