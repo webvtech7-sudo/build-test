@@ -1,6 +1,6 @@
 # Build4U Demo Studio
 
-A floating **“Preview a free demo”** button. A visitor gives a name, email, **phone number**, company and industry, and gets a nine-section demo site in a full-screen preview; the plugin saves the lead, **pushes it straight into Zoho CRM**, and mails you — with **its own colours, fonts and layout**, deliberately unlike the host theme and different for every lead.
+A floating **“Preview a free demo”** button. A visitor gives a **first and last name**, email, **phone number**, company and industry, and gets a nine-section demo site in a full-screen preview; the plugin saves the lead, **pushes it straight into Zoho CRM**, and mails you — with **its own colours, fonts and layout**, deliberately unlike the host theme and different for every lead.
 
 No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file and a small set of bundled photos.
 
@@ -25,6 +25,13 @@ build4u-demo-studio/
 2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.4.0). Upgrading adds the `phone` and `zoho_*` columns on the next page load — no re-activation needed.
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### What is new in 2.2.0
+
+- **The form now asks for a first name and a last name**, matching the Zoho field map. Two half-width fields (`firstName`, `lastName`) sit where the single "Your name" box used to be; the last name is optional, the first name is required.
+- The two halves travel with the lead as `firstName` / `lastName` and are stored as one `name` ("Rahul Sharma") so the table, CSV, notification and snapshot code did not change.
+- **Zoho gets them as they were typed** — `First_Name` and `Last_Name` straight from the two fields, no splitting guessing which word is the surname. A one-word name still works: it is sent as `Last_Name`, which is the field Zoho insists on.
+- An older client that still posts one `name` field keeps working (the server splits it), so a cached page cannot break the form.
 
 ### What is new in 2.1.0
 
@@ -260,7 +267,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 ## Requests and safety
 
 * REST route `POST /wp-json/build4u-demo/v1/generate`, with an `admin-ajax.php` fallback for sites where `wp-json` is blocked. Same server handler either way.
-* Name, email and company are validated on both sides; industry is whitelisted against the blueprint keys.
+* First name, email and company are validated on both sides (last name is optional; a one-word name is sent to Zoho as `Last_Name`); industry is whitelisted against the blueprint keys.
 * Hidden honeypot field — bots that fill it get a 400.
 * Rate limit: 8 requests per IP per 15 minutes.
 * Optional reCAPTCHA v3 / v2 (Demo Studio → reCAPTCHA): the token travels with the lead, one server-side `siteverify` call decides, and a Google outage lets the submission through instead of losing it. The secret never reaches the browser; only the public site key does.

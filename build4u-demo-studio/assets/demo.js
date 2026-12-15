@@ -1315,6 +1315,8 @@
 
 		var payload = {
 			name: details.name,
+			firstName: details.firstName || '',
+			lastName: details.lastName || '',
 			email: details.email,
 			phone: details.phone || '',
 			company: details.company,
@@ -1354,7 +1356,12 @@
 		}
 
 		var form = el.form;
-		var name = form.elements.name.value.trim();
+		var first = form.elements.firstName ? form.elements.firstName.value.trim() : '';
+		var last = form.elements.lastName ? form.elements.lastName.value.trim() : '';
+		if (!form.elements.firstName && form.elements.name) {
+			first = form.elements.name.value.trim();
+		}
+		var name = (first + ' ' + last).trim();
 		var email = form.elements.email.value.trim();
 		var phone = form.elements.phone ? form.elements.phone.value.trim() : '';
 		var company = form.elements.company.value.trim();
@@ -1363,8 +1370,11 @@
 
 		el.error.hidden = true;
 
-		if (name.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-			showError('Please add your name, a valid email and your company name.');
+		if (first.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			showError('Please add your first name, a valid email and your company name.');
+			if (first.length < 2 && form.elements.firstName) {
+				form.elements.firstName.focus();
+			}
 			return;
 		}
 
@@ -1396,6 +1406,8 @@
 
 			buildDemo({
 				name: name,
+				firstName: first,
+				lastName: last,
 				email: email,
 				phone: phone,
 				company: company,
