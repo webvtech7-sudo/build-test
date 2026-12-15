@@ -484,6 +484,13 @@ body.admin-bar .b4u-demo-fab {
 /* Card shown when a submission was cut off by a page load. It lives outside
    .b4u-demo (it is appended to <body>) so it is styled on its own and cannot
    be hidden by the theme. */
+.b4u-demo-build {
+	margin: 6px 0 0;
+	color: var(--d-muted, #8a94a6);
+	font-size: 11px;
+	letter-spacing: 0.04em;
+}
+
 .b4u-demo-report {
 	position: fixed;
 	top: 16px;

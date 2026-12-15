@@ -27,6 +27,12 @@ build4u-demo-suite/
 3. Open **Demo Suite** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 3.0.3 — the demo survives cache plugins, and says which build it is
+
+- **LiteSpeed / WP Rocket / Autoptimize can no longer touch the demo files.** `demo.js` is printed with `data-no-optimize` / `data-no-defer` / `data-no-delay` and `demo.css` with `data-no-optimize`, so the cache plugin neither combines them into a bundle, moves them into the footer later, nor holds them back until the first interaction. Those three rewrites are the classic way a working demo turns into "loading, then just the website".
+- **The dialog shows its build.** Under the submit button: `Build 3.0.3 · top layer` (or `· fixed overlay` on a browser without the popover API). One glance tells you whether the page is really running the new file or a cached older one.
+- **The panel tells you when LiteSpeed is active** and links straight to *LiteSpeed Cache → Toolbox → Purge All* — the step that actually matters after every update.
+
 ### What is new in 3.0.2 — an interrupted submit reports itself
 
 A page load in the middle of a submit leaves **no error message**: the visitor only sees the site again, which is impossible to diagnose from a screenshot. The form now leaves a breadcrumb trail (`submit → captcha → request → response → overlay`) in `sessionStorage`; if the next page load finds a trail that never reached `overlay`, it shows a red card at the top of the page:

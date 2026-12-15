@@ -152,6 +152,7 @@
 		company: root.querySelector('[data-b4u-demo-company]'),
 		exit: root.querySelector('[data-b4u-demo-exit]'),
 		select: root.querySelector('[data-b4u-demo-select]'),
+		build: root.querySelector('[data-b4u-demo-build]'),
 		thanks: root.querySelector('[data-b4u-demo-thanks]'),
 		thanksTitle: root.querySelector('[data-b4u-demo-thanks-title]'),
 		thanksNote: root.querySelector('[data-b4u-demo-thanks-note]'),
@@ -1913,6 +1914,13 @@
 		}
 
 		renderChips();
+
+		// Which build is actually running on this page — the only reliable way
+		// to tell a stale cached copy from a real failure.
+		if (el.build) {
+			el.build.textContent = 'Build ' + (cfg.version || '?') + ' \u00b7 ' +
+				(typeof el.preview.showPopover === 'function' ? 'top layer' : 'fixed overlay');
+		}
 
 		Array.prototype.forEach.call(root.querySelectorAll('[data-b4u-demo-open]'), function (trigger) {
 			trigger.addEventListener('click', function () {
