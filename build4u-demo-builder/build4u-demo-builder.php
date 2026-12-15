@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Builder
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” trigger that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, and can put reCAPTCHA in front of the form. Fresh install with its own settings, tables and leads. No CDN, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -30,7 +30,7 @@ if ( defined( 'B4U_DB_VERSION' ) ) {
 	return;
 }
 
-define( 'B4U_DB_VERSION', '2.0.1' );
+define( 'B4U_DB_VERSION', '2.0.2' );
 define( 'B4U_DB_FILE', __FILE__ );
 define( 'B4U_DB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DB_URL', plugin_dir_url( __FILE__ ) );
@@ -110,6 +110,13 @@ final class B4U_DB_Plugin {
 	private $assets_missing = array();
 
 	/**
+	 * Caches purged on this request, if any.
+	 *
+	 * @var array<int,string>
+	 */
+	private $last_purge = array();
+
+	/**
 	 * Instance.
 	 *
 	 * @return B4U_DB_Plugin
@@ -143,6 +150,8 @@ final class B4U_DB_Plugin {
 		add_action( 'wp_mail_failed', array( $this, 'log_mail_failure' ) );
 		add_action( 'admin_notices', array( $this, 'asset_notice' ) );
 		add_action( 'admin_post_b4u_db_selftest', array( $this, 'self_test' ) );
+		add_action( 'admin_post_b4u_db_purge', array( $this, 'purge_now' ) );
+		add_action( 'init', array( $this, 'maybe_purge_caches' ) );
 
 		// Unauthenticated breadcrumb: demo.js reports that it started and how
 		// far a submission got, so "nothing happens" can be read from wp-admin
@@ -296,6 +305,90 @@ final class B4U_DB_Plugin {
 	}
 
 	/**
+	 * Ask every known cache to start over.
+	 *
+	 * A page cache stores the whole HTML, footer shell included. After an
+	 * update it keeps serving yesterday's copy to visitors (while the logged-in
+	 * admin, who bypasses the cache, sees the new one) — which looks exactly
+	 * like "the demo works for me and not for anyone else".
+	 *
+	 * @return array<int,string> Caches that were told to purge.
+	 */
+	public static function purge_caches() {
+		$done = array();
+
+		if ( has_action( 'litespeed_purge_all' ) ) {
+			do_action( 'litespeed_purge_all' );
+			$done[] = 'LiteSpeed';
+		}
+		if ( function_exists( 'rocket_clean_domain' ) ) {
+			rocket_clean_domain();
+			$done[] = 'WP Rocket';
+		}
+		if ( function_exists( 'w3tc_flush_all' ) ) {
+			w3tc_flush_all();
+			$done[] = 'W3 Total Cache';
+		}
+		if ( function_exists( 'wp_cache_clear_cache' ) ) {
+			wp_cache_clear_cache();
+			$done[] = 'WP Super Cache';
+		}
+		if ( function_exists( 'wpfc_clear_all_cache' ) ) {
+			wpfc_clear_all_cache( true );
+			$done[] = 'WP Fastest Cache';
+		}
+		if ( function_exists( 'wp_cache_flush' ) ) {
+			wp_cache_flush();
+			$done[] = 'object cache';
+		}
+
+		update_option( 'b4u_db_last_purge', time(), false );
+
+		return $done;
+	}
+
+	/**
+	 * Purge once per build, automatically.
+	 *
+	 * The version check means a fresh upload cannot leave a stale cached page
+	 * in front of visitors — the first request after the update does it.
+	 */
+	public function maybe_purge_caches() {
+		$seen = (string) get_option( 'b4u_db_asset_version', '' );
+
+		if ( B4U_DB_VERSION === $seen ) {
+			return;
+		}
+
+		update_option( 'b4u_db_asset_version', B4U_DB_VERSION, false );
+		$this->last_purge = self::purge_caches();
+	}
+
+	/**
+	 * Admin action: purge every cache now.
+	 */
+	public function purge_now() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo-builder' ) );
+		}
+
+		check_admin_referer( 'b4u_db_purge' );
+
+		$done = self::purge_caches();
+
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'        => 'build4u-demo-builder',
+					'b4u_purged'  => rawurlencode( $done ? implode( ', ', $done ) : 'nothing to purge' ),
+				),
+				admin_url( 'admin.php' )
+			)
+		);
+		exit;
+	}
+
+	/**
 	 * Admin warning when the asset files are not in the upload.
 	 */
 	public function asset_notice() {
@@ -399,13 +492,34 @@ final class B4U_DB_Plugin {
 				$tag = (string) wp_remote_retrieve_header( $page, 'x-cache' );
 			}
 
-			$add( 'home page', $code . ' · ' . size_format( strlen( $body ) ) . ( '' !== $tag ? ' · cache: ' . $tag : '' ) );
-			$add( 'demo.js in that page', false !== strpos( $body, 'assets/demo.js' ) ? 'yes' : 'NO — the script tag is missing' );
-			$add( 'demo.css in that page', false !== strpos( $body, 'assets/demo.css' ) ? 'yes' : 'NO' );
-			$add( 'demo markup in that page', false !== strpos( $body, 'data-b4udb-boot' ) ? 'yes' : 'NO — the footer shell is missing' );
+			$age  = (string) wp_remote_retrieve_header( $page, 'age' );
+			$ours = false !== strpos( $body, '/build4u-demo-builder/assets/demo.js' );
+			$shell = false !== strpos( $body, 'data-b4udb-boot' );
+
+			$add( 'home page', $code . ' · ' . size_format( strlen( $body ) ) . ( '' !== $tag ? ' · cache: ' . $tag : '' ) . ( '' !== $age ? ' · age: ' . $age . 's' : '' ) );
+			$add( 'our demo.js in that page', $ours ? 'yes' : 'NO — this copy does not carry our script' );
+			$add( 'demo markup in that page', $shell ? 'yes' : 'NO — the footer shell is missing' );
 			$add( 'floating button in page', false !== strpos( $body, 'b4udb-fab' ) ? 'yes' : 'NO' );
 
+			$others = array();
+			foreach ( array( 'build4u-demo-suite' => 'Suite', 'build4u-demo-studio' => 'Studio', 'build4u-audit-engine' => 'Audit engine' ) as $slug => $label ) {
+				if ( false !== strpos( $body, '/' . $slug . '/assets/' ) ) {
+					$others[] = $label;
+				}
+			}
+			$add( 'other demo scripts in page', $others ? implode( ', ', $others ) . ' — an old page cache' : 'none' );
+
 			$add( 'cache plugin rewrote it', false !== strpos( $body, 'data-no-optimize' ) ? 'no (our attributes survived)' : 'YES — a cache plugin stripped our attributes' );
+
+			if ( 'hit' === strtolower( trim( $tag ) ) && ( ! $ours || ! $shell ) ) {
+				$add( 'verdict', 'STALE PAGE CACHE — visitors are getting this old copy. Purge LiteSpeed (or press Purge every cache), then run this again.' );
+			} elseif ( ! $ours ) {
+				$add( 'verdict', 'the plugin is not printing anything on this page — check the floating toggle and the shortcode' );
+			} elseif ( ! $shell ) {
+				$add( 'verdict', 'the script is there but the shell is not — re-upload the folder' );
+			} else {
+				$add( 'verdict', 'the page carries the current build' );
+			}
 		}
 
 		// ---- proof that demo.js ran, and where it stopped ---------------
@@ -1568,6 +1682,12 @@ final class B4U_DB_Plugin {
 function b4u_db_activate() {
 	if ( ! class_exists( 'B4U_DB_Store' ) ) {
 		return;
+	}
+
+	// The activation is the moment the cached HTML becomes wrong.
+	if ( class_exists( 'B4U_DB_Plugin' ) ) {
+		B4U_DB_Plugin::purge_caches();
+		update_option( 'b4u_db_asset_version', B4U_DB_VERSION, false );
 	}
 
 	try {
