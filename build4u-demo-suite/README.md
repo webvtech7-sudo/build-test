@@ -27,6 +27,18 @@ build4u-demo-suite/
 3. Open **Demo Suite** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 3.0.1 — Zoho push moved to 3 minutes later
+
+**The form no longer talks to Zoho at all.** If the CRM is slow, firewalled or the host kills long requests, that used to sit between the visitor and their demo. Now:
+
+1. The visitor submits. The lead is **saved to the table immediately** (nothing is lost whether they pick a template afterwards or close the tab) and the **demo is returned and opened at once**.
+2. A cron event (`b4u_demo_push_lead`) is scheduled **180 seconds later** and pushes that lead to Zoho — API, webhook or Web-to-Lead, exactly as configured — while nobody is waiting. The row shows **queued** until then, then `sent` / `failed`.
+3. `spawn_cron()` is called after the response so a busy site does not wait for the next unrelated page view.
+4. **If WP-Cron is disabled** on the host: the first wp-admin page load after the delay pushes one queued lead (at most once a minute), and every row in the lead table still has its own **Push** button.
+5. The delay is a filter — `add_filter( 'b4u_demo_zoho_delay', fn() => 60 );` — and `0` means "on the next cron run".
+
+The notification email still goes out right after the response (it never blocks the demo), and it now says the CRM push is queued.
+
 ### What is new in 3.0.0 (refined release)
 
 This is the same product under a new name and folder — **Build4U Demo Suite** — so a site can install it next to, or instead of, `build4u-demo-studio`. It keeps the tables (`wp_b4u_demo_leads`, `wp_b4u_demo_picks`) and every option key, so **switching plugins keeps your settings, the Zoho connection and every saved lead**; only one of the two may be active (loading both would redeclare the same classes), and this copy steps aside with a plain admin notice if the studio plugin is still active.

@@ -147,9 +147,10 @@ final class B4U_Demo_Store {
 				'focus'       => isset( $row['focus'] ) ? $row['focus'] : '',
 				'phone'       => isset( $row['phone'] ) ? $row['phone'] : '',
 				'layout_hash' => $row['layout_hash'],
+				'zoho_status' => isset( $row['zoho_status'] ) ? substr( (string) $row['zoho_status'], 0, 12 ) : '',
 				'created_at'  => current_time( 'mysql' ),
 			),
-			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
+			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
 
 		return $ok ? (int) $wpdb->insert_id : 0;
@@ -161,6 +162,49 @@ final class B4U_Demo_Store {
 	 * @param int $id Row id.
 	 * @return object|null
 	 */
+	/**
+	 * Leads still waiting for the delayed Zoho push.
+	 *
+	 * Used by the cron event and by the wp-admin safety net, so a site with
+	 * WP-Cron switched off still gets its leads across.
+	 *
+	 * @param int $limit      How many rows to return.
+	 * @param int $older_than Seconds a lead may wait before it is due.
+	 * @return object[]
+	 */
+	public static function queued( $limit = 1, $older_than = 180 ) {
+		global $wpdb;
+
+		if ( ! self::exists() ) {
+			return array();
+		}
+
+		$limit = max( 1, (int) $limit );
+		$cut   = gmdate( 'Y-m-d H:i:s', time() - max( 0, (int) $older_than ) );
+		$table = self::table();
+
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$table} WHERE zoho_status = %s AND created_at <= %s ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				'queued',
+				$cut,
+				$limit
+			)
+		);
+
+		$out = array();
+
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			// The WHERE clause is the real filter; this keeps a stub or a
+			// cache in front of the table from pushing the wrong row.
+			if ( isset( $row->zoho_status ) && 'queued' === $row->zoho_status ) {
+				$out[] = $row;
+			}
+		}
+
+		return $out;
+	}
+
 	public static function lead( $id ) {
 		global $wpdb;
 
