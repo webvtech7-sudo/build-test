@@ -458,8 +458,11 @@ body.admin-bar .b4u-demo-fab {
 	   is supported and 100% keeps older engines exactly as they were. */
 	height: 100dvh;
 	max-height: 100%;
-	background: var(--d-bg);
+	background: var(--d-bg, #0b1017);
 	overscroll-behavior: contain;
+	/* The script also sets these inline, so a stale or blocked stylesheet
+	   still leaves a full-screen, opaque overlay instead of a transparent
+	   layer the visitor reads as "the site never went away". */
 }
 
 /* The hidden attribute always wins. Anything the script toggles with
