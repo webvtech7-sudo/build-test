@@ -26,6 +26,11 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.10.2
+
+- **E-commerce and hospitality complete the set.** `ecommerce-1…5` (a packing bench, a doorstep handover, a warehouse scan, a product-photography setup, a van being loaded) and `hospitality-1…5` (a lobby, a made-up room, a dining room in service, the terrace at sunset, a front-desk check-in).
+- **Every one of the eleven industries now has its own five bundled photos** — 55 frames, 10 MB, all inside the plugin. No industry borrows another's set any more, which is what made a fitness demo show a physio bench.
+
 ### What is new in 1.10.1
 
 - **Fitness and finance ship their own photography.** `fitness-1…5` (dumbbell rack, a coached squat, a yoga studio, the front desk, an assessment on the body-composition scale) and `finance-1…5` (advisors with a client, returns on a desk, an insurance briefing, an accounting team, papers being signed). A fitness demo no longer shows dental instruments or a physio bench. Seven of eleven industries now carry their own set; e-commerce and hospitality follow.
