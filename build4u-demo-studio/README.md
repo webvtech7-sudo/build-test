@@ -26,6 +26,16 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 2.2.3
+
+**The form was filled in and the demo never appeared.** The lead was saved, but the visitor's browser sat on a spinner: Zoho and the notification email ran *before* the JSON was returned, so one slow (or firewalled) outbound call to `zohoapis` held the whole request — and on a shared host that can also hit the PHP time limit, which looks exactly like "the demo page never comes".
+
+- **The demo is now built and returned first, Zoho and mail run afterwards.** The lead is inserted, the payload goes back to the browser, then `fastcgi_finish_request()` (PHP-FPM / LiteSpeed) hands the response to the visitor while the script keeps working. The row records `sent` / `failed` when the push finishes, and **Send a test lead** can still push it by hand — a blocked CRM costs you nothing but the status.
+- **No request can hang forever.** Each AJAX/REST attempt now has a 75-second abort timer with a plain message (*"The server took too long to answer…"*) instead of an endless spinner, and the form comes back with the button enabled.
+- **The reCAPTCHA step has an 8-second watchdog.** If the Google script is blocked or half-loaded, `grecaptcha.ready` never fires and the old code waited for ever with the button disabled; the timeout now resolves and the form continues (or says why it cannot).
+- **A render error is reported, never a blank screen.** The preview call is wrapped: if the shell and the script disagree (an old cached file after an update), the visitor sees *"The demo was saved but could not be drawn…"* and the form stays usable, and the browser console gets `[build4u] preview failed`.
+- **Strictly no SMTP change**, no new option, no new request: this only reorders work that already happened.
+
 ### Fixed in 2.2.2
 
 **“Connect to Zoho” answered *Invalid Redirect Uri* / *invalid url* and the consent screen never appeared.** Zoho only shows the consent screen when the `redirect_uri` we send is byte-for-byte one of the URIs saved on that exact client, in that exact data centre. Three changes make that diagnosable and give a path that always works:
