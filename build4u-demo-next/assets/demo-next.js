@@ -526,6 +526,15 @@
 
 	/* ----------------------------------------------------------- site build */
 
+	/* In-page destinations for the demo's own navigation. */
+	var NAV_LINKS = [
+		{ label: 'Home', target: 'home' },
+		{ label: 'About', target: 'about' },
+		{ label: 'Solutions', target: 'solutions' },
+		{ label: 'Pricing', target: 'pricing' },
+		{ label: 'Contact', target: 'contact' }
+	];
+
 	var ICON_PATHS = {
 		flow: 'M3 7h11a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h12',
 		chart: 'M4 19V5M4 19h16M8 15l3-4 3 3 4-6',
@@ -758,6 +767,65 @@
 		site.appendChild(buildFooter(bp, data.company, profile, spec.footer));
 
 		el.canvas.appendChild(site);
+		bindNavLinks();
+	}
+
+	/**
+	 * Make the demo's own nav jump between sections instead of doing nothing.
+	 *
+	 * @return void
+	 */
+	function bindNavLinks() {
+		var nav = el.canvas.querySelector('.b4u-site-nav');
+		if (!nav || '1' === nav.getAttribute('data-b4u-demo-nav')) {
+			return;
+		}
+		nav.setAttribute('data-b4u-demo-nav', '1');
+		nav.addEventListener('click', function (event) {
+			var link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+			if (!link || !el.scroll) {
+				return;
+			}
+			var id = link.getAttribute('href').slice(1);
+			var target = id ? el.canvas.querySelector('#' + id) : null;
+			if (!target) {
+				return;
+			}
+			event.preventDefault();
+			scrollWithin(el.scroll, target, 96);
+		});
+	}
+
+	/**
+	 * Scroll the preview's own container, not the page behind it.
+	 *
+	 * @param {HTMLElement} container Scroll container.
+	 * @param {HTMLElement} target Section to bring into view.
+	 * @param {number} offset Keeps the sticky nav off the heading.
+	 * @return void
+	 */
+	function scrollWithin(container, target, offset) {
+		var top = 0;
+		var rect = target.getBoundingClientRect ? target.getBoundingClientRect() : null;
+		var base = container.getBoundingClientRect ? container.getBoundingClientRect() : null;
+
+		if (rect && base) {
+			top = container.scrollTop + (rect.top - base.top) - offset;
+		} else if (typeof target.offsetTop === 'number') {
+			top = target.offsetTop - offset;
+		}
+
+		top = Math.max(0, top);
+		if (typeof container.scrollTo === 'function') {
+			try {
+				container.scrollTo({ top: top, behavior: 'smooth' });
+				return;
+			} catch (e) {
+				// Fall through to a plain assignment.
+			}
+		}
+
+		container.scrollTop = top;
 	}
 
 	function buildNav(bp, company) {
@@ -767,8 +835,10 @@
 		logo.appendChild(node('span', '', '.'));
 
 		var links = node('div', 'b4u-site-nav-links');
-		['Home', 'About', 'Solutions', 'Pricing', 'Contact'].forEach(function (label) {
-			links.appendChild(node('span', '', label));
+		NAV_LINKS.forEach(function (link) {
+			var anchor = node('a', 'b4u-site-nav-link', link.label);
+			anchor.setAttribute('href', '#' + link.target);
+			links.appendChild(anchor);
 		});
 
 		var cta = node('span', 'b4u-site-nav-cta', bp.cta || 'Get in touch');
@@ -783,6 +853,7 @@
 	function buildHero(bp, hero, profile, industryKey) {
 		var section = node('section', 'b4u-site-hero');
 		section.setAttribute('data-hero', String(hero));
+		section.setAttribute('id', 'home');
 
 		var inner = node('div', 'b4u-site-hero-inner');
 		var copy = node('div', 'b4u-site-hero-copy');
@@ -888,6 +959,7 @@
 		var section = node('section', 'b4u-site-section');
 
 		var aboutMode = mode === 'media-left' ? ' is-reverse' : (mode === 'stacked' ? ' is-stacked' : '');
+		section.setAttribute('id', 'about');
 		var split = node('div', 'b4u-site-about' + aboutMode);
 
 		var media = node('div', 'b4u-site-media');
@@ -960,6 +1032,7 @@
 	}
 	function buildDeliverables(bp, mode) {
 		var section = node('section', 'b4u-site-section');
+		section.setAttribute('id', 'solutions');
 		var items = (bp.features || []).slice(0, 3).map(function (item) {
 			return item.title || '';
 		}).concat(((bp.about && bp.about.points) || []).slice(0, 3));
@@ -1173,6 +1246,7 @@
 
 	function buildPricing(bp, mode) {
 		var section = node('section', 'b4u-site-section');
+		section.setAttribute('id', 'pricing');
 		section.appendChild(
 			buildHead('Sample pricing', 'Packages, written down', 'Placeholder amounts — the demo shows structure, not final rates.')
 		);
@@ -1221,6 +1295,7 @@
 
 	function buildClosing(bp, data, industryKey, mode) {
 		var section = node('section', 'b4u-site-closing');
+		section.setAttribute('id', 'contact');
 		var inner = node('div', 'b4u-site-closing-inner');
 
 		var copy = node('div', 'b4u-site-closing-copy');
