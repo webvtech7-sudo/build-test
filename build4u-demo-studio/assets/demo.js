@@ -295,12 +295,12 @@
 		restaurant: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
 		medical: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
 		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5'],
-		// Industries without their own set borrow the closest bundled one: one
-		// plugin, no CDN, and a missing frame still falls back to the gradient.
+		// Every industry now carries its own five frames. A missing file still
+		// falls back to the gradient artwork, so a half upload degrades quietly.
 		construction: ['construction-1', 'construction-2', 'construction-3', 'construction-4', 'construction-5'],
 		manufacturing: ['manufacturing-1', 'manufacturing-2', 'manufacturing-3', 'manufacturing-4', 'manufacturing-5'],
-		ecommerce: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5'],
-		hospitality: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
+		ecommerce: ['ecommerce-1', 'ecommerce-2', 'ecommerce-3', 'ecommerce-4', 'ecommerce-5'],
+		hospitality: ['hospitality-1', 'hospitality-2', 'hospitality-3', 'hospitality-4', 'hospitality-5'],
 		fitness: ['fitness-1', 'fitness-2', 'fitness-3', 'fitness-4', 'fitness-5'],
 		finance: ['finance-1', 'finance-2', 'finance-3', 'finance-4', 'finance-5']
 	};
@@ -313,8 +313,8 @@
 		medical: 'Clinic consultation and treatment room',
 		construction: 'Site work and finished interiors',
 		manufacturing: 'Production team and workshop floor',
-		ecommerce: 'Orders, packing and dispatch at work',
-		hospitality: 'Dining room and kitchen service',
+		ecommerce: 'Packing, dispatch and doorstep delivery',
+		hospitality: 'Lobby, rooms, dining and the terrace',
 		fitness: 'Training floor, coaching and assessment',
 		finance: 'Advisors and accountants at work',
 		education: 'Teacher and students in a bright classroom'
