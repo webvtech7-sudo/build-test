@@ -1300,7 +1300,6 @@
 		var email = form.elements.email.value.trim();
 		var company = form.elements.company.value.trim();
 		var phone = form.elements.phone ? form.elements.phone.value.trim() : '';
-		var phoneDigits = phone.replace(/[^0-9]/g, '');
 		var hp = form.elements.b4u_hp ? form.elements.b4u_hp.value : '';
 
 		el.error.hidden = true;
@@ -1310,8 +1309,10 @@
 			return;
 		}
 
-		if (phoneDigits.length < 7) {
-			showError('Please add a phone number with its country code, for example +91 98765 43210.');
+		// The field is required, not policed: any number a visitor writes is
+		// good enough. Country code, spaces, dashes — all accepted as typed.
+		if ('' === phone) {
+			showError('Please add your phone number.');
 			if (form.elements.phone) {
 				form.elements.phone.focus();
 			}

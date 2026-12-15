@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number and builds an eleven-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. Hands only the contact details to Zoho CRM in the background and can put reCAPTCHA v2/v3 in front of the form. No CDN of its own, no framework, no external request unless you switch Zoho or reCAPTCHA on.
- * Version:           1.8.0
+ * Version:           1.8.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.8.0' );
+define( 'B4U_DEMO_VERSION', '1.8.1' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -1047,11 +1047,11 @@ final class B4U_Demo_Plugin {
 	 * @return string
 	 */
 	private static function clean_phone( $raw ) {
-		$raw    = trim( (string) $raw );
-		$plus   = ( '' !== $raw && '+' === substr( $raw, 0, 1 ) ) ? '+' : '';
-		$digits = preg_replace( '/[^0-9]/', '', $raw );
+		$raw = trim( preg_replace( '/[\r\n\t]+/', ' ', (string) $raw ) );
 
-		return $plus . substr( (string) $digits, 0, 15 );
+		// Keep the number as the visitor wrote it — +91 98765 43210, (020)
+		// 7946 0958, 98765-43210 — and only bound the length for the column.
+		return self::clip( $raw, 24 );
 	}
 
 	/**
@@ -1124,10 +1124,12 @@ final class B4U_Demo_Plugin {
 			);
 		}
 
-		if ( strlen( (string) preg_replace( '/[^0-9]/', '', $phone ) ) < 7 ) {
+		// Required, not policed: no digit counting, no country-code rule. If the
+		// visitor typed something, it is their number and it is kept as typed.
+		if ( '' === $phone ) {
 			return array(
 				'ok'      => false,
-				'message' => 'Please add a phone number with its country code, for example +91 98765 43210.',
+				'message' => 'Please add your phone number.',
 				'status'  => 400,
 			);
 		}
