@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class B4U_Demo_Store {
 
 	/** Schema version. */
-	const DB_VERSION = '1.4.0';
+	const DB_VERSION = '1.3.0';
 
 	/** Hero variants. */
 	const HERO_STYLES = 3;
@@ -47,12 +47,8 @@ final class B4U_Demo_Store {
 			company varchar(160) NOT NULL,
 			city varchar(80) NOT NULL DEFAULT '',
 			focus varchar(160) NOT NULL DEFAULT '',
-			phone varchar(24) NOT NULL DEFAULT '',
 			industry varchar(40) NOT NULL,
 			layout_hash varchar(80) NOT NULL,
-			zoho_status varchar(12) NOT NULL DEFAULT '',
-			zoho_ref varchar(40) NOT NULL DEFAULT '',
-			zoho_error varchar(255) NOT NULL DEFAULT '',
 			created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
 			KEY created_at (created_at),
@@ -76,12 +72,8 @@ final class B4U_Demo_Store {
 				company varchar(160) NOT NULL,
 				city varchar(80) NOT NULL DEFAULT '',
 				focus varchar(160) NOT NULL DEFAULT '',
-				phone varchar(24) NOT NULL DEFAULT '',
 				industry varchar(40) NOT NULL,
 				layout_hash varchar(40) NOT NULL,
-				zoho_status varchar(12) NOT NULL DEFAULT '',
-				zoho_ref varchar(40) NOT NULL DEFAULT '',
-				zoho_error varchar(255) NOT NULL DEFAULT '',
 				created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 				PRIMARY KEY  (id)
 			) {$charset}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -145,64 +137,13 @@ final class B4U_Demo_Store {
 				'industry'    => $row['industry'],
 				'city'        => isset( $row['city'] ) ? $row['city'] : '',
 				'focus'       => isset( $row['focus'] ) ? $row['focus'] : '',
-				'phone'       => isset( $row['phone'] ) ? $row['phone'] : '',
 				'layout_hash' => $row['layout_hash'],
 				'created_at'  => current_time( 'mysql' ),
 			),
-			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
+			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
 
 		return $ok ? (int) $wpdb->insert_id : 0;
-	}
-
-	/**
-	 * One stored lead.
-	 *
-	 * @param int $id Row id.
-	 * @return object|null
-	 */
-	public static function lead( $id ) {
-		global $wpdb;
-
-		if ( ! self::exists() ) {
-			return null;
-		}
-
-		$table = self::table();
-		$row   = $wpdb->get_row(
-			$wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", (int) $id ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		);
-
-		return $row ? $row : null;
-	}
-
-	/**
-	 * Remember what Zoho said about one lead.
-	 *
-	 * @param int    $id     Row id.
-	 * @param string $status sent|failed|''.
-	 * @param string $ref    Zoho record id, when there is one.
-	 * @param string $error  Error text, when it failed.
-	 */
-	public static function set_zoho( $id, $status, $ref = '', $error = '' ) {
-		global $wpdb;
-
-		$id = (int) $id;
-		if ( $id < 1 ) {
-			return;
-		}
-
-		$wpdb->update(
-			self::table(),
-			array(
-				'zoho_status' => substr( (string) $status, 0, 12 ),
-				'zoho_ref'    => substr( (string) $ref, 0, 40 ),
-				'zoho_error'  => substr( (string) $error, 0, 255 ),
-			),
-			array( 'id' => $id ),
-			array( '%s', '%s', '%s' ),
-			array( '%d' )
-		);
 	}
 
 	/**
