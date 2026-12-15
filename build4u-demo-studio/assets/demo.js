@@ -13,7 +13,6 @@
 	var booted = false;
 
 	var cfg = window.B4U_DEMO_CONFIG || {};
-	var cap = cfg.captcha || {};
 	var industries = Array.isArray(cfg.industries) ? cfg.industries : [];
 
 	/**
@@ -23,16 +22,6 @@
 		root = document.querySelector('.b4u-demo');
 		if (!root) {
 			return false;
-		}
-
-		// A theme that wraps the page in a transformed container (Lenis, a
-		// parallax shell, an off-canvas menu) makes position:fixed behave like
-		// position:absolute inside that wrapper — the preview then opens at the
-		// top of the document instead of on the screen, which is exactly the
-		// "nothing happens" a phone at scroll position 900 sees. Move the whole
-		// shell to <body> once, before anything is measured.
-		if (root.parentNode && root.parentNode !== document.body) {
-			document.body.appendChild(root);
 		}
 
 		el = {
@@ -64,15 +53,13 @@
 	}
 
 	var state = {
-		busy: false,
 		industry: industries.length ? industries[0].key : 'saas',
 		sending: false,
 		selecting: false,
 		selected: false,
 		current: null,
 		lastFocus: null,
-		lockCount: 0,
-		captchaWidget: null
+		lockCount: 0
 	};
 
 	/* ------------------------------------------------------------- helpers */
@@ -166,8 +153,6 @@
 		el.preview.hidden = true;
 		lockScroll();
 
-		mountCaptcha();
-
 		var first = el.dialog.querySelector('input, button');
 		if (first) {
 			window.setTimeout(function () {
@@ -195,7 +180,6 @@
 			return;
 		}
 		el.form.reset();
-		resetCaptcha();
 		el.error.hidden = true;
 		el.error.textContent = '';
 		el.formWrap.hidden = false;
@@ -210,181 +194,20 @@
 
 	/* ------------------------------------------------------------- preview */
 
-	/**
-	 * Last line of defence for the overlay.
-	 *
-	 * A transformed ancestor (Lenis, a parallax shell, an off-canvas menu) or
-	 * an iOS keyboard that is still closing can make a `position: fixed`
-	 * element land somewhere other than the viewport — the preview is open but
-	 * the visitor sees the page behind it. Measure once, and if the overlay is
-	 * not where it belongs, correct the offset in pixels.
-	 */
-	function pinPreview() {
-		if (!el.preview || el.preview.hidden) {
-			return;
-		}
-
-		el.preview.style.top = '';
-		el.preview.style.left = '';
-		el.preview.style.height = '';
-
-		var rect = el.preview.getBoundingClientRect ? el.preview.getBoundingClientRect() : null;
-		var vh = window.innerHeight || document.documentElement.clientHeight || 0;
-
-		if (!rect || !vh) {
-			return;
-		}
-
-		if (Math.abs(rect.top) > 2) {
-			el.preview.style.top = (-rect.top) + 'px';
-		}
-		if (Math.abs(rect.left) > 2) {
-			el.preview.style.left = (-rect.left) + 'px';
-		}
-		if (rect.height < vh - 4) {
-			el.preview.style.height = vh + 'px';
-		}
-	}
-
-	/**
-	 * Put the visitor back on the form they can still use.
-	 *
-	 * Every failure path ends here: the overlay is closed, the dialog is shown
-	 * again and the loading panel goes away. Without it a thrown error after
-	 * `dialog.hidden = true` left a transparent, empty layer over the page —
-	 * which looks exactly like "the demo never opened, the site is just there".
-	 */
-	function restoreForm() {
-		if (el.preview) {
-			el.preview.hidden = true;
-		}
-		if (el.loading) {
-			el.loading.hidden = true;
-		}
-		if (el.formWrap) {
-			el.formWrap.hidden = false;
-		}
-		if (el.dialog) {
-			el.dialog.hidden = false;
-		}
-		state.sending = false;
-		state.busy = false;
-		var button = el.form ? el.form.querySelector('.b4u-demo-submit') : null;
-		if (button) {
-			button.disabled = false;
-			if (button.querySelector('span')) {
-				button.querySelector('span').textContent = 'Build my demo';
-			}
-		}
-		if (el.scrim) {
-			el.scrim.hidden = false;
-		}
-		if (el.error) {
-			el.error.hidden = false;
-		}
-	}
-
-	/**
-	 * Inline geometry that the stylesheet would normally provide.
-	 *
-	 * A stale cached stylesheet, a theme that outranks our z-index or a
-	 * stylesheet that failed to load used to mean "preview open, nothing on
-	 * screen". These pixel values are the CSS rules, applied directly, so the
-	 * overlay is on top of the page even when our stylesheet is not.
-	 */
-	function showOverlay() {
-		var box = {
-			position: 'fixed',
-			top: '0px',
-			right: '0px',
-			bottom: '0px',
-			left: '0px',
-			width: '100%',
-			height: '100%',
-			maxHeight: 'none',
-			display: 'flex',
-			flexDirection: 'column',
-			overflow: 'auto',
-			margin: '0',
-			padding: '0',
-			zIndex: '2147483000',
-			background: '#0b1017'
-		};
-
-		Object.keys(box).forEach(function (key) {
-			el.preview.style[key] = box[key];
-		});
-	}
-
-	function clearOverlay() {
-		if (!el.preview) {
-			return;
-		}
-		[
-			'position', 'top', 'right', 'bottom', 'left', 'width', 'height',
-			'maxHeight', 'display', 'flexDirection', 'overflow', 'margin',
-			'padding', 'zIndex', 'background'
-		].forEach(function (key) {
-			el.preview.style[key] = '';
-		});
-	}
-
 	function openPreview(data) {
-		// Nothing may be hidden before the demo exists: build it first, and
-		// only then cover the page with it.
-		// A shell that was replaced by the theme (or an old cached markup file)
-		// leaves these detached: drawing into them would show nothing at all.
-		if (!el.preview || !el.canvas || false === el.canvas.isConnected || false === el.preview.isConnected) {
-			showFormError('This page is running a different version of the demo. Please reload the page (Ctrl+F5) and try again.');
-			return;
-		}
-
-		var drawn = true;
-
-		try {
-			renderSite(data);
-		} catch (e) {
-			drawn = false;
-			if (window.console && window.console.error) {
-				window.console.error('[build4u] render failed', e);
-			}
-		}
-
-		if (!el.canvas.firstElementChild) {
-			drawn = false;
-		}
-
-		if (!drawn) {
-			restoreForm();
-			showError('The demo could not be drawn. Please reload the page and try again.');
-			return;
-		}
-
 		state.current = data;
 		state.selected = false;
-		state.busy = false;
 		if (el.thanks) {
 			el.thanks.hidden = true;
 		}
 		if (el.select) {
 			el.select.disabled = false;
 			el.select.classList.remove('is-done');
-			var label = el.select.querySelector('span');
-			if (label) {
-				label.textContent = 'Select this template';
-			}
+			el.select.querySelector('span').textContent = 'Select this template';
 		}
-		// On a phone the keyboard is usually still open at this point; the
-		// visual viewport has shifted and a fixed overlay can paint off-screen
-		// until it closes. Blur first, then show.
-		if (document.activeElement && document.activeElement.blur) {
-			document.activeElement.blur();
-		}
-
 		el.dialog.hidden = true;
 		el.scrim.hidden = true;
 		el.preview.hidden = false;
-		showOverlay();
 		state.lockCount = 1;
 		document.body.style.overflow = 'hidden';
 
@@ -403,43 +226,16 @@
 			el.company.textContent = data.company || '';
 		}
 
-		if (el.scroll) {
-			el.scroll.scrollTop = 0;
-		}
-
-		// One frame later the viewport is settled (keyboard closed, URL bar
-		// back), so pin the scroll to the top again and focus the exit button
-		// without scrolling the page behind the overlay.
-		var settle = function () {
-			pinPreview();
-			el.scroll.scrollTop = 0;
-			if (el.preview) {
-				el.preview.scrollTop = 0;
-			}
-		};
-		if (window.requestAnimationFrame) {
-			window.requestAnimationFrame(settle);
-		} else {
-			window.setTimeout(settle, 40);
-		}
+		renderSite(data);
+		el.scroll.scrollTop = 0;
 
 		var exit = el.exit || el.preview.querySelector('button');
 		if (exit) {
-			try {
-				exit.focus({ preventScroll: true });
-			} catch (e) {
-				exit.focus();
-			}
+			exit.focus();
 		}
 	}
 
 	function closePreview() {
-		if (el.preview && el.preview.style) {
-			el.preview.style.top = '';
-			el.preview.style.left = '';
-			el.preview.style.height = '';
-			clearOverlay();
-		}
 		if (el.preview.hidden) {
 			return;
 		}
@@ -493,17 +289,7 @@
 		real_estate: ['real_estate-1', 'real_estate-2', 'real_estate-3', 'real_estate-4', 'real_estate-5'],
 		restaurant: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
 		medical: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
-		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5'],
-		retail: ['retail-1', 'retail-2', 'retail-3', 'retail-4', 'retail-5'],
-		logistics: ['logistics-1', 'logistics-2', 'logistics-3', 'logistics-4', 'logistics-5']
-	};
-
-	/* Related trades share one bundled photo pool rather than pull a new set
-	   from a CDN: partner sectors read correctly with the frames we already ship. */
-	var PHOTO_POOLS = {
-		construction: INDUSTRY_MEDIA.real_estate,
-		hospitality: INDUSTRY_MEDIA.restaurant,
-		legal: INDUSTRY_MEDIA.saas
+		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5']
 	};
 
 	/* Short, honest descriptions for the photos - used as alt text. */
@@ -512,16 +298,11 @@
 		real_estate: 'Modern apartment interior and property handover',
 		restaurant: 'Restaurant kitchen, dining room and plated dishes',
 		medical: 'Clinic consultation and treatment room',
-		education: 'Teacher and students in a bright classroom',
-		retail: 'Shop counter, shelves and online packing desk',
-		logistics: 'Warehouse racking, loading dock and dispatch desk',
-		construction: 'Building site, finished interiors and handover walkthrough',
-		hospitality: 'Hotel dining room, guest table and kitchen service',
-		legal: 'Advisory team reviewing documents in a quiet office'
+		education: 'Teacher and students in a bright classroom'
 	};
 
 	function photoName(industry, index) {
-		var list = INDUSTRY_MEDIA[industry] || PHOTO_POOLS[industry] || INDUSTRY_MEDIA.saas;
+		var list = INDUSTRY_MEDIA[industry] || INDUSTRY_MEDIA.saas;
 		return list[index % list.length];
 	}
 
@@ -1349,122 +1130,9 @@
 		});
 	}
 
-	/* ------------------------------------------------------------- captcha */
-
-	/**
-	 * Render the v2 checkbox, once. Google's script loads async, so this is
-	 * called both on open and from the onload hook in the enqueue URL.
-	 */
-	function mountCaptcha() {
-		if (!cap.enabled || 'v2' !== cap.version || !cap.siteKey) {
-			return;
-		}
-
-		var box = el.form ? el.form.querySelector('[data-b4u-demo-captcha]') : null;
-		if (!box) {
-			return;
-		}
-
-		var render = function () {
-			if (state.captchaWidget !== null || !window.grecaptcha || !window.grecaptcha.render) {
-				return false;
-			}
-			try {
-				state.captchaWidget = window.grecaptcha.render(box, { sitekey: cap.siteKey });
-			} catch (e) {
-				state.captchaWidget = null;
-				return false;
-			}
-			return true;
-		};
-
-		if (render()) {
-			return;
-		}
-
-		window.b4uDemoCaptchaOnload = render;
-
-		var tries = 0;
-		var timer = window.setInterval(function () {
-			tries++;
-			if (render() || tries > 40) {
-				window.clearInterval(timer);
-			}
-		}, 250);
-	}
-
-	/**
-	 * A fresh token for this submit. v3 tokens expire after two minutes, so
-	 * they are fetched at submit time rather than on load.
-	 */
-	function getCaptcha() {
-		return new Promise(function (resolve) {
-			// A blocked or half-loaded reCAPTCHA script leaves grecaptcha.ready
-			// waiting forever; without this timer the form would sit there with
-			// a disabled button and never ask the server for a demo.
-			var settled = false;
-			var done = function (value) {
-				if (settled) {
-					return;
-				}
-				settled = true;
-				resolve(value || '');
-			};
-			window.setTimeout(function () {
-				done('');
-			}, Number(cfg.captchaTimeout) > 0 ? Number(cfg.captchaTimeout) : 8000);
-
-			if (!cap.enabled || !cap.siteKey) {
-				done('');
-				return;
-			}
-
-			if (cap.version === 'v2') {
-				if (window.grecaptcha && window.grecaptcha.getResponse && state.captchaWidget !== null) {
-					done(window.grecaptcha.getResponse(state.captchaWidget) || '');
-					return;
-				}
-				done('');
-				return;
-			}
-
-			if (!window.grecaptcha || !window.grecaptcha.execute || !window.grecaptcha.ready) {
-				done('');
-				return;
-			}
-
-			try {
-				window.grecaptcha.ready(function () {
-					try {
-						window.grecaptcha
-							.execute(cap.siteKey, { action: cap.action || 'b4u_demo' })
-							.then(function (token) {
-								done(token || '');
-							})
-							.catch(function () {
-								done('');
-							});
-					} catch (e) {
-						done('');
-					}
-				});
-			} catch (e) {
-				done('');
-			}
-		});
-	}
-
-	function resetCaptcha() {
-		if (cap.version === 'v2' && state.captchaWidget !== null && window.grecaptcha) {
-			try {
-				window.grecaptcha.reset(state.captchaWidget);
-			} catch (e) {}
-		}
-	}
-
 	/* ------------------------------------------------------------- request */
 
-	function postJson(restUrl, ajaxAction, data) {
+	function request(data) {
 		var parse = function (res) {
 			return res.json().catch(function () {
 				return null;
@@ -1476,30 +1144,11 @@
 			});
 		};
 
-		// A host that never answers must not leave the visitor on a spinner:
-		// each attempt gets its own abort timer and is retried over admin-ajax.
-		var timer = null;
-		var post = function (url, options) {
-			var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
-			if (controller) {
-				options.signal = controller.signal;
-			}
-			window.clearTimeout(timer);
-			timer = window.setTimeout(function () {
-				if (controller) {
-					try {
-						controller.abort();
-					} catch (e) {}
-				}
-			}, 75000);
-			return fetch(url, options);
-		};
-
 		var viaRest = function () {
-			if (!restUrl) {
+			if (!cfg.restUrl) {
 				throw new Error('no-rest');
 			}
-			return post(restUrl, {
+			return fetch(cfg.restUrl, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(data)
@@ -1511,31 +1160,16 @@
 				throw new Error('no-ajax');
 			}
 			var body = new window.FormData();
-			body.append('action', ajaxAction);
+			body.append('action', 'b4u_demo_generate');
 			body.append('payload', JSON.stringify(data));
-			return post(cfg.ajaxUrl, {
+			return fetch(cfg.ajaxUrl, {
 				method: 'POST',
 				credentials: 'same-origin',
 				body: body
 			}).then(parse);
 		};
 
-		return viaRest()
-			.catch(viaAjax)
-			.then(
-				function (value) {
-					window.clearTimeout(timer);
-					return value;
-				},
-				function (error) {
-					window.clearTimeout(timer);
-					throw error;
-				}
-			);
-	}
-
-	function request(data) {
-		return postJson(cfg.restUrl, 'b4u_demo_generate', data);
+		return viaRest().catch(viaAjax);
 	}
 
 	function showError(message) {
@@ -1543,161 +1177,60 @@
 		el.error.hidden = false;
 	}
 
-	function showFormError(message) {
-		el.loading.hidden = true;
-		el.formWrap.hidden = false;
-		if (el.dialog) {
-			el.dialog.hidden = false;
+	function submit(event) {
+		event.preventDefault();
+		if (state.sending) {
+			return;
 		}
-		if (el.scrim) {
-			el.scrim.hidden = false;
-		}
-		state.sending = false;
-		state.busy = false;
-		var btn = el.form.querySelector('.b4u-demo-submit');
-		if (btn) {
-			btn.disabled = false;
-			btn.querySelector('span').textContent = 'Build my demo';
-		}
-		showError(message);
-	}
 
-	function buildDemo(details) {
-		state.sending = true;
-		var submitBtn = el.form.querySelector('.b4u-demo-submit');
-		if (submitBtn) {
-			submitBtn.disabled = true;
-			submitBtn.querySelector('span').textContent = 'Building…';
+		var form = el.form;
+		var name = form.elements.name.value.trim();
+		var email = form.elements.email.value.trim();
+		var company = form.elements.company.value.trim();
+		var hp = form.elements.b4u_hp ? form.elements.b4u_hp.value : '';
+
+		el.error.hidden = true;
+
+		if (name.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			showError('Please add your name, a valid email and your company name.');
+			return;
 		}
+
+		state.sending = true;
+		var submitBtn = form.querySelector('.b4u-demo-submit');
+		submitBtn.disabled = true;
+		submitBtn.querySelector('span').textContent = 'Building…';
 		el.formWrap.hidden = true;
 		el.loading.hidden = false;
 
-		var payload = {
-			name: details.name,
-			firstName: details.firstName || '',
-			lastName: details.lastName || '',
-			email: details.email,
-			phone: details.phone || '',
-			company: details.company,
-			industry: details.industry || state.industry,
-			city: details.city || '',
-			focus: details.focus || '',
-			b4u_hp: details.b4u_hp || '',
-			captchaToken: details.captchaToken || ''
-		};
-
-		request(payload).then(function (res) {
+		request({
+			name: name,
+			email: email,
+			company: company,
+			industry: state.industry,
+			city: form.elements.city ? form.elements.city.value.trim() : '',
+			focus: form.elements.focus ? form.elements.focus.value.trim() : '',
+			b4u_hp: hp
+		}).then(function (res) {
 			state.sending = false;
 			submitBtn.disabled = false;
 			submitBtn.querySelector('span').textContent = 'Build my demo';
 			el.loading.hidden = true;
 
 			if (!res || !res.ok) {
-				resetCaptcha();
-				showFormError(
-					'captcha' === (res && res.code)
-						? (res.message || 'Please complete the reCAPTCHA check and try again.')
-						: ((res && res.message) || 'Could not build the demo. Please try again.')
-				);
+				el.formWrap.hidden = false;
+				showError((res && res.message) || 'Could not build the demo. Please try again.');
 				return;
 			}
 
-			try {
-				openPreview(res);
-			} catch (e) {
-				if (window.console && window.console.error) {
-					window.console.error('[build4u] preview failed', e);
-				}
-				showFormError('The demo was saved but could not be drawn. Please reload the page and try again.');
-			}
-		}).catch(function (error) {
-			var aborted = error && 'AbortError' === error.name;
-			showFormError(
-				aborted
-					? 'The server took too long to answer. Your lead may be saved — please reload and try again.'
-					: 'Could not reach the server. Please try again in a moment.'
-			);
-		});
-	}
-
-	function submit(event) {
-		event.preventDefault();
-		if (state.sending || state.busy) {
-			return;
-		}
-		state.busy = true;
-
-		var form = el.form;
-		var first = form.elements.firstName ? form.elements.firstName.value.trim() : '';
-		var last = form.elements.lastName ? form.elements.lastName.value.trim() : '';
-		if (!form.elements.firstName && form.elements.name) {
-			first = form.elements.name.value.trim();
-		}
-		var name = (first + ' ' + last).trim();
-		var email = form.elements.email.value.trim();
-		var phone = form.elements.phone ? form.elements.phone.value.trim() : '';
-		var company = form.elements.company.value.trim();
-		var hp = form.elements.b4u_hp ? form.elements.b4u_hp.value : '';
-		var digits = phone.replace(/[^0-9]/g, '');
-
-		el.error.hidden = true;
-
-		if (first.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-			state.busy = false;
-			showError('Please add your first name, a valid email and your company name.');
-			if (first.length < 2 && form.elements.firstName) {
-				form.elements.firstName.focus();
-			}
-			return;
-		}
-
-		if (cfg.requirePhone !== false && digits.length < 7) {
-			state.busy = false;
-			showError('Please add a phone number with its country code, for example +91 98765 43210.');
-			if (form.elements.phone) {
-				form.elements.phone.focus();
-			}
-			return;
-		}
-
-		var submitBtn = form.querySelector('.b4u-demo-submit');
-		if (submitBtn) {
-			submitBtn.disabled = true;
-		}
-
-		getCaptcha().then(function (token) {
-			if (cap.enabled && cap.required && !token) {
-				state.busy = false;
-				if (submitBtn) {
-					submitBtn.disabled = false;
-				}
-				showError(
-					cap.version === 'v2'
-						? 'Please tick the reCAPTCHA box and try again.'
-						: 'The reCAPTCHA check could not run. Please reload the page and try again.'
-				);
-				return;
-			}
-
-			buildDemo({
-				name: name,
-				firstName: first,
-				lastName: last,
-				email: email,
-				phone: phone,
-				company: company,
-				industry: state.industry,
-				city: form.elements.city ? form.elements.city.value.trim() : '',
-				focus: form.elements.focus ? form.elements.focus.value.trim() : '',
-				b4u_hp: hp,
-				captchaToken: token
-			});
+			openPreview(res);
 		}).catch(function () {
-			state.busy = false;
-			if (submitBtn) {
-				submitBtn.disabled = false;
-			}
-			showError('Something went wrong before we could build the demo. Please reload the page and try again.');
+			state.sending = false;
+			submitBtn.disabled = false;
+			submitBtn.querySelector('span').textContent = 'Build my demo';
+			el.loading.hidden = true;
+			el.formWrap.hidden = false;
+			showError('Could not reach the server. Please try again in a moment.');
 		});
 	}
 
@@ -1707,25 +1240,11 @@
 		// Themes that smooth-scroll the page (Lenis and similar) listen for
 		// wheel/touch at the window and cancel the native scroll. Keep our own
 		// scroll container out of their hands so the preview always scrolls.
-		if (el.scroll) {
-			['wheel', 'touchstart', 'touchmove'].forEach(function (type) {
-				el.scroll.addEventListener(type, function (event) {
-					event.stopPropagation();
-				}, { capture: true, passive: true });
-			});
-		}
-
-		var repin = function () {
-			if (!el.preview || el.preview.hidden) {
-				return;
-			}
-			pinPreview();
-		};
-		window.addEventListener('resize', repin, { passive: true });
-		window.addEventListener('orientationchange', repin, { passive: true });
-		if (window.visualViewport && window.visualViewport.addEventListener) {
-			window.visualViewport.addEventListener('resize', repin, { passive: true });
-		}
+		['wheel', 'touchstart', 'touchmove'].forEach(function (type) {
+			el.scroll.addEventListener(type, function (event) {
+				event.stopPropagation();
+			}, { capture: true, passive: true });
+		});
 
 		renderChips();
 
@@ -1777,21 +1296,6 @@
 		if (el.form) {
 			el.form.addEventListener('submit', submit);
 		}
-
-		// Themes and page builders sometimes re-render or re-parent the form,
-		// which drops the listener above and lets the browser do a native POST
-		// (the page reloads and the visitor lands back on the home page). The
-		// document-level capture listener fires first and cancels that.
-		document.addEventListener(
-			'submit',
-			function (event) {
-				var form = event.target;
-				if (form && form.closest && form.closest('[data-b4u-demo-form]')) {
-					submit(event);
-				}
-			},
-			true
-		);
 
 		document.addEventListener('keydown', function (event) {
 			if (event.key === 'Escape') {
