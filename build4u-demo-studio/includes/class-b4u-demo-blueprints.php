@@ -75,11 +75,228 @@ final class B4U_Demo_Blueprints {
 			return is_string( $value ) ? str_replace( '{company}', $name, $value ) : $value;
 		};
 
+		$data        = self::enrich( $key, $data );
 		$data['key'] = $key;
 		foreach ( $data as $field => $value ) {
 			$data[ $field ] = $replacer( $value );
 		}
 		$data['company'] = $name;
+
+		return $data;
+	}
+
+	/**
+	 * Extra copy added on top of the hand-written blueprints.
+	 *
+	 * Kept in one place so the eleven main blueprints stay readable: each entry
+	 * adds two features, a fourth "who we serve" card, two more FAQs, one more
+	 * about line and one extra line per price plan.
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	private static function extras() {
+		return array(
+			'saas'          => array(
+				'features'      => array(
+					array( 'title' => 'Enquiries to proposals without retyping', 'desc' => 'A form entry becomes a scoped proposal on the same contact record, so the quote goes out the same day instead of after a spreadsheet round trip.' ),
+					array( 'title' => 'Handover notes when a rep leaves', 'desc' => 'Call history, quotes and next steps stay in the workspace, so the next person picks up the account without phoning the last one.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Retail chains', 'title' => 'Multi-outlet businesses', 'desc' => 'Enquiries from each counter land in one queue with the outlet attached, so the owner sees the whole picture weekly.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'Do we have to change our phone numbers?', 'a' => 'No. Calls can stay on your existing numbers and be logged against the lead afterwards. Nothing about how customers reach you changes.' ),
+					array( 'q' => 'Can we import our old spreadsheets?', 'a' => 'Yes. Contacts and open enquiries are cleaned and imported first, then the follow-up dates are rebuilt from the last conversation date.' ),
+				),
+				'about_points'  => array( 'One-page agreement, no annual lock-in' ),
+				'plan_features' => array( 'Enquiry source tagging', 'Two-stage approval on quotes', 'Quarterly process review' ),
+			),
+			'real_estate'   => array(
+				'features'      => array(
+					array( 'title' => 'Rentals and resale on one desk', 'desc' => 'Tenant verification, agreement renewal and resale enquiries share one record, so past clients are not lost between departments.' ),
+					array( 'title' => 'A locality note the buyer keeps', 'desc' => 'Schools, transport, water and known construction in the area written down at the visit — the part buyers ask about twice.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Rentals', 'title' => 'Landlords and tenants', 'desc' => 'Tenant checks, agreement dates and renewal reminders tracked so a vacant month never comes as a surprise.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'How are site visits scheduled?', 'a' => 'Visits are booked in slots with the document pack ready, so the owner or their representative is present and questions are answered on the spot.' ),
+					array( 'q' => 'Do you help with registration and stamp duty?', 'a' => 'Yes, as coordination. The legal opinion and drafting stay with your advocate; we keep the dates, checklists and payments moving.' ),
+				),
+				'about_points'  => array( 'Visit notes shared with the buyer the same evening' ),
+				'plan_features' => array( 'Locality note per property', 'Agreement renewal reminders', 'Resale valuation opinion' ),
+			),
+			'restaurant'    => array(
+				'features'      => array(
+					array( 'title' => 'One menu across every channel', 'desc' => 'Dine-in, delivery and takeaway read the same list, so an item marked unavailable disappears everywhere at once.' ),
+					array( 'title' => 'Reservations without a paper diary', 'desc' => 'Table holds, party sizes and no-show history live in one place, so a busy Saturday is planned instead of improvised.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Cafés', 'title' => 'Cafés and bakeries', 'desc' => 'Counter sales, pre-orders and regulars tracked in one list, with waste noted against the day it happened.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'Do you take large party bookings?', 'a' => 'Yes. Parties above ten guests are handled with a set menu or a deposit, and the kitchen is told the count the day before.' ),
+					array( 'q' => 'Is there a minimum order for delivery?', 'a' => 'Delivery radius and minimums are set per area so far-flung orders do not eat the margin. They are printed on the menu page.' ),
+				),
+				'about_points'  => array( 'Menu changes agreed with the kitchen, not imposed on it' ),
+				'plan_features' => array( 'Table holds and waitlist', 'Waste log per service', 'Seasonal menu refresh' ),
+			),
+			'medical'       => array(
+				'features'      => array(
+					array( 'title' => 'Recalls that actually reach the patient', 'desc' => 'Cleaning, review and follow-up dates queue up with a reminder, so a six-month recall is not left to the patient’s memory.' ),
+					array( 'title' => 'Notes written once, filed properly', 'desc' => 'Examination notes are typed at the chair and stay with the patient record instead of a paper slip in a drawer.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Diagnostics', 'title' => 'Labs and imaging centres', 'desc' => 'Collection slots, report readiness and doctor pickups tracked so nobody calls twice for the same report.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'Do you take walk-in patients?', 'a' => 'A few slots each day are kept for walk-ins. The rest are by appointment so waiting time stays predictable.' ),
+					array( 'q' => 'How are reports shared?', 'a' => 'Reports go out through the channel the patient prefers — printed at the desk, email or a link — with the same consent recorded.' ),
+				),
+				'about_points'  => array( 'Estimates given before treatment, not after' ),
+				'plan_features' => array( 'Recall and reminder queue', 'Second-opinion slot weekly', 'Sterilisation log' ),
+			),
+			'education'     => array(
+				'features'      => array(
+					array( 'title' => 'Attendance and fees in one register', 'desc' => 'A parent call about attendance or dues is answered from the same screen the teacher uses, so the version matches.' ),
+					array( 'title' => 'A backup teacher for every batch', 'desc' => 'Each batch has a named substitute and shared notes, so a teacher’s leave does not become a cancelled class.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Vocational', 'title' => 'Skill and computer institutes', 'desc' => 'Certificate batches with fixed hours, practical logs and placement follow-up kept in one place.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'Can a student switch batches?', 'a' => 'Yes, subject to seat availability. The switch is recorded so fee adjustments and attendance stay correct.' ),
+					array( 'q' => 'Are classes recorded?', 'a' => 'Where the batch agrees, sessions are recorded for revision and shared with enrolled students only.' ),
+				),
+				'about_points'  => array( 'Parent updates written by the teacher who taught the batch' ),
+				'plan_features' => array( 'Attendance register export', 'Placement follow-up list', 'Teacher substitution plan' ),
+			),
+			'construction'  => array(
+				'features'      => array(
+					array( 'title' => 'A BOQ the client can actually read', 'desc' => 'Line items with quantity, rate and brand, so a question about the tile budget is answered from the sheet instead of a phone call.' ),
+					array( 'title' => 'Dated site photos, every visit', 'desc' => 'Photos are filed against the room and the stage, which settles most disputes without a second site meeting.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Renovation', 'title' => 'Home renovation and repair', 'desc' => 'Single-room and kitchen work with a fixed scope, dust control plan and a completion date written down.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'How are material price changes handled?', 'a' => 'Rates are locked for the agreed period. Anything beyond that is shown as a line item before the material is ordered, never after.' ),
+					array( 'q' => 'Do you take on single rooms or small jobs?', 'a' => 'Yes, when the scope is clear. Small jobs are quoted with a fixed supervision charge so both sides know the cost of coordination.' ),
+				),
+				'about_points'  => array( 'Snag list closed before the final bill' ),
+				'plan_features' => array( 'Daily progress photo log', 'Client-approved material list', 'Snag closure report' ),
+			),
+			'manufacturing' => array(
+				'features'      => array(
+					array( 'title' => 'Revisions tracked by drawing number', 'desc' => 'Every revision is dated and approved, so a part is never machined to a superseded drawing.' ),
+					array( 'title' => 'Delivery confirmed before the job starts', 'desc' => 'Material availability and machine slots are checked before the date is promised, instead of after the customer calls.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Fabrication', 'title' => 'Sheet metal and fabrication', 'desc' => 'Laser cutting, bending and welding with sample approval and a packing list with every dispatch.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'What is the minimum order quantity?', 'a' => 'One part for a sample, then production quantities. The sample is approved in writing before the batch is released.' ),
+					array( 'q' => 'How are rejected parts handled?', 'a' => 'Rejections are recorded with the inspection report and reworked or replaced against the same drawing revision.' ),
+				),
+				'about_points'  => array( 'Inspection report with every dispatch' ),
+				'plan_features' => array( 'Drawing revision register', 'First-article inspection', 'Dispatch photo and packing list' ),
+			),
+			'ecommerce'     => array(
+				'features'      => array(
+					array( 'title' => 'Stock counts that match the shelf', 'desc' => 'A physical count reconciles against the listing weekly, so an order is not accepted for something already sold out.' ),
+					array( 'title' => 'Returns tracked to the refund', 'desc' => 'A pickup, a quality check and a refund are three steps on one record, so the customer is not told three different things.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'D2C', 'title' => 'Direct-to-consumer brands', 'desc' => 'Own storefront with a courier of choice, packaged to arrive undamaged and priced with shipping included.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'Can you work with our existing courier?', 'a' => 'Yes. Rates and serviceability are checked pin code by pin code, and the account stays in your name.' ),
+					array( 'q' => 'What about cash-on-delivery reconciliation?', 'a' => 'COD orders are marked separately and the remittance is matched against the delivery report every week.' ),
+				),
+				'about_points'  => array( 'Weekly reconciliation of orders, returns and payouts' ),
+				'plan_features' => array( 'Return and refund tracking', 'COD remittance match', 'Festive sale rehearsal' ),
+			),
+			'hospitality'   => array(
+				'features'      => array(
+					array( 'title' => 'Bookings synced across channels', 'desc' => 'Direct, OTA and walk-in bookings share one calendar, so a room is never sold twice on a long weekend.' ),
+					array( 'title' => 'A housekeeping board staff use', 'desc' => 'Room status, linen changes and maintenance notes on one screen, updated from a phone between rooms.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Homestays', 'title' => 'Homestays and villas', 'desc' => 'Fewer rooms, more personal service: guest preferences, arrival times and local tips kept on the booking.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'Do you support walk-in guests?', 'a' => 'Yes. A walk-in is entered like any booking with the rate and identity captured at the desk.' ),
+					array( 'q' => 'How are OTA commissions handled?', 'a' => 'Each channel carries its commission so the net rate per room night is visible before the month ends.' ),
+				),
+				'about_points'  => array( 'Guest preferences remembered between stays' ),
+				'plan_features' => array( 'Housekeeping room status', 'Direct booking page', 'Corporate rate cards' ),
+			),
+			'fitness'       => array(
+				'features'      => array(
+					array( 'title' => 'Memberships, renewals and pauses on one board', 'desc' => 'A due renewal, a frozen month and a batch change are visible together, so the front desk is not hunting through a register.' ),
+					array( 'title' => 'Trainer schedules agreed in advance', 'desc' => 'Sessions are assigned per trainer with a weekly view, so a personal training slot is not double-booked.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Studios', 'title' => 'Yoga and pilates studios', 'desc' => 'Small batches with mat space counted, attendance marked and trial classes followed up the same week.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'Can members freeze a membership?', 'a' => 'Yes, once a year for a stated period, and the return date is recorded so the next renewal is calculated correctly.' ),
+					array( 'q' => 'Do you offer trial classes?', 'a' => 'One assessment and two trial classes are offered before a plan is chosen, with no deposit at that stage.' ),
+				),
+				'about_points'  => array( 'Trainers write the programme, not a template' ),
+				'plan_features' => array( 'Attendance per batch', 'Renewal reminder list', 'Body measurement history' ),
+			),
+			'finance'       => array(
+				'features'      => array(
+					array( 'title' => 'A deadline calendar for every filing', 'desc' => 'GST, TDS and ROC dates sit on one calendar with the owner assigned, so nothing depends on someone’s diary.' ),
+					array( 'title' => 'A document vault the client can open', 'desc' => 'Invoices, returns and acknowledgements are filed by month, so a notice can be answered from one folder.' ),
+				),
+				'industries'    => array(
+					array( 'tag' => 'Startups', 'title' => 'Early-stage companies', 'desc' => 'Incorporation, monthly books and investor reporting kept in sequence, with a clean audit trail.' ),
+				),
+				'faqs'          => array(
+					array( 'q' => 'Who signs the returns?', 'a' => 'The return is prepared by us and signed by the authorised person in your company. We do not sign on your behalf.' ),
+					array( 'q' => 'How do you handle a notice?', 'a' => 'A notice is logged with its due date, the documents collected, and the reply drafted for your review before it is filed.' ),
+				),
+				'about_points'  => array( 'A named advisor, not a rotating desk' ),
+				'plan_features' => array( 'Filing deadline calendar', 'Notice and reply log', 'Quarterly books review' ),
+			),
+		);
+	}
+
+	/**
+	 * Merge the extra copy into a blueprint.
+	 *
+	 * @param string              $key  Industry key.
+	 * @param array<string,mixed> $data Blueprint.
+	 * @return array<string,mixed>
+	 */
+	private static function enrich( $key, array $data ) {
+		$all = self::extras();
+		if ( ! isset( $all[ $key ] ) ) {
+			return $data;
+		}
+		$x = $all[ $key ];
+
+		if ( ! empty( $x['features'] ) ) {
+			$data['features'] = array_merge( isset( $data['features'] ) ? $data['features'] : array(), $x['features'] );
+		}
+		if ( ! empty( $x['industries'] ) ) {
+			$data['industries'] = array_merge( isset( $data['industries'] ) ? $data['industries'] : array(), $x['industries'] );
+		}
+		if ( ! empty( $x['faqs'] ) ) {
+			$data['faqs'] = array_merge( isset( $data['faqs'] ) ? $data['faqs'] : array(), $x['faqs'] );
+		}
+		if ( ! empty( $x['about_points'] ) && isset( $data['about']['points'] ) ) {
+			$data['about']['points'] = array_merge( $data['about']['points'], $x['about_points'] );
+		}
+		if ( ! empty( $x['plan_features'] ) && ! empty( $data['pricing'] ) ) {
+			foreach ( $data['pricing'] as $index => $plan ) {
+				if ( isset( $x['plan_features'][ $index ] ) ) {
+					$data['pricing'][ $index ]['features'][] = $x['plan_features'][ $index ];
+				}
+			}
+		}
 
 		return $data;
 	}
