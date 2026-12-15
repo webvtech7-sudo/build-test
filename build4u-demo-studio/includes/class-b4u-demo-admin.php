@@ -13,6 +13,231 @@ defined( 'ABSPATH' ) || exit;
 final class B4U_Demo_Admin {
 
 	/**
+	 * Zoho CRM hand-off and reCAPTCHA settings.
+	 *
+	 * Kept in its own form (its own option group) so saving the demo copy never
+	 * wipes the credentials, and the other way round.
+	 */
+	public static function integrations() {
+		$zoho    = class_exists( 'B4U_Demo_Zoho' );
+		$captcha = class_exists( 'B4U_Demo_Recaptcha' );
+		$mode    = $zoho ? B4U_Demo_Zoho::mode() : 'none';
+		$map     = $zoho ? B4U_Demo_Zoho::map( 'api' ) : array();
+		$labels  = array(
+			'first_name' => 'First name',
+			'last_name'  => 'Last name',
+			'email'      => 'Email',
+			'phone'      => 'Phone',
+			'company'    => 'Company',
+		);
+		$last_zoho    = (string) get_option( 'b4u_demo_zoho_last_error', '' );
+		$last_captcha = (string) get_option( 'b4u_demo_captcha_last_error', '' );
+		?>
+		<h2 style="margin-top:28px;display:flex;align-items:center;gap:10px">
+			<span class="dashicons dashicons-cloud" style="font-size:22px;width:22px;height:22px;color:#0096c7"></span>
+			Zoho CRM &amp; reCAPTCHA
+		</h2>
+
+		<p style="max-width:760px;color:#646970">
+			Every demo request stays in the leads table exactly as before. On top of that, a
+			background job hands <strong>only the contact details</strong> — first name, last
+			name, email, phone and company — to Zoho. Industry, city, what the visitor does,
+			the layout code and the demo itself never leave this site.
+		</p>
+
+		<table class="widefat striped" style="max-width:760px;margin:10px 0 18px">
+			<tbody>
+				<tr>
+					<td style="width:190px"><strong>Delivery</strong></td>
+					<td>
+						<?php echo esc_html( $zoho ? B4U_Demo_Zoho::mode_label() : 'Zoho class missing' ); ?>
+						<?php if ( 'none' === $mode ) : ?>
+							<span style="color:#b32d2e"> — not configured yet, leads stay local</span>
+						<?php endif; ?>
+					</td>
+				</tr>
+				<tr>
+					<td><strong>OAuth</strong></td>
+					<td>
+						<?php if ( ! $zoho ) : ?>
+							—
+						<?php elseif ( ! B4U_Demo_Zoho::has_client() ) : ?>
+							Add a Client ID and Client Secret, then press Connect.
+						<?php elseif ( B4U_Demo_Zoho::is_connected() ) : ?>
+							<span style="color:#007017">Connected</span>
+							<?php $at = (int) get_option( 'b4u_demo_zoho_connected_at', 0 ); ?>
+							<?php if ( $at ) : ?>
+								<span style="color:#646970">since <?php echo esc_html( gmdate( 'd M Y H:i', $at ) ); ?> UTC</span>
+							<?php endif; ?>
+						<?php else : ?>
+							Client saved, not connected yet.
+						<?php endif; ?>
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Redirect URI</strong></td>
+					<td>
+						<code style="user-select:all"><?php echo esc_html( $zoho ? B4U_Demo_Zoho::redirect_uri() : '' ); ?></code>
+						<p class="description" style="margin-top:4px">Paste this into the Zoho API console, character for character. It is what most “invalid redirect URI” errors come from.</p>
+					</td>
+				</tr>
+				<?php if ( '' !== $last_zoho ) : ?>
+					<tr><td><strong>Last Zoho error</strong></td><td style="color:#b32d2e"><?php echo esc_html( $last_zoho ); ?></td></tr>
+				<?php endif; ?>
+				<?php if ( '' !== $last_captcha ) : ?>
+					<tr><td><strong>Last reCAPTCHA note</strong></td><td style="color:#b32d2e"><?php echo esc_html( $last_captcha ); ?></td></tr>
+				<?php endif; ?>
+			</tbody>
+		</table>
+
+		<form method="post" action="options.php">
+			<?php settings_fields( 'b4u_demo_integrations' ); ?>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="b4u_demo_zoho_datacenter">Zoho data centre</label></th>
+					<td>
+						<select id="b4u_demo_zoho_datacenter" name="b4u_demo_zoho_datacenter">
+							<?php foreach ( array( 'in' => 'India (zoho.in)', 'com' => 'United States (zoho.com)', 'eu' => 'Europe (zoho.eu)', 'com.au' => 'Australia (zoho.com.au)', 'jp' => 'Japan (zoho.jp)' ) as $code => $label ) : ?>
+								<option value="<?php echo esc_attr( $code ); ?>" <?php selected( (string) get_option( 'b4u_demo_zoho_datacenter', 'in' ), $code ); ?>><?php echo esc_html( $label ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_zoho_delivery">How to send</label></th>
+					<td>
+						<select id="b4u_demo_zoho_delivery" name="b4u_demo_zoho_delivery">
+							<?php
+							$delivery = (string) get_option( 'b4u_demo_zoho_delivery', 'auto' );
+							$options  = array(
+								'auto'    => 'Automatic (API if connected, then webhook, then webform)',
+								'api'     => 'CRM API (needs Connect)',
+								'webhook' => 'Webhook / Zoho Flow',
+								'webform' => 'Web-to-Lead form (Org ID + Form ID)',
+							);
+							foreach ( $options as $value => $label ) :
+								?>
+								<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $delivery, $value ); ?>><?php echo esc_html( $label ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_zoho_client_id">Client ID</label></th>
+					<td><input type="text" class="regular-text" id="b4u_demo_zoho_client_id" name="b4u_demo_zoho_client_id" value="<?php echo esc_attr( (string) get_option( 'b4u_demo_zoho_client_id', '' ) ); ?>" /></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_zoho_client_secret">Client secret</label></th>
+					<td>
+						<input type="password" class="regular-text" id="b4u_demo_zoho_client_secret" name="b4u_demo_zoho_client_secret" value="" autocomplete="new-password" placeholder="<?php echo '' !== (string) get_option( 'b4u_demo_zoho_client_secret', '' ) ? 'Saved — leave empty to keep it' : 'Paste the secret'; ?>" />
+						<p class="description">Stored on the server only. It never travels back to the browser.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_zoho_webhook">Webhook URL</label></th>
+					<td><input type="url" class="regular-text" id="b4u_demo_zoho_webhook" name="b4u_demo_zoho_webhook" value="<?php echo esc_attr( (string) get_option( 'b4u_demo_zoho_webhook', '' ) ); ?>" placeholder="https://flow.zoho.in/…" /></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_zoho_org_id">Web-to-Lead Org ID</label></th>
+					<td><input type="text" class="regular-text" id="b4u_demo_zoho_org_id" name="b4u_demo_zoho_org_id" value="<?php echo esc_attr( (string) get_option( 'b4u_demo_zoho_org_id', '' ) ); ?>" placeholder="xnQsjsdp value" /></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_zoho_form_id">Web-to-Lead Form ID</label></th>
+					<td><input type="text" class="regular-text" id="b4u_demo_zoho_form_id" name="b4u_demo_zoho_form_id" value="<?php echo esc_attr( (string) get_option( 'b4u_demo_zoho_form_id', '' ) ); ?>" placeholder="xmIwtLD value" /></td>
+				</tr>
+				<tr>
+					<th scope="row">Field mapping</th>
+					<td>
+						<table class="widefat striped" style="max-width:520px">
+							<thead>
+								<tr><th style="width:140px">Demo form field</th><th>Zoho API name</th></tr>
+							</thead>
+							<tbody>
+								<?php foreach ( $labels as $key => $label ) : ?>
+									<tr>
+										<td><?php echo esc_html( $label ); ?></td>
+										<td>
+											<input type="text" class="regular-text" name="b4u_demo_map_api[<?php echo esc_attr( $key ); ?>]"
+												value="<?php echo esc_attr( isset( $map[ $key ] ) ? $map[ $key ] : '' ); ?>"
+												placeholder="<?php echo esc_attr( isset( B4U_Demo_Zoho::DEFAULT_API_MAP[ $key ] ) ? B4U_Demo_Zoho::DEFAULT_API_MAP[ $key ] : '' ); ?>" />
+										</td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+						<p class="description">Only these five contact fields are ever sent. Leave a box empty to skip that field.</p>
+					</td>
+				</tr>
+			</table>
+
+			<h3 style="margin:22px 0 6px">reCAPTCHA</h3>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row">On the demo form</th>
+					<td>
+						<input type="hidden" name="b4u_demo_captcha_enabled" value="0" />
+						<label>
+							<input type="checkbox" name="b4u_demo_captcha_enabled" value="1" <?php checked( '1', (string) get_option( 'b4u_demo_captcha_enabled', '0' ) ); ?> />
+							Require a reCAPTCHA check before a lead is saved
+						</label>
+						<p class="description">Needs both keys. Without the secret the form keeps working rather than blocking every visitor.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_captcha_version">Version</label></th>
+					<td>
+						<select id="b4u_demo_captcha_version" name="b4u_demo_captcha_version">
+							<option value="v3" <?php selected( 'v2' !== (string) get_option( 'b4u_demo_captcha_version', 'v3' ) ); ?>>v3 — invisible score</option>
+							<option value="v2" <?php selected( 'v2' === (string) get_option( 'b4u_demo_captcha_version', 'v3' ) ); ?>>v2 — “I'm not a robot” checkbox</option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_captcha_site_key">Site key</label></th>
+					<td><input type="text" class="regular-text" id="b4u_demo_captcha_site_key" name="b4u_demo_captcha_site_key" value="<?php echo esc_attr( (string) get_option( 'b4u_demo_captcha_site_key', '' ) ); ?>" /></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_captcha_secret">Secret key</label></th>
+					<td>
+						<input type="password" class="regular-text" id="b4u_demo_captcha_secret" name="b4u_demo_captcha_secret" value="" autocomplete="new-password" placeholder="<?php echo '' !== (string) get_option( 'b4u_demo_captcha_secret', '' ) ? 'Saved — leave empty to keep it' : 'Paste the secret'; ?>" />
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="b4u_demo_captcha_threshold">v3 score floor</label></th>
+					<td>
+						<input type="number" step="0.1" min="0.1" max="1" class="small-text" id="b4u_demo_captcha_threshold" name="b4u_demo_captcha_threshold" value="<?php echo esc_attr( '' !== (string) get_option( 'b4u_demo_captcha_threshold', '' ) ? (string) get_option( 'b4u_demo_captcha_threshold', '' ) : '0.5' ); ?>" />
+						<p class="description">0.5 is a sensible start. Lower it if real visitors are being asked to retry.</p>
+					</td>
+				</tr>
+			</table>
+
+			<?php submit_button( 'Save integrations' ); ?>
+		</form>
+
+		<?php if ( $zoho ) : ?>
+			<?php
+			$connect    = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_connect' ), 'b4u_demo_zoho_connect' );
+			$disconnect = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_disconnect' ), 'b4u_demo_zoho_disconnect' );
+			$test       = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_test' ), 'b4u_demo_zoho_test' );
+			?>
+			<p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+				<?php if ( B4U_Demo_Zoho::has_client() && ! B4U_Demo_Zoho::is_connected() ) : ?>
+					<a class="button button-primary" href="<?php echo esc_url( $connect ); ?>">Connect Zoho</a>
+				<?php endif; ?>
+				<a class="button" href="<?php echo esc_url( $test ); ?>" <?php disabled( 'none' === $mode ); ?>>Send a test contact</a>
+				<?php if ( B4U_Demo_Zoho::is_connected() ) : ?>
+					<a class="button" href="<?php echo esc_url( $disconnect ); ?>">Disconnect</a>
+				<?php endif; ?>
+			</p>
+			<p class="description" style="max-width:760px">
+				The hand-off runs in the background, right after the lead is stored: the visitor gets the demo without waiting for Zoho.
+				Each lead's result is shown in the leads table, where a failed one can be pushed again.
+			</p>
+		<?php endif; ?>
+		<?php
+	}
+
+	/**
 	 * Render the page.
 	 */
 	public static function render() {
@@ -81,6 +306,8 @@ final class B4U_Demo_Admin {
 				<?php submit_button( 'Save settings' ); ?>
 			</form>
 
+			<?php self::integrations(); ?>
+
 			<hr />
 
 			<h2 style="display:flex;align-items:center;gap:12px">
@@ -110,7 +337,21 @@ final class B4U_Demo_Admin {
 						<?php foreach ( $leads as $lead ) : ?>
 							<tr>
 								<td><?php echo esc_html( (string) $lead->id ); ?></td>
-								<td><strong><?php echo esc_html( $lead->name ); ?></strong></td>
+								<td>
+									<strong><?php echo esc_html( $lead->name ); ?></strong>
+									<?php
+									$zoho_status = isset( $lead->zoho_status ) ? (string) $lead->zoho_status : '';
+									if ( 'sent' === $zoho_status ) :
+										?>
+										<br /><span style="color:#007017;font-size:11px" title="<?php echo esc_attr( (string) ( isset( $lead->zoho_ref ) ? $lead->zoho_ref : '' ) ); ?>">Zoho ✓</span>
+									<?php elseif ( 'failed' === $zoho_status ) : ?>
+										<?php $retry = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_push&lead=' . (int) $lead->id ), 'b4u_demo_zoho_push' ); ?>
+										<br /><span style="color:#b32d2e;font-size:11px">Zoho ✗</span>
+										<a href="<?php echo esc_url( $retry ); ?>" style="font-size:11px">retry</a>
+									<?php elseif ( 'skipped' === $zoho_status ) : ?>
+										<br /><span style="color:#8c8f94;font-size:11px">Zoho —</span>
+									<?php endif; ?>
+								</td>
 								<td><a href="mailto:<?php echo esc_attr( $lead->email ); ?>"><?php echo esc_html( $lead->email ); ?></a></td>
 								<td>
 									<?php if ( '' !== (string) ( isset( $lead->phone ) ? $lead->phone : '' ) ) : ?>

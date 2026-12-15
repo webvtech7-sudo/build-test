@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class B4U_Demo_Store {
 
 	/** Schema version. */
-	const DB_VERSION = '1.4.0';
+	const DB_VERSION = '1.5.0';
 
 	/** Hero variants. */
 	const HERO_STYLES = 3;
@@ -50,6 +50,8 @@ final class B4U_Demo_Store {
 			focus varchar(160) NOT NULL DEFAULT '',
 			industry varchar(40) NOT NULL,
 			layout_hash varchar(80) NOT NULL,
+			zoho_status varchar(16) NOT NULL DEFAULT '',
+			zoho_ref varchar(64) NOT NULL DEFAULT '',
 			created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
 			KEY created_at (created_at),
@@ -76,6 +78,8 @@ final class B4U_Demo_Store {
 				focus varchar(160) NOT NULL DEFAULT '',
 				industry varchar(40) NOT NULL,
 				layout_hash varchar(40) NOT NULL,
+				zoho_status varchar(16) NOT NULL DEFAULT '',
+				zoho_ref varchar(64) NOT NULL DEFAULT '',
 				created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 				PRIMARY KEY  (id)
 			) {$charset}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -129,6 +133,15 @@ final class B4U_Demo_Store {
 			if ( ! $column ) {
 				$wpdb->query( 'ALTER TABLE ' . $table . " ADD COLUMN phone varchar(24) NOT NULL DEFAULT '' AFTER email" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 			}
+
+			// The Zoho hand-off columns: dbDelta adds them too, this is the
+			// belt-and-braces path for hosts where dbDelta does not run.
+			foreach ( array( 'zoho_status' => 'varchar(16)', 'zoho_ref' => 'varchar(64)' ) as $b4u_demo_col => $b4u_demo_type ) {
+				$found = $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM ' . $table . ' LIKE %s', $b4u_demo_col ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				if ( ! $found ) {
+					$wpdb->query( 'ALTER TABLE ' . $table . " ADD COLUMN {$b4u_demo_col} {$b4u_demo_type} NOT NULL DEFAULT ''" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				}
+			}
 		}
 
 		self::install();
@@ -160,6 +173,52 @@ final class B4U_Demo_Store {
 		);
 
 		return $ok ? (int) $wpdb->insert_id : 0;
+	}
+
+	/**
+	 * Remember how the Zoho hand-off went for one lead.
+	 *
+	 * @param int    $id     Lead id.
+	 * @param string $status sent|failed|skipped.
+	 * @param string $ref    Zoho record id, if any.
+	 */
+	public static function set_zoho( $id, $status, $ref = '' ) {
+		global $wpdb;
+
+		$id = (int) $id;
+		if ( $id < 1 || ! self::exists() ) {
+			return;
+		}
+
+		$wpdb->update(
+			self::table(),
+			array(
+				'zoho_status' => substr( (string) $status, 0, 16 ),
+				'zoho_ref'    => substr( (string) $ref, 0, 64 ),
+			),
+			array( 'id' => $id ),
+			array( '%s', '%s' ),
+			array( '%d' )
+		);
+	}
+
+	/**
+	 * One lead by id.
+	 *
+	 * @param int $id Lead id.
+	 * @return object|null
+	 */
+	public static function find( $id ) {
+		global $wpdb;
+
+		if ( ! self::exists() ) {
+			return null;
+		}
+
+		$table = self::table();
+		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", (int) $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		return is_object( $row ) ? $row : null;
 	}
 
 	/**

@@ -14,6 +14,7 @@
 
 	var cfg = window.B4U_DEMO_CONFIG || {};
 	var industries = Array.isArray(cfg.industries) ? cfg.industries : [];
+	var captcha = cfg.captcha && cfg.captcha.enabled ? cfg.captcha : null;
 
 	/**
 	 * Locate the footer shell. It may be printed after this script.
@@ -33,6 +34,8 @@
 		close: root.querySelector('[data-b4u-demo-close]'),
 		form: root.querySelector('[data-b4u-demo-form]'),
 		error: root.querySelector('[data-b4u-demo-error]'),
+		captcha: root.querySelector('[data-b4u-demo-captcha]'),
+		captchaWidgetId: null,
 		chips: root.querySelector('[data-b4u-demo-industries]'),
 		preview: root.querySelector('#b4u-demo-preview'),
 		scroll: root.querySelector('[data-b4u-demo-scroll]'),
@@ -150,6 +153,7 @@
 		state.lastFocus = trigger || document.activeElement;
 		el.scrim.hidden = false;
 		el.dialog.hidden = false;
+		renderCaptcha();
 		el.preview.hidden = true;
 		lockScroll();
 
@@ -1191,6 +1195,100 @@
 		el.error.hidden = false;
 	}
 
+	/* ------------------------------------------------------------- captcha */
+
+	/**
+	 * Render the v2 checkbox once Google's script has loaded.
+	 *
+	 * The script is enqueued with render=explicit&onload=b4uDemoCaptchaOnload,
+	 * so this runs exactly when grecaptcha is ready — never before.
+	 */
+	function renderCaptcha() {
+		if (!captcha || 'v2' !== captcha.version || !el.captcha || !window.grecaptcha) {
+			return;
+		}
+		if (null !== el.captchaWidgetId && undefined !== el.captchaWidgetId) {
+			return;
+		}
+		try {
+			el.captchaWidgetId = window.grecaptcha.render(el.captcha, {
+				sitekey: captcha.siteKey,
+				theme: 'light'
+			});
+		} catch (e) {
+			el.captchaWidgetId = null;
+		}
+	}
+
+	window.b4uDemoCaptchaOnload = renderCaptcha;
+
+	/**
+	 * One token for this submit, waiting for the async script when needed.
+	 *
+	 * @param {Function} done Receives the token, or '' when it could not be had.
+	 */
+	function captchaToken(done) {
+		var tries = 0;
+
+		(function wait() {
+			var g = window.grecaptcha;
+
+			if (!g || !g.execute) {
+				if (tries++ < 40) {
+					window.setTimeout(wait, 150);
+					return;
+				}
+				done('');
+				return;
+			}
+
+			if ('v2' === captcha.version) {
+				renderCaptcha();
+				var token = '';
+				try {
+					token = el.captchaWidgetId === null || undefined === el.captchaWidgetId
+						? ''
+						: (g.getResponse(el.captchaWidgetId) || '');
+				} catch (e) {
+					token = '';
+				}
+				if ('' === token && tries++ < 10) {
+					window.setTimeout(wait, 300);
+					return;
+				}
+				done(token);
+				return;
+			}
+
+			try {
+				g.ready(function () {
+					g.execute(captcha.siteKey, { action: captcha.action }).then(function (value) {
+						done(value || '');
+					}).catch(function () {
+						done('');
+					});
+				});
+			} catch (e) {
+				done('');
+			}
+		})();
+	}
+
+	/**
+	 * Reset the v2 box so the next attempt gets a fresh token.
+	 */
+	function resetCaptcha() {
+		if (!captcha || 'v2' !== captcha.version || !window.grecaptcha) {
+			return;
+		}
+		if (null === el.captchaWidgetId || undefined === el.captchaWidgetId) {
+			return;
+		}
+		try {
+			window.grecaptcha.reset(el.captchaWidgetId);
+		} catch (e) {}
+	}
+
 	function submit(event) {
 		event.preventDefault();
 		if (state.sending) {
@@ -1220,14 +1318,7 @@
 			return;
 		}
 
-		state.sending = true;
-		var submitBtn = form.querySelector('.b4u-demo-submit');
-		submitBtn.disabled = true;
-		submitBtn.querySelector('span').textContent = 'Building…';
-		el.formWrap.hidden = true;
-		el.loading.hidden = false;
-
-		request({
+		var payload = {
 			name: name,
 			email: email,
 			company: company,
@@ -1236,25 +1327,62 @@
 			city: form.elements.city ? form.elements.city.value.trim() : '',
 			focus: form.elements.focus ? form.elements.focus.value.trim() : '',
 			b4u_hp: hp
-		}).then(function (res) {
-			state.sending = false;
-			submitBtn.disabled = false;
-			submitBtn.querySelector('span').textContent = 'Build my demo';
-			el.loading.hidden = true;
+		};
+
+		if (!captcha || !captcha.required) {
+			send(payload);
+			return;
+		}
+
+		busy(true);
+		captchaToken(function (token) {
+			if (!token) {
+				busy(false);
+				showError('The security check is still loading. Please press the button again in a second.');
+				return;
+			}
+			payload.captcha = token;
+			send(payload);
+		});
+	}
+
+	/**
+	 * Freeze the form while a request is in flight.
+	 *
+	 * @param {boolean} on Busy or idle.
+	 */
+	function busy(on) {
+		state.sending = !!on;
+		var submitBtn = el.form.querySelector('.b4u-demo-submit');
+		if (submitBtn) {
+			submitBtn.disabled = !!on;
+			submitBtn.querySelector('span').textContent = on ? 'Building…' : 'Build my demo';
+		}
+		el.formWrap.hidden = !!on;
+		el.loading.hidden = !on;
+	}
+
+	/**
+	 * Send the lead and open the preview.
+	 *
+	 * @param {Object} payload Form values, captcha token included.
+	 */
+	function send(payload) {
+		busy(true);
+
+		request(payload).then(function (res) {
+			busy(false);
 
 			if (!res || !res.ok) {
-				el.formWrap.hidden = false;
+				resetCaptcha();
 				showError((res && res.message) || 'Could not build the demo. Please try again.');
 				return;
 			}
 
 			openPreview(res);
 		}).catch(function () {
-			state.sending = false;
-			submitBtn.disabled = false;
-			submitBtn.querySelector('span').textContent = 'Build my demo';
-			el.loading.hidden = true;
-			el.formWrap.hidden = false;
+			busy(false);
+			resetCaptcha();
 			showError('Could not reach the server. Please try again in a moment.');
 		});
 	}
