@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Suite
  * Plugin URI:        https://build4u.in/
  * Description:       Refined release of the Build4U demo button — floating “preview a free demo” trigger that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           3.0.3
+ * Version:           3.0.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -42,7 +42,7 @@ if ( defined( 'B4U_DEMO_VERSION' ) ) {
 	return;
 }
 
-define( 'B4U_DEMO_VERSION', '3.0.3' );
+define( 'B4U_DEMO_VERSION', '3.0.4' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -1062,20 +1062,7 @@ final class B4U_Demo_Plugin {
 			$this->zoho_redirect( 'error', 'That lead no longer exists.' );
 		}
 
-		$parts = B4U_Demo_Zoho::split_name( (string) $lead->name );
-
-		$note = $this->push_to_zoho( $id, array(
-			'name'       => (string) $lead->name,
-			'first_name' => $parts['first'],
-			'last_name'  => $parts['last'],
-			'email'      => (string) $lead->email,
-			'phone'      => isset( $lead->phone ) ? (string) $lead->phone : '',
-			'company'    => (string) $lead->company,
-			'city'       => isset( $lead->city ) ? (string) $lead->city : '',
-			'focus'      => isset( $lead->focus ) ? (string) $lead->focus : '',
-			'industry'   => isset( $lead->industry ) ? (string) $lead->industry : '',
-			'layout'     => isset( $lead->layout_hash ) ? (string) $lead->layout_hash : '',
-		) );
+		$note = $this->push_to_zoho( $id, $this->contact_values( $lead ) );
 
 		$this->zoho_redirect( 0 === strpos( $note, 'failed' ) ? 'error' : 'sent', 'Lead #' . $id . ': ' . $note );
 	}
@@ -1102,23 +1089,7 @@ final class B4U_Demo_Plugin {
 			return;
 		}
 
-		$parts = B4U_Demo_Zoho::split_name( (string) $lead->name );
-
-		$this->push_to_zoho(
-			$id,
-			array(
-				'name'       => (string) $lead->name,
-				'first_name' => $parts['first'],
-				'last_name'  => $parts['last'],
-				'email'      => (string) $lead->email,
-				'phone'      => isset( $lead->phone ) ? (string) $lead->phone : '',
-				'company'    => (string) $lead->company,
-				'city'       => isset( $lead->city ) ? (string) $lead->city : '',
-				'focus'      => isset( $lead->focus ) ? (string) $lead->focus : '',
-				'industry'   => isset( $lead->industry ) ? (string) $lead->industry : '',
-				'layout'     => isset( $lead->layout_hash ) ? (string) $lead->layout_hash : '',
-			)
-		);
+		$this->push_to_zoho( $id, $this->contact_values( $lead ) );
 	}
 
 	/**
@@ -1199,6 +1170,43 @@ final class B4U_Demo_Plugin {
 	}
 
 	/**
+	 * The contact details that go to Zoho — and nothing else.
+	 *
+	 * Demo details (industry, city, focus, template/layout, lead source and the
+	 * free-text description) stay in this database. The CRM receives a plain
+	 * contact record: first name, last name, email, phone, company. Fewer
+	 * fields means fewer mappings Zoho can reject, and no demo internals leak
+	 * into the CRM.
+	 *
+	 * Return the extra fields with the `b4u_demo_zoho_send_template_details`
+	 * filter if you ever want them back.
+	 *
+	 * @param object $lead Stored lead row.
+	 * @return array<string,string>
+	 */
+	private function contact_values( $lead ) {
+		$parts = B4U_Demo_Zoho::split_name( (string) $lead->name );
+
+		$values = array(
+			'name'       => (string) $lead->name,
+			'first_name' => $parts['first'],
+			'last_name'  => $parts['last'],
+			'email'      => (string) $lead->email,
+			'phone'      => isset( $lead->phone ) ? (string) $lead->phone : '',
+			'company'    => (string) $lead->company,
+		);
+
+		if ( apply_filters( 'b4u_demo_zoho_send_template_details', false ) ) {
+			$values['city']     = isset( $lead->city ) ? (string) $lead->city : '';
+			$values['focus']    = isset( $lead->focus ) ? (string) $lead->focus : '';
+			$values['industry'] = isset( $lead->industry ) ? (string) $lead->industry : '';
+			$values['layout']   = isset( $lead->layout_hash ) ? (string) $lead->layout_hash : '';
+		}
+
+		return $values;
+	}
+
+	/**
 	 * Send one lead to Zoho and remember the outcome on the lead row.
 	 *
 	 * @param int                  $lead_id Stored lead id (0 when nothing is stored).
@@ -1257,19 +1265,26 @@ final class B4U_Demo_Plugin {
 			$first = '';
 		}
 
-		return B4U_Demo_Zoho::deliver(
-			array(
-				'first_name'  => $first,
-				'last_name'   => $last,
-				'email'       => isset( $lead['email'] ) ? (string) $lead['email'] : '',
-				'phone'       => self::clean_phone( isset( $lead['phone'] ) ? $lead['phone'] : '' ),
-				'company'     => isset( $lead['company'] ) ? (string) $lead['company'] : '',
-				'city'        => isset( $lead['city'] ) ? (string) $lead['city'] : '',
-				'lead_source' => 'Demo Suite',
-				'description' => $this->zoho_description( $lead ),
-				'layout'      => isset( $lead['layout'] ) ? (string) $lead['layout'] : '',
-			)
+		$values = array(
+			'first_name' => $first,
+			'last_name'  => $last,
+			'email'      => isset( $lead['email'] ) ? (string) $lead['email'] : '',
+			'phone'      => self::clean_phone( isset( $lead['phone'] ) ? $lead['phone'] : '' ),
+			'company'    => isset( $lead['company'] ) ? (string) $lead['company'] : '',
 		);
+
+		// Contact details only. The demo side (industry, city, focus, template,
+		// lead source, free text) stays in this database unless the site opts
+		// back in with the filter — every field we add is one more mapping Zoho
+		// can reject, and the CRM does not need the demo description.
+		if ( apply_filters( 'b4u_demo_zoho_send_template_details', false ) ) {
+			$values['city']        = isset( $lead['city'] ) ? (string) $lead['city'] : '';
+			$values['lead_source'] = 'Demo Suite';
+			$values['description'] = $this->zoho_description( $lead );
+			$values['layout']      = isset( $lead['layout'] ) ? (string) $lead['layout'] : '';
+		}
+
+		return B4U_Demo_Zoho::deliver( $values );
 	}
 
 	/**

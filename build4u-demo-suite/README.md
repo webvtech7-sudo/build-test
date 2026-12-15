@@ -27,6 +27,12 @@ build4u-demo-suite/
 3. Open **Demo Suite** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 3.0.4 — Zoho gets contact details only
+
+- **The CRM receives first name, last name, email, phone and company — nothing else.** Industry, city, focus, the template/layout code, lead source and the free-text description stay in this database. Those extra fields were what the Zoho lead form rejected or silently dropped; a plain contact record has nothing to map against, so the push just works. Lead source is still recorded locally, so your lead table and CSV export are unchanged.
+- **Opt back in per site:** `add_filter( 'b4u_demo_zoho_send_template_details', '__return_true' );` restores the old payload including city, lead source, description and layout.
+- The admin settings page now says this next to the field map, so nobody is surprised that Zoho has fewer columns than the table.
+
 ### What is new in 3.0.3 — the demo survives cache plugins, and says which build it is
 
 - **LiteSpeed / WP Rocket / Autoptimize can no longer touch the demo files.** `demo.js` is printed with `data-no-optimize` / `data-no-defer` / `data-no-delay` and `demo.css` with `data-no-optimize`, so the cache plugin neither combines them into a bundle, moves them into the footer later, nor holds them back until the first interaction. Those three rewrites are the classic way a working demo turns into "loading, then just the website".
