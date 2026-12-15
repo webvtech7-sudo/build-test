@@ -78,7 +78,24 @@ final class B4U_Demo_Admin {
 					<td><strong>Redirect URI</strong></td>
 					<td>
 						<code style="user-select:all"><?php echo esc_html( $zoho ? B4U_Demo_Zoho::redirect_uri() : '' ); ?></code>
-						<p class="description" style="margin-top:4px">Paste this into the Zoho API console, character for character. It is what most “invalid redirect URI” errors come from.</p>
+						<?php if ( $zoho && ! B4U_Demo_Zoho::redirect_is_local() ) : ?>
+							<p class="description" style="color:#b32d2e;margin-top:4px">
+								This URL points at another host, so Zoho's redirect will never come back here. Clear the override below unless that host really runs this site.
+							</p>
+						<?php endif; ?>
+						<p class="description" style="margin-top:4px">
+							Paste this into the Zoho API console, character for character — <strong>both</strong> in the consent request and in the console's “Authorized Redirect URIs”.
+							Site: <code><?php echo esc_html( home_url() ); ?></code>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Callback entry point</strong></td>
+					<td>
+						<?php if ( $zoho ) : ?>
+							<code><?php echo esc_html( 'admin' === B4U_Demo_Zoho::redirect_mode() ? 'Demo Studio page (admin.php)' : 'admin-post.php' ); ?></code>
+							<p class="description" style="margin-top:2px">Switch this if your host answers <code>admin-post.php</code> with 403 / a blank page.</p>
+						<?php endif; ?>
 					</td>
 				</tr>
 				<?php if ( '' !== $last_zoho ) : ?>
@@ -131,6 +148,28 @@ final class B4U_Demo_Admin {
 					<td>
 						<input type="password" class="regular-text" id="b4u_demo_zoho_client_secret" name="b4u_demo_zoho_client_secret" value="" autocomplete="new-password" placeholder="<?php echo '' !== (string) get_option( 'b4u_demo_zoho_client_secret', '' ) ? 'Saved — leave empty to keep it' : 'Paste the secret'; ?>" />
 						<p class="description">Stored on the server only. It never travels back to the browser.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">Callback URL</th>
+					<td>
+						<?php $rmode = (string) get_option( 'b4u_demo_zoho_redirect_mode', 'admin-post' ); ?>
+						<label style="display:block;margin-bottom:6px">
+							<input type="radio" name="b4u_demo_zoho_redirect_mode" value="admin-post" <?php checked( $rmode, 'admin-post' ); ?> />
+							<code>admin-post.php?action=b4u_demo_zoho_callback</code> — default, works almost everywhere
+						</label>
+						<label style="display:block">
+							<input type="radio" name="b4u_demo_zoho_redirect_mode" value="admin" <?php checked( $rmode, 'admin' ); ?> />
+							<code>admin.php?page=build4u-demo&amp;b4u_demo_zoho=callback</code> — use this if your host blocks admin-post.php
+						</label>
+						<p style="margin:12px 0 4px"><label for="b4u_demo_zoho_redirect_uri"><strong>Override (advanced)</strong></label></p>
+						<input type="url" class="regular-text" id="b4u_demo_zoho_redirect_uri" name="b4u_demo_zoho_redirect_uri"
+							value="<?php echo esc_attr( (string) get_option( 'b4u_demo_zoho_redirect_uri', '' ) ); ?>"
+							placeholder="<?php echo esc_attr( B4U_Demo_Zoho::redirect_uri() ); ?>" />
+						<p class="description">
+							Whatever is in the Zoho console wins. Paste the exact URI from there into this box and the plugin uses that string for the consent
+							request and for the token exchange, so the two always match. Leave it empty to use the option above.
+						</p>
 					</td>
 				</tr>
 				<tr>
@@ -233,6 +272,20 @@ final class B4U_Demo_Admin {
 				The hand-off runs in the background, right after the lead is stored: the visitor gets the demo without waiting for Zoho.
 				Each lead's result is shown in the leads table, where a failed one can be pushed again.
 			</p>
+
+			<?php if ( B4U_Demo_Zoho::has_client() && ! B4U_Demo_Zoho::is_connected() ) : ?>
+				<h3 style="margin:22px 0 6px">Connect with a code</h3>
+				<p class="description" style="max-width:760px;margin-top:0">
+					If pressing <strong>Connect Zoho</strong> lands on an error page, or the browser never comes back, open the connect URL anyway, approve
+					the app, then copy the address of the page Zoho sends you to and paste it here. It contains the <code>code</code>.
+				</p>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:8px">
+					<input type="hidden" name="action" value="b4u_demo_zoho_code" />
+					<?php wp_nonce_field( 'b4u_demo_zoho_code' ); ?>
+					<input type="text" class="large-text" name="b4u_demo_code" placeholder="https://…/wp-admin/admin-post.php?action=b4u_demo_zoho_callback&amp;code=1000.xxxxx" />
+					<p><button type="submit" class="button">Finish connection with this code</button></p>
+				</form>
+			<?php endif; ?>
 		<?php endif; ?>
 		<?php
 	}

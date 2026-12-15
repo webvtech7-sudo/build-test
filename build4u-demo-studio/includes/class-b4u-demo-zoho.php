@@ -87,12 +87,58 @@ final class B4U_Demo_Zoho {
 	}
 
 	/**
+	 * Which WordPress entry point receives Zoho's redirect.
+	 *
+	 * Some hosters and WAFs answer admin-post.php with a 403, which looks
+	 * exactly like “Zoho will not connect”. The admin page itself is the
+	 * fallback; both are handled by this plugin.
+	 *
+	 * @return string admin-post|admin
+	 */
+	public static function redirect_mode() {
+		return 'admin' === self::opt( 'redirect_mode' ) ? 'admin' : 'admin-post';
+	}
+
+	/**
 	 * OAuth redirect URI. Must match the Zoho API console byte for byte.
+	 *
+	 * An explicit override wins: paste whatever is registered in the Zoho
+	 * console and the plugin will use that string, unchanged, in both the
+	 * consent request and the token exchange.
 	 *
 	 * @return string
 	 */
 	public static function redirect_uri() {
-		return admin_url( 'admin-post.php?action=b4u_demo_zoho_callback' );
+		$custom = trim( self::opt( 'redirect_uri' ) );
+		if ( '' !== $custom ) {
+			return $custom;
+		}
+
+		$url = ( 'admin' === self::redirect_mode() )
+			? admin_url( 'admin.php?page=build4u-demo&b4u_demo_zoho=callback' )
+			: admin_url( 'admin-post.php?action=b4u_demo_zoho_callback' );
+
+		// Zoho compares the string, so it must carry the scheme the site is
+		// actually served over. Hosts that sit behind a proxy often report http
+		// in admin_url() while the browser sits on https.
+		if ( 0 === stripos( home_url(), 'https://' ) ) {
+			$url = (string) preg_replace( '#^http://#i', 'https://', $url );
+		}
+
+		return $url;
+	}
+
+	/**
+	 * Whether the effective redirect URI can actually be received here.
+	 *
+	 * @return bool
+	 */
+	public static function redirect_is_local() {
+		$uri  = self::redirect_uri();
+		$host = wp_parse_url( $uri, PHP_URL_HOST );
+		$home = wp_parse_url( home_url(), PHP_URL_HOST );
+
+		return is_string( $host ) && is_string( $home ) && strtolower( $host ) === strtolower( $home );
 	}
 
 	/**
@@ -256,6 +302,27 @@ final class B4U_Demo_Zoho {
 		);
 
 		return 'https://' . $hosts['accounts'] . '/oauth/v2/auth?' . http_build_query( $args, '', '&' );
+	}
+
+	/**
+	 * Pull the authorisation code out of whatever the admin pasted.
+	 *
+	 * Accepts the bare code or the whole redirect URL Zoho produced.
+	 *
+	 * @param string $raw Pasted value.
+	 * @return string
+	 */
+	public static function parse_code( $raw ) {
+		$raw = trim( (string) $raw );
+		if ( '' === $raw ) {
+			return '';
+		}
+
+		if ( preg_match( '/[?&]code=([^&\s]+)/', $raw, $m ) ) {
+			return urldecode( $m[1] );
+		}
+
+		return preg_match( '#^[A-Za-z0-9._\-]+$#', $raw ) ? $raw : '';
 	}
 
 	/**
