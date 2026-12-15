@@ -34,6 +34,15 @@ build4u-demo-builder/
 - **The saving is still behind the response** (`fastcgi_finish_request` where available), so the demo appears without waiting for the mail server.
 - Everything else is unchanged: the nine-section renderer, 18 looks / 10 industries, template picking, reCAPTCHA v3/v2, the health check, the boot marker and the build chip.
 
+## What is new in 2.0.3 — "rendered" finally means "on screen"
+
+The 2.0.2 report was green everywhere (cache miss, our script in the page, the shell in the page, `last event: [rendered]`) and the answer was still "I cannot see the demo". `rendered` only ever meant *the canvas has children* — it said nothing about whether the overlay was on the screen.
+
+- **The demo measures itself.** One frame after it opens, `demo.js` records the preview's box (`1280x800@0,0`), the viewport, the element actually at the centre of the screen (`inside the preview` or the theme element covering it), the computed `display/opacity/visibility`, whether it is in the popover top layer, and **what is inside**: how many sections the canvas holds and how tall it is. That string is the `detail` in the health check, and a plain-language `verdict` sits under it.
+- **`not-visible` and `closed-early` are now events.** If the box is not on screen the record says so instead of lying; if the overlay closes within three seconds of opening, that is recorded too.
+- **A rescue path.** When the box is off-screen the plugin lifts the preview out of whatever wrapper the theme put it in, re-applies the inline geometry and the top layer, and measures again — then, only if that fails, closes it and tells the visitor with a visible message.
+- **A reparented preview still closes**: `.b4udb-preview[hidden]` (and its siblings) now carry their own `display: none !important`, because the old guard only reached elements still inside `.b4udb`.
+
 ## What is new in 2.0.2 — stale cached pages are purged, not explained
 
 The health check that reported `last event: [rendered]` and **2 leads stored** also reported, in the same breath:
