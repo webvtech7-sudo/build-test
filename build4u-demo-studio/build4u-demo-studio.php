@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. No CDN, no framework, no external requests. No CDN, no framework, no external requests.
- * Version:           1.8.1
+ * Version:           1.8.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.8.1' );
+define( 'B4U_DEMO_VERSION', '1.8.2' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -136,6 +136,7 @@ final class B4U_Demo_Plugin {
 			'headline'     => 'See your own website before you pay for one',
 			'subline'      => 'Three details, one industry, and an eleven-section demo built from real copy for your business.',
 			'require_otp'  => '1',
+			'from_email'   => '',
 		);
 
 		$value = get_option( 'b4u_demo_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
@@ -150,6 +151,7 @@ final class B4U_Demo_Plugin {
 		register_setting( 'b4u_demo_group', 'b4u_demo_button_label', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Preview a free demo' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_show_float', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '1' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_headline', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'See your own website before you pay for one' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_from_email', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email', 'default' => '' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_require_otp', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '1' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_subline', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Three details, one industry, and an eleven-section demo built from real copy for your business.' ) );
 	}
@@ -545,15 +547,109 @@ final class B4U_Demo_Plugin {
 	 * @return string
 	 */
 	private function mail_from() {
+		$override = (string) self::opt( 'from_email' );
+		if ( is_email( $override ) ) {
+			return $override;
+		}
+
+		// The studio mailbox first: its domain is the one with SPF and DKIM.
+		$notify = (string) self::opt( 'notify_email' );
+		$domain = $this->address_domain( $notify );
+		if ( '' !== $domain && ! $this->is_temp_host( $domain ) ) {
+			return 'noreply@' . $domain;
+		}
+
 		$host = wp_parse_url( home_url(), PHP_URL_HOST );
 		$host = $host ? preg_replace( '/^www\./i', '', (string) $host ) : '';
-
-		if ( '' !== $host ) {
+		if ( '' !== $host && ! $this->is_temp_host( $host ) ) {
 			return 'noreply@' . $host;
 		}
 
-		$admin = (string) get_option( 'admin_email' );
+		$admin  = (string) get_option( 'admin_email' );
+		$domain = $this->address_domain( $admin );
+		if ( '' !== $domain && ! $this->is_temp_host( $domain ) ) {
+			return 'noreply@' . $domain;
+		}
+
 		return is_email( $admin ) ? $admin : 'noreply@example.com';
+	}
+
+	/**
+	 * The From address the admin screen should show, without sending anything.
+	 *
+	 * @return string
+	 */
+	public static function mail_from_preview() {
+		try {
+			return self::instance()->mail_from();
+		} catch ( \Throwable $e ) {
+			return '';
+		}
+	}
+
+	/**
+	 * Domain part of an address, lower-cased, or '' when there is none.
+	 *
+	 * @param string $email Address.
+	 * @return string
+	 */
+	private function address_domain( $email ) {
+		$at = strrpos( (string) $email, '@' );
+
+		return ( false === $at ) ? '' : strtolower( substr( (string) $email, $at + 1 ) );
+	}
+
+	/**
+	 * Is this a throwaway build host (Hostinger preview, WP Engine, localhost,
+	 * an IP)? Mail sent From such a domain has no SPF, so Gmail bins it.
+	 *
+	 * @param string $host Host name.
+	 * @return bool
+	 */
+	private function is_temp_host( $host ) {
+		$host = strtolower( trim( (string) $host ) );
+
+		if ( '' === $host || 'localhost' === $host || false === strpos( $host, '.' ) ) {
+			return true;
+		}
+
+		if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			return true;
+		}
+
+		$known = apply_filters(
+			'build4u_demo_temp_hosts',
+			array(
+				'hostingersite.com',
+				'hostinger.site',
+				'myftpupload.com',
+				'wpengine.com',
+				'kinsta.cloud',
+				'pantheonsite.io',
+				'flywheelsites.com',
+				'elementor.cloud',
+				'litespeed.cloud',
+				'wpcomstaging.com',
+				'tempurl.com',
+				'ngrok.io',
+				'test',
+				'local',
+				'invalid',
+				'example.com',
+			)
+		);
+
+		foreach ( (array) $known as $needle ) {
+			$needle = strtolower( (string) $needle );
+			if ( '' === $needle ) {
+				continue;
+			}
+			if ( $host === $needle || substr( $host, -( strlen( $needle ) + 1 ) ) === '.' . $needle ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -636,7 +732,10 @@ final class B4U_Demo_Plugin {
 		}
 		check_admin_referer( 'b4u_demo_mailtest' );
 
-		$to = (string) self::opt( 'notify_email' );
+		$to = isset( $_POST['to'] ) ? sanitize_email( wp_unslash( $_POST['to'] ) ) : '';
+		if ( ! is_email( $to ) ) {
+			$to = (string) self::opt( 'notify_email' );
+		}
 		if ( ! is_email( $to ) ) {
 			$to = (string) get_option( 'admin_email' );
 		}
@@ -864,6 +963,17 @@ final class B4U_Demo_Plugin {
 		}
 
 		if ( ! $this->domain_accepts_mail( $email ) ) {
+			$this->log_mail(
+				array(
+					'at'      => current_time( 'mysql' ),
+					'to'      => $email,
+					'context' => 'code-blocked',
+					'ok'      => false,
+					'error'   => 'Domain has no MX or A record',
+					'from'    => $this->mail_from(),
+				)
+			);
+
 			return array(
 				'ok'      => false,
 				'code'    => 'domain',
@@ -877,12 +987,26 @@ final class B4U_Demo_Plugin {
 		$ip_hits   = (int) get_transient( $ip_key );
 		$inbox     = (int) get_transient( $inbox_key );
 
-		if ( $ip_hits >= 8 ) {
-			return array( 'ok' => false, 'code' => 'throttled', 'message' => 'Too many codes from this connection. Please try again later.', 'status' => 429 );
-		}
+		if ( $ip_hits >= 8 || $inbox >= 4 ) {
+			$this->log_mail(
+				array(
+					'at'      => current_time( 'mysql' ),
+					'to'      => $email,
+					'context' => 'code-blocked',
+					'ok'      => false,
+					'error'   => 'Rate limit: ' . $ip_hits . ' from this connection, ' . $inbox . ' to this inbox',
+					'from'    => $this->mail_from(),
+				)
+			);
 
-		if ( $inbox >= 4 ) {
-			return array( 'ok' => false, 'code' => 'throttled', 'message' => 'We already sent a few codes to that address. Please wait a few minutes.', 'status' => 429 );
+			return array(
+				'ok'      => false,
+				'code'    => 'throttled',
+				'message' => $inbox >= 4
+					? 'We already sent a few codes to that address. Please wait a few minutes.'
+					: 'Too many codes from this connection. Please try again later.',
+				'status'  => 429,
+			);
 		}
 
 		$code      = (string) wp_rand( 100000, 999999 );
@@ -1392,7 +1516,7 @@ register_activation_hook( __FILE__, 'b4u_demo_activate' );
 function b4u_demo_uninstall() {
 	global $wpdb;
 
-	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_otp' ) as $key ) {
+	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_otp', 'from_email' ) as $key ) {
 		delete_option( 'b4u_demo_' . $key );
 	}
 	delete_option( 'b4u_demo_db_version' );
