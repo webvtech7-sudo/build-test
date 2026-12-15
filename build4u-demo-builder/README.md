@@ -34,6 +34,16 @@ build4u-demo-builder/
 - **The saving is still behind the response** (`fastcgi_finish_request` where available), so the demo appears without waiting for the mail server.
 - Everything else is unchanged: the nine-section renderer, 18 looks / 10 industries, template picking, reCAPTCHA v3/v2, the health check, the boot marker and the build chip.
 
+## What is new in 2.0.1 — the health check reads the real page
+
+The 2.0.0 report showed `script registered: no` and nothing else, which is exactly the ambiguity that wastes a day. Both are now answered with evidence:
+
+- **Front page probe.** The health check fetches `home_url( '/' )` the way an anonymous visitor does and reports what came back: HTTP code, size, the cache header, whether `assets/demo.js` and `assets/demo.css` are in that HTML, whether the demo shell (`data-b4udb-boot`) and the floating button are there, and whether our `data-no-optimize` attributes survived the cache plugin.
+- **Server-side breadcrumb.** `demo.js` now reports its own progress to `admin-ajax.php?action=b4u_db_ping` — `boot`, `submit`, `rendered`, `request-failed`, `form-error`, `fatal` — and wp-admin prints the last event with a timestamp, the page URL and the build. A visitor who "sees nothing" now leaves a row that says exactly how far the script got.
+- **The two misleading rows are gone.** `wp-admin` never fires `wp_enqueue_scripts`, so the handles can never be "registered" there; the line now says so instead of failing.
+
+If the button still does nothing: open the site once in a normal tab, then run the health check again. `last event` is the answer — `boot` means the script runs and the request or the form is the problem, `NEVER` means the file is not reaching the browser at all.
+
 ## What is new in 1.0.1 — a demo that cannot fail silently
 
 The report was "after the form, nothing opens; only the home page is there". That is what a demo looks like when **`demo.js` never runs**: the markup is static, so the button exists, the dialog is hidden, and every click is ignored.

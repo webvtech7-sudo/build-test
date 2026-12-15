@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Builder
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” trigger that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, and can put reCAPTCHA in front of the form. Fresh install with its own settings, tables and leads. No CDN, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -30,7 +30,7 @@ if ( defined( 'B4U_DB_VERSION' ) ) {
 	return;
 }
 
-define( 'B4U_DB_VERSION', '2.0.0' );
+define( 'B4U_DB_VERSION', '2.0.1' );
 define( 'B4U_DB_FILE', __FILE__ );
 define( 'B4U_DB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DB_URL', plugin_dir_url( __FILE__ ) );
@@ -143,6 +143,12 @@ final class B4U_DB_Plugin {
 		add_action( 'wp_mail_failed', array( $this, 'log_mail_failure' ) );
 		add_action( 'admin_notices', array( $this, 'asset_notice' ) );
 		add_action( 'admin_post_b4u_db_selftest', array( $this, 'self_test' ) );
+
+		// Unauthenticated breadcrumb: demo.js reports that it started and how
+		// far a submission got, so "nothing happens" can be read from wp-admin
+		// instead of guessed from a screenshot.
+		add_action( 'wp_ajax_b4u_db_ping', array( $this, 'handle_ping' ) );
+		add_action( 'wp_ajax_nopriv_b4u_db_ping', array( $this, 'handle_ping' ) );
 	}
 
 	/* ------------------------------------------------------------------
@@ -252,6 +258,44 @@ final class B4U_DB_Plugin {
 	 */
 
 	/**
+	 * Record one breadcrumb from the front end.
+	 *
+	 * Stores only the last event: which page, which build, how far it got.
+	 * Never blocks and never returns anything the visitor sees.
+	 */
+	public function handle_ping() {
+		// The breadcrumb arrives as a POST from sendBeacon or as a GET image
+		// ping, depending on what the browser supports.
+		$event   = isset( $_REQUEST['ev'] ) ? sanitize_key( wp_unslash( $_REQUEST['ev'] ) ) : 'boot';
+		$message = isset( $_REQUEST['msg'] ) ? substr( sanitize_text_field( wp_unslash( $_REQUEST['msg'] ) ), 0, 200 ) : '';
+		$url     = isset( $_REQUEST['url'] ) ? esc_url_raw( wp_unslash( $_REQUEST['url'] ) ) : '';
+
+		$last  = get_option( 'b4u_db_boot_log', array() );
+		$since = is_array( $last ) && ! empty( $last['t'] ) ? time() - (int) $last['t'] : PHP_INT_MAX;
+
+		// A page load should cost at most one write per ten seconds.
+		if ( 'boot' === $event && $since < 10 ) {
+			wp_die( '1', '', array( 'response' => 200 ) );
+		}
+
+		update_option(
+			'b4u_db_boot_log',
+			array(
+				't'   => time(),
+				'ev'  => '' !== $event ? $event : 'boot',
+				'msg' => $message,
+				'url' => $url,
+				'ver' => B4U_DB_VERSION,
+			),
+			false
+		);
+
+		update_option( 'b4u_db_boot_count', (int) get_option( 'b4u_db_boot_count', 0 ) + 1, false );
+
+		wp_die( '1', '', array( 'response' => 200 ) );
+	}
+
+	/**
 	 * Admin warning when the asset files are not in the upload.
 	 */
 	public function asset_notice() {
@@ -312,8 +356,10 @@ final class B4U_DB_Plugin {
 		$images = glob( B4U_DB_DIR . 'assets/img/*.{jpg,jpeg,png,webp}', GLOB_BRACE );
 		$add( 'assets/img', is_array( $images ) ? count( $images ) . ' photos' : 'not readable' );
 
-		$add( 'script registered', wp_script_is( 'build4u-demo-builder', 'registered' ) ? 'yes' : 'no' );
-		$add( 'style registered', wp_style_is( 'build4u-demo-builder', 'registered' ) ? 'yes' : 'no' );
+		// wp-admin never fires wp_enqueue_scripts, so the handles cannot be
+		// registered here — the real question is answered by the page probe
+		// below and by the boot log.
+		$add( 'asset handles', wp_script_is( 'build4u-demo-builder', 'registered' ) ? 'registered' : 'registered on the front end only (normal here)' );
 		$add( 'floating button', '1' === self::opt( 'show_float' ) ? 'on' : 'off' );
 		$add( 'phone required', '1' === self::opt( 'require_phone' ) ? 'yes' : 'no' );
 		$add( 'shortcode', '[build4u_builder]' );
@@ -327,6 +373,57 @@ final class B4U_DB_Plugin {
 			}
 		}
 		$add( 'rest routes', $found ? implode( ', ', $found ) : 'NOT REGISTERED' );
+
+		// ---- what a visitor actually receives ----------------------------
+		$add( '--- front page probe ---', '' );
+		$page = wp_remote_get(
+			home_url( '/' ),
+			array(
+				'timeout'     => 20,
+				'sslverify'   => false,
+				'redirection' => 3,
+				'headers'     => array(
+					'Cache-Control' => 'no-cache',
+					'Pragma'        => 'no-cache',
+				),
+			)
+		);
+
+		if ( is_wp_error( $page ) ) {
+			$add( 'home page', 'FETCH FAILED: ' . $page->get_error_message() );
+		} else {
+			$body = (string) wp_remote_retrieve_body( $page );
+			$code = (int) wp_remote_retrieve_response_code( $page );
+			$tag  = (string) wp_remote_retrieve_header( $page, 'x-litespeed-cache' );
+			if ( '' === $tag ) {
+				$tag = (string) wp_remote_retrieve_header( $page, 'x-cache' );
+			}
+
+			$add( 'home page', $code . ' · ' . size_format( strlen( $body ) ) . ( '' !== $tag ? ' · cache: ' . $tag : '' ) );
+			$add( 'demo.js in that page', false !== strpos( $body, 'assets/demo.js' ) ? 'yes' : 'NO — the script tag is missing' );
+			$add( 'demo.css in that page', false !== strpos( $body, 'assets/demo.css' ) ? 'yes' : 'NO' );
+			$add( 'demo markup in that page', false !== strpos( $body, 'data-b4udb-boot' ) ? 'yes' : 'NO — the footer shell is missing' );
+			$add( 'floating button in page', false !== strpos( $body, 'b4udb-fab' ) ? 'yes' : 'NO' );
+
+			$add( 'cache plugin rewrote it', false !== strpos( $body, 'data-no-optimize' ) ? 'no (our attributes survived)' : 'YES — a cache plugin stripped our attributes' );
+		}
+
+		// ---- proof that demo.js ran, and where it stopped ---------------
+		$boot = get_option( 'b4u_db_boot_log', array() );
+		$count = (int) get_option( 'b4u_db_boot_count', 0 );
+
+		$add( '--- demo.js on the page ---', '' );
+		if ( is_array( $boot ) && ! empty( $boot['t'] ) ) {
+			$add( 'last event', '[' . ( isset( $boot['ev'] ) ? $boot['ev'] : '?' ) . '] ' . human_time_diff( (int) $boot['t'], time() ) . ' ago' );
+			$add( 'on page', ( isset( $boot['url'] ) ? $boot['url'] : '-' ) . ' \n' . str_repeat( ' ', 32 ) . 'build ' . ( isset( $boot['ver'] ) ? $boot['ver'] : '?' ) );
+			if ( ! empty( $boot['msg'] ) ) {
+				$add( 'message', (string) $boot['msg'] );
+			}
+		} else {
+			$add( 'last event', 'NEVER — demo.js has not started since this build was installed' );
+			$add( 'what that means', 'open the site in a normal browser tab, then run this again' );
+		}
+		$add( 'events recorded', $count );
 
 		$leads = B4U_DB_Store::table();
 		$picks = B4U_DB_Store::picks_table();
@@ -1498,6 +1595,9 @@ function b4u_db_uninstall() {
 		delete_option( 'b4u_db_' . $key );
 	}
 	delete_option( 'b4u_db_db_version' );
+
+	delete_option( 'b4u_db_boot_log' );
+	delete_option( 'b4u_db_boot_count' );
 
 	$table = $wpdb->prefix . 'b4u_db_leads';
 	$wpdb->query( "DROP TABLE IF EXISTS {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
