@@ -30,6 +30,8 @@ final class B4U_Demo_Admin {
 		$mailtest = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_mailtest' ), 'b4u_demo_mailtest' );
 		$site_host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
 		$from_addr = B4U_Demo_Plugin::mail_from_preview();
+		$mail_path = B4U_Demo_Plugin::mail_path_preview();
+		$smtp_on   = '1' === B4U_Demo_Plugin::opt( 'smtp_enabled' );
 		$from_host = (string) substr( (string) $from_addr, (int) strrpos( (string) $from_addr, '@' ) + 1 );
 		$temp_from = false !== strpos( $from_host, 'hostingersite' ) || false !== strpos( $from_host, 'wpengine' ) || false !== strpos( $from_host, 'localhost' );
 		$log      = get_option( 'b4u_demo_mail_log', array() );
@@ -51,6 +53,57 @@ final class B4U_Demo_Admin {
 			<form method="post" action="options.php">
 				<?php settings_fields( 'b4u_demo_group' ); ?>
 				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row">Outgoing mail (SMTP)</th>
+						<td>
+							<input type="hidden" name="b4u_demo_smtp_enabled" value="0" />
+							<label>
+								<input type="checkbox" name="b4u_demo_smtp_enabled" value="1" <?php checked( $smtp_on ); ?> />
+								Send through a real mailbox instead of PHP mail()
+							</label>
+							<p class="description" style="max-width:720px">
+								No extra plugin: this uses the PHPMailer that ships inside WordPress.
+								Shared hosting drops PHP mail for outside recipients, which is exactly why a test to your own domain works and a code to Gmail never arrives.
+							</p>
+							<table class="form-table" role="presentation" style="margin-top:6px">
+								<tr>
+									<th scope="row" style="width:150px"><label for="b4u_demo_smtp_host">SMTP host</label></th>
+									<td><input type="text" class="regular-text" id="b4u_demo_smtp_host" name="b4u_demo_smtp_host"
+										value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'smtp_host' ) ); ?>" placeholder="smtp.hostinger.com" />
+										<p class="description">Hostinger: <code>smtp.hostinger.com</code></p></td>
+								</tr>
+								<tr>
+									<th scope="row"><label for="b4u_demo_smtp_port">Port</label></th>
+									<td><input type="number" class="small-text" id="b4u_demo_smtp_port" name="b4u_demo_smtp_port"
+										value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'smtp_port' ) ); ?>" min="1" max="65535" />
+										<p class="description">465 with SSL, 587 with TLS.</p></td>
+								</tr>
+								<tr>
+									<th scope="row"><label for="b4u_demo_smtp_enc">Encryption</label></th>
+									<td>
+										<select id="b4u_demo_smtp_enc" name="b4u_demo_smtp_enc">
+											<?php $enc = B4U_Demo_Plugin::opt( 'smtp_enc' ); ?>
+											<option value="ssl" <?php selected( $enc, 'ssl' ); ?>>SSL</option>
+											<option value="tls" <?php selected( $enc, 'tls' ); ?>>TLS (STARTTLS)</option>
+											<option value="none" <?php selected( $enc, 'none' ); ?>>None</option>
+										</select>
+									</td>
+								</tr>
+								<tr>
+									<th scope="row"><label for="b4u_demo_smtp_user">Mailbox</label></th>
+									<td><input type="email" class="regular-text" id="b4u_demo_smtp_user" name="b4u_demo_smtp_user"
+										value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'smtp_user' ) ); ?>" placeholder="satyam.p@arsrobot.com" autocomplete="off" />
+										<p class="description">The full email address you sign in to your mailbox with. Mail is sent From this address unless you set one above.</p></td>
+								</tr>
+								<tr>
+									<th scope="row"><label for="b4u_demo_smtp_pass">Password</label></th>
+									<td><input type="password" class="regular-text" id="b4u_demo_smtp_pass" name="b4u_demo_smtp_pass"
+										value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'smtp_pass' ) ); ?>" autocomplete="new-password" />
+										<p class="description">The mailbox password (Hostinger hPanel → Email → your mailbox). Stored in wp_options like any SMTP plugin would.</p></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
 					<tr>
 						<th scope="row"><label for="b4u_demo_from_email">From address</label></th>
 						<td>
@@ -221,14 +274,14 @@ final class B4U_Demo_Admin {
 				<div class="notice notice-error inline" style="margin:8px 0 0"><p><strong>Test message failed.</strong> <?php echo esc_html( '' !== $mail_err ? $mail_err : 'WordPress could not hand the message to the server.' ); ?></p></div>
 			<?php endif; ?>
 			<p style="max-width:760px;color:#646970;margin-top:4px">
-				The six-digit codes are sent with <code>wp_mail()</code> as <code><?php echo esc_html( $from_addr ); ?></code>, with <code>Reply-To</code> set to your notification address.
+				The six-digit codes go out as <code><?php echo esc_html( $from_addr ); ?></code> through <code><?php echo esc_html( $mail_path ); ?></code>, with <code>Reply-To</code> set to your notification address.
 				If a code does not arrive, this panel shows why the last attempt failed.
 			</p>
 			<?php if ( $temp_from ) : ?>
 				<div class="notice notice-warning inline" style="margin:10px 0 0">
 					<p>
 						<strong>This site is still on a temporary host.</strong> Mail is going out from <code><?php echo esc_html( $from_host ); ?></code>, which has no SPF record — Gmail and Outlook routinely bin it while a test to your own mailbox still looks fine.
-						Set a <strong>From address</strong> on your real domain above (for example <code>noreply&#64;<?php echo esc_html( (string) ( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ? preg_replace( '/^www\./i', '', $site_host ) : 'yourdomain.com' ) ); ?></code> is still the preview host — use your live domain), or connect an SMTP plugin.
+						Set a <strong>From address</strong> on your real domain above (for example <code>noreply&#64;<?php echo esc_html( (string) ( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ? preg_replace( '/^www\./i', '', $site_host ) : 'yourdomain.com' ) ); ?></code> is still the preview host — use your live domain), or fill the <strong>Outgoing mail (SMTP)</strong> fields above with your mailbox — no extra plugin needed.
 						Testing a code to a Gmail address below is the quickest way to see this.
 					</p>
 				</div>
@@ -274,7 +327,7 @@ final class B4U_Demo_Admin {
 			</form>
 			<p class="description" style="max-width:760px">
 				If the log says <em>handed over</em> but nothing arrives, WordPress did its part: the host or the receiving mailbox dropped it.
-				Install an SMTP plugin (WP Mail SMTP, Post SMTP or FluentSMTP) with your mailbox credentials — that is the reliable fix on shared hosting.
+Fill the built-in <strong>Outgoing mail (SMTP)</strong> fields above with your mailbox credentials — that is the reliable fix on shared hosting, and it needs no extra plugin.
 				Until mail works, <strong>uncheck Email verification</strong> above so visitors are not blocked.
 			</p>
 

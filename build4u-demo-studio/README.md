@@ -24,6 +24,13 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.9.0
+
+- **Built-in SMTP — no extra plugin.** Demo Studio → **Outgoing mail (SMTP)** takes a host, port, encryption (SSL / STARTTLS / none), mailbox address and password, and points the **PHPMailer that already ships inside WordPress** at that server. Shared hosting drops PHP mail for outside recipients, which is exactly why a test to your own domain arrives and a code to Gmail never does; sending through the mailbox's own server fixes that without installing WP Mail SMTP.
+- Hostinger preset in the field hints: `smtp.hostinger.com`, port `465`, SSL, mailbox = the full address, password = the hPanel mailbox password.
+- When SMTP is on and no From address is set, mail is sent **From the authenticated mailbox**, so SPF lines up on its own. The Email delivery panel prints the live path — `SMTP smtp.hostinger.com:465 (SSL)` — and the address in use.
+- The credentials live in `wp_options` exactly as an SMTP plugin would store them; leaving the toggle off keeps the old `wp_mail()` behaviour.
+
 ### Fixed in 1.8.2
 
 - **The From address no longer follows a temporary host.** On a preview build (`*.hostingersite.com`, WP Engine, Kinsta, localhost, an IP) the site's own hostname has no SPF record, so Gmail and Outlook bin the six-digit codes even though a test to your own mailbox looks fine. `From` is now, in order: the **From address** setting → `noreply@` on your **notification address's** domain → the site host *only if it is a real domain*. Temporary hosts are detected (filter: `build4u_demo_temp_hosts`) and never used.
