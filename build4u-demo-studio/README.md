@@ -7,7 +7,7 @@ No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file a
 ```
 build4u-demo-studio/
 ├── build4u-demo-studio.php              bootstrap, options, REST + admin-ajax, footer shell
-├── includes/class-b4u-demo-blueprints.php   five industry content sets
+├── includes/class-b4u-demo-blueprints.php   eleven industry content sets
 ├── includes/class-b4u-demo-store.php        leads + picks tables, style/layout picker
 ├── includes/class-b4u-demo-admin.php        settings, lead table, selected templates, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
@@ -20,9 +20,15 @@ build4u-demo-studio/
 ## Install
 
 1. Upload the **whole** `build4u-demo-studio` folder — every PHP file, both assets files **and** `assets/img/` — into `wp-content/plugins/`. A partial upload is the one way to see a WordPress “critical error”, and the plugin now spots it: the demo button simply stays off and wp-admin lists the missing files.
-2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.3.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
+2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.4.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### What is new in 1.7.2
+
+- **Six more industries.** Construction and interiors, manufacturing, e-commerce/D2C, hospitality, fitness and finance join the picker — **eleven** in all, covering the trades most Indian SMEs actually sell. Each one is a full blueprint (tagline, headline, four badges, four bento tiles, four process steps, about, three industry cards, three features, a quote, three plans, three FAQs), so a construction lead gets a site written for a builder, not a SaaS page with the words swapped. The photography comes from the bundled sets (interiors shots for construction, dining room for hospitality, clinic floor for fitness, software office for e-commerce and finance), so **no new image files and no external request**.
+- **Phone number in the demo form.** A required `tel` field sits between email and company. It is validated on both sides — at least seven digits, a leading `+` kept, everything else stripped and capped at fifteen digits — so `+91 98765 43210` arrives as `+919876543210`. The number is saved with the lead, shown as a clickable `tel:` link in **Demo Studio → Leads**, included in the CSV export and in the notification mail.
+- **Upgrade is automatic.** `DB_VERSION` moves to 1.4.0: the `phone` column is added to `wp_b4u_demo_leads` on the next page load (`dbDelta`, plus an explicit `ALTER TABLE` guard for hosts where dbDelta does not run). Existing leads keep working and simply show a dash where the number is missing.
 
 ### Fixed in 1.7.1
 
@@ -48,7 +54,7 @@ build4u-demo-studio/
 
 | Step | What happens |
 | --- | --- |
-| Click | A dialog opens with three fields and an industry picker. Focus moves into the dialog, Escape and backdrop close it, body scroll is locked. |
+| Click | A dialog opens with four fields (name, email, phone, company), two optional ones (city, what they do) and an industry picker. Focus moves into the dialog, Escape and backdrop close it, body scroll is locked. |
 | Submit | The lead is stored, you get one email, and the demo payload comes back. |
 | Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, the combination hash and preset names in the dock, a **Select this template** button and a close button. The demo scrolls inside its own container — the page behind it is locked. |
 | Select | Pressing *Select this template* stores the **whole page the visitor is looking at** — the full `.b4u-site` markup — in `wp_b4u_demo_picks`, next to the lead that asked for it, and confirms with *“Great! Our team will get back to you soon.”* Every pick is listed under **Demo Studio → Selected templates**, with a **View page** button that opens that exact snapshot. |
@@ -147,7 +153,7 @@ City and focus are stored on the lead and appear in the admin table, the CSV and
 
 ## Content## Content
 
-Five industries ship with the plugin: **SaaS/agency, real estate, restaurant, medical, education**. Each has a tagline, headline, subhead, four credibility badges, four bento tiles, three features, a quote, three plans and FAQs.
+Eleven industries ship with the plugin: **SaaS/agency, real estate, restaurant, medical, education, construction, manufacturing, e-commerce, hospitality, fitness, finance**. Each has a tagline, headline, subhead, four credibility badges, four bento tiles, three features, a quote, three plans and FAQs.
 
 Two deliberate content rules:
 
@@ -184,15 +190,15 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 
 ## Lead storage
 
-* Both entry points (the REST route and the `admin-ajax` fallback) forward name, email, company, **city**, **focus** and industry into `process()`; 1.4.2 dropped city/focus in the REST adapter, so leads from the main path were saved without them.
-* Table `{prefix}b4u_demo_leads`: name, email, company, city, focus, industry, layout hash (up to 80 characters: it carries the style, hero, section order and layout id), created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
+* Both entry points (the REST route and the `admin-ajax` fallback) forward name, email, **phone**, company, **city**, **focus** and industry into `process()`; 1.4.2 dropped city/focus in the REST adapter, so leads from the main path were saved without them.
+* Table `{prefix}b4u_demo_leads`: name, email, phone, company, city, focus, industry, layout hash (up to 80 characters: it carries the style, hero, section order and layout id), created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
 * Admin screen shows the latest 200 with a total count; **Export CSV** pulls up to 5,000 rows.
 * One notification email per request, sent to the address on the settings screen.
 
 ## Requests and safety
 
 * REST route `POST /wp-json/build4u-demo/v1/generate`, with an `admin-ajax.php` fallback for sites where `wp-json` is blocked. Same server handler either way.
-* Name, email and company are validated on both sides; industry is whitelisted against the blueprint keys.
+* Name, email, phone and company are validated on both sides; industry is whitelisted against the blueprint keys.
 * Hidden honeypot field — bots that fill it get a 400.
 * Rate limit: 8 requests per IP per 15 minutes.
 * The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the style and layout grids by the number of leads, so designs still differ instead of repeating the first one.
@@ -207,7 +213,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 * Single-file CSS/JS: no build step, no dependencies, nothing requests a third-party host.
 * Reduced-motion preference disables the pulse and spinner animations.
 * Performance: `content-visibility: auto` on each demo section so off-screen blocks skip layout and paint; grids are built in a `DocumentFragment` and attached once; the CSS is pruned of the retired bento/split rules; assets are one 39 KB stylesheet and one 28 KB script, both versioned for cache-busting and neither parser-blocking.
-* Photography: 25 industry photos (five each for office/software, property, restaurant, clinic, classroom) are **bundled inside the plugin** under `assets/img/`, generated for Build4U — no stock licence, no CDN, no request to another host. The hero takes frame 1, the "who we are" panel takes frame 2 and the three industry cards take frames 3–5, all from the visitor's own industry set, `loading="lazy"` + `decoding="async"` with real `alt` text. A photo that fails to load removes itself, leaving the gradient artwork.
+* Photography: 25 industry photos (five each for office/software, property, restaurant, clinic, classroom) are **bundled inside the plugin** — the six new industries reuse those sets by alias under `assets/img/`, generated for Build4U — no stock licence, no CDN, no request to another host. The hero takes frame 1, the "who we are" panel takes frame 2 and the three industry cards take frames 3–5, all from the visitor's own industry set, `loading="lazy"` + `decoding="async"` with real `alt` text. A photo that fails to load removes itself, leaving the gradient artwork.
 * Section visuals outside those photos are gradient and grid compositions with inline SVG glyphs, so the design still holds with photography disabled.
 * No emoji anywhere: icons are inline SVG using `currentColor`.
 

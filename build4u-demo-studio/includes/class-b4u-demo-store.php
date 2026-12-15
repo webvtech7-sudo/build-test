@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class B4U_Demo_Store {
 
 	/** Schema version. */
-	const DB_VERSION = '1.3.0';
+	const DB_VERSION = '1.4.0';
 
 	/** Hero variants. */
 	const HERO_STYLES = 3;
@@ -44,6 +44,7 @@ final class B4U_Demo_Store {
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			name varchar(120) NOT NULL,
 			email varchar(160) NOT NULL,
+			phone varchar(24) NOT NULL DEFAULT '',
 			company varchar(160) NOT NULL,
 			city varchar(80) NOT NULL DEFAULT '',
 			focus varchar(160) NOT NULL DEFAULT '',
@@ -69,6 +70,7 @@ final class B4U_Demo_Store {
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				name varchar(120) NOT NULL,
 				email varchar(160) NOT NULL,
+				phone varchar(24) NOT NULL DEFAULT '',
 				company varchar(160) NOT NULL,
 				city varchar(80) NOT NULL DEFAULT '',
 				focus varchar(160) NOT NULL DEFAULT '',
@@ -116,6 +118,19 @@ final class B4U_Demo_Store {
 			return;
 		}
 
+		global $wpdb;
+
+		$table = self::table();
+
+		// dbDelta adds the phone column, but a host that blocks it must not
+		// leave the form writing into a column that does not exist.
+		if ( (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) {
+			$column = $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM ' . $table . ' LIKE %s', 'phone' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			if ( ! $column ) {
+				$wpdb->query( 'ALTER TABLE ' . $table . " ADD COLUMN phone varchar(24) NOT NULL DEFAULT '' AFTER email" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			}
+		}
+
 		self::install();
 	}
 
@@ -134,13 +149,14 @@ final class B4U_Demo_Store {
 				'name'        => $row['name'],
 				'email'       => $row['email'],
 				'company'     => $row['company'],
+				'phone'       => isset( $row['phone'] ) ? substr( (string) $row['phone'], 0, 24 ) : '',
 				'industry'    => $row['industry'],
 				'city'        => isset( $row['city'] ) ? $row['city'] : '',
 				'focus'       => isset( $row['focus'] ) ? $row['focus'] : '',
 				'layout_hash' => $row['layout_hash'],
 				'created_at'  => current_time( 'mysql' ),
 			),
-			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
+			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
 
 		return $ok ? (int) $wpdb->insert_id : 0;

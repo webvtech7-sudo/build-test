@@ -289,7 +289,15 @@
 		real_estate: ['real_estate-1', 'real_estate-2', 'real_estate-3', 'real_estate-4', 'real_estate-5'],
 		restaurant: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
 		medical: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
-		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5']
+		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5'],
+		// New industries borrow the closest bundled set: one plugin, no CDN,
+		// and a missing frame still falls back to the gradient artwork.
+		construction: ['real_estate-1', 'real_estate-2', 'real_estate-3', 'real_estate-4', 'real_estate-5'],
+		manufacturing: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5'],
+		ecommerce: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5'],
+		hospitality: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
+		fitness: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
+		finance: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5']
 	};
 
 	/* Short, honest descriptions for the photos - used as alt text. */
@@ -298,6 +306,12 @@
 		real_estate: 'Modern apartment interior and property handover',
 		restaurant: 'Restaurant kitchen, dining room and plated dishes',
 		medical: 'Clinic consultation and treatment room',
+		construction: 'Interior site work and finished rooms',
+		manufacturing: 'Production team and workshop floor',
+		ecommerce: 'Orders, packing and dispatch at work',
+		hospitality: 'Dining room and kitchen service',
+		fitness: 'Training floor and coaching session',
+		finance: 'Advisors reviewing client files',
 		education: 'Teacher and students in a bright classroom'
 	};
 
@@ -1187,12 +1201,22 @@
 		var name = form.elements.name.value.trim();
 		var email = form.elements.email.value.trim();
 		var company = form.elements.company.value.trim();
+		var phone = form.elements.phone ? form.elements.phone.value.trim() : '';
+		var phoneDigits = phone.replace(/[^0-9]/g, '');
 		var hp = form.elements.b4u_hp ? form.elements.b4u_hp.value : '';
 
 		el.error.hidden = true;
 
 		if (name.length < 2 || company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 			showError('Please add your name, a valid email and your company name.');
+			return;
+		}
+
+		if (phoneDigits.length < 7) {
+			showError('Please add a phone number with its country code, for example +91 98765 43210.');
+			if (form.elements.phone) {
+				form.elements.phone.focus();
+			}
 			return;
 		}
 
@@ -1207,6 +1231,7 @@
 			name: name,
 			email: email,
 			company: company,
+			phone: phone,
 			industry: state.industry,
 			city: form.elements.city ? form.elements.city.value.trim() : '',
 			focus: form.elements.focus ? form.elements.focus.value.trim() : '',

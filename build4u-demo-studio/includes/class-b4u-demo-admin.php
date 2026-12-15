@@ -95,6 +95,7 @@ final class B4U_Demo_Admin {
 						<th style="width:60px">ID</th>
 						<th>Name</th>
 						<th>Email</th>
+						<th style="width:140px">Phone</th>
 						<th>Company</th>
 						<th style="width:120px">City</th>
 						<th style="width:150px">Industry</th>
@@ -104,13 +105,20 @@ final class B4U_Demo_Admin {
 				</thead>
 				<tbody>
 					<?php if ( empty( $leads ) ) : ?>
-						<tr><td colspan="8">No demo requests yet. The table appears once the first visitor submits the form.</td></tr>
+						<tr><td colspan="9">No demo requests yet. The table appears once the first visitor submits the form.</td></tr>
 					<?php else : ?>
 						<?php foreach ( $leads as $lead ) : ?>
 							<tr>
 								<td><?php echo esc_html( (string) $lead->id ); ?></td>
 								<td><strong><?php echo esc_html( $lead->name ); ?></strong></td>
 								<td><a href="mailto:<?php echo esc_attr( $lead->email ); ?>"><?php echo esc_html( $lead->email ); ?></a></td>
+								<td>
+									<?php if ( '' !== (string) ( isset( $lead->phone ) ? $lead->phone : '' ) ) : ?>
+										<a href="tel:<?php echo esc_attr( $lead->phone ); ?>"><?php echo esc_html( $lead->phone ); ?></a>
+									<?php else : ?>
+										<span style="color:#8c8f94">—</span>
+									<?php endif; ?>
+								</td>
 								<td><?php echo esc_html( $lead->company ); ?></td>
 								<td><?php echo esc_html( isset( $lead->city ) ? (string) $lead->city : '' ); ?></td>
 								<td><?php echo esc_html( $lead->industry ); ?></td>
