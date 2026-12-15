@@ -73,7 +73,7 @@ final class B4U_Demo_Admin {
 							</label>
 							<p class="description" style="max-width:720px">
 								No extra plugin: this uses the PHPMailer that ships inside WordPress.
-								Shared hosting drops PHP mail for outside recipients, which is exactly why a test to your own domain works and a code to Gmail never arrives.
+								Shared hosting drops PHP mail for outside recipients, which is exactly why a test to your own domain arrives and a notification to a visitor's Gmail never does.
 							</p>
 							<table class="form-table" role="presentation" style="margin-top:6px">
 								<tr>

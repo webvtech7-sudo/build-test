@@ -431,7 +431,7 @@ final class B4U_Demo_Plugin {
 							<label for="b4u-demo-company">Company or brand</label>
 							<input type="text" id="b4u-demo-company" name="company" required autocomplete="organization" placeholder="Skyline Logistics" />
 						</div>
-						<div class="b4u-demo-field">
+						<div class="b4u-demo-field is-wide">
 							<label for="b4u-demo-city">City <span class="b4u-demo-opt">optional</span></label>
 							<input type="text" id="b4u-demo-city" name="city" autocomplete="address-level2" maxlength="80" placeholder="Kanpur" />
 						</div>
