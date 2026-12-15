@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           2.1.0
+ * Version:           2.2.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '2.1.0' );
+define( 'B4U_DEMO_VERSION', '2.2.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -520,8 +520,12 @@ final class B4U_Demo_Plugin {
 
 					<form class="b4u-demo-form" data-b4u-demo-form novalidate>
 						<div class="b4u-demo-field">
-							<label for="b4u-demo-name">Your name</label>
-							<input type="text" id="b4u-demo-name" name="name" required autocomplete="name" placeholder="Rahul Sharma" />
+							<label for="b4u-demo-first">First name</label>
+							<input type="text" id="b4u-demo-first" name="firstName" required autocomplete="given-name" placeholder="Rahul" />
+						</div>
+						<div class="b4u-demo-field">
+							<label for="b4u-demo-last">Last name <span class="b4u-demo-opt">optional</span></label>
+							<input type="text" id="b4u-demo-last" name="lastName" autocomplete="family-name" placeholder="Sharma" />
 						</div>
 						<div class="b4u-demo-field">
 							<label for="b4u-demo-email">Work email</label>
@@ -532,7 +536,7 @@ final class B4U_Demo_Plugin {
 							<input type="tel" id="b4u-demo-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="20"
 								<?php echo '1' === self::opt( 'require_phone' ) ? 'required' : ''; ?> placeholder="+91 98765 43210" />
 						</div>
-						<div class="b4u-demo-field">
+						<div class="b4u-demo-field is-wide">
 							<label for="b4u-demo-company">Company or brand</label>
 							<input type="text" id="b4u-demo-company" name="company" required autocomplete="organization" placeholder="Skyline Logistics" />
 						</div>
@@ -971,15 +975,19 @@ final class B4U_Demo_Plugin {
 			$this->zoho_redirect( 'error', 'That lead no longer exists.' );
 		}
 
+		$parts = B4U_Demo_Zoho::split_name( (string) $lead->name );
+
 		$note = $this->push_to_zoho( $id, array(
-			'name'     => (string) $lead->name,
-			'email'    => (string) $lead->email,
-			'phone'    => isset( $lead->phone ) ? (string) $lead->phone : '',
-			'company'  => (string) $lead->company,
-			'city'     => isset( $lead->city ) ? (string) $lead->city : '',
-			'focus'    => isset( $lead->focus ) ? (string) $lead->focus : '',
-			'industry' => isset( $lead->industry ) ? (string) $lead->industry : '',
-			'layout'   => isset( $lead->layout_hash ) ? (string) $lead->layout_hash : '',
+			'name'       => (string) $lead->name,
+			'first_name' => $parts['first'],
+			'last_name'  => $parts['last'],
+			'email'      => (string) $lead->email,
+			'phone'      => isset( $lead->phone ) ? (string) $lead->phone : '',
+			'company'    => (string) $lead->company,
+			'city'       => isset( $lead->city ) ? (string) $lead->city : '',
+			'focus'      => isset( $lead->focus ) ? (string) $lead->focus : '',
+			'industry'   => isset( $lead->industry ) ? (string) $lead->industry : '',
+			'layout'     => isset( $lead->layout_hash ) ? (string) $lead->layout_hash : '',
 		) );
 
 		$this->zoho_redirect( 0 === strpos( $note, 'failed' ) ? 'error' : 'sent', 'Lead #' . $id . ': ' . $note );
@@ -999,14 +1007,16 @@ final class B4U_Demo_Plugin {
 		}
 
 		$sample = array(
-			'name'     => 'Demo Studio Test',
-			'email'    => (string) ( is_email( (string) self::opt( 'notify_email' ) ) ? self::opt( 'notify_email' ) : get_option( 'admin_email' ) ),
-			'phone'    => '+919876543210',
-			'company'  => 'Build4U test lead',
-			'city'     => 'Lucknow',
-			'focus'    => 'Test lead from Demo Studio',
-			'industry' => 'saas',
-			'layout'   => 'TEST',
+			'name'       => 'Demo Studio Test',
+			'first_name' => 'Demo Studio',
+			'last_name'  => 'Test',
+			'email'      => (string) ( is_email( (string) self::opt( 'notify_email' ) ) ? self::opt( 'notify_email' ) : get_option( 'admin_email' ) ),
+			'phone'      => '+919876543210',
+			'company'    => 'Build4U test lead',
+			'city'       => 'Lucknow',
+			'focus'      => 'Test lead from Demo Studio',
+			'industry'   => 'saas',
+			'layout'     => 'TEST',
 		);
 
 		$result = $this->deliver_to_zoho( $sample );
@@ -1061,12 +1071,25 @@ final class B4U_Demo_Plugin {
 	 * @return array{ok:bool,mode:string,message:string,ref:string}
 	 */
 	private function deliver_to_zoho( array $lead ) {
-		$name = B4U_Demo_Zoho::split_name( isset( $lead['name'] ) ? $lead['name'] : '' );
+		$first = isset( $lead['first_name'] ) ? trim( (string) $lead['first_name'] ) : '';
+		$last  = isset( $lead['last_name'] ) ? trim( (string) $lead['last_name'] ) : '';
+
+		if ( '' === $first && '' === $last ) {
+			$split = B4U_Demo_Zoho::split_name( isset( $lead['name'] ) ? $lead['name'] : '' );
+			$first = $split['first'];
+			$last  = $split['last'];
+		}
+
+		// Zoho refuses a lead without Last_Name; a one-word name lives there.
+		if ( '' === $last ) {
+			$last  = $first;
+			$first = '';
+		}
 
 		return B4U_Demo_Zoho::deliver(
 			array(
-				'first_name'  => $name['first'],
-				'last_name'   => $name['last'],
+				'first_name'  => $first,
+				'last_name'   => $last,
 				'email'       => isset( $lead['email'] ) ? (string) $lead['email'] : '',
 				'phone'       => self::clean_phone( isset( $lead['phone'] ) ? $lead['phone'] : '' ),
 				'company'     => isset( $lead['company'] ) ? (string) $lead['company'] : '',
@@ -1287,7 +1310,9 @@ final class B4U_Demo_Plugin {
 	 */
 	public function handle_generate( WP_REST_Request $request ) {
 		$params = array(
-			'name'     => $request->get_param( 'name' ),
+			'name'      => $request->get_param( 'name' ),
+			'firstName' => $request->get_param( 'firstName' ),
+			'lastName'  => $request->get_param( 'lastName' ),
 			'email'    => $request->get_param( 'email' ),
 			'company'  => $request->get_param( 'company' ),
 			'phone'    => $request->get_param( 'phone' ),
@@ -1408,7 +1433,21 @@ final class B4U_Demo_Plugin {
 			);
 		}
 
-		$name     = sanitize_text_field( (string) ( $p['name'] ?? '' ) );
+		$first    = sanitize_text_field( (string) ( $p['firstName'] ?? '' ) );
+		$last     = sanitize_text_field( (string) ( $p['lastName'] ?? '' ) );
+		$first    = self::clip( $first, 60 );
+		$last     = self::clip( $last, 60 );
+
+		// Older clients only send one `name` field; keep accepting it.
+		$fallback = sanitize_text_field( (string) ( $p['name'] ?? '' ) );
+		if ( '' === $first && '' !== $fallback ) {
+			$split = B4U_Demo_Zoho::split_name( $fallback );
+			// A one-word name is a first name here; Zoho gets it as Last_Name.
+			$first = '' !== $split['first'] ? $split['first'] : $split['last'];
+			$last  = '' !== $split['first'] && '' === $last ? $split['last'] : $last;
+		}
+
+		$name     = trim( $first . ' ' . $last );
 		$email    = sanitize_email( (string) ( $p['email'] ?? '' ) );
 		$company  = sanitize_text_field( (string) ( $p['company'] ?? '' ) );
 		$industry = sanitize_key( (string) ( $p['industry'] ?? 'saas' ) );
@@ -1424,10 +1463,11 @@ final class B4U_Demo_Plugin {
 		$focus = self::clip( $focus, 160 );
 		$phone = self::clean_phone( isset( $p['phone'] ) ? (string) $p['phone'] : '' );
 
-		if ( self::length( $name ) < 2 || ! is_email( $email ) || self::length( $company ) < 2 ) {
+		if ( self::length( $first ) < 2 || ! is_email( $email ) || self::length( $company ) < 2 ) {
 			return array(
 				'ok'      => false,
-				'message' => 'Please check your name, email and company name.',
+				'code'    => 'name',
+				'message' => 'Please check your first name, email and company name.',
 				'status'  => 400,
 			);
 		}
@@ -1460,14 +1500,16 @@ final class B4U_Demo_Plugin {
 		$zoho_note = $this->push_to_zoho(
 			(int) $id,
 			array(
-				'name'     => $name,
-				'email'    => $email,
-				'phone'    => $phone,
-				'company'  => $company,
-				'city'     => $city,
-				'focus'    => $focus,
-				'industry' => $industry,
-				'layout'   => isset( $layout['hash'] ) ? $layout['hash'] : '',
+				'name'       => $name,
+				'first_name' => $first,
+				'last_name'  => $last,
+				'email'      => $email,
+				'phone'      => $phone,
+				'company'    => $company,
+				'city'       => $city,
+				'focus'      => $focus,
+				'industry'   => $industry,
+				'layout'     => isset( $layout['hash'] ) ? $layout['hash'] : '',
 			)
 		);
 
