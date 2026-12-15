@@ -27,6 +27,12 @@ final class B4U_Demo_Admin {
 		$export  = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_export' ), 'b4u_demo_export' );
 		$float   = '1' === B4U_Demo_Plugin::opt( 'show_float' );
 		$otp     = '1' === B4U_Demo_Plugin::opt( 'require_otp' );
+		$mailtest = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_mailtest' ), 'b4u_demo_mailtest' );
+		$log      = get_option( 'b4u_demo_mail_log', array() );
+		$log      = is_array( $log ) ? $log : array();
+		$mail_flag = isset( $_GET['b4u_mail'] ) ? sanitize_key( wp_unslash( $_GET['b4u_mail'] ) ) : '';
+		$mail_err  = isset( $_GET['b4u_mail_err'] ) ? sanitize_text_field( wp_unslash( $_GET['b4u_mail_err'] ) ) : '';
+		$mail_to   = isset( $_GET['b4u_mail_to'] ) ? sanitize_text_field( wp_unslash( urldecode( (string) $_GET['b4u_mail_to'] ) ) ) : '';
 		?>
 		<div class="wrap" style="max-width:1100px">
 			<h1 style="display:flex;align-items:center;gap:10px">
@@ -189,6 +195,59 @@ final class B4U_Demo_Admin {
 					<?php endif; ?>
 				</tbody>
 			</table>
+
+
+			<h2 style="margin-top:28px">Email delivery</h2>
+			<?php if ( 'ok' === $mail_flag ) : ?>
+				<div class="notice notice-success inline" style="margin:8px 0 0"><p><strong>Test message accepted.</strong> Check <code><?php echo esc_html( $mail_to ); ?></code> — including the spam folder. If it never arrives, the host is dropping mail after WordPress hands it over, and an SMTP plugin is the fix.</p></div>
+			<?php elseif ( 'fail' === $mail_flag ) : ?>
+				<div class="notice notice-error inline" style="margin:8px 0 0"><p><strong>Test message failed.</strong> <?php echo esc_html( '' !== $mail_err ? $mail_err : 'WordPress could not hand the message to the server.' ); ?></p></div>
+			<?php endif; ?>
+			<p style="max-width:760px;color:#646970;margin-top:4px">
+				The six-digit codes are sent with <code>wp_mail()</code> from <code><?php echo esc_html( (string) ( wp_parse_url( home_url(), PHP_URL_HOST ) ? preg_replace( '/^www\./i', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) : 'your domain' ) ); ?></code>, with <code>Reply-To</code> set to your notification address.
+				If a code does not arrive, this panel shows why the last attempt failed.
+			</p>
+			<table class="widefat fixed striped" style="margin-top:10px">
+				<thead>
+					<tr>
+						<th style="width:170px">When</th>
+						<th>To</th>
+						<th style="width:100px">Kind</th>
+						<th style="width:110px">Result</th>
+						<th>Error</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php if ( empty( $log ) ) : ?>
+						<tr><td colspan="5">No mail sent yet. Press the test button below to check the site's mail path.</td></tr>
+					<?php else : ?>
+						<?php foreach ( $log as $entry ) : ?>
+							<tr>
+								<td><?php echo esc_html( isset( $entry['at'] ) ? (string) $entry['at'] : '' ); ?></td>
+								<td><?php echo esc_html( isset( $entry['to'] ) ? (string) $entry['to'] : '' ); ?></td>
+								<td><?php echo esc_html( isset( $entry['context'] ) ? (string) $entry['context'] : '' ); ?></td>
+								<td>
+									<?php if ( ! empty( $entry['ok'] ) ) : ?>
+										<span style="color:#1a7f37">handed over</span>
+									<?php else : ?>
+										<span style="color:#b32d2e">failed</span>
+									<?php endif; ?>
+								</td>
+								<td><?php echo esc_html( isset( $entry['error'] ) ? (string) $entry['error'] : '' ); ?></td>
+							</tr>
+						<?php endforeach; ?>
+					<?php endif; ?>
+				</tbody>
+			</table>
+			<p style="margin-top:10px">
+				<a class="button" href="<?php echo esc_url( $mailtest ); ?>">Send a test email</a>
+				<span class="description" style="margin-left:8px">Goes to the notification address above. Press it once and check the mailbox.</span>
+			</p>
+			<p class="description" style="max-width:760px">
+				If the log says <em>handed over</em> but nothing arrives, WordPress did its part: the host or the receiving mailbox dropped it.
+				Install an SMTP plugin (WP Mail SMTP, Post SMTP or FluentSMTP) with your mailbox credentials — that is the reliable fix on shared hosting.
+				Until mail works, <strong>uncheck Email verification</strong> above so visitors are not blocked.
+			</p>
 
 			<hr />
 			<h2>How the demo varies</h2>
