@@ -84,6 +84,10 @@ four commitment tiles, a four-step process, an about section, three industry
 cards, three features, a quote, three sample plans and FAQs. Pricing is always
 labelled *sample*; the copy avoids invented numbers.
 
+The demo's own nav (Home, About, Solutions, Pricing, Contact) jumps between
+those sections inside the preview; it does not leave the overlay or touch the
+host page's URL.
+
 The layout picker walks a large style × structure grid so consecutive leads get
 different pages. `B4U_Demo_Next_Styles` exposes the palette, type, heading,
 corner and navigation presets; `B4U_Demo_Next_Store::next_layout()` hands out

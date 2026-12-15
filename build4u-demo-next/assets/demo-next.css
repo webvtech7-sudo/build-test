@@ -2074,6 +2074,24 @@ body.admin-bar .b4u-demo-fab {
 	color: var(--s-muted);
 }
 
+.b4u-site-nav-links a {
+	color: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.b4u-site-nav-links a:hover,
+.b4u-site-nav-links a:focus-visible {
+	color: var(--s-accent-text);
+}
+
+/* the sticky nav is ~64px tall; keep a jumped-to heading clear of it */
+.b4u-site-hero[id],
+.b4u-site-section[id],
+.b4u-site-closing[id] {
+	scroll-margin-top: 96px;
+}
+
 .b4u-site-nav-cta {
 	padding: 9px 16px;
 	border-radius: var(--p-radius-pill);
