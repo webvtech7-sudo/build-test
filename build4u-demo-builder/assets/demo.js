@@ -17,6 +17,107 @@
 	var industries = Array.isArray(cfg.industries) ? cfg.industries : [];
 	var submission = 0;
 
+	/* -------------------------------------------------- visible failures */
+
+	/**
+	 * The shell prints a boot marker that only this file removes. If the
+	 * script never runs — missing file, partial upload, a cache plugin that
+	 * delayed it into nothing, a security rule — the marker turns visible and
+	 * names the exact URL to open. "The button does nothing" becomes a lead we
+	 * can follow instead of a silent page.
+	 */
+	function clearBootMarker() {
+		var marker = document.querySelector('[data-b4udb-boot]');
+
+		if (marker && marker.parentNode) {
+			marker.parentNode.removeChild(marker);
+		}
+	}
+
+	var fatalShown = false;
+
+	/**
+	 * One visible card for anything that stops the demo dead. An error that
+	 * only reaches the console is how a bug survives a screenshot.
+	 */
+	function reportFatal(title, message, detail) {
+		if (fatalShown) {
+			return;
+		}
+
+		fatalShown = true;
+
+		if (window.console && window.console.error) {
+			window.console.error('[build4u] ' + title + ': ' + message + ' ' + (detail || ''));
+		}
+
+		try {
+			var card = document.createElement('div');
+			var head = document.createElement('strong');
+			var body = document.createElement('span');
+			var close = document.createElement('button');
+
+			card.className = 'b4udb-report';
+			card.setAttribute('role', 'alert');
+			head.textContent = title;
+			body.textContent = message + ' Build ' + (cfg.version || '?') + '.';
+			close.type = 'button';
+			close.className = 'b4udb-report-close';
+			close.textContent = 'Dismiss';
+			close.addEventListener('click', function () {
+				card.parentNode.removeChild(card);
+			});
+
+			card.appendChild(head);
+			card.appendChild(body);
+			if (detail) {
+				var extra = document.createElement('span');
+				extra.className = 'b4udb-report-trail';
+				extra.textContent = detail;
+				card.appendChild(extra);
+			}
+			card.appendChild(close);
+			document.body.appendChild(card);
+		} catch (e) {}
+	}
+
+	/**
+	 * Errors raised by this file, and rejected requests while a form is
+	 * waiting. A theme's typo or another plugin's error must not be blamed on
+	 * the demo, so the script path is checked before reporting.
+	 */
+	function watchFailures() {
+		window.addEventListener('error', function (event) {
+			var file = event && event.filename ? String(event.filename) : '';
+
+			if (!event || !event.message || file.indexOf('demo.js') === -1) {
+				return;
+			}
+
+			reportFatal(
+				'Demo stopped',
+				'An error inside the demo script interrupted it: ' + event.message + '.',
+				file.replace(/^https?:\/\/[^/]+/, '').split('?')[0] + ':' + (event.lineno || 0)
+			);
+		});
+
+		window.addEventListener('unhandledrejection', function (event) {
+			var reason = event && event.reason;
+			var message = reason && (reason.message || reason);
+
+			// Only while a submitted form is waiting for an answer.
+			if (!readTrace().length) {
+				return;
+			}
+
+			reportFatal(
+				'Demo request failed',
+				'The browser could not finish the request: ' + (message || 'unknown error') + '.',
+				''
+			);
+		});
+	}
+
 	/* ------------------------------------------------------- diagnostics */
 
 	var TRACE_KEY = 'b4u_db_trace';
@@ -2032,6 +2133,7 @@
 		}
 
 		booted = true;
+		clearBootMarker();
 		bind();
 		reportInterrupted();
 
@@ -2052,11 +2154,22 @@
 		var tries = 0;
 		var timer = window.setInterval(function () {
 			tries += 1;
-			if (boot() || tries > 50) {
+			if (boot()) {
 				window.clearInterval(timer);
+				return;
+			}
+			if (tries > 60) {
+				window.clearInterval(timer);
+				reportFatal(
+					'Demo markup missing',
+					'The demo script is running, but the page has no demo markup to attach to. That means the cached HTML is older than the plugin.',
+					'Reload with Ctrl+F5 and purge the page cache.'
+				);
 			}
 		}, 100);
 	}
 
+	clearBootMarker();
+	watchFailures();
 	start();
 })();

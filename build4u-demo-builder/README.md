@@ -29,12 +29,22 @@ build4u-demo-builder/
 3. Open **Demo Builder** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_builder]` places an extra inline trigger anywhere.
 
+### What is new in 1.0.1 — a demo that cannot fail silently
+
+The report was "after the form, nothing opens; only the home page is there". That is what a demo looks like when **`demo.js` never runs**: the markup is static, so the button exists, the dialog is hidden, and every click is ignored. Nothing on the page said so.
+
+- **A boot marker.** The shell prints a small red line that only `demo.js` removes. It stays invisible for three seconds and then reveals itself if the script never started, naming the exact URL to open (`…/assets/demo.js`). A 404 or an error page there means a partial upload; a minified or rewritten file means a cache plugin.
+- **Missing assets are caught before they are enqueued.** If `assets/demo.js` or `assets/demo.css` is not readable, the plugin stops enqueueing, prints *why* on the page as a plain red strip, and lists the file in wp-admin. A half-uploaded folder used to look like a working site with a dead button.
+- **A script that runs but finds no demo markup says so too** — after six seconds it shows *Demo markup missing · cached HTML is older than the plugin*, which is the cached-page case.
+- **Errors inside `demo.js` now surface as a card** (`Demo stopped · <message> · build · file:line`) instead of a console line nobody sees.
+- **Demo → health check**: one button in wp-admin prints a plain-text report — asset files with sizes and dates, REST routes, AJAX action, tables and lead counts, Zoho queue, cron, and every page-cache plugin detected on the site. If the button ever misbehaves again, that text answers it in one round.
+
 ### What is new in 1.0.0 — first release
 
 - **Contact details only go to Zoho.** The CRM receives first name, last name, email, phone and company — nothing else. Industry, city, focus, the template/layout code, lead source and the free-text description stay in this database, so Zoho has no mapping to reject and no demo internals leak into the CRM. Opt back in with `add_filter( 'b4u_db_zoho_send_template_details', '__return_true' );`.
 - **The push happens three minutes after the submit**, through a cron event (`b4u_db_push_lead`) — never while the visitor waits. The lead row shows `queued` until then, then `sent` / `failed`; each row has its own **Push** button. With WP-Cron off, the first wp-admin page load pushes one due lead.
 - **The preview lives in the browser's top layer** (`popover="manual"` + `showPopover()`), so no theme wrapper, stacking context or header z-index can hide it. Inline geometry is the fallback, and a failed open reports on the form instead of leaving a blank page.
-- **Cache plugins are told to keep their hands off** `demo.js` / `demo.css` (`data-no-optimize`, `data-no-defer`, `data-no-delay`), and the dialog prints `Build 1.0.0 · top layer` under the submit button so you can see which file the page is really running.
+- **Cache plugins are told to keep their hands off** `demo.js` / `demo.css` (`data-no-optimize`, `data-no-defer`, `data-no-delay`), and the dialog prints `Build 1.0.1 · top layer` under the submit button so you can see which file the page is really running.
 - **A reload can no longer hide**: the submit path leaves a breadcrumb trail, and a page load that finds an unfinished trail shows a red *Demo request interrupted* card with the last step.
 - reCAPTCHA v3/v2, the field map, the lead table, template picking and CSV export are all here, unchanged in behaviour.
 

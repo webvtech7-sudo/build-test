@@ -27,6 +27,16 @@ build4u-demo-suite/
 3. Open **Demo Suite** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 3.0.5 — a demo that cannot fail silently
+
+The same hardening as the new Builder plugin, because "nothing opens, only the home page" is what a demo looks like when **`demo.js` never runs** — static markup, hidden dialog, ignored clicks, no message.
+
+- **A boot marker**: a red line that only `demo.js` removes, revealed after three seconds and naming the exact `assets/demo.js` URL to open.
+- **Missing assets are detected before enqueueing** and reported on the page and in wp-admin instead of silently producing a dead button.
+- **Six seconds with no shell** prints *Demo markup missing · cached HTML is older than the plugin*.
+- **Errors inside the script** become a visible card with build and file:line.
+- **Demo → health check** in wp-admin prints asset files, REST routes, tables, Zoho queue, cron and detected cache plugins as plain text.
+
 ### What is new in 3.0.4 — Zoho gets contact details only
 
 - **The CRM receives first name, last name, email, phone and company — nothing else.** Industry, city, focus, the template/layout code, lead source and the free-text description stay in this database. Those extra fields were what the Zoho lead form rejected or silently dropped; a plain contact record has nothing to map against, so the push just works. Lead source is still recorded locally, so your lead table and CSV export are unchanged.
