@@ -360,6 +360,7 @@ final class B4U_Demo_Admin {
 			<form method="post" action="options.php" style="margin-top:18px">
 				<?php settings_fields( B4U_Demo_Plugin::MAP_GROUP ); ?>
 				<p class="description" style="max-width:780px;margin-bottom:12px">
+					<strong>Only the contact rows go to Zoho</strong> — first name, last name, email, phone and company. Industry, city, focus, the template/layout code, lead source and the free-text description stay in this database (turn them back on with the <code>b4u_demo_zoho_send_template_details</code> filter).<br />
 					Left column is what the demo produces. <strong>API field</strong> is the Zoho CRM field API name (Setup → Modules and Fields → Leads → hover a field → API name) — used by the OAuth API and the webhook. <strong>Webform field</strong> is the input name inside the Web-to-Lead embed code. Leave a row empty to stop sending that value.
 				</p>
 				<table class="widefat striped" style="max-width:900px">
