@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Suite
  * Plugin URI:        https://build4u.in/
  * Description:       Refined release of the Build4U demo button — floating “preview a free demo” trigger that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
- * Version:           3.0.4
+ * Version:           3.0.5
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -42,7 +42,7 @@ if ( defined( 'B4U_DEMO_VERSION' ) ) {
 	return;
 }
 
-define( 'B4U_DEMO_VERSION', '3.0.4' );
+define( 'B4U_DEMO_VERSION', '3.0.5' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -132,6 +132,13 @@ final class B4U_Demo_Plugin {
 	private $enqueued = false;
 
 	/**
+	 * Asset rows missing from this upload.
+	 *
+	 * @var array<int,string>
+	 */
+	private $assets_missing = array();
+
+	/**
 	 * Instance.
 	 *
 	 * @return B4U_Demo_Plugin
@@ -171,6 +178,8 @@ final class B4U_Demo_Plugin {
 		add_action( 'admin_post_b4u_demo_snapshot', array( $this, 'view_snapshot' ) );
 		add_action( 'admin_post_b4u_demo_mailtest', array( $this, 'send_test_mail' ) );
 		add_action( 'wp_mail_failed', array( $this, 'log_mail_failure' ) );
+		add_action( 'admin_notices', array( $this, 'asset_notice' ) );
+		add_action( 'admin_post_b4u_demo_selftest', array( $this, 'self_test' ) );
 	}
 
 	/* ------------------------------------------------------------------
@@ -348,6 +357,151 @@ final class B4U_Demo_Plugin {
 	/**
 	 * Menu entry.
 	 */
+
+	/**
+	 * Admin warning when the asset files are not in the upload.
+	 */
+	public function asset_notice() {
+		$missing = array();
+		foreach ( array( 'assets/demo.css', 'assets/demo.js' ) as $asset ) {
+			if ( ! is_readable( B4U_DEMO_DIR . $asset ) ) {
+				$missing[] = $asset;
+			}
+		}
+
+		if ( ! $missing ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-error"><p><strong>Build4U Demo Suite:</strong> %s %s missing or unreadable. Re-upload the whole <code>build4u-demo-suite</code> folder — the demo button cannot work without them.</p></div>',
+			esc_html( implode( ', ', $missing ) ),
+			count( $missing ) > 1 ? 'are' : 'is'
+		);
+	}
+
+	/**
+	 * Plain-text health check: everything that decides whether the demo can
+	 * open, on one screen, so "the button does nothing" can be answered
+	 * without a browser console.
+	 */
+	public function self_test() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+
+		check_admin_referer( 'b4u_demo_selftest' );
+		nocache_headers();
+
+		global $wpdb;
+
+		$lines = array();
+		$add   = static function ( $label, $value ) use ( &$lines ) {
+			$lines[] = str_pad( $label, 30 ) . ': ' . ( '' === (string) $value ? '—' : $value );
+		};
+
+		$add( 'plugin', 'Build4U Demo Suite ' . B4U_DEMO_VERSION );
+		$add( 'wordpress', get_bloginfo( 'version' ) );
+		$add( 'php', PHP_VERSION );
+		$add( 'theme', wp_get_theme()->get( 'Name' ) );
+		$add( 'home', home_url() );
+		$add( 'rest url', rest_url( 'build4u-demo-suite/v1/generate' ) );
+
+		$files = array( 'assets/demo.css', 'assets/demo.js' );
+		foreach ( $files as $file ) {
+			$path = B4U_DEMO_DIR . $file;
+			$add(
+				$file,
+				is_readable( $path ) ? size_format( (int) filesize( $path ) ) . ' · ' . gmdate( 'Y-m-d H:i', (int) filemtime( $path ) ) . ' UTC' : 'MISSING'
+			);
+		}
+
+		$images = glob( B4U_DEMO_DIR . 'assets/img/*.{jpg,jpeg,png,webp}', GLOB_BRACE );
+		$add( 'assets/img', is_array( $images ) ? count( $images ) . ' photos' : 'not readable' );
+
+		$add( 'script registered', wp_script_is( 'build4u-demo-suite', 'registered' ) ? 'yes' : 'no' );
+		$add( 'style registered', wp_style_is( 'build4u-demo-suite', 'registered' ) ? 'yes' : 'no' );
+		$add( 'floating button', '1' === self::opt( 'show_float' ) ? 'on' : 'off' );
+		$add( 'phone required', '1' === self::opt( 'require_phone' ) ? 'yes' : 'no' );
+		$add( 'shortcode', '[build4u_db]' );
+		$add( 'ajax action', has_action( 'wp_ajax_nopriv_b4u_demo_generate' ) ? 'hooked' : 'not hooked' );
+
+		$routes = array_keys( (array) rest_get_server()->get_routes() );
+		$found  = array();
+		foreach ( $routes as $route ) {
+			if ( false !== strpos( (string) $route, '/build4u-demo-suite/v1' ) ) {
+				$found[] = (string) $route;
+			}
+		}
+		$add( 'rest routes', $found ? implode( ', ', $found ) : 'NOT REGISTERED' );
+
+		$leads = B4U_Demo_Store::table();
+		$picks = B4U_Demo_Store::picks_table();
+		$has   = (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $leads ) );
+
+		$add( 'leads table', $has ? $leads . ' · ' . (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$leads}" ) . ' rows' : 'MISSING (' . $leads . ')' );
+		$add( 'picks table', (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $picks ) ) ? $picks : 'MISSING (' . $picks . ')' );
+
+		if ( $has ) {
+			$status = $wpdb->get_results( "SELECT zoho_status, COUNT(*) AS n FROM {$leads} GROUP BY zoho_status", ARRAY_A );
+			$parts  = array();
+			foreach ( (array) $status as $row ) {
+				$parts[] = ( '' === (string) $row['zoho_status'] ? 'not queued' : $row['zoho_status'] ) . '=' . (int) $row['n'];
+			}
+			$add( 'zoho queue', $parts ? implode( ' ', $parts ) : 'empty' );
+		}
+
+		$add( 'zoho api', ( '' !== self::opt( 'zoho_client_id' ) && '' !== self::opt( 'zoho_client_secret' ) ) ? 'credentials saved' : 'not configured' );
+		$add( 'zoho web-to-lead', '' !== self::opt( 'zoho_form_id' ) ? 'form id saved' : 'not configured' );
+		$add( 'recaptcha', '1' === self::opt( 'captcha_enabled' ) ? 'on (' . self::opt( 'captcha_version' ) . ')' : 'off' );
+		$add( 'cron hook', wp_next_scheduled( self::PUSH_HOOK ) ? 'scheduled' : 'waiting for the next lead' );
+
+		$cache = array();
+		$known = array(
+			'LiteSpeed'        => 'LSCWP_V',
+			'WP Rocket'        => 'WP_ROCKET_VERSION',
+			'Autoptimize'      => 'AUTOPTIMIZE_PLUGIN_VERSION',
+			'WP Fastest Cache' => 'WPFC_MAIN_PATH',
+			'NitroPack'        => 'NITROPACK_VERSION',
+			'Perfmatters'      => 'PERFMATTERS_VERSION',
+			'Cloudflare'       => 'CLOUDFLARE_PLUGIN_DIR',
+			'WP Super Cache'   => 'WPCACHECONFIGURL',
+		);
+		foreach ( $known as $name => $constant ) {
+			if ( defined( $constant ) ) {
+				$cache[] = $name;
+			}
+		}
+		if ( function_exists( 'wp_cache_get' ) || defined( 'W3TC' ) ) {
+			$cache[] = defined( 'W3TC' ) ? 'W3 Total Cache' : '';
+		}
+		$cache = array_filter( $cache );
+		$add( 'cache plugins', $cache ? implode( ', ', $cache ) : 'none detected' );
+		$add( 'object cache', wp_using_ext_object_cache() ? 'external' : 'database' );
+		$add( 'last mail error', isset( $GLOBALS['b4u_demo_last_mail_error'] ) ? $GLOBALS['b4u_demo_last_mail_error'] : 'none' );
+
+		$plugins = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() ) {
+			$plugins = array_merge( $plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
+		$lines[] = '';
+		$lines[] = 'active plugins:';
+		foreach ( $plugins as $plugin ) {
+			$lines[] = '  - ' . $plugin;
+		}
+
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		echo "Build4U Demo Suite — health check\n";
+		echo gmdate( 'Y-m-d H:i:s' ) . " UTC\n";
+		echo str_repeat( '=', 60 ) . "\n";
+		echo implode( "\n", $lines ) . "\n";
+		echo str_repeat( '=', 60 ) . "\n";
+		echo "If demo.js says MISSING, re-upload the folder. If the rest routes are missing,\n";
+		echo "another plugin is filtering them. If a cache plugin is listed, purge it and\n";
+		echo "reload the page before testing again.\n";
+		exit;
+	}
+
 	public function admin_menu() {
 		add_menu_page(
 			'Demo Suite',
@@ -469,9 +623,24 @@ final class B4U_Demo_Plugin {
 	 * Enqueue and localise.
 	 */
 	private function enqueue() {
-		if ( $this->enqueued ) {
+		if ( $this->enqueued || $this->assets_missing ) {
 			return;
 		}
+
+		// A partial upload is the commonest reason a button "does nothing":
+		// the PHP files land, the two asset files do not. The script is what
+		// opens the dialog, so without it the page is a perfectly normal
+		// website that ignores every click. Look before enqueueing.
+		foreach ( array( 'assets/demo.css', 'assets/demo.js' ) as $b4u_asset ) {
+			if ( ! is_readable( B4U_DEMO_DIR . $b4u_asset ) ) {
+				$this->assets_missing[] = $b4u_asset;
+			}
+		}
+
+		if ( $this->assets_missing ) {
+			return;
+		}
+
 		$this->enqueued = true;
 
 		wp_enqueue_style( 'build4u-demo-suite' );
@@ -543,7 +712,25 @@ final class B4U_Demo_Plugin {
 		if ( ! $this->enqueued ) {
 			$this->enqueue();
 		}
+
+		if ( $this->assets_missing ) {
+			printf(
+				'<p role="alert" style="position:fixed;left:12px;bottom:12px;z-index:2147483002;max-width:min(460px,calc(100vw - 24px));margin:0;padding:10px 13px;border-radius:10px;background:#b3261e;color:#fff;font:500 12px/1.5 system-ui,-apple-system,Segoe UI,sans-serif">Build4U Demo Suite: %s %s missing from the plugin folder. Re-upload the whole folder — the demo cannot open without the script.</p>',
+				esc_html( implode( ', ', $this->assets_missing ) ),
+				count( $this->assets_missing ) > 1 ? 'are' : 'is'
+			);
+			return;
+		}
 		?>
+		<?php /* Printed before the shell and removed by demo.js the moment it runs. If
+		    the script never starts, this line becomes visible and names the file to
+		    open — the difference between a bug and a mystery. */ ?>
+		<style>@keyframes b4u-demo-boot-wait{to{opacity:1}}</style>
+		<p class="b4u-demo-boot" data-b4u-demo-boot role="alert" style="position:fixed;left:12px;bottom:12px;z-index:2147483002;max-width:min(460px,calc(100vw - 24px));margin:0;padding:10px 13px;border-radius:10px;background:#b3261e;color:#fff;font:500 12px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;animation:b4u-demo-boot-wait .01s linear 3s forwards">
+			<strong>Demo code did not start.</strong> Build <?php echo esc_html( B4U_DEMO_VERSION ); ?> — open
+			<a href="<?php echo esc_url( B4U_DEMO_URL . 'assets/demo.js' ); ?>" target="_blank" rel="noopener" style="color:#fff">assets/demo.js</a>
+			in a new tab. A 404 or an error page means the upload is incomplete; a minified or rewritten file means a cache plugin touched it.
+		</p>
 		<div class="b4u-demo">
 			<?php if ( $show ) : ?>
 				<button type="button" class="b4u-demo-fab" data-b4u-demo-open aria-haspopup="dialog" aria-controls="b4u-demo-dialog">

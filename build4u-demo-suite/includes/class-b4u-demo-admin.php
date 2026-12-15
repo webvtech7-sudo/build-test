@@ -664,6 +664,18 @@ final class B4U_Demo_Admin {
 			</p>
 
 			<hr />
+			<h2>Demo health check</h2>
+			<p style="max-width:760px;color:#646970">
+				If the button does nothing, or the preview stays empty, run this before anything else and keep the text it prints. It reports the two asset files, the REST routes, the tables, the cron event and every cache plugin on the site — the five things that decide whether a demo can open. The page itself also says so: a red strip appears if <code>demo.js</code> never starts.
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" target="_blank">
+				<input type="hidden" name="action" value="b4u_demo_selftest" />
+				<?php wp_nonce_field( 'b4u_demo_selftest' ); ?>
+				<button type="submit" class="button">Run the health check</button>
+				<span class="description">Opens in a new tab. It changes nothing.</span>
+			</form>
+
+			<hr />
 			<h2>How the demo varies</h2>
 			<p style="max-width:720px;color:#646970">
 				Eighteen palettes × seven type treatments × three corner shapes × three header arrangements × three navs = 3,402 style combinations, and 1,399,680 structural layouts on top of that, so no two leads ever see the same page. The store hands out the first combination nobody has received, then the least-used one, so no two leads see the same design. Palette varies fastest, so consecutive demos never repeat a colour. The demo carries its own colours and fonts — it never inherits the site theme.
