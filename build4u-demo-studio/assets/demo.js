@@ -301,8 +301,8 @@
 		manufacturing: ['manufacturing-1', 'manufacturing-2', 'manufacturing-3', 'manufacturing-4', 'manufacturing-5'],
 		ecommerce: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5'],
 		hospitality: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
-		fitness: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
-		finance: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5']
+		fitness: ['fitness-1', 'fitness-2', 'fitness-3', 'fitness-4', 'fitness-5'],
+		finance: ['finance-1', 'finance-2', 'finance-3', 'finance-4', 'finance-5']
 	};
 
 	/* Short, honest descriptions for the photos - used as alt text. */
@@ -315,8 +315,8 @@
 		manufacturing: 'Production team and workshop floor',
 		ecommerce: 'Orders, packing and dispatch at work',
 		hospitality: 'Dining room and kitchen service',
-		fitness: 'Training floor and coaching session',
-		finance: 'Advisors reviewing client files',
+		fitness: 'Training floor, coaching and assessment',
+		finance: 'Advisors and accountants at work',
 		education: 'Teacher and students in a bright classroom'
 	};
 
