@@ -1,6 +1,6 @@
 # Build4U Demo Studio
 
-A floating **“Preview a free demo”** button. A visitor gives a few details and picks an industry, proves the address with a six-digit code, and gets an eleven-section demo site in a full-screen preview; the plugin saves the verified lead and mails you with **its own colours, fonts and layout** — deliberately unlike the host theme, and different for every lead.
+A floating **“Preview a free demo”** button. A visitor gives a name, email, **phone number**, company and industry, and gets a nine-section demo site in a full-screen preview; the plugin saves the lead, **pushes it straight into Zoho CRM**, and mails you — with **its own colours, fonts and layout**, deliberately unlike the host theme and different for every lead.
 
 No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file and a small set of bundled photos.
 
@@ -9,6 +9,7 @@ build4u-demo-studio/
 ├── build4u-demo-studio.php              bootstrap, options, REST + admin-ajax, footer shell
 ├── includes/class-b4u-demo-blueprints.php   ten industry content sets
 ├── includes/class-b4u-demo-store.php        leads + picks tables, style/layout picker
+├── includes/class-b4u-demo-zoho.php         Zoho CRM: OAuth, lead creation, webhook fallback
 ├── includes/class-b4u-demo-admin.php        settings, lead table, selected templates, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
 ├── assets/demo.js                       modal, form, request, site renderer
@@ -20,9 +21,19 @@ build4u-demo-studio/
 ## Install
 
 1. Upload the **whole** `build4u-demo-studio` folder — every PHP file, both assets files **and** `assets/img/` — into `wp-content/plugins/`. A partial upload is the one way to see a WordPress “critical error”, and the plugin now spots it: the demo button simply stays off and wp-admin lists the missing files.
-2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.3.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
-3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
+2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.4.0). Upgrading adds the `phone` and `zoho_*` columns on the next page load — no re-activation needed.
+3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### What is new in 2.0.0
+
+- **The email code step is gone.** A six-digit code was a delivery problem pretending to be a filter: when the host drops mail, real visitors never got a demo. The form now builds immediately. Nothing to wait for, nothing to resend, nothing that can silently eat a lead.
+- **Phone number in the form.** A `type="tel"` field with `inputmode="tel"` and `autocomplete="tel"` sits between email and company. It is required by default (**Demo Studio → Phone number** turns the rule off), validated in the browser *and* on the server, and normalised to `+` and digits only — the shape Zoho accepts. Stored in a new `phone` column, shown in the lead table (tap-to-call, `tel:`), included in the CSV, and in the notification email.
+- **Leads go to Zoho CRM.** Two ways, both server-side:
+  - **Zoho CRM API (OAuth).** Paste the Client ID and Client Secret from the Zoho API console, copy the **Redirect URI** the panel prints, choose the matching data centre (`in` / `com` / `eu` / `com.au` / `jp`), press **Connect Zoho**, approve lead creation, done. The refresh token is stored and the access token is cached until it expires. Leads are created in the **Leads** module with `Last_Name`, `First_Name`, `Email`, `Phone`, `Company`, `City`, `Lead_Source = Demo Studio` and a `Description` listing the industry, what they sell and the demo layout. Zoho insists on `Last_Name`, so a one-word name is used as the last name instead of being rejected.
+  - **Webhook (Zoho Flow / Zapier / Make).** No API console at all: paste a catch-hook URL and the same record is posted as JSON. Used whenever the API is not connected — good enough to have leads flowing in five minutes.
+- **A failed push never costs a lead.** The row is written to `wp_b4u_demo_leads` first, then pushed. `zoho_status`, `zoho_ref` and `zoho_error` are stored per lead, the table shows **sent + record id** or **failed + the reason with a “Push again” link**, and **Send a test lead** proves the connection without touching a real visitor. If Zoho is down, the demo still builds and the notification email reports `Zoho: failed: …`.
+- Mail is now a convenience, not a gate: **lead → database → Zoho → notification email**. A broken mailbox costs a notification, never a lead.
 
 ### What is new in 1.9.0
 
@@ -75,9 +86,8 @@ build4u-demo-studio/
 
 | Step | What happens |
 | --- | --- |
-| Click | A dialog opens with three fields and an industry picker. Focus moves into the dialog, Escape and backdrop close it, body scroll is locked. |
-| Submit | The form posts to `/otp` for a six-digit code, then `/verify`, then `/generate`. The lead is stored only after the address is proved, you get one email per lead. |
-| Code | A code panel replaces the form: masked address, six-digit input, a resend button on a countdown, and a way back to edit the details. |
+| Click | A dialog opens with four fields and an industry picker. Focus moves into the dialog, Escape and backdrop close it, body scroll is locked. |
+| Submit | The form posts straight to `/generate`. The lead is stored, pushed to Zoho and then mailed to you — one round trip, no code to wait for. |
 | Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, the combination hash and preset names in the dock, a **Select this template** button and a close button. The demo scrolls inside its own container — the page behind it is locked. |
 | Select | Pressing *Select this template* stores the **whole page the visitor is looking at** — the full `.b4u-site` markup — in `wp_b4u_demo_picks`, next to the lead that asked for it, and confirms with *“Great! Our team will get back to you soon.”* Every pick is listed under **Demo Studio → Selected templates**, with a **View page** button that opens that exact snapshot. |
 
@@ -85,12 +95,12 @@ build4u-demo-studio/
 
 | Step | What happens |
 | --- | --- |
-| Details | Name, email, company, plus optional city and a one-line focus. The industry chips pick the content set. |
-| Code | `POST /wp-json/build4u-demo/v1/otp` mails a six-digit code to that address. The code is stored hashed for ten minutes, with five attempts and a 45-second resend window. |
-| Verify | `POST /verify` exchanges the code for a single-use ticket held for thirty minutes and bound to that email. |
-| Build | `POST /generate` needs the ticket. Without it the build is refused with `403 otp-required`, so the leads table only ever holds addresses someone can receive mail at. |
+| Details | Name, email, **phone**, company, plus optional city and a one-line focus. The industry chips pick the content set. |
+| Build | `POST /wp-json/build4u-demo/v1/generate` validates the details — including the phone rule — stores the lead and picks the next unused layout. One request, no waiting on mail. |
+| Zoho | The stored row is pushed to Zoho CRM immediately (API when connected, otherwise the webhook) and the outcome is written back to the row. |
+| Notify | One email to the notification address, carrying the Zoho result. If mail fails the lead is still stored and still in Zoho. |
 
-Turn the whole step off in **Demo Studio → Email verification** if the host cannot send email; the demo then builds straight from the form.
+The honeypot and the per-IP limit (8 requests / 15 minutes) still guard the endpoint. There is no code step to switch off, because there is no code step.
 
 ## The generated site
 
@@ -223,10 +233,10 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 
 ## Lead storage
 
-* Both entry points (the REST route and the `admin-ajax` fallback) forward name, email, company, **city**, **focus** and industry into `process()`; 1.4.2 dropped city/focus in the REST adapter, so leads from the main path were saved without them.
-* Table `{prefix}b4u_demo_leads`: name, email, company, city, focus, industry, layout hash (up to 80 characters: it carries the style, hero, section order and layout id), created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
-* Admin screen shows the latest 200 with a total count; **Export CSV** pulls up to 5,000 rows.
-* One notification email per request, sent to the address on the settings screen.
+* Both entry points (the REST route and the `admin-ajax` fallback) forward name, email, **phone**, company, **city**, **focus** and industry into `process()`.
+* Table `{prefix}b4u_demo_leads`: name, email, phone, company, city, focus, industry, layout hash (up to 80 characters: it carries the style, hero, section order and layout id), `zoho_status` / `zoho_ref` / `zoho_error`, created at. The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive and simply show an empty phone.
+* Admin screen shows the latest 200 with a total count, a tap-to-call phone column and a Zoho column (**sent + record id**, or **failed + reason + Push again**); **Export CSV** pulls up to 5,000 rows with the same columns.
+* One notification email per request, sent to the address on the settings screen, ending with the Zoho result.
 
 ## Requests and safety
 

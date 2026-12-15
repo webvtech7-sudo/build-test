@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
- * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. No CDN, no framework, no external requests. No CDN, no framework, no external requests.
- * Version:           1.9.0
+ * Description:       Floating “preview a free demo” button that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, and pushes every lead to Zoho CRM. No CDN, no framework, no external requests.
+ * Version:           2.0.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.9.0' );
+define( 'B4U_DEMO_VERSION', '2.0.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -29,6 +29,7 @@ $b4u_demo_files = array(
 	'includes/class-b4u-demo-blueprints.php' => 'B4U_Demo_Blueprints',
 	'includes/class-b4u-demo-styles.php'     => 'B4U_Demo_Styles',
 	'includes/class-b4u-demo-store.php'      => 'B4U_Demo_Store',
+	'includes/class-b4u-demo-zoho.php'       => 'B4U_Demo_Zoho',
 	'includes/class-b4u-demo-admin.php'      => 'B4U_Demo_Admin',
 );
 
@@ -105,10 +106,11 @@ final class B4U_Demo_Plugin {
 		add_action( 'wp_ajax_nopriv_b4u_demo_generate', array( $this, 'handle_ajax' ) );
 		add_action( 'wp_ajax_b4u_demo_select', array( $this, 'handle_select_ajax' ) );
 		add_action( 'wp_ajax_nopriv_b4u_demo_select', array( $this, 'handle_select_ajax' ) );
-		add_action( 'wp_ajax_b4u_demo_otp', array( $this, 'handle_otp_ajax' ) );
-		add_action( 'wp_ajax_nopriv_b4u_demo_otp', array( $this, 'handle_otp_ajax' ) );
-		add_action( 'wp_ajax_b4u_demo_verify', array( $this, 'handle_verify_ajax' ) );
-		add_action( 'wp_ajax_nopriv_b4u_demo_verify', array( $this, 'handle_verify_ajax' ) );
+		add_action( 'admin_post_b4u_demo_zoho_connect', array( $this, 'zoho_connect' ) );
+		add_action( 'admin_post_b4u_demo_zoho_callback', array( $this, 'zoho_callback' ) );
+		add_action( 'admin_post_b4u_demo_zoho_disconnect', array( $this, 'zoho_disconnect' ) );
+		add_action( 'admin_post_b4u_demo_zoho_push', array( $this, 'zoho_push' ) );
+		add_action( 'admin_post_b4u_demo_zoho_test', array( $this, 'zoho_test' ) );
 
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
@@ -136,7 +138,7 @@ final class B4U_Demo_Plugin {
 			'show_float'   => '1',
 			'headline'     => 'See your own website before you pay for one',
 			'subline'      => 'Three details, one industry, and an eleven-section demo built from real copy for your business.',
-			'require_otp'  => '1',
+			'require_phone' => '1',
 			'from_email'   => '',
 			'smtp_enabled' => '0',
 			'smtp_host'    => '',
@@ -144,6 +146,10 @@ final class B4U_Demo_Plugin {
 			'smtp_user'    => '',
 			'smtp_pass'    => '',
 			'smtp_enc'     => 'ssl',
+			'zoho_dc'      => 'in',
+			'zoho_client_id'     => '',
+			'zoho_client_secret' => '',
+			'zoho_webhook'       => '',
 		);
 
 		$value = get_option( 'b4u_demo_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
@@ -165,7 +171,11 @@ final class B4U_Demo_Plugin {
 		register_setting( 'b4u_demo_group', 'b4u_demo_smtp_pass', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_smtp_enc', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_key', 'default' => 'ssl' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_from_email', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email', 'default' => '' ) );
-		register_setting( 'b4u_demo_group', 'b4u_demo_require_otp', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '1' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_require_phone', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '1' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_zoho_dc', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_key', 'default' => 'in' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_zoho_client_id', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_zoho_client_secret', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_zoho_webhook', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_url' ), 'default' => '' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_subline', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Three details, one industry, and an eleven-section demo built from real copy for your business.' ) );
 	}
 
@@ -177,6 +187,18 @@ final class B4U_Demo_Plugin {
 	 */
 	public function sanitize_flag( $value ) {
 		return ( '1' === (string) $value || 1 === $value || true === $value ) ? '1' : '0';
+	}
+
+	/**
+	 * Only https URLs get stored for the Zoho webhook.
+	 *
+	 * @param mixed $value Raw.
+	 * @return string
+	 */
+	public function sanitize_url( $value ) {
+		$url = esc_url_raw( trim( (string) $value ) );
+
+		return preg_match( '#^https://#i', $url ) ? $url : '';
 	}
 
 	/* ------------------------------------------------------------------
@@ -244,11 +266,29 @@ final class B4U_Demo_Plugin {
 		header( 'Content-Disposition: attachment; filename=build4u-demo-leads-' . gmdate( 'Y-m-d' ) . '.csv' );
 
 		$out = fopen( 'php://output', 'w' );
-		fputcsv( $out, array( 'ID', 'Name', 'Email', 'Company', 'City', 'Focus', 'Industry', 'Layout', 'Created' ) );
+		fputcsv( $out, array( 'ID', 'Name', 'Email', 'Phone', 'Company', 'City', 'Focus', 'Industry', 'Layout', 'Zoho', 'Created' ) );
 		foreach ( $rows as $row ) {
+			$zoho = '';
+			if ( isset( $row->zoho_status ) && 'sent' === $row->zoho_status ) {
+				$zoho = ( isset( $row->zoho_ref ) && '' !== $row->zoho_ref ) ? 'sent (' . $row->zoho_ref . ')' : 'sent';
+			} elseif ( isset( $row->zoho_status ) && 'failed' === $row->zoho_status ) {
+				$zoho = 'failed';
+			}
 			fputcsv(
 				$out,
-				array( $row->id, $row->name, $row->email, $row->company, $row->city, $row->focus, $row->industry, $row->layout_hash, $row->created_at )
+				array(
+					$row->id,
+					$row->name,
+					$row->email,
+					isset( $row->phone ) ? $row->phone : '',
+					$row->company,
+					$row->city,
+					$row->focus,
+					$row->industry,
+					$row->layout_hash,
+					$zoho,
+					$row->created_at,
+				)
 			);
 		}
 		fclose( $out );
@@ -301,11 +341,9 @@ final class B4U_Demo_Plugin {
 			'build4u-demo',
 			'B4U_DEMO_CONFIG',
 			array(
-				'restUrl'    => esc_url_raw( rest_url( 'build4u-demo/v1/generate' ) ),
-				'selectUrl'  => esc_url_raw( rest_url( 'build4u-demo/v1/select' ) ),
-				'otpUrl'     => esc_url_raw( rest_url( 'build4u-demo/v1/otp' ) ),
-				'verifyUrl'  => esc_url_raw( rest_url( 'build4u-demo/v1/verify' ) ),
-				'requireOtp' => '1' === self::opt( 'require_otp' ),
+				'restUrl'      => esc_url_raw( rest_url( 'build4u-demo/v1/generate' ) ),
+				'selectUrl'    => esc_url_raw( rest_url( 'build4u-demo/v1/select' ) ),
+				'requirePhone' => '1' === self::opt( 'require_phone' ),
 				'ajaxUrl'    => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'industries' => $industries,
 				'imgBase'    => esc_url_raw( B4U_DEMO_URL . 'assets/img/' ),
@@ -385,10 +423,15 @@ final class B4U_Demo_Plugin {
 							<input type="email" id="b4u-demo-email" name="email" required autocomplete="email" placeholder="rahul@company.com" />
 						</div>
 						<div class="b4u-demo-field">
+							<label for="b4u-demo-phone">Phone number<?php echo '1' === self::opt( 'require_phone' ) ? '' : ' <span class="b4u-demo-opt">optional</span>'; ?></label>
+							<input type="tel" id="b4u-demo-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="20"
+								<?php echo '1' === self::opt( 'require_phone' ) ? 'required' : ''; ?> placeholder="+91 98765 43210" />
+						</div>
+						<div class="b4u-demo-field">
 							<label for="b4u-demo-company">Company or brand</label>
 							<input type="text" id="b4u-demo-company" name="company" required autocomplete="organization" placeholder="Skyline Logistics" />
 						</div>
-						<div class="b4u-demo-field">
+						<div class="b4u-demo-field is-wide">
 							<label for="b4u-demo-city">City <span class="b4u-demo-opt">optional</span></label>
 							<input type="text" id="b4u-demo-city" name="city" autocomplete="address-level2" maxlength="80" placeholder="Kanpur" />
 						</div>
@@ -418,40 +461,6 @@ final class B4U_Demo_Plugin {
 					<span class="b4u-demo-spinner" aria-hidden="true"></span>
 					<p>Assembling your demo page…</p>
 				</div>
-
-				<div class="b4u-demo-otp" data-b4u-demo-otp hidden>
-					<span class="b4u-demo-otp-badge" aria-hidden="true">
-						<svg viewBox="0 0 24 24" focusable="false"><path d="M3 7.5 12 13l9-5.5"></path><rect x="3" y="5" width="18" height="14" rx="2.5"></rect></svg>
-					</span>
-					<p class="b4u-demo-otp-title">Check your inbox</p>
-					<p class="b4u-demo-otp-note">
-						We sent a six-digit code to <strong data-b4u-demo-otp-mail>your email</strong>.
-						It expires in ten minutes.
-					</p>
-					<label class="b4u-demo-otp-label" for="b4u-demo-otp-code">Six-digit code</label>
-					<input
-						id="b4u-demo-otp-code"
-						class="b4u-demo-otp-input"
-						data-b4u-demo-otp-input
-						type="text"
-						inputmode="numeric"
-						autocomplete="one-time-code"
-						pattern="[0-9]*"
-						maxlength="6"
-						placeholder="123456"
-					/>
-					<p class="b4u-demo-error" data-b4u-demo-otp-error role="alert" hidden></p>
-					<button type="button" class="b4u-demo-submit" data-b4u-demo-otp-verify>
-						<span>Verify and build my demo</span>
-						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5 9 17.5 20 6.5"></path></svg>
-					</button>
-					<div class="b4u-demo-otp-actions">
-						<button type="button" class="b4u-demo-otp-link" data-b4u-demo-otp-resend disabled>Resend code</button>
-						<button type="button" class="b4u-demo-otp-link" data-b4u-demo-otp-back>Change details</button>
-					</div>
-					<p class="b4u-demo-fine">Not there yet? Check the spam folder first, then press Resend. Use <strong>Change details</strong> if the address was mistyped.</p>
-				</div>
-			</div>
 
 			<div class="b4u-demo-preview" id="b4u-demo-preview" data-lenis-prevent="true" role="dialog" aria-modal="true" aria-label="Demo preview" hidden>
 				<div class="b4u-demo-dock">
@@ -506,26 +515,6 @@ final class B4U_Demo_Plugin {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'handle_generate' ),
-				'permission_callback' => '__return_true',
-			)
-		);
-
-		register_rest_route(
-			'build4u-demo/v1',
-			'/otp',
-			array(
-				'methods'             => 'POST',
-				'callback'            => array( $this, 'handle_otp' ),
-				'permission_callback' => '__return_true',
-			)
-		);
-
-		register_rest_route(
-			'build4u-demo/v1',
-			'/verify',
-			array(
-				'methods'             => 'POST',
-				'callback'            => array( $this, 'handle_verify' ),
 				'permission_callback' => '__return_true',
 			)
 		);
@@ -833,7 +822,7 @@ final class B4U_Demo_Plugin {
 		$sent  = $this->send_mail(
 			$to,
 			'Build4U Demo Studio: test message',
-			"This is a test from Build4U Demo Studio.\n\nIf you can read this, the site can send mail and the six-digit codes will reach your visitors.\n\nSent from " . home_url(),
+			"This is a test from Build4U Demo Studio.\n\nIf you can read this, the site can send mail, so lead notifications will reach your inbox.\n\nSent from " . home_url(),
 			'test'
 		);
 		$error = isset( $GLOBALS['b4u_demo_last_mail_error'] ) ? (string) $GLOBALS['b4u_demo_last_mail_error'] : '';
@@ -851,391 +840,258 @@ final class B4U_Demo_Plugin {
 		exit;
 	}
 
+	/* ------------------------------------------------------------------
+	 * Zoho CRM
+	 * --------------------------------------------------------------- */
+
 	/**
-	 * REST handler: send a verification code.
-	 *
-	 * @param WP_REST_Request $request Request.
-	 * @return WP_REST_Response
+	 * Admin action: begin the Zoho OAuth handshake.
 	 */
-	public function handle_otp( WP_REST_Request $request ) {
-		$result = $this->process_otp(
+	public function zoho_connect() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
+		}
+		check_admin_referer( 'b4u_demo_zoho' );
+
+		if ( ! class_exists( 'B4U_Demo_Zoho' ) ) {
+			$this->zoho_redirect( 'error', 'The Zoho class is missing. Re-upload the whole plugin folder.' );
+		}
+
+		$url = B4U_Demo_Zoho::connect_url();
+
+		if ( is_wp_error( $url ) ) {
+			$this->zoho_redirect( 'error', $url->get_error_message() );
+		}
+
+		wp_redirect( $url ); // phpcs:ignore WordPress.Security.SafeRedirect -- Zoho's own consent host.
+		exit;
+	}
+
+	/**
+	 * Admin action: Zoho sends the browser back here with a code.
+	 */
+	public function zoho_callback() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
+		}
+
+		if ( ! class_exists( 'B4U_Demo_Zoho' ) ) {
+			$this->zoho_redirect( 'error', 'The Zoho class is missing. Re-upload the whole plugin folder.' );
+		}
+
+		$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
+		$code  = isset( $_GET['code'] ) ? sanitize_text_field( wp_unslash( $_GET['code'] ) ) : '';
+		$error = isset( $_GET['error'] ) ? sanitize_text_field( wp_unslash( $_GET['error'] ) ) : '';
+
+		if ( '' !== $error ) {
+			$this->zoho_redirect( 'error', 'Zoho returned: ' . $error );
+		}
+
+		if ( '' === $code ) {
+			$this->zoho_redirect( 'error', 'Zoho did not send an authorisation code back.' );
+		}
+
+		if ( ! B4U_Demo_Zoho::check_state( $state ) ) {
+			$this->zoho_redirect( 'error', 'That connect link had expired. Press Connect Zoho again.' );
+		}
+
+		$done = B4U_Demo_Zoho::exchange_code( $code );
+
+		if ( is_wp_error( $done ) ) {
+			$this->zoho_redirect( 'error', $done->get_error_message() );
+		}
+
+		$this->zoho_redirect( 'connected', 'Zoho is connected. New leads now land in the Leads module.' );
+	}
+
+	/**
+	 * Admin action: forget stored Zoho credentials.
+	 */
+	public function zoho_disconnect() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
+		}
+		check_admin_referer( 'b4u_demo_zoho' );
+
+		if ( class_exists( 'B4U_Demo_Zoho' ) ) {
+			B4U_Demo_Zoho::disconnect();
+		}
+
+		$this->zoho_redirect( 'disconnected', 'Zoho has been disconnected. Leads stay in the table below and can be pushed again later.' );
+	}
+
+	/**
+	 * Admin action: push one stored lead to Zoho again.
+	 */
+	public function zoho_push() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
+		}
+		check_admin_referer( 'b4u_demo_zoho_push' );
+
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+
+		if ( ! $id || ! class_exists( 'B4U_Demo_Store' ) ) {
+			$this->zoho_redirect( 'error', 'That lead no longer exists.' );
+		}
+
+		$lead = B4U_Demo_Store::lead( $id );
+
+		if ( ! $lead ) {
+			$this->zoho_redirect( 'error', 'That lead no longer exists.' );
+		}
+
+		$note = $this->push_to_zoho( $id, array(
+			'name'     => (string) $lead->name,
+			'email'    => (string) $lead->email,
+			'phone'    => isset( $lead->phone ) ? (string) $lead->phone : '',
+			'company'  => (string) $lead->company,
+			'city'     => isset( $lead->city ) ? (string) $lead->city : '',
+			'focus'    => isset( $lead->focus ) ? (string) $lead->focus : '',
+			'industry' => isset( $lead->industry ) ? (string) $lead->industry : '',
+			'layout'   => isset( $lead->layout_hash ) ? (string) $lead->layout_hash : '',
+		) );
+
+		$this->zoho_redirect( 0 === strpos( $note, 'failed' ) ? 'error' : 'sent', 'Lead #' . $id . ': ' . $note );
+	}
+
+	/**
+	 * Admin action: send one sample lead to Zoho and report the answer.
+	 */
+	public function zoho_test() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'build4u-demo' ) );
+		}
+		check_admin_referer( 'b4u_demo_zoho' );
+
+		if ( ! class_exists( 'B4U_Demo_Zoho' ) ) {
+			$this->zoho_redirect( 'error', 'The Zoho class is missing. Re-upload the whole plugin folder.' );
+		}
+
+		$result = B4U_Demo_Zoho::deliver(
 			array(
-				'name'     => $request->get_param( 'name' ),
-				'email'    => $request->get_param( 'email' ),
-				'company'  => $request->get_param( 'company' ),
-				'industry' => $request->get_param( 'industry' ),
-				'city'     => $request->get_param( 'city' ),
-				'focus'    => $request->get_param( 'focus' ),
-				'hp'       => $request->get_param( 'b4u_hp' ),
+				'name'        => 'Demo Studio Test',
+				'email'       => (string) ( is_email( (string) self::opt( 'notify_email' ) ) ? self::opt( 'notify_email' ) : get_option( 'admin_email' ) ),
+				'phone'       => '+919876543210',
+				'company'     => 'Build4U test lead',
+				'city'        => 'Lucknow',
+				'source'      => 'Demo Studio (test)',
+				'description' => 'Test lead sent from Demo Studio → Zoho CRM. You can delete it.',
 			)
 		);
 
-		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
-		unset( $result['status'] );
-
-		return new WP_REST_Response( $result, $status );
-	}
-
-	/**
-	 * REST handler: check the code and hand back a ticket.
-	 *
-	 * @param WP_REST_Request $request Request.
-	 * @return WP_REST_Response
-	 */
-	public function handle_verify( WP_REST_Request $request ) {
-		$result = $this->process_verify(
-			(string) $request->get_param( 'email' ),
-			(string) $request->get_param( 'code' )
+		$this->zoho_redirect(
+			! empty( $result['ok'] ) ? 'sent' : 'error',
+			isset( $result['message'] ) ? (string) $result['message'] : 'Zoho did not answer.'
 		);
-
-		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
-		unset( $result['status'] );
-
-		return new WP_REST_Response( $result, $status );
 	}
 
 	/**
-	 * admin-ajax fallback for the code request.
-	 */
-	public function handle_otp_ajax() {
-		$raw     = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : '';
-		$decoded = json_decode( (string) $raw, true );
-
-		if ( ! is_array( $decoded ) ) {
-			wp_send_json( array( 'ok' => false, 'message' => 'Malformed request.' ), 400 );
-		}
-
-		$result = $this->process_otp( $decoded );
-		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
-		unset( $result['status'] );
-
-		wp_send_json( $result, $status );
-	}
-
-	/**
-	 * admin-ajax fallback for the code check.
-	 */
-	public function handle_verify_ajax() {
-		$raw     = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : '';
-		$decoded = json_decode( (string) $raw, true );
-
-		if ( ! is_array( $decoded ) ) {
-			wp_send_json( array( 'ok' => false, 'message' => 'Malformed request.' ), 400 );
-		}
-
-		$result = $this->process_verify(
-			isset( $decoded['email'] ) ? (string) $decoded['email'] : '',
-			isset( $decoded['code'] ) ? (string) $decoded['code'] : ''
-		);
-		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
-		unset( $result['status'] );
-
-		wp_send_json( $result, $status );
-	}
-
-	/**
-	 * Hide most of an address when echoing it back to the browser.
+	 * Send one lead to Zoho and remember the outcome on the lead row.
 	 *
-	 * @param string $email Address.
-	 * @return string
+	 * @param int                 $lead_id Stored lead id (0 when nothing is stored).
+	 * @param array<string,string> $lead    Lead values.
+	 * @return string Short status for the notification email.
 	 */
-	private function mask_email( $email ) {
-		$parts = explode( '@', (string) $email );
-		if ( 2 !== count( $parts ) ) {
-			return '';
-		}
-		$local = $parts[0];
-		$head  = substr( $local, 0, 1 );
-
-		return $head . str_repeat( '*', max( 2, strlen( $local ) - 1 ) ) . '@' . $parts[1];
-	}
-
-	/**
-	 * True when this host can actually resolve DNS. Hosts that block outbound
-	 * DNS answers "no records" for everything, and must not reject every
-	 * visitor, so a dead resolver turns the domain check off.
-	 *
-	 * @return bool
-	 */
-	private function resolver_works() {
-		static $works = null;
-
-		if ( null !== $works ) {
-			return $works;
+	private function push_to_zoho( $lead_id, array $lead ) {
+		if ( ! class_exists( 'B4U_Demo_Zoho' ) ) {
+			return 'plugin file missing';
 		}
 
-		$works = false;
-
-		if ( function_exists( 'dns_get_record' ) && defined( 'DNS_MX' ) ) {
-			$probe = @dns_get_record( 'example.com', DNS_MX ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			$works = is_array( $probe ) && ! empty( $probe );
-			return $works;
+		if ( 'none' === B4U_Demo_Zoho::mode() ) {
+			return 'not connected';
 		}
 
-		if ( function_exists( 'checkdnsrr' ) ) {
-			$works = (bool) @checkdnsrr( 'example.com', 'MX' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		}
-
-		return $works;
-	}
-
-	/**
-	 * Reject domains that cannot receive mail at all (a typo like gmial.com).
-	 * Unknown DNS is treated as "allowed" — a wrong reject blocks a real lead.
-	 *
-	 * @param string $email Address.
-	 * @return bool
-	 */
-	private function domain_accepts_mail( $email ) {
-		$at = strrpos( (string) $email, '@' );
-		if ( false === $at ) {
-			return false;
-		}
-
-		$domain = strtolower( substr( (string) $email, $at + 1 ) );
-		if ( '' === $domain ) {
-			return false;
-		}
-
-		if ( ! $this->resolver_works() ) {
-			return true;
-		}
-
-		if ( function_exists( 'dns_get_record' ) && defined( 'DNS_MX' ) ) {
-			$mx = @dns_get_record( $domain, DNS_MX ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			if ( ! empty( $mx ) ) {
-				return true;
-			}
-			if ( defined( 'DNS_A' ) ) {
-				$address = @dns_get_record( $domain, DNS_A ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-				return ! empty( $address );
-			}
-			return true;
-		}
-
-		if ( function_exists( 'checkdnsrr' ) ) {
-			if ( @checkdnsrr( $domain, 'MX' ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-				return true;
-			}
-			return (bool) @checkdnsrr( $domain, 'A' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		}
-
-		return true;
-	}
-
-	/**
-	 * Throttle key for one IP address.
-	 *
-	 * @param string $bucket Bucket name.
-	 * @return string
-	 */
-	private function throttle_key( $bucket ) {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'cli';
-
-		return 'b4u_demo_' . $bucket . '_' . md5( $ip );
-	}
-
-	/**
-	 * Send a six-digit code, rate limited per address and per inbox.
-	 *
-	 * @param array<string,mixed> $params Raw parameters.
-	 * @return array<string,mixed>
-	 */
-	private function process_otp( array $params ) {
-		$email = isset( $params['email'] ) ? sanitize_email( (string) $params['email'] ) : '';
-
-		if ( ! is_email( $email ) || strlen( $email ) > 160 ) {
-			return array( 'ok' => false, 'code' => 'email', 'message' => 'Please enter a working email address.', 'status' => 400 );
-		}
-
-		if ( ! empty( $params['hp'] ) ) {
-			return array( 'ok' => false, 'code' => 'hp', 'message' => 'That request looked automated. Please reload the page.', 'status' => 400 );
-		}
-
-		if ( ! $this->domain_accepts_mail( $email ) ) {
-			$this->log_mail(
-				array(
-					'at'      => current_time( 'mysql' ),
-					'to'      => $email,
-					'context' => 'code-blocked',
-					'ok'      => false,
-					'error'   => 'Domain has no MX or A record',
-					'from'    => $this->mail_from(),
-				)
-			);
-
-			return array(
-				'ok'      => false,
-				'code'    => 'domain',
-				'message' => 'That email domain cannot receive mail. Please check the spelling.',
-				'status'  => 400,
-			);
-		}
-
-		$ip_key    = $this->throttle_key( 'otp' );
-		$inbox_key = 'b4u_demo_inbox_' . md5( strtolower( $email ) );
-		$ip_hits   = (int) get_transient( $ip_key );
-		$inbox     = (int) get_transient( $inbox_key );
-
-		if ( $ip_hits >= 8 || $inbox >= 4 ) {
-			$this->log_mail(
-				array(
-					'at'      => current_time( 'mysql' ),
-					'to'      => $email,
-					'context' => 'code-blocked',
-					'ok'      => false,
-					'error'   => 'Rate limit: ' . $ip_hits . ' from this connection, ' . $inbox . ' to this inbox',
-					'from'    => $this->mail_from(),
-				)
-			);
-
-			return array(
-				'ok'      => false,
-				'code'    => 'throttled',
-				'message' => $inbox >= 4
-					? 'We already sent a few codes to that address. Please wait a few minutes.'
-					: 'Too many codes from this connection. Please try again later.',
-				'status'  => 429,
-			);
-		}
-
-		$code      = (string) wp_rand( 100000, 999999 );
-		$code_key  = 'b4u_demo_otp_' . md5( strtolower( $email ) );
-		$ttl       = 10 * MINUTE_IN_SECONDS;
-
-		set_transient(
-			$code_key,
+		$result = B4U_Demo_Zoho::deliver(
 			array(
-				'hash'   => wp_hash( $code . '|' . strtolower( $email ) ),
-				'tries'  => 0,
-				'issued' => time(),
-			),
-			$ttl
+				'name'        => isset( $lead['name'] ) ? $lead['name'] : '',
+				'email'       => isset( $lead['email'] ) ? $lead['email'] : '',
+				'phone'       => isset( $lead['phone'] ) ? $lead['phone'] : '',
+				'company'     => isset( $lead['company'] ) ? $lead['company'] : '',
+				'city'        => isset( $lead['city'] ) ? $lead['city'] : '',
+				'source'      => 'Demo Studio',
+				'description' => $this->zoho_description( $lead ),
+			)
 		);
 
-		set_transient( $ip_key, $ip_hits + 1, HOUR_IN_SECONDS );
-		set_transient( $inbox_key, $inbox + 1, 10 * MINUTE_IN_SECONDS );
+		$ok  = ! empty( $result['ok'] );
+		$ref = isset( $result['ref'] ) ? (string) $result['ref'] : '';
 
-		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
-		$body = "Your demo verification code is {$code}.
-
-"
-			. "Enter it on {$site} to build your demo. The code expires in 10 minutes.
-"
-			. "If you did not ask for a demo, you can ignore this mail.";
-
-		$sent = $this->send_mail( $email, 'Your demo code: ' . $code, $body, 'code' );
-
-		if ( ! $sent ) {
-			delete_transient( $code_key );
-			return array(
-				'ok'      => false,
-				'code'    => 'mail',
-				'message' => 'We could not send the code to that address. Please check the spelling or try another email.',
-				'status'  => 500,
+		if ( $lead_id && class_exists( 'B4U_Demo_Store' ) ) {
+			B4U_Demo_Store::set_zoho(
+				(int) $lead_id,
+				$ok ? 'sent' : 'failed',
+				$ref,
+				$ok ? '' : ( isset( $result['message'] ) ? (string) $result['message'] : '' )
 			);
 		}
 
-		return array(
-			'ok'        => true,
-			'step'      => 'otp',
-			'email'     => $this->mask_email( $email ),
-			'ttl'       => $ttl,
-			'resend'    => 45,
-			'message'   => 'We sent a six-digit code to ' . $this->mask_email( $email ) . '.',
-		);
+		if ( $ok ) {
+			return ( '' !== $ref ) ? 'sent (' . $ref . ')' : 'sent';
+		}
+
+		return 'failed: ' . ( isset( $result['message'] ) ? (string) $result['message'] : 'unknown' );
 	}
 
 	/**
-	 * Check a code and issue a single-use ticket for the build request.
+	 * The Zoho Description field: everything the demo used, in plain lines.
 	 *
-	 * @param string $email Address the code went to.
-	 * @param string $code  Six digits the visitor typed.
-	 * @return array<string,mixed>
+	 * @param array<string,string> $lead Lead values.
+	 * @return string
 	 */
-	private function process_verify( $email, $code ) {
-		$email = sanitize_email( (string) $email );
-		$code  = preg_replace( '/\D+/', '', (string) $code );
+	private function zoho_description( array $lead ) {
+		$lines = array( 'Free demo requested at ' . home_url( '/' ) . '.' );
 
-		if ( ! is_email( $email ) ) {
-			return array( 'ok' => false, 'code' => 'email', 'message' => 'Please enter a working email address.', 'status' => 400 );
+		$industry = isset( $lead['industry'] ) ? (string) $lead['industry'] : '';
+		$labels   = class_exists( 'B4U_Demo_Blueprints' ) ? B4U_Demo_Blueprints::industries() : array();
+		if ( '' !== $industry && isset( $labels[ $industry ] ) ) {
+			$lines[] = 'Industry: ' . $labels[ $industry ];
 		}
 
-		if ( 6 !== strlen( $code ) ) {
-			return array( 'ok' => false, 'code' => 'format', 'message' => 'Enter the six digits from the email.', 'status' => 400 );
+		if ( ! empty( $lead['focus'] ) ) {
+			$lines[] = 'What they sell: ' . $lead['focus'];
+		}
+		if ( ! empty( $lead['layout'] ) ) {
+			$lines[] = 'Demo layout: ' . $lead['layout'];
 		}
 
-		$code_key = 'b4u_demo_otp_' . md5( strtolower( $email ) );
-		$stored   = get_transient( $code_key );
-
-		if ( ! is_array( $stored ) || empty( $stored['hash'] ) ) {
-			return array( 'ok' => false, 'code' => 'expired', 'message' => 'That code has expired. Send a new one.', 'status' => 410 );
-		}
-
-		if ( isset( $stored['tries'] ) && (int) $stored['tries'] >= 5 ) {
-			delete_transient( $code_key );
-			return array( 'ok' => false, 'code' => 'locked', 'message' => 'Too many wrong codes. Send a new one.', 'status' => 429 );
-		}
-
-		$expected = wp_hash( $code . '|' . strtolower( $email ) );
-
-		if ( ! hash_equals( (string) $stored['hash'], (string) $expected ) ) {
-			$stored['tries'] = isset( $stored['tries'] ) ? (int) $stored['tries'] + 1 : 1;
-			set_transient( $code_key, $stored, 10 * MINUTE_IN_SECONDS );
-
-			return array(
-				'ok'      => false,
-				'code'    => 'mismatch',
-				'message' => 'That code does not match. Check the email and try again.',
-				'status'  => 400,
-				'tries'   => $stored['tries'],
-			);
-		}
-
-		delete_transient( $code_key );
-
-		$ticket = wp_generate_password( 32, false, false );
-		set_transient(
-			'b4u_demo_ticket_' . md5( $ticket ),
-			array( 'email' => strtolower( $email ), 'at' => time() ),
-			30 * MINUTE_IN_SECONDS
-		);
-
-		return array(
-			'ok'      => true,
-			'ticket'  => $ticket,
-			'message' => 'Email verified.',
-		);
+		return implode( "\n", $lines );
 	}
 
 	/**
-	 * Spend a ticket issued by process_verify(), if the visitor has one.
+	 * Keep a phone number in the one shape Zoho always accepts: optional plus,
+	 * digits only, at most fifteen of them.
 	 *
-	 * @param string $ticket Ticket string from the browser.
-	 * @param string $email  Address being submitted.
-	 * @return bool
+	 * @param string $raw Whatever the visitor typed.
+	 * @return string
 	 */
-	private function use_ticket( $ticket, $email ) {
-		$ticket = preg_replace( '/[^a-zA-Z0-9]/', '', (string) $ticket );
+	private static function clean_phone( $raw ) {
+		$raw    = trim( (string) $raw );
+		$plus   = ( '' !== $raw && '+' === substr( $raw, 0, 1 ) ) ? '+' : '';
+		$digits = preg_replace( '/[^0-9]/', '', $raw );
+		$digits = substr( (string) $digits, 0, 15 );
 
-		if ( '' === $ticket || ! is_email( $email ) ) {
-			return false;
+		return $plus . $digits;
+	}
+
+	/**
+	 * Back to the settings screen with a result flag.
+	 *
+	 * @param string $flag   connected|disconnected|sent|error.
+	 * @param string $message Human sentence.
+	 */
+	private function zoho_redirect( $flag, $message = '' ) {
+		$args = array(
+			'page'      => 'build4u-demo',
+			'b4u_zoho'  => sanitize_key( $flag ),
+		);
+
+		if ( '' !== $message ) {
+			$args['b4u_zoho_msg'] = rawurlencode( wp_strip_all_tags( $message ) );
 		}
 
-		$key    = 'b4u_demo_ticket_' . md5( $ticket );
-		$stored = get_transient( $key );
-
-		if ( ! is_array( $stored ) || ! isset( $stored['email'] ) ) {
-			return false;
-		}
-
-		if ( strtolower( (string) $stored['email'] ) !== strtolower( (string) $email ) ) {
-			return false;
-		}
-
-		delete_transient( $key );
-
-		return true;
+		wp_safe_redirect( add_query_arg( $args, admin_url( 'admin.php' ) ) );
+		exit;
 	}
 
 	/**
@@ -1389,11 +1245,11 @@ final class B4U_Demo_Plugin {
 			'name'     => $request->get_param( 'name' ),
 			'email'    => $request->get_param( 'email' ),
 			'company'  => $request->get_param( 'company' ),
+			'phone'    => $request->get_param( 'phone' ),
 			'city'     => $request->get_param( 'city' ),
 			'focus'    => $request->get_param( 'focus' ),
 			'industry' => $request->get_param( 'industry' ),
 			'hp'       => $request->get_param( 'b4u_hp' ),
-			'ticket'   => $request->get_param( 'ticket' ),
 		);
 
 		$result = $this->process( $params );
@@ -1506,6 +1362,7 @@ final class B4U_Demo_Plugin {
 		$focus = isset( $p['focus'] ) ? sanitize_text_field( (string) $p['focus'] ) : '';
 		$city  = self::clip( $city, 80 );
 		$focus = self::clip( $focus, 160 );
+		$phone = self::clean_phone( isset( $p['phone'] ) ? (string) $p['phone'] : '' );
 
 		if ( self::length( $name ) < 2 || ! is_email( $email ) || self::length( $company ) < 2 ) {
 			return array(
@@ -1515,18 +1372,13 @@ final class B4U_Demo_Plugin {
 			);
 		}
 
-		// A demo is only built for an address the visitor proved they own.
-		if ( '1' === self::opt( 'require_otp' ) ) {
-			$ticket = isset( $p['ticket'] ) ? (string) $p['ticket'] : '';
-
-			if ( ! $this->use_ticket( $ticket, $email ) ) {
-				return array(
-					'ok'      => false,
-					'code'    => 'otp-required',
-					'message' => 'Please verify your email before the demo is built.',
-					'status'  => 403,
-				);
-			}
+		if ( '1' === self::opt( 'require_phone' ) && strlen( (string) preg_replace( '/[^0-9]/', '', $phone ) ) < 7 ) {
+			return array(
+				'ok'      => false,
+				'code'    => 'phone',
+				'message' => 'Please add a phone number with its country code, for example +91 98765 43210.',
+				'status'  => 400,
+			);
 		}
 
 		$layout = B4U_Demo_Store::next_layout();
@@ -1538,7 +1390,24 @@ final class B4U_Demo_Plugin {
 				'industry'    => $industry,
 				'city'        => $city,
 				'focus'       => $focus,
+				'phone'       => $phone,
 				'layout_hash' => $layout['hash'],
+			)
+		);
+
+		// Zoho first: the lead is already stored, so a CRM hiccup never costs a
+		// visitor their demo and the admin can push it again from the table.
+		$zoho_note = $this->push_to_zoho(
+			(int) $id,
+			array(
+				'name'     => $name,
+				'email'    => $email,
+				'phone'    => $phone,
+				'company'  => $company,
+				'city'     => $city,
+				'focus'    => $focus,
+				'industry' => $industry,
+				'layout'   => isset( $layout['hash'] ) ? $layout['hash'] : '',
 			)
 		);
 
@@ -1547,7 +1416,7 @@ final class B4U_Demo_Plugin {
 			$this->send_mail(
 				$notify,
 				'New demo request: ' . $company,
-				"Name: {$name}\nEmail: {$email}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$layout['hash']}\n\nOpen Demo Studio in wp-admin for the full list.",
+				"Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$layout['hash']}\nZoho: {$zoho_note}\n\nOpen Demo Studio in wp-admin for the full list.",
 				'lead'
 			);
 		}
@@ -1557,8 +1426,10 @@ final class B4U_Demo_Plugin {
 			'id'       => (int) $id,
 			'name'     => $name,
 			'email'    => $email,
+			'phone'    => $phone,
 			'company'  => $company,
 			'industry' => $industry,
+			'zoho'     => $zoho_note,
 			'layout'   => array(
 				'h'    => (int) $layout['h'],
 				't'    => (int) $layout['t'],
@@ -1606,10 +1477,15 @@ register_activation_hook( __FILE__, 'b4u_demo_activate' );
 function b4u_demo_uninstall() {
 	global $wpdb;
 
-	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_otp', 'from_email', 'smtp_enabled', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'smtp_enc' ) as $key ) {
+	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_phone', 'from_email', 'smtp_enabled', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'smtp_enc', 'zoho_dc', 'zoho_client_id', 'zoho_client_secret', 'zoho_webhook' ) as $key ) {
 		delete_option( 'b4u_demo_' . $key );
 	}
 	delete_option( 'b4u_demo_db_version' );
+
+	foreach ( array( 'refresh_token', 'api_domain', 'connected_at', 'last_error' ) as $zoho ) {
+		delete_option( 'b4u_demo_zoho_' . $zoho );
+	}
+	delete_transient( 'b4u_demo_zoho_token' );
 
 	$table = $wpdb->prefix . 'b4u_demo_leads';
 	$wpdb->query( "DROP TABLE IF EXISTS {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
