@@ -54,6 +54,11 @@ final class B4U_Demo_Admin {
 		$zoho_err    = (string) get_option( 'b4u_demo_zoho_last_error', '' );
 		$notice      = isset( $_GET['b4u_notice'] ) ? sanitize_key( wp_unslash( $_GET['b4u_notice'] ) ) : '';
 		$notice_msg  = isset( $_GET['b4u_notice_msg'] ) ? sanitize_text_field( wp_unslash( urldecode( (string) $_GET['b4u_notice_msg'] ) ) ) : '';
+		$cap_on    = class_exists( 'B4U_Demo_Recaptcha' ) && B4U_Demo_Recaptcha::enabled();
+		$cap_ver   = class_exists( 'B4U_Demo_Recaptcha' ) ? B4U_Demo_Recaptcha::version() : 'v3';
+		$cap_thr   = class_exists( 'B4U_Demo_Recaptcha' ) ? B4U_Demo_Recaptcha::threshold() : 0.5;
+		$cap_err   = class_exists( 'B4U_Demo_Recaptcha' ) ? B4U_Demo_Recaptcha::last_error() : '';
+		$cap_live  = class_exists( 'B4U_Demo_Recaptcha' ) && B4U_Demo_Recaptcha::on_server();
 		$zoho_connect = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_connect' ), 'b4u_demo_zoho_connect' );
 		$zoho_off     = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_disconnect' ), 'b4u_demo_zoho_disconnect' );
 		$zoho_try     = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_test' ), 'b4u_demo_zoho_test' );
@@ -331,6 +336,74 @@ final class B4U_Demo_Admin {
 					Zoho rejects a lead without <code>Last_Name</code>, so that row must stay filled in. The API map is also what the webhook sends, so one mapping covers both paths.
 				</p>
 				<?php submit_button( 'Save field mapping' ); ?>
+			</form>
+
+			<h2 style="margin-top:28px">reCAPTCHA</h2>
+			<p style="max-width:760px;color:#646970;margin-top:4px">
+				Stops bots from filling the demo form. Only the public site key reaches the browser; the secret is used for one server-side check.
+				<?php if ( $cap_on && ! $cap_live ) : ?>
+					<strong>Switched on but the secret is empty, so submissions are not being verified yet.</strong>
+				<?php endif; ?>
+			</p>
+			<form method="post" action="options.php" style="margin-top:14px">
+				<?php settings_fields( B4U_Demo_Plugin::CAPTCHA_GROUP ); ?>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row">Enable reCAPTCHA</th>
+						<td>
+							<input type="hidden" name="b4u_demo_captcha_enabled" value="0" />
+							<label>
+								<input type="checkbox" name="b4u_demo_captcha_enabled" value="1" <?php checked( $cap_on ); ?> />
+								Verify every demo submission with Google
+							</label>
+							<p class="description">The hidden field lets "off" be saved; without it WordPress would keep the old value.</p>
+							<p class="description">A visitor is never turned away by our own problem: if Google cannot be reached, the demo is still built.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_captcha_version">Version</label></th>
+						<td>
+							<select name="b4u_demo_captcha_version" id="b4u_demo_captcha_version">
+								<option value="v3" <?php selected( $cap_ver, 'v3' ); ?>>v3 — invisible, score based</option>
+								<option value="v2" <?php selected( $cap_ver, 'v2' ); ?>>v2 — "I'm not a robot" checkbox</option>
+							</select>
+							<p class="description">v3 shows no checkbox at all and grades the submit in the background. v2 shows one checkbox above the button.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_captcha_site_key">Site key</label></th>
+						<td><input type="text" class="regular-text" id="b4u_demo_captcha_site_key" name="b4u_demo_captcha_site_key"
+							value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'captcha_site_key' ) ); ?>" placeholder="6Lc…" autocomplete="off" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_captcha_secret">Secret key</label></th>
+						<td>
+							<input type="password" class="regular-text" id="b4u_demo_captcha_secret" name="b4u_demo_captcha_secret"
+								value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'captcha_secret' ) ); ?>" autocomplete="new-password" />
+							<p class="description">Stored server-side. Never localised to the page or to the JS config.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_captcha_threshold">v3 minimum score</label></th>
+						<td>
+							<input type="number" step="0.1" min="0.1" max="0.9" class="small-text" id="b4u_demo_captcha_threshold" name="b4u_demo_captcha_threshold"
+								value="<?php echo esc_attr( (string) $cap_thr ); ?>" />
+							<p class="description">0.5 is Google's default. Raise it if you get spam, lower it if real leads are being blocked.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Getting keys</th>
+						<td>
+							<p class="description">Create a site at <code>google.com/recaptcha/admin</code>. v2 needs a <em>v2</em> key pair — a v3 key will not render the checkbox. Add your domain to the allowed list, or the widget will not load.</p>
+						</td>
+					</tr>
+				</table>
+
+				<?php if ( '' !== $cap_err ) : ?>
+					<div class="notice notice-warning inline"><p><strong>Last reCAPTCHA note:</strong> <?php echo esc_html( $cap_err ); ?></p></div>
+				<?php endif; ?>
+
+				<?php submit_button( 'Save reCAPTCHA settings' ); ?>
 			</form>
 
 			<hr />

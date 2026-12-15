@@ -10,6 +10,7 @@ build4u-demo-studio/
 ├── includes/class-b4u-demo-blueprints.php   ten industry content sets
 ├── includes/class-b4u-demo-store.php        leads + picks tables, style/layout picker
 ├── includes/class-b4u-demo-zoho.php         Zoho CRM: OAuth, lead creation, webhook fallback
+├── includes/class-b4u-demo-recaptcha.php    reCAPTCHA v3 / v2 wrapper + siteverify
 ├── includes/class-b4u-demo-admin.php        settings, lead table, selected templates, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
 ├── assets/demo.js                       modal, form, request, site renderer
@@ -24,6 +25,16 @@ build4u-demo-studio/
 2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.4.0). Upgrading adds the `phone` and `zoho_*` columns on the next page load — no re-activation needed.
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### What is new in 2.1.0
+
+- **reCAPTCHA on the demo form**, same wrapper as `build4u-audit-engine`. Demo Studio → **reCAPTCHA**: switch it on, pick **v3** (invisible, score based) or **v2** ("I'm not a robot" checkbox), paste the site key and secret, and set the v3 minimum score (0.1 – 0.9, default 0.5).
+  - **v3** fetches a fresh token at submit time (they expire after two minutes) and sends it in the same REST / `admin-ajax` payload as the lead; the server does one `siteverify` call and rejects a score below the threshold or a mismatched action (`b4u_demo`).
+  - **v2** renders the checkbox above the button, reads its response on submit and resets it when the dialog is closed or the server says no.
+  - **Only the public site key reaches the browser.** The secret and the last failure stay in `wp_options`; the panel shows *Last reCAPTCHA note* instead of hiding a silent block.
+  - **A captcha problem is never a lost lead.** If Google cannot be reached (`siteverify` timeout, DNS), the submission goes through and the panel records why. With the toggle on but the secret empty, nothing is verified and the panel says so in yellow.
+  - The rejected visitor sees one plain sentence — *"Please tick the reCAPTCHA box and try again."* / the server's own message — and the form stays open with everything they typed.
+- Placeholder keys are never shipped: the panel starts with reCAPTCHA **off**, so an upgrade changes nothing until you paste a key pair.
 
 ### What is new in 2.0.1
 
@@ -61,6 +72,7 @@ build4u-demo-studio/
 - **Codes that never arrive are now diagnosable.** Every message the plugin sends goes through one mail path: `From: noreply@<your-domain>` (never `wordpress@`), `Reply-To` set to the notification address, `Content-Type: text/plain`, and a **log entry whether it worked or not** — failures carry the exact `wp_mail_failed` message. **Demo Studio → Email delivery** lists the last eight attempts and has a **Send a test email** button, so a silent host is visible in one click instead of guessed at.
 - **Dead domains are refused before a code is sent.** The address's domain is checked for an MX (or A) record, which catches the classic `gmial.com` / `gmail.co` typos. A host that cannot resolve DNS at all is detected first, and the check is skipped there rather than blocking every visitor.
 - **Clearer code panel.** The fine print now says what to do when the mail is slow: check spam, press Resend after the countdown, or Change details if the address was mistyped.
+- Bot traffic that reaches the form is best answered with **reCAPTCHA** (Demo Studio → reCAPTCHA) — it needs no plugin and no mail server.
 - If the log says *handed over* but nothing arrives, WordPress has done its part and the host or receiving mailbox dropped it — a hosting matter. A `From` address on your own domain is the fix; the lead itself is already stored and in Zoho.
 
 ### What is new in 1.8.0
@@ -251,6 +263,7 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 * Name, email and company are validated on both sides; industry is whitelisted against the blueprint keys.
 * Hidden honeypot field — bots that fill it get a 400.
 * Rate limit: 8 requests per IP per 15 minutes.
+* Optional reCAPTCHA v3 / v2 (Demo Studio → reCAPTCHA): the token travels with the lead, one server-side `siteverify` call decides, and a Google outage lets the submission through instead of losing it. The secret never reaches the browser; only the public site key does.
 * The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the style and layout grids by the number of leads, so designs still differ instead of repeating the first one.
 * The blueprints are rendered with `textContent` only; a company name containing `<img onerror=…>` or `<script>` shows up as text, never as markup (covered by a test).
 

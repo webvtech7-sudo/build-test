@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
- * Description:       Floating “preview a free demo” button that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, and pushes every lead to Zoho CRM. No CDN, no framework, no external requests.
- * Version:           2.0.1
+ * Description:       Floating “preview a free demo” button that captures a lead with a phone number, builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography, pushes every lead to Zoho CRM, and can put reCAPTCHA in front of the form. No CDN of its own, no framework, no external requests unless you switch reCAPTCHA on.
+ * Version:           2.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '2.0.1' );
+define( 'B4U_DEMO_VERSION', '2.1.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -30,6 +30,7 @@ $b4u_demo_files = array(
 	'includes/class-b4u-demo-styles.php'     => 'B4U_Demo_Styles',
 	'includes/class-b4u-demo-store.php'      => 'B4U_Demo_Store',
 	'includes/class-b4u-demo-zoho.php'       => 'B4U_Demo_Zoho',
+	'includes/class-b4u-demo-recaptcha.php'  => 'B4U_Demo_Recaptcha',
 	'includes/class-b4u-demo-admin.php'      => 'B4U_Demo_Admin',
 );
 
@@ -75,6 +76,9 @@ final class B4U_Demo_Plugin {
 
 	/** Options group for the field-mapping form. */
 	const MAP_GROUP = 'b4u_demo_map';
+
+	/** Options group for the reCAPTCHA form. */
+	const CAPTCHA_GROUP = 'b4u_demo_captcha';
 
 	/**
 	 * Singleton.
@@ -155,6 +159,11 @@ final class B4U_Demo_Plugin {
 			'zoho_org_id'        => '',
 			'zoho_form_id'       => '',
 			'zoho_webhook'       => '',
+			'captcha_enabled'    => '0',
+			'captcha_version'    => 'v3',
+			'captcha_site_key'   => '',
+			'captcha_secret'     => '',
+			'captcha_threshold'  => '0.5',
 		);
 
 		$value = get_option( 'b4u_demo_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
@@ -184,6 +193,12 @@ final class B4U_Demo_Plugin {
 
 		register_setting( self::MAP_GROUP, 'b4u_demo_map_api', array( 'type' => 'array', 'sanitize_callback' => array( $this, 'sanitize_map' ), 'default' => array() ) );
 		register_setting( self::MAP_GROUP, 'b4u_demo_map_webform', array( 'type' => 'array', 'sanitize_callback' => array( $this, 'sanitize_map' ), 'default' => array() ) );
+
+		register_setting( self::CAPTCHA_GROUP, 'b4u_demo_captcha_enabled', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '0' ) );
+		register_setting( self::CAPTCHA_GROUP, 'b4u_demo_captcha_version', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_captcha_version' ), 'default' => 'v3' ) );
+		register_setting( self::CAPTCHA_GROUP, 'b4u_demo_captcha_site_key', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
+		register_setting( self::CAPTCHA_GROUP, 'b4u_demo_captcha_secret', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_secret' ), 'default' => '' ) );
+		register_setting( self::CAPTCHA_GROUP, 'b4u_demo_captcha_threshold', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_threshold' ), 'default' => '0.5' ) );
 	}
 
 	/**
@@ -231,6 +246,32 @@ final class B4U_Demo_Plugin {
 		$value = preg_replace( '/[\x00-\x1F\x7F]/', '', $value );
 
 		return substr( (string) $value, 0, 400 );
+	}
+
+	/**
+	 * v3 or v2 only.
+	 *
+	 * @param mixed $value Raw.
+	 * @return string
+	 */
+	public function sanitize_captcha_version( $value ) {
+		return 'v2' === (string) $value ? 'v2' : 'v3';
+	}
+
+	/**
+	 * v3 score threshold, clamped to 0.1 – 0.9.
+	 *
+	 * @param mixed $value Raw.
+	 * @return string
+	 */
+	public function sanitize_threshold( $value ) {
+		$value = (float) $value;
+
+		if ( $value < 0.1 || $value > 0.9 ) {
+			$value = 0.5;
+		}
+
+		return (string) round( $value, 2 );
 	}
 
 	/**
@@ -388,6 +429,10 @@ final class B4U_Demo_Plugin {
 		wp_enqueue_style( 'build4u-demo' );
 		wp_enqueue_script( 'build4u-demo' );
 
+		if ( class_exists( 'B4U_Demo_Recaptcha' ) ) {
+			B4U_Demo_Recaptcha::enqueue();
+		}
+
 		$industries = array();
 		foreach ( B4U_Demo_Blueprints::industries() as $key => $label ) {
 			$industries[] = array(
@@ -407,6 +452,7 @@ final class B4U_Demo_Plugin {
 				'industries' => $industries,
 				'imgBase'    => esc_url_raw( B4U_DEMO_URL . 'assets/img/' ),
 				'path'       => wp_parse_url( home_url(), PHP_URL_PATH ) ? wp_parse_url( home_url(), PHP_URL_PATH ) : '/',
+				'captcha'    => class_exists( 'B4U_Demo_Recaptcha' ) ? B4U_Demo_Recaptcha::client_config() : array( 'enabled' => false ),
 			)
 		);
 	}
@@ -505,6 +551,10 @@ final class B4U_Demo_Plugin {
 						</fieldset>
 
 						<input type="text" name="b4u_hp" class="b4u-demo-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+					<?php if ( class_exists( 'B4U_Demo_Recaptcha' ) && B4U_Demo_Recaptcha::on_frontend() && 'v2' === B4U_Demo_Recaptcha::version() ) : ?>
+						<div class="b4u-demo-captcha" data-b4u-demo-captcha></div>
+					<?php endif; ?>
 
 						<p class="b4u-demo-error" data-b4u-demo-error role="alert" hidden></p>
 
@@ -1245,6 +1295,7 @@ final class B4U_Demo_Plugin {
 			'focus'    => $request->get_param( 'focus' ),
 			'industry' => $request->get_param( 'industry' ),
 			'hp'       => $request->get_param( 'b4u_hp' ),
+			'captchaToken' => $request->get_param( 'captchaToken' ),
 		);
 
 		$result = $this->process( $params );
@@ -1340,6 +1391,20 @@ final class B4U_Demo_Plugin {
 				'ok'      => false,
 				'message' => 'Request rejected.',
 				'status'  => 400,
+			);
+		}
+
+		$captcha = class_exists( 'B4U_Demo_Recaptcha' )
+			? B4U_Demo_Recaptcha::verify( isset( $p['captchaToken'] ) ? (string) $p['captchaToken'] : '', $ip )
+			: true;
+
+		if ( is_wp_error( $captcha ) ) {
+			return array(
+				'ok'      => false,
+				'code'    => 'captcha',
+				'mode'    => 'captcha',
+				'message' => $captcha->get_error_message(),
+				'status'  => 403,
 			);
 		}
 
@@ -1472,7 +1537,7 @@ register_activation_hook( __FILE__, 'b4u_demo_activate' );
 function b4u_demo_uninstall() {
 	global $wpdb;
 
-	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_phone', 'from_email', 'zoho_datacenter', 'zoho_delivery', 'zoho_client_id', 'zoho_client_secret', 'zoho_org_id', 'zoho_form_id', 'zoho_webhook', 'map_api', 'map_webform' ) as $key ) {
+	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_phone', 'from_email', 'zoho_datacenter', 'zoho_delivery', 'zoho_client_id', 'zoho_client_secret', 'zoho_org_id', 'zoho_form_id', 'zoho_webhook', 'map_api', 'map_webform', 'captcha_enabled', 'captcha_version', 'captcha_site_key', 'captcha_secret', 'captcha_threshold' ) as $key ) {
 		delete_option( 'b4u_demo_' . $key );
 	}
 	delete_option( 'b4u_demo_db_version' );

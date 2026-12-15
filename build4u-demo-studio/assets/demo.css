@@ -295,6 +295,25 @@ body.admin-bar .b4u-demo-fab {
 	opacity: 0;
 }
 
+/* reCAPTCHA v2 checkbox */
+
+#b4u-demo-dialog .b4u-demo-captcha {
+	margin: 2px 0 6px;
+	min-height: 0;
+	overflow: hidden;
+	transform-origin: 0 50%;
+}
+
+#b4u-demo-dialog .b4u-demo-captcha:empty {
+	display: none;
+}
+
+@media (max-width: 380px) {
+	#b4u-demo-dialog .b4u-demo-captcha {
+		transform: scale(0.9);
+	}
+}
+
 /* industry chips */
 
 .b4u-demo-chips {
