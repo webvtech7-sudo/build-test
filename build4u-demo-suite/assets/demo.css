@@ -481,6 +481,62 @@ body.admin-bar .b4u-demo-fab {
 	display: none !important;
 }
 
+/* Card shown when a submission was cut off by a page load. It lives outside
+   .b4u-demo (it is appended to <body>) so it is styled on its own and cannot
+   be hidden by the theme. */
+.b4u-demo-report {
+	position: fixed;
+	top: 16px;
+	left: 16px;
+	right: 16px;
+	z-index: 2147483000;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-width: 560px;
+	margin: 0 auto;
+	padding: 14px 52px 14px 16px;
+	background: #ffffff;
+	color: #111827;
+	border: 2px solid #b32d2e;
+	border-radius: 10px;
+	box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.35);
+	font: 500 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	text-align: left;
+}
+
+.b4u-demo-report strong {
+	font-size: 14px;
+	letter-spacing: 0.01em;
+}
+
+.b4u-demo-report code {
+	padding: 1px 4px;
+	background: #f3f4f6;
+	border-radius: 3px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+}
+
+.b4u-demo-report-trail {
+	color: #4b5563;
+	font-size: 12px;
+	word-break: break-word;
+}
+
+.b4u-demo-report-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	padding: 4px 8px;
+	background: #f3f4f6;
+	color: #111827;
+	border: 0;
+	border-radius: 6px;
+	font: inherit;
+	cursor: pointer;
+}
+
 .b4u-demo-dock {
 	display: flex;
 	align-items: center;
