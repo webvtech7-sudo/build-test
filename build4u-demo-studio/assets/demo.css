@@ -331,6 +331,27 @@ body.admin-bar .b4u-demo-fab {
 	outline-offset: 2px;
 }
 
+/* reCAPTCHA v2 checkbox: keep it inside the dialog's rhythm and reserve the
+   space before Google's script paints into it, so the form never jumps. */
+.b4u-demo-captcha {
+	min-height: 78px;
+	margin: 4px 0 2px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.b4u-demo-captcha:empty {
+	min-height: 0;
+	margin: 0;
+}
+
+.b4u-demo-captcha iframe {
+	border: 0;
+}
+
 .b4u-demo-error {
 	margin: 0;
 	padding: 10px 12px;

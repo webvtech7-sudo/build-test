@@ -2,12 +2,14 @@
 
 A floating **“Preview a free demo”** button. A visitor gives a few details and picks an industry; the plugin saves the lead, mails you, and builds an eleven-section demo site in a full-screen preview with **its own colours, fonts and layout** — deliberately unlike the host theme, and different for every lead.
 
-No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file and a small set of bundled photos.
+No React, no Tailwind, no CDN. One CSS file, one JS file and a small set of bundled photos — and the page itself makes no external request unless you switch Zoho CRM or reCAPTCHA on.
 
 ```
 build4u-demo-studio/
 ├── build4u-demo-studio.php              bootstrap, options, REST + admin-ajax, footer shell
 ├── includes/class-b4u-demo-blueprints.php   eleven industry content sets
+├── includes/class-b4u-demo-zoho.php         Zoho CRM hand-off (OAuth, webhook, web-to-lead)
+├── includes/class-b4u-demo-recaptcha.php    reCAPTCHA v2 / v3
 ├── includes/class-b4u-demo-store.php        leads + picks tables, style/layout picker
 ├── includes/class-b4u-demo-admin.php        settings, lead table, selected templates, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
@@ -20,9 +22,19 @@ build4u-demo-studio/
 ## Install
 
 1. Upload the **whole** `build4u-demo-studio` folder — every PHP file, both assets files **and** `assets/img/` — into `wp-content/plugins/`. A partial upload is the one way to see a WordPress “critical error”, and the plugin now spots it: the demo button simply stays off and wp-admin lists the missing files.
-2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.4.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
+2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.5.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### What is new in 1.8.0
+
+- **A Zoho pipeline that only carries contact details.** The moment a lead is stored, a single cron job (`b4u_demo_zoho_send`) is queued for that lead and `spawn_cron()` is poked, so the visitor gets the demo without waiting on Zoho. The job maps **first name, last name, email, phone and company** into a Zoho Lead and nothing else — industry, city, what the visitor does, the layout code and the demo itself stay on this site. The name is split on the last space (`Rahul Kumar Sharma` → `Rahul Kumar` / `Sharma`, and a one-word name becomes the last name, because Zoho insists on one).
+- **Three delivery paths, one switch.** CRM API over OAuth (`ZohoCRM.modules.leads.CREATE`), a Zoho Flow / Zapier **webhook**, or a classic **Web-to-Lead form** (Org ID + Form ID). *Automatic* picks the first one that is configured. The token is refreshed on demand, a stale token is retried once, and every path posts the same five mapped fields.
+- **A real field-mapping screen.** Demo Studio → *Zoho CRM & reCAPTCHA* has one row per contact field (`First_Name`, `Last_Name`, `Email`, `Phone`, `Company` by default). Rename a target, or empty a row to leave that field out of the record. The redirect URI is printed there for copy-paste — a mismatch is what most “invalid redirect URI” errors come from.
+- **Result per lead.** Each lead row in wp-admin carries a small `Zoho ✓ / ✗ / —` marker with the CRM record id, a **retry** link for a failed hand-off, and the CSV export gained a `Zoho` column. *Send a test contact* pushes the current admin user through the live path without creating a lead.
+- **reCAPTCHA v2 or v3 in front of the form.** v3 is invisible (a score, with a configurable floor, default 0.5); v2 is the familiar checkbox, rendered inside the dialog. Only the public site key reaches the browser. Verification happens server-side before the lead is written, and both entry points (REST and `admin-ajax`) go through the same `process()`, so neither can skip it. If Google is unreachable the lead is still kept — a network problem on Google's side must not throw a visitor's enquiry away — while a wrong or missing token is rejected with a readable message.
+- **Off by default, and quiet when off.** No credentials means no external request at all: the Zoho job marks the lead `skipped` and the form behaves exactly as it did in 1.7.2.
+- **DB `1.5.0`.** `zoho_status` and `zoho_ref` join `wp_b4u_demo_leads` (`dbDelta`, plus the explicit `ALTER TABLE` guard). Deactivating the plugin clears any queued hand-off.
 
 ### What is new in 1.7.2
 
@@ -40,6 +52,15 @@ build4u-demo-studio/
 - **Thirteen layout axes.** Commitments, deliverables, coverage, questions, closing and cards all gained structural variants, so the layout grid grew from 6,480 to **1,399,680** and every axis now moves on every lead.
 - **Two more sections** — deliverables and coverage — so the page carries eleven sections plus the footer.
 - **Mobile pass** over every new variant: the 860 px breakpoint and the in-preview *Mobile* toggle both collapse the new splits, mosaics and tables.
+
+### Connecting Zoho CRM
+
+1. **Zoho API console → Add client → Server-based application.** Copy the Client ID and Client Secret into *Demo Studio → Zoho CRM & reCAPTCHA* and pick the matching data centre (`zoho.in` for India).
+2. **Redirect URI:** paste the one the screen prints (`…/wp-admin/admin-post.php?action=b4u_demo_zoho_callback`) into the console exactly. Then press **Save integrations**, then **Connect Zoho**, and approve on Zoho's consent screen. The scope requested is `ZohoCRM.modules.leads.CREATE` only.
+3. No API client? Use **Web-to-Lead** (Org ID + Form ID from the Zoho form's hidden fields) or a **Webhook** URL from Zoho Flow — both accept the same five mapped fields.
+4. Press **Send a test contact** and check that a Lead appeared in Zoho. Real leads then go automatically, one background job per submission.
+
+ReCAPTCHA: create a v3 (or v2 “I'm not a robot”) key pair at google.com/recaptcha, paste the site key and secret, tick *Require a reCAPTCHA check*, save. The script is only loaded on pages where the button is printed.
 
 ### If you see “There has been a critical error”
 
@@ -191,14 +212,14 @@ The footer builds itself from the blueprint: the brand blurb is the tagline, and
 ## Lead storage
 
 * Both entry points (the REST route and the `admin-ajax` fallback) forward name, email, **phone**, company, **city**, **focus** and industry into `process()`; 1.4.2 dropped city/focus in the REST adapter, so leads from the main path were saved without them.
-* Table `{prefix}b4u_demo_leads`: name, email, phone, company, city, focus, industry, layout hash (up to 80 characters: it carries the style, hero, section order and layout id), created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
+* Table `{prefix}b4u_demo_leads`: name, email, phone, company, city, focus, industry, layout hash, Zoho status and record id (up to 80 characters: it carries the style, hero, section order and layout id), created at. City and focus are read from the request (`process()` used an undefined `$payload` in 1.4.0, so they were being saved empty). The schema upgrades itself in place (`dbDelta`) when the stored version is behind, so earlier leads survive.
 * Admin screen shows the latest 200 with a total count; **Export CSV** pulls up to 5,000 rows.
 * One notification email per request, sent to the address on the settings screen.
 
 ## Requests and safety
 
 * REST route `POST /wp-json/build4u-demo/v1/generate`, with an `admin-ajax.php` fallback for sites where `wp-json` is blocked. Same server handler either way.
-* Name, email, phone and company are validated on both sides; industry is whitelisted against the blueprint keys.
+* Name, email, phone and company are validated on both sides; **reCAPTCHA** (when on) is verified server-side before the row is written; industry is whitelisted against the blueprint keys.
 * Hidden honeypot field — bots that fill it get a 400.
 * Rate limit: 8 requests per IP per 15 minutes.
 * The layout picker reads usage counts from the leads table; if a host blocks `SHOW TABLES` it falls back to rotating the style and layout grids by the number of leads, so designs still differ instead of repeating the first one.
