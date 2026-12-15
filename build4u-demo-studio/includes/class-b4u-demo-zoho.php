@@ -87,7 +87,24 @@ final class B4U_Demo_Zoho {
 	 * @return string
 	 */
 	public static function redirect_uri() {
-		return admin_url( 'admin-post.php?action=b4u_demo_zoho_callback' );
+		return (string) apply_filters( 'b4u_demo_zoho_redirect_uri', admin_url( 'admin-post.php?action=b4u_demo_zoho_callback' ) );
+	}
+
+	/**
+	 * Normalise a grant code pasted out of the API console.
+	 *
+	 * Zoho codes are dot-separated and sometimes arrive wrapped in quotes or
+	 * with a trailing newline from the copy button.
+	 *
+	 * @param string $code Raw input.
+	 * @return string
+	 */
+	public static function clean_code( $code ) {
+		$code = trim( (string) $code );
+		$code = trim( $code, "\"'" );
+		$code = preg_replace( '/\s+/', '', $code );
+
+		return (string) $code;
 	}
 
 	/**
@@ -240,22 +257,30 @@ final class B4U_Demo_Zoho {
 	/**
 	 * Swap an authorisation code for a refresh token.
 	 *
-	 * @param string $code Authorisation code.
+	 * @param string $code        Authorisation code.
+	 * @param bool   $self_client True when the code came from the API console's
+	 *                            Self Client tab — that exchange sends no
+	 *                            redirect URI, which is the point of using it.
 	 * @return true|WP_Error
 	 */
-	public static function exchange_code( $code ) {
-		$hosts = self::hosts();
-		$res   = wp_remote_post(
+	public static function exchange_code( $code, $self_client = false ) {
+		$hosts  = self::hosts();
+		$fields = array(
+			'grant_type'    => 'authorization_code',
+			'client_id'     => (string) B4U_Demo_Plugin::opt( 'zoho_client_id' ),
+			'client_secret' => (string) B4U_Demo_Plugin::opt( 'zoho_client_secret' ),
+			'code'          => $code,
+		);
+
+		if ( ! $self_client ) {
+			$fields['redirect_uri'] = self::redirect_uri();
+		}
+
+		$res = wp_remote_post(
 			'https://' . $hosts['accounts'] . '/oauth/v2/token',
 			array(
 				'timeout' => 25,
-				'body'    => array(
-					'grant_type'    => 'authorization_code',
-					'client_id'     => (string) B4U_Demo_Plugin::opt( 'zoho_client_id' ),
-					'client_secret' => (string) B4U_Demo_Plugin::opt( 'zoho_client_secret' ),
-					'redirect_uri'  => self::redirect_uri(),
-					'code'          => $code,
-				),
+				'body'    => $fields,
 			)
 		);
 
@@ -267,7 +292,7 @@ final class B4U_Demo_Zoho {
 		if ( empty( $body['refresh_token'] ) ) {
 			$reason = isset( $body['error'] ) ? $body['error'] : 'no refresh token returned';
 			update_option( 'b4u_demo_zoho_last_error', 'Token exchange failed: ' . sanitize_text_field( (string) $reason ), false );
-			return new WP_Error( 'b4u_oauth', 'Zoho did not return a refresh token (' . $reason . '). Check the redirect URI and that access_type=offline is allowed.' );
+			return new WP_Error( 'b4u_oauth', 'Zoho did not return a refresh token (' . $reason . '). A grant code is single-use and expires in a few minutes — generate a fresh one and paste it straight away.' );
 		}
 
 		update_option( 'b4u_demo_zoho_refresh_token', sanitize_text_field( $body['refresh_token'] ), false );
