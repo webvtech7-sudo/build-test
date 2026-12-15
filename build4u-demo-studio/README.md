@@ -26,6 +26,14 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.10.0
+
+- **The photos finally match the industry.** Construction and manufacturing now ship their own five-frame sets (`construction-1…5`, `manufacturing-1…5`) instead of borrowing the property and office pictures — a construction demo shows site work, finished interiors, a modular kitchen fit-out, a commercial fit-out and plans on a desk; a manufacturing demo shows a machining centre, machined parts, inspection, racking and an engineering desk. E-commerce, hospitality, fitness and finance keep the closest existing set until their own frames land.
+- **“Back to home” actually goes home.** The thanks card only had *Back to the preview*, which hid the card but left the visitor inside the demo — the page never came back. There is now a second button that closes the card **and** the preview, restores the body scroll, clears the state and puts focus back on the floating trigger.
+- **Two more hero compositions.** `split-badges` puts the four credibility facts in a strip **under the copy** (photo on the right, no panel), `split-chips` turns them into chips **above the headline**. With `split-right` that is three of seven hero variants built exactly like the brief: content on the left, image on the right, badges in view. The hero index is no longer clamped at five.
+- **A new showcase section** between the other blocks: three photo cards of the visitor's own industry, captioned from the blueprint, in three variants (`gallery`, `strip`, `offset`). That is the twelfth section and eight photos per page, all from the bundled set — so a demo reads as a real site instead of a skeleton.
+- **Layout space grew** to 7 heroes × 6 section orders × 14 axes (the new `showcase` axis), still moving on every lead.
+
 ### What is new in 1.9.0
 
 - **First name and last name, front to back.** The dialog now asks for them separately (autofill hints `given-name` / `family-name`, both required), the request carries `firstName` and `lastName`, the leads table stores them in their own columns, and the CSV export gained *First name* / *Last name* next to the composed name. The composed `name` column is still written (`Priya Nair`), so every older feature — the mail, the pick snapshots, the admin table — keeps working untouched. A request that still sends a single `name` is split on the last space, and a lead stored before 1.9.0 is split on the fly when it goes to Zoho.
