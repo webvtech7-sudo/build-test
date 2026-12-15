@@ -1,14 +1,17 @@
 <?php
 /**
- * Zoho CRM delivery for captured demo leads.
+ * Zoho delivery for captured demo leads — same shape as the audit plugin.
  *
- * Two ways in, both server-side so no secret ever reaches the browser:
+ * Three transports, picked in **Demo Studio → Zoho CRM**:
  *
- *  - Zoho CRM API with OAuth. The admin pastes a Client ID and Client Secret
- *    from the Zoho API console, presses Connect once, and the refresh token is
- *    stored here. Leads then land in the Leads module as real records.
- *  - A webhook URL (Zoho Flow, Zapier, Make). Useful when nobody wants to
- *    touch the API console: the lead is posted as JSON and Flow does the rest.
+ *  - Zoho CRM API (OAuth): Client ID + Client Secret from the Zoho API console,
+ *    one Connect click, refresh token stored server-side.
+ *  - Zoho Flow / Zapier webhook: a catch-hook URL, JSON body.
+ *  - Zoho Web-to-Lead form: the two hidden values from the embed code.
+ *
+ * "Automatic" uses whichever is configured, in that order. The secret and the
+ * refresh token never leave the server; the browser only ever gets the REST
+ * route and the public config.
  *
  * @package Build4U_Demo
  */
@@ -16,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Zoho CRM traffic.
+ * All Zoho traffic for Demo Studio.
  */
 final class B4U_Demo_Zoho {
 
@@ -29,8 +32,34 @@ final class B4U_Demo_Zoho {
 		'jp'     => array( 'accounts' => 'accounts.zoho.jp', 'api' => 'www.zohoapis.jp', 'crm' => 'crm.zoho.jp' ),
 	);
 
-	/** CRM API version used for record creation. */
+	/** API version used for record creation. */
 	const API_VERSION = 'v8';
+
+	/** Logical field => default Zoho API name. */
+	const DEFAULT_API_MAP = array(
+		'first_name'  => 'First_Name',
+		'last_name'   => 'Last_Name',
+		'email'       => 'Email',
+		'phone'       => 'Phone',
+		'company'     => 'Company',
+		'city'        => 'City',
+		'lead_source' => 'Lead_Source',
+		'description' => 'Description',
+		'layout'      => '',
+	);
+
+	/** Logical field => default web-to-lead input name. */
+	const DEFAULT_WEBFORM_MAP = array(
+		'first_name'  => 'First Name',
+		'last_name'   => 'Last Name',
+		'email'       => 'Email',
+		'phone'       => 'Phone',
+		'company'     => 'Company',
+		'city'        => 'City',
+		'lead_source' => 'Lead Source',
+		'description' => 'Description',
+		'layout'      => '',
+	);
 
 	/**
 	 * Data centre code, falling back to India.
@@ -38,7 +67,8 @@ final class B4U_Demo_Zoho {
 	 * @return string
 	 */
 	public static function dc() {
-		$dc = (string) B4U_Demo_Plugin::opt( 'zoho_dc' );
+		$dc = (string) B4U_Demo_Plugin::opt( 'zoho_datacenter' );
+
 		return isset( self::HOSTS[ $dc ] ) ? $dc : 'in';
 	}
 
@@ -79,7 +109,7 @@ final class B4U_Demo_Zoho {
 	}
 
 	/**
-	 * Are the client credentials filled in?
+	 * Are the OAuth client credentials filled in?
 	 *
 	 * @return bool
 	 */
@@ -99,15 +129,32 @@ final class B4U_Demo_Zoho {
 	/**
 	 * Which delivery path is live right now.
 	 *
-	 * @return string api|webhook|none
+	 * @return string api|webhook|webform|none
 	 */
 	public static function mode() {
+		$forced = (string) B4U_Demo_Plugin::opt( 'zoho_delivery' );
+
+		if ( 'api' === $forced ) {
+			return self::is_connected() ? 'api' : 'none';
+		}
+		if ( 'webform' === $forced ) {
+			return '' !== (string) B4U_Demo_Plugin::opt( 'zoho_form_id' ) ? 'webform' : 'none';
+		}
+		if ( 'webhook' === $forced ) {
+			return '' !== self::webhook() ? 'webhook' : 'none';
+		}
+
+		// auto
 		if ( self::is_connected() ) {
 			return 'api';
 		}
 		if ( '' !== self::webhook() ) {
 			return 'webhook';
 		}
+		if ( '' !== (string) B4U_Demo_Plugin::opt( 'zoho_org_id' ) && '' !== (string) B4U_Demo_Plugin::opt( 'zoho_form_id' ) ) {
+			return 'webform';
+		}
+
 		return 'none';
 	}
 
@@ -123,9 +170,26 @@ final class B4U_Demo_Zoho {
 			return 'Zoho CRM API (' . self::dc() . ')';
 		}
 		if ( 'webhook' === $mode ) {
-			return 'Zoho Flow webhook';
+			return 'Zoho Flow / Zapier webhook';
 		}
-		return 'Not connected';
+		if ( 'webform' === $mode ) {
+			return 'Zoho Web-to-Lead form';
+		}
+
+		return 'Not configured yet';
+	}
+
+	/**
+	 * Saved field map, merged over the defaults.
+	 *
+	 * @param string $column api|webform.
+	 * @return array<string,string>
+	 */
+	public static function map( $column = 'api' ) {
+		$defaults = ( 'webform' === $column ) ? self::DEFAULT_WEBFORM_MAP : self::DEFAULT_API_MAP;
+		$saved    = get_option( 'webform' === $column ? 'b4u_demo_map_webform' : 'b4u_demo_map_api', array() );
+
+		return array_merge( $defaults, is_array( $saved ) ? array_intersect_key( $saved, $defaults ) : array() );
 	}
 
 	/* ------------------------------------------------------------------
@@ -139,7 +203,7 @@ final class B4U_Demo_Zoho {
 	 */
 	public static function connect_url() {
 		if ( ! self::has_client() ) {
-			return new WP_Error( 'b4u_no_client', 'Add the Client ID and Client Secret first.' );
+			return new WP_Error( 'b4u_no_client', 'Add the Client ID and Client Secret first, then press Save.' );
 		}
 
 		$state = wp_generate_password( 32, false );
@@ -160,7 +224,7 @@ final class B4U_Demo_Zoho {
 	}
 
 	/**
-	 * Validate the state token Zoho echoed back.
+	 * Validate the state token that Zoho echoed back.
 	 *
 	 * @param string $state State from the query string.
 	 * @return bool
@@ -202,7 +266,8 @@ final class B4U_Demo_Zoho {
 
 		if ( empty( $body['refresh_token'] ) ) {
 			$reason = isset( $body['error'] ) ? $body['error'] : 'no refresh token returned';
-			return new WP_Error( 'b4u_oauth', 'Zoho did not return a refresh token (' . $reason . '). Check that the redirect URI matches exactly and that access_type=offline is allowed.' );
+			update_option( 'b4u_demo_zoho_last_error', 'Token exchange failed: ' . sanitize_text_field( (string) $reason ), false );
+			return new WP_Error( 'b4u_oauth', 'Zoho did not return a refresh token (' . $reason . '). Check the redirect URI and that access_type=offline is allowed.' );
 		}
 
 		update_option( 'b4u_demo_zoho_refresh_token', sanitize_text_field( $body['refresh_token'] ), false );
@@ -212,6 +277,11 @@ final class B4U_Demo_Zoho {
 		update_option( 'b4u_demo_zoho_connected_at', time(), false );
 		delete_option( 'b4u_demo_zoho_last_error' );
 		delete_transient( 'b4u_demo_zoho_token' );
+
+		if ( ! empty( $body['access_token'] ) ) {
+			$ttl = isset( $body['expires_in'] ) ? max( 60, absint( $body['expires_in'] ) - 60 ) : 3000;
+			set_transient( 'b4u_demo_zoho_token', sanitize_text_field( $body['access_token'] ), $ttl );
+		}
 
 		return true;
 	}
@@ -303,10 +373,34 @@ final class B4U_Demo_Zoho {
 	 * --------------------------------------------------------------- */
 
 	/**
-	 * Split a full name into a first and last name Zoho will accept.
+	 * Send one lead through the active path.
 	 *
-	 * Zoho requires Last_Name, so a single-word name becomes the last name and
-	 * the first name stays empty rather than the record being rejected.
+	 * @param array<string,mixed> $values Logical values (first_name … layout).
+	 * @return array{ok:bool,mode:string,message:string,ref:string}
+	 */
+	public static function deliver( array $values ) {
+		$mode = self::mode();
+
+		if ( 'api' === $mode ) {
+			return self::create_lead( $values );
+		}
+		if ( 'webhook' === $mode ) {
+			return self::send_webhook( $values );
+		}
+		if ( 'webform' === $mode ) {
+			return self::send_webform( $values );
+		}
+
+		return array(
+			'ok'      => false,
+			'mode'    => 'none',
+			'message' => 'No Zoho destination is configured yet.',
+			'ref'     => '',
+		);
+	}
+
+	/**
+	 * Split a full name the way Zoho wants it: Last_Name is mandatory.
 	 *
 	 * @param string $name Full name.
 	 * @return array{first:string,last:string}
@@ -328,79 +422,41 @@ final class B4U_Demo_Zoho {
 	}
 
 	/**
-	 * Logical lead values as a flat array, ready for either transport.
+	 * Build a Zoho record from the logical values using the saved map.
 	 *
-	 * @param array<string,mixed> $lead Lead values.
+	 * @param array<string,mixed> $values Values.
+	 * @param string              $column api|webform.
 	 * @return array<string,mixed>
 	 */
-	private static function record( array $lead ) {
-		$name = self::split_name( isset( $lead['name'] ) ? $lead['name'] : '' );
+	private static function record( array $values, $column = 'api' ) {
+		$record = array();
 
-		$record = array(
-			'Last_Name'   => $name['last'],
-			'First_Name'  => $name['first'],
-			'Email'       => isset( $lead['email'] ) ? (string) $lead['email'] : '',
-			'Phone'       => isset( $lead['phone'] ) ? (string) $lead['phone'] : '',
-			'Company'     => isset( $lead['company'] ) ? (string) $lead['company'] : '',
-			'City'        => isset( $lead['city'] ) ? (string) $lead['city'] : '',
-			'Lead_Source' => isset( $lead['source'] ) ? (string) $lead['source'] : 'Demo Studio',
-			'Description' => isset( $lead['description'] ) ? (string) $lead['description'] : '',
-		);
-
-		$record = array_filter(
-			$record,
-			static function ( $value ) {
-				return '' !== trim( (string) $value );
+		foreach ( self::map( $column ) as $key => $field ) {
+			$field = trim( (string) $field );
+			if ( '' === $field || ! isset( $values[ $key ] ) || '' === trim( (string) $values[ $key ] ) ) {
+				continue;
 			}
-		);
-
-		/**
-		 * Filter the Zoho record before it is sent.
-		 *
-		 * @param array<string,mixed> $record Zoho field => value.
-		 * @param array<string,mixed> $lead   Raw lead values.
-		 */
-		return (array) apply_filters( 'b4u_demo_zoho_record', $record, $lead );
-	}
-
-	/**
-	 * Send one lead through the active path.
-	 *
-	 * @param array<string,mixed> $lead Lead values.
-	 * @return array{ok:bool,mode:string,message:string,ref:string}
-	 */
-	public static function deliver( array $lead ) {
-		$mode = self::mode();
-
-		if ( 'api' === $mode ) {
-			return self::create_lead( $lead );
-		}
-		if ( 'webhook' === $mode ) {
-			return self::send_webhook( $lead );
+			$record[ $field ] = (string) $values[ $key ];
 		}
 
-		return array(
-			'ok'      => false,
-			'mode'    => 'none',
-			'message' => 'Zoho is not connected yet.',
-			'ref'     => '',
-		);
+		return $record;
 	}
 
 	/**
 	 * Create a Lead with the CRM API.
 	 *
-	 * @param array<string,mixed> $lead Lead values.
+	 * @param array<string,mixed> $values Values.
 	 * @return array{ok:bool,mode:string,message:string,ref:string}
 	 */
-	public static function create_lead( array $lead ) {
-		$record = self::record( $lead );
+	public static function create_lead( array $values ) {
+		$record = self::record( $values, 'api' );
 
-		if ( empty( $record['Last_Name'] ) ) {
+		$last_key = trim( (string) self::map( 'api' )['last_name'] );
+		if ( '' === $last_key || empty( $record[ $last_key ] ) ) {
 			return array(
 				'ok'      => false,
 				'mode'    => 'api',
-				'message' => 'Zoho needs a last name; the visitor gave none.',
+				'message' => 'Zoho needs a Last_Name. Check the field mapping.',
 				'ref'     => '',
 			);
 		}
@@ -490,13 +546,14 @@ final class B4U_Demo_Zoho {
 	}
 
 	/**
-	 * Post the lead to a Zoho Flow / Zapier webhook.
+	 * Push the lead to a Zoho Flow / Zapier webhook.
 	 *
-	 * @param array<string,mixed> $lead Lead values.
+	 * @param array<string,mixed> $values Values.
 	 * @return array{ok:bool,mode:string,message:string,ref:string}
 	 */
-	public static function send_webhook( array $lead ) {
-		$url = self::webhook();
+	public static function send_webhook( array $values ) {
+		$payload = self::record( $values, 'api' );
+		$url     = self::webhook();
 
 		if ( '' === $url || ! preg_match( '#^https://#i', $url ) ) {
 			return array(
@@ -512,7 +569,7 @@ final class B4U_Demo_Zoho {
 			array(
 				'timeout' => 20,
 				'headers' => array( 'Content-Type' => 'application/json' ),
-				'body'    => wp_json_encode( self::record( $lead ) ),
+				'body'    => wp_json_encode( $payload ),
 			)
 		);
 
@@ -529,16 +586,54 @@ final class B4U_Demo_Zoho {
 		$code = (int) wp_remote_retrieve_response_code( $res );
 		$ok   = $code > 0 && $code < 400;
 
-		if ( ! $ok ) {
-			update_option( 'b4u_demo_zoho_last_error', 'The webhook answered HTTP ' . $code, false );
-		} else {
+		if ( $ok ) {
 			delete_option( 'b4u_demo_zoho_last_error' );
+		} else {
+			update_option( 'b4u_demo_zoho_last_error', 'The webhook answered HTTP ' . $code, false );
 		}
 
 		return array(
 			'ok'      => $ok,
 			'mode'    => 'webhook',
 			'message' => $ok ? 'Lead pushed to the webhook.' : 'The webhook answered HTTP ' . $code . '.',
+			'ref'     => '',
+		);
+	}
+
+	/**
+	 * Push the lead through a Zoho Web-to-Lead form.
+	 *
+	 * @param array<string,mixed> $values Values.
+	 * @return array{ok:bool,mode:string,message:string,ref:string}
+	 */
+	public static function send_webform( array $values ) {
+		$record = self::record( $values, 'webform' );
+		$hosts  = self::hosts();
+
+		$body = array_merge(
+			$record,
+			array(
+				'xnQsjsdp'   => (string) B4U_Demo_Plugin::opt( 'zoho_org_id' ),
+				'xmIwtLD'    => (string) B4U_Demo_Plugin::opt( 'zoho_form_id' ),
+				'actionType' => (string) apply_filters( 'b4u_demo_zoho_action_type', 'Leads' ),
+				'returnURL'  => home_url( '/' ),
+			)
+		);
+
+		$res  = wp_remote_post( 'https://' . $hosts['crm'] . '/crm/WebToLeadForm', array( 'timeout' => 25, 'body' => $body ) );
+		$code = is_wp_error( $res ) ? 0 : (int) wp_remote_retrieve_response_code( $res );
+		$ok   = $code > 0 && $code < 400;
+
+		if ( $ok ) {
+			delete_option( 'b4u_demo_zoho_last_error' );
+		} else {
+			update_option( 'b4u_demo_zoho_last_error', 'Zoho did not accept the webform post (HTTP ' . $code . ')', false );
+		}
+
+		return array(
+			'ok'      => $ok,
+			'mode'    => 'webform',
+			'message' => $ok ? 'Lead created with the Zoho webform.' : 'Zoho did not accept the webform post (HTTP ' . $code . ').',
 			'ref'     => '',
 		);
 	}

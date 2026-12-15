@@ -13,6 +13,25 @@ defined( 'ABSPATH' ) || exit;
 final class B4U_Demo_Admin {
 
 	/**
+	 * Logical lead value => label and hint, for the mapping table.
+	 *
+	 * @return array<string,array{label:string,hint:string}>
+	 */
+	private static function fields() {
+		return array(
+			'first_name'  => array( 'label' => 'First name', 'hint' => 'Everything before the last word of the name' ),
+			'last_name'   => array( 'label' => 'Last name', 'hint' => 'Required by Zoho — a one-word name lands here' ),
+			'email'       => array( 'label' => 'Email', 'hint' => 'The visitor\'s work email' ),
+			'phone'       => array( 'label' => 'Phone', 'hint' => 'Digits with country code, e.g. +919876543210' ),
+			'company'     => array( 'label' => 'Company', 'hint' => 'Company or brand they typed' ),
+			'city'        => array( 'label' => 'City', 'hint' => 'Optional field on the form' ),
+			'lead_source' => array( 'label' => 'Lead source', 'hint' => 'Always "Demo Studio"' ),
+			'description' => array( 'label' => 'Description', 'hint' => 'Page URL, industry, what they sell, demo layout' ),
+			'layout'      => array( 'label' => 'Demo layout code', 'hint' => 'Optional: only if you made a custom field for it' ),
+		);
+	}
+
+	/**
 	 * Render the page.
 	 */
 	public static function render() {
@@ -28,20 +47,19 @@ final class B4U_Demo_Admin {
 		$float    = '1' === B4U_Demo_Plugin::opt( 'show_float' );
 		$phone_on = '1' === B4U_Demo_Plugin::opt( 'require_phone' );
 		$zoho_ok     = class_exists( 'B4U_Demo_Zoho' ) && B4U_Demo_Zoho::is_connected();
-		$zoho_mode   = class_exists( 'B4U_Demo_Zoho' ) ? B4U_Demo_Zoho::mode_label() : 'Plugin file missing';
+		$zoho_mode   = class_exists( 'B4U_Demo_Zoho' ) ? B4U_Demo_Zoho::mode() : 'none';
 		$zoho_uri    = class_exists( 'B4U_Demo_Zoho' ) ? B4U_Demo_Zoho::redirect_uri() : '';
+		$zoho_scope  = class_exists( 'B4U_Demo_Zoho' ) ? B4U_Demo_Zoho::scope() : '';
 		$zoho_when   = (int) get_option( 'b4u_demo_zoho_connected_at', 0 );
 		$zoho_err    = (string) get_option( 'b4u_demo_zoho_last_error', '' );
-		$zoho_flag   = isset( $_GET['b4u_zoho'] ) ? sanitize_key( wp_unslash( $_GET['b4u_zoho'] ) ) : '';
-		$zoho_msg    = isset( $_GET['b4u_zoho_msg'] ) ? sanitize_text_field( wp_unslash( urldecode( (string) $_GET['b4u_zoho_msg'] ) ) ) : '';
-		$zoho_nonce  = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_connect' ), 'b4u_demo_zoho' );
-		$zoho_off    = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_disconnect' ), 'b4u_demo_zoho' );
-		$zoho_try    = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_test' ), 'b4u_demo_zoho' );
+		$notice      = isset( $_GET['b4u_notice'] ) ? sanitize_key( wp_unslash( $_GET['b4u_notice'] ) ) : '';
+		$notice_msg  = isset( $_GET['b4u_notice_msg'] ) ? sanitize_text_field( wp_unslash( urldecode( (string) $_GET['b4u_notice_msg'] ) ) ) : '';
+		$zoho_connect = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_connect' ), 'b4u_demo_zoho_connect' );
+		$zoho_off     = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_disconnect' ), 'b4u_demo_zoho_disconnect' );
+		$zoho_try     = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_zoho_test' ), 'b4u_demo_zoho_test' );
 		$mailtest = wp_nonce_url( admin_url( 'admin-post.php?action=b4u_demo_mailtest' ), 'b4u_demo_mailtest' );
 		$site_host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
 		$from_addr = B4U_Demo_Plugin::mail_from_preview();
-		$mail_path = B4U_Demo_Plugin::mail_path_preview();
-		$smtp_on   = '1' === B4U_Demo_Plugin::opt( 'smtp_enabled' );
 		$from_host = (string) substr( (string) $from_addr, (int) strrpos( (string) $from_addr, '@' ) + 1 );
 		$temp_from = false !== strpos( $from_host, 'hostingersite' ) || false !== strpos( $from_host, 'wpengine' ) || false !== strpos( $from_host, 'localhost' );
 		$log      = get_option( 'b4u_demo_mail_log', array() );
@@ -63,57 +81,6 @@ final class B4U_Demo_Admin {
 			<form method="post" action="options.php">
 				<?php settings_fields( 'b4u_demo_group' ); ?>
 				<table class="form-table" role="presentation">
-					<tr>
-						<th scope="row">Outgoing mail (SMTP)</th>
-						<td>
-							<input type="hidden" name="b4u_demo_smtp_enabled" value="0" />
-							<label>
-								<input type="checkbox" name="b4u_demo_smtp_enabled" value="1" <?php checked( $smtp_on ); ?> />
-								Send through a real mailbox instead of PHP mail()
-							</label>
-							<p class="description" style="max-width:720px">
-								No extra plugin: this uses the PHPMailer that ships inside WordPress.
-								Shared hosting drops PHP mail for outside recipients, which is exactly why a test to your own domain arrives and a notification to a visitor's Gmail never does.
-							</p>
-							<table class="form-table" role="presentation" style="margin-top:6px">
-								<tr>
-									<th scope="row" style="width:150px"><label for="b4u_demo_smtp_host">SMTP host</label></th>
-									<td><input type="text" class="regular-text" id="b4u_demo_smtp_host" name="b4u_demo_smtp_host"
-										value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'smtp_host' ) ); ?>" placeholder="smtp.hostinger.com" />
-										<p class="description">Hostinger: <code>smtp.hostinger.com</code></p></td>
-								</tr>
-								<tr>
-									<th scope="row"><label for="b4u_demo_smtp_port">Port</label></th>
-									<td><input type="number" class="small-text" id="b4u_demo_smtp_port" name="b4u_demo_smtp_port"
-										value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'smtp_port' ) ); ?>" min="1" max="65535" />
-										<p class="description">465 with SSL, 587 with TLS.</p></td>
-								</tr>
-								<tr>
-									<th scope="row"><label for="b4u_demo_smtp_enc">Encryption</label></th>
-									<td>
-										<select id="b4u_demo_smtp_enc" name="b4u_demo_smtp_enc">
-											<?php $enc = B4U_Demo_Plugin::opt( 'smtp_enc' ); ?>
-											<option value="ssl" <?php selected( $enc, 'ssl' ); ?>>SSL</option>
-											<option value="tls" <?php selected( $enc, 'tls' ); ?>>TLS (STARTTLS)</option>
-											<option value="none" <?php selected( $enc, 'none' ); ?>>None</option>
-										</select>
-									</td>
-								</tr>
-								<tr>
-									<th scope="row"><label for="b4u_demo_smtp_user">Mailbox</label></th>
-									<td><input type="email" class="regular-text" id="b4u_demo_smtp_user" name="b4u_demo_smtp_user"
-										value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'smtp_user' ) ); ?>" placeholder="satyam.p@arsrobot.com" autocomplete="off" />
-										<p class="description">The full email address you sign in to your mailbox with. Mail is sent From this address unless you set one above.</p></td>
-								</tr>
-								<tr>
-									<th scope="row"><label for="b4u_demo_smtp_pass">Password</label></th>
-									<td><input type="password" class="regular-text" id="b4u_demo_smtp_pass" name="b4u_demo_smtp_pass"
-										value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'smtp_pass' ) ); ?>" autocomplete="new-password" />
-										<p class="description">The mailbox password (Hostinger hPanel → Email → your mailbox). Stored in wp_options like any SMTP plugin would.</p></td>
-								</tr>
-							</table>
-						</td>
-					</tr>
 					<tr>
 						<th scope="row"><label for="b4u_demo_from_email">From address</label></th>
 						<td>
@@ -178,109 +145,193 @@ final class B4U_Demo_Admin {
 							<p class="description">One mail per demo request. Leave the site admin address if you are unsure.</p>
 						</td>
 					</tr>
-					<tr>
-						<th scope="row"><label for="b4u_demo_zoho_dc">Zoho data centre</label></th>
-						<td>
-							<?php $dc = B4U_Demo_Plugin::opt( 'zoho_dc' ); ?>
-							<select id="b4u_demo_zoho_dc" name="b4u_demo_zoho_dc">
-								<?php
-								$zoho_dcs = array(
-									'in'     => 'India (zoho.in)',
-									'com'    => 'Global (zoho.com)',
-									'eu'     => 'Europe (zoho.eu)',
-									'com.au' => 'Australia (zoho.com.au)',
-									'jp'     => 'Japan (zoho.jp)',
-								);
-								foreach ( $zoho_dcs as $code => $label ) :
-									?>
-									<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $dc, $code ); ?>><?php echo esc_html( $label ); ?></option>
-								<?php endforeach; ?>
-							</select>
-							<p class="description">Must match the data centre your Zoho account lives in — a mismatch shows up as an invalid_client error.</p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="b4u_demo_zoho_client_id">Client ID</label></th>
-						<td>
-							<input type="text" class="regular-text" id="b4u_demo_zoho_client_id" name="b4u_demo_zoho_client_id"
-								value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'zoho_client_id' ) ); ?>" autocomplete="off" />
-							<p class="description">Zoho API console → your client → Client ID.</p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="b4u_demo_zoho_client_secret">Client secret</label></th>
-						<td>
-							<input type="password" class="regular-text" id="b4u_demo_zoho_client_secret" name="b4u_demo_zoho_client_secret"
-								value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'zoho_client_secret' ) ); ?>" autocomplete="new-password" />
-							<p class="description">Stored in <code>wp_options</code> and only ever sent to Zoho from the server.</p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="b4u_demo_zoho_webhook">Webhook URL</label></th>
-						<td>
-							<input type="url" class="large-text" id="b4u_demo_zoho_webhook" name="b4u_demo_zoho_webhook"
-								value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'zoho_webhook' ) ); ?>" placeholder="https://flow.zoho.in/…" />
-							<p class="description">
-								Optional and used only while the API is not connected: paste a Zoho Flow / Zapier catch hook and every lead is posted there as JSON.
-								Much quicker to set up than the API console — good enough to get leads flowing today.
-							</p>
-						</td>
-					</tr>
 				</table>
 				<?php submit_button( 'Save settings' ); ?>
 			</form>
 
-			<h2 style="margin-top:26px">Zoho CRM</h2>
-			<?php if ( 'connected' === $zoho_flag ) : ?>
-				<div class="notice notice-success inline" style="margin:8px 0 0"><p><strong>Connected.</strong> <?php echo esc_html( $zoho_msg ); ?></p></div>
-			<?php elseif ( 'disconnected' === $zoho_flag ) : ?>
-				<div class="notice notice-warning inline" style="margin:8px 0 0"><p><?php echo esc_html( $zoho_msg ); ?></p></div>
-			<?php elseif ( 'sent' === $zoho_flag ) : ?>
-				<div class="notice notice-success inline" style="margin:8px 0 0"><p><?php echo esc_html( '' !== $zoho_msg ? $zoho_msg : 'Zoho accepted the lead.' ); ?></p></div>
-			<?php elseif ( 'error' === $zoho_flag ) : ?>
-				<div class="notice notice-error inline" style="margin:8px 0 0"><p><strong>Zoho said no.</strong> <?php echo esc_html( '' !== $zoho_msg ? $zoho_msg : 'Unknown error.' ); ?></p></div>
+			<h2 style="margin-top:28px">Zoho CRM</h2>
+
+			<?php if ( 'connected' === $notice ) : ?>
+				<div class="notice notice-success is-dismissible"><p><strong>Zoho connected.</strong> The refresh token is stored on this server; new demo leads now go straight into the Leads module.</p></div>
+			<?php elseif ( 'disconnected' === $notice ) : ?>
+				<div class="notice notice-warning is-dismissible"><p>Zoho disconnected and the stored token was removed.</p></div>
+			<?php elseif ( 'state' === $notice ) : ?>
+				<div class="notice notice-error"><p>The OAuth state check failed. Press <strong>Connect to Zoho</strong> again from this screen.</p></div>
+			<?php elseif ( 'denied' === $notice ) : ?>
+				<div class="notice notice-error"><p>Zoho did not return an authorisation code (access denied or redirect URI mismatch).<?php echo '' !== $notice_msg ? ' ' . esc_html( $notice_msg ) : ''; ?></p></div>
+			<?php elseif ( 'sent' === $notice ) : ?>
+				<div class="notice notice-success is-dismissible"><p><?php echo esc_html( '' !== $notice_msg ? $notice_msg : 'Zoho accepted the test lead.' ); ?></p></div>
+			<?php elseif ( 'error' === $notice ) : ?>
+				<div class="notice notice-error"><p><strong>Zoho said no.</strong> <?php echo esc_html( '' !== $notice_msg ? $notice_msg : 'Unknown error.' ); ?></p></div>
 			<?php endif; ?>
 
-			<p style="max-width:780px;color:#646970;margin-top:4px">
-				Every stored lead is pushed to Zoho CRM the moment the form is submitted, with name, email, phone, company, city and the demo layout.
-				Delivery now goes through <strong><?php echo esc_html( $zoho_mode ); ?></strong>.
-				<?php if ( $zoho_ok ) : ?>
-					Connected <?php echo esc_html( $zoho_when ? human_time_diff( $zoho_when, time() ) . ' ago' : 'just now' ); ?>.
-				<?php endif; ?>
+			<?php if ( '' !== $zoho_err ) : ?>
+				<div class="notice notice-error"><p><strong>Last Zoho error:</strong> <?php echo esc_html( $zoho_err ); ?></p></div>
+			<?php endif; ?>
+
+			<p style="max-width:760px;color:#646970">
+				Every stored lead is pushed to Zoho CRM the moment the form is submitted. Delivery now goes through <strong><?php echo esc_html( B4U_Demo_Zoho::mode_label() ); ?></strong>.
 				A failed push never blocks the visitor: the lead is already saved below and can be pushed again from its row.
 			</p>
-			<?php if ( '' !== $zoho_err ) : ?>
-				<div class="notice notice-warning inline" style="margin:10px 0 0"><p><strong>Last Zoho error:</strong> <code><?php echo esc_html( $zoho_err ); ?></code></p></div>
-			<?php endif; ?>
 
-			<table class="form-table" role="presentation">
-				<tr>
-					<th scope="row">Redirect URI</th>
-					<td>
-						<input type="text" readonly class="large-text code" onfocus="this.select()" value="<?php echo esc_attr( $zoho_uri ); ?>" />
-						<p class="description">
-							Paste this <strong>exactly</strong> into the Zoho API console (Client → Redirect URI), choose scope <code>ZohoCRM.modules.leads.CREATE</code>,
-							then press Save settings above before pressing Connect.
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">Connection</th>
-					<td>
-						<?php if ( $zoho_ok ) : ?>
-							<a class="button" href="<?php echo esc_url( $zoho_off ); ?>">Disconnect Zoho</a>
-							<a class="button" href="<?php echo esc_url( $zoho_try ); ?>">Send a test lead</a>
-							<span class="description">Test lead uses <code><?php echo esc_html( B4U_Demo_Plugin::opt( 'notify_email' ) ); ?></code> and can be deleted in Zoho.</span>
-						<?php else : ?>
-							<a class="button button-primary" href="<?php echo esc_url( $zoho_nonce ); ?>">Connect Zoho</a>
-							<?php if ( '' !== B4U_Demo_Plugin::opt( 'zoho_webhook' ) ) : ?>
+			<form method="post" action="options.php" style="margin-top:18px">
+				<?php settings_fields( B4U_Demo_Plugin::ZOHO_GROUP ); ?>
+
+				<h2 style="margin-bottom:4px">1. Account</h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="b4u_demo_zoho_datacenter">Zoho data centre</label></th>
+						<td>
+							<?php $dc = B4U_Demo_Plugin::opt( 'zoho_datacenter' ); ?>
+							<select name="b4u_demo_zoho_datacenter" id="b4u_demo_zoho_datacenter">
+								<?php foreach ( B4U_Demo_Zoho::HOSTS as $code => $hosts ) : ?>
+									<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $dc, $code ); ?>>
+										<?php echo esc_html( '.' . $code . ' — ' . $hosts['crm'] ); ?>
+									</option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description">Where the CRM account lives. India accounts use <code>.in</code>.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_zoho_delivery">Send leads by</label></th>
+						<td>
+							<?php $delivery = B4U_Demo_Plugin::opt( 'zoho_delivery' ); ?>
+							<select name="b4u_demo_zoho_delivery" id="b4u_demo_zoho_delivery">
+								<option value="auto" <?php selected( $delivery, 'auto' ); ?>>Automatic (API → webhook → webform)</option>
+								<option value="api" <?php selected( $delivery, 'api' ); ?>>Zoho CRM API (OAuth)</option>
+								<option value="webhook" <?php selected( $delivery, 'webhook' ); ?>>Webhook only</option>
+								<option value="webform" <?php selected( $delivery, 'webform' ); ?>>Web-to-Lead form only</option>
+							</select>
+							<p class="description">Automatic uses whichever method is configured, in that order.</p>
+						</td>
+					</tr>
+				</table>
+
+				<h2 style="margin-bottom:4px">2. Zoho CRM API (OAuth)</h2>
+				<p class="description" style="max-width:760px">
+					Create a <strong>Server-based Application</strong> in the Zoho API console for this data centre, add the redirect URI below exactly as written, and copy the Client ID and Client Secret here. The secret and the refresh token stay in this database — the browser never sees them.
+				</p>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="b4u_demo_zoho_client_id">Client ID</label></th>
+						<td><input type="text" class="regular-text" id="b4u_demo_zoho_client_id" name="b4u_demo_zoho_client_id"
+							value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'zoho_client_id' ) ); ?>" placeholder="1000.XXXXXXXXXXXXXXXXXXXX" autocomplete="off" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_zoho_client_secret">Client Secret</label></th>
+						<td>
+							<input type="password" class="regular-text" id="b4u_demo_zoho_client_secret" name="b4u_demo_zoho_client_secret"
+								value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'zoho_client_secret' ) ); ?>" autocomplete="new-password" />
+							<p class="description">Stored server-side. Never localised to the page or the JS config.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Redirect URI</th>
+						<td>
+							<code style="display:inline-block;padding:6px 10px;background:#f6f7f7;border:1px solid #dcdcde;border-radius:4px"><?php echo esc_html( $zoho_uri ); ?></code>
+							<p class="description">Paste this into the Zoho API console as the authorised redirect URI. It must match character for character.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Status</th>
+						<td>
+							<?php if ( $zoho_ok ) : ?>
+								<p style="margin:0 0 8px;color:#065f46"><strong>Connected.</strong>
+									<?php if ( $zoho_when ) : ?>
+										Token stored <?php echo esc_html( human_time_diff( $zoho_when, time() ) ); ?> ago.
+									<?php endif; ?>
+								</p>
+								<a class="button" href="<?php echo esc_url( $zoho_off ); ?>">Disconnect</a>
 								<a class="button" href="<?php echo esc_url( $zoho_try ); ?>">Send a test lead</a>
+							<?php else : ?>
+								<p style="margin:0 0 8px;color:#92400e">Not connected. Save the Client ID and Secret first, then connect.</p>
+								<a class="button button-primary" href="<?php echo esc_url( $zoho_connect ); ?>">Connect to Zoho</a>
+								<?php if ( '' !== B4U_Demo_Plugin::opt( 'zoho_webhook' ) || '' !== B4U_Demo_Plugin::opt( 'zoho_form_id' ) ) : ?>
+									<a class="button" href="<?php echo esc_url( $zoho_try ); ?>">Send a test lead</a>
+								<?php endif; ?>
 							<?php endif; ?>
-							<span class="description">Connect opens Zoho, asks you to allow lead creation, and returns here with a stored refresh token.</span>
-						<?php endif; ?>
-					</td>
-				</tr>
-			</table>
+							<p class="description">Scope requested: <code><?php echo esc_html( $zoho_scope ); ?></code></p>
+						</td>
+					</tr>
+				</table>
+
+				<h2 style="margin-bottom:4px">3. Web-to-Lead form (fallback)</h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="b4u_demo_zoho_org_id">Org ID (xnQsjsdp)</label></th>
+						<td><input type="text" class="regular-text" id="b4u_demo_zoho_org_id" name="b4u_demo_zoho_org_id"
+							value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'zoho_org_id' ) ); ?>" placeholder="60012345678" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="b4u_demo_zoho_form_id">Form ID (xmIwtLD)</label></th>
+						<td><input type="text" class="regular-text" id="b4u_demo_zoho_form_id" name="b4u_demo_zoho_form_id"
+							value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'zoho_form_id' ) ); ?>" placeholder="98a3b8cd92ef…" />
+							<p class="description">Developer Space → Webforms → module Leads → copy both hidden values from the embed code.</p>
+						</td>
+					</tr>
+				</table>
+
+				<h2 style="margin-bottom:4px">4. Webhook (optional)</h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="b4u_demo_zoho_webhook">Webhook URL</label></th>
+						<td><input type="url" class="large-text" id="b4u_demo_zoho_webhook" name="b4u_demo_zoho_webhook"
+							value="<?php echo esc_attr( B4U_Demo_Plugin::opt( 'zoho_webhook' ) ); ?>" placeholder="https://flow.zoho.in/…" />
+							<p class="description">Zoho Flow or Zapier incoming webhook. JSON body with the same field names as the API map.</p>
+						</td>
+					</tr>
+				</table>
+
+				<?php submit_button( 'Save connection settings' ); ?>
+			</form>
+
+			<h2 style="margin-top:28px">Field mapping</h2>
+			<form method="post" action="options.php" style="margin-top:18px">
+				<?php settings_fields( B4U_Demo_Plugin::MAP_GROUP ); ?>
+				<p class="description" style="max-width:780px;margin-bottom:12px">
+					Left column is what the demo produces. <strong>API field</strong> is the Zoho CRM field API name (Setup → Modules and Fields → Leads → hover a field → API name) — used by the OAuth API and the webhook. <strong>Webform field</strong> is the input name inside the Web-to-Lead embed code. Leave a row empty to stop sending that value.
+				</p>
+				<table class="widefat striped" style="max-width:900px">
+					<thead>
+						<tr>
+							<th style="width:22%">Demo value</th>
+							<th style="width:34%">API field (Zoho CRM)</th>
+							<th style="width:34%">Webform input name</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+						$map_api = B4U_Demo_Zoho::map( 'api' );
+						$map_wf  = B4U_Demo_Zoho::map( 'webform' );
+						foreach ( self::fields() as $key => $meta ) :
+							?>
+							<tr>
+								<td>
+									<strong><?php echo esc_html( $meta['label'] ); ?></strong><br />
+									<span style="color:#646970;font-size:12px"><?php echo esc_html( $meta['hint'] ); ?></span>
+								</td>
+								<td>
+									<input type="text" class="regular-text" style="width:100%"
+										name="b4u_demo_map_api[<?php echo esc_attr( $key ); ?>]"
+										value="<?php echo esc_attr( isset( $map_api[ $key ] ) ? $map_api[ $key ] : '' ); ?>"
+										placeholder="<?php echo esc_attr( B4U_Demo_Zoho::DEFAULT_API_MAP[ $key ] ); ?>" />
+								</td>
+								<td>
+									<input type="text" class="regular-text" style="width:100%"
+										name="b4u_demo_map_webform[<?php echo esc_attr( $key ); ?>]"
+										value="<?php echo esc_attr( isset( $map_wf[ $key ] ) ? $map_wf[ $key ] : '' ); ?>"
+										placeholder="<?php echo esc_attr( B4U_Demo_Zoho::DEFAULT_WEBFORM_MAP[ $key ] ); ?>" />
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+				<p class="description" style="max-width:780px">
+					Zoho rejects a lead without <code>Last_Name</code>, so that row must stay filled in. The API map is also what the webhook sends, so one mapping covers both paths.
+				</p>
+				<?php submit_button( 'Save field mapping' ); ?>
+			</form>
 
 			<hr />
 
@@ -412,20 +463,20 @@ final class B4U_Demo_Admin {
 
 			<h2 style="margin-top:28px">Email delivery</h2>
 			<?php if ( 'ok' === $mail_flag ) : ?>
-				<div class="notice notice-success inline" style="margin:8px 0 0"><p><strong>Test message accepted.</strong> Check <code><?php echo esc_html( $mail_to ); ?></code> — including the spam folder. If it never arrives, the host is dropping mail after WordPress hands it over; fill the <strong>Outgoing mail (SMTP)</strong> fields above.</p></div>
+				<div class="notice notice-success inline" style="margin:8px 0 0"><p><strong>Test message accepted.</strong> Check <code><?php echo esc_html( $mail_to ); ?></code> — including the spam folder. If it never arrives, the host is dropping mail after WordPress hands it over — set a real mailbox on your domain with your host, or send notifications to an address on the same domain.</p></div>
 			<?php elseif ( 'fail' === $mail_flag ) : ?>
 				<div class="notice notice-error inline" style="margin:8px 0 0"><p><strong>Test message failed.</strong> <?php echo esc_html( '' !== $mail_err ? $mail_err : 'WordPress could not hand the message to the server.' ); ?></p></div>
 			<?php endif; ?>
 			<p style="max-width:760px;color:#646970;margin-top:4px">
-				Lead notifications go out as <code><?php echo esc_html( $from_addr ); ?></code> through <code><?php echo esc_html( $mail_path ); ?></code>, with <code>Reply-To</code> set to your notification address.
+				Lead notifications go out with <code>wp_mail()</code> as <code><?php echo esc_html( $from_addr ); ?></code>, with <code>Reply-To</code> set to your notification address.
 				If one does not arrive, this panel shows why the last attempt failed. Mail is a convenience here — the lead is stored and sent to Zoho before any message is attempted.
 			</p>
 			<?php if ( $temp_from ) : ?>
 				<div class="notice notice-warning inline" style="margin:10px 0 0">
 					<p>
 						<strong>This site is still on a temporary host.</strong> Mail is going out from <code><?php echo esc_html( $from_host ); ?></code>, which has no SPF record — Gmail and Outlook routinely bin it while a test to your own mailbox still looks fine.
-						Set a <strong>From address</strong> on your real domain above (for example <code>noreply&#64;<?php echo esc_html( (string) ( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ? preg_replace( '/^www\./i', '', $site_host ) : 'yourdomain.com' ) ); ?></code> is still the preview host — use your live domain), or fill the <strong>Outgoing mail (SMTP)</strong> fields above with your mailbox — no extra plugin needed.
-						Testing a code to a Gmail address below is the quickest way to see this.
+						Set a <strong>From address</strong> on your real domain above — the preview host has no SPF record, so Gmail and Outlook bin its mail while a test to your own mailbox still looks fine.
+						This only affects the notification email; every lead is already stored and sent to Zoho regardless.
 					</p>
 				</div>
 			<?php endif; ?>
@@ -469,8 +520,7 @@ final class B4U_Demo_Admin {
 				<span class="description">Try a Gmail or Outlook address too — that is what your visitors use.</span>
 			</form>
 			<p class="description" style="max-width:760px">
-				If the log says <em>handed over</em> but nothing arrives, WordPress did its part: the host or the receiving mailbox dropped it.
-Fill the built-in <strong>Outgoing mail (SMTP)</strong> fields above with your mailbox credentials — that is the reliable fix on shared hosting, and it needs no extra plugin.
+				If the log says <em>handed over</em> but nothing arrives, WordPress did its part: the host or the receiving mailbox dropped it. That is a hosting matter, not a plugin one.
 				A mail failure never blocks a visitor: the lead is saved and pushed to Zoho first, so a broken mailbox costs you only the notification.
 			</p>
 

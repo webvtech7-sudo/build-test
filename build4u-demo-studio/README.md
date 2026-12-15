@@ -25,22 +25,29 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy, notification email and Zoho CRM.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 2.0.1
+
+- **Zoho now connects exactly the way `build4u-audit-engine` does** — same panel, same order, same words. One **Save connection settings** form (data centre, **Send leads by** = Automatic / API / Webhook / Web-to-Lead, Client ID, Client Secret, Web-to-Lead Org ID and Form ID, webhook URL), then the **Redirect URI** to paste into the Zoho API console with the exact scope next to it, then **Connect to Zoho** → Zoho consent → back here with a *Connected* notice and the token age. **Disconnect** forgets the refresh token; **Send a test lead** proves the path without a real visitor.
+- **Three transports, one code path.** `api` (OAuth, `crm/v8/Leads`), `webhook` (Zoho Flow / Zapier JSON) and `webform` (Zoho **Web-to-Lead**, `xnQsjsdp` / `xmIwtLD` from the embed code) — the audit plugin's delivery code, reused. **Automatic** picks the first one that is configured, in that order.
+- **Editable field mapping.** A table maps each demo value (first name, last name, email, phone, company, city, lead source, description, layout code) to the **Zoho CRM API field name** and to the **Web-to-Lead input name**, so a renamed or Hindi-language field works without touching PHP. Empty row = that value is not sent.
+- **The SMTP panel is gone.** 1.9.0's built-in SMTP settings are removed from the plugin — no toggle, no password field, no `phpmailer_init` hook. Mail is plain `wp_mail()` again with the `From` / `Reply-To` logic of 1.8.2, the eight-entry log and the **Send a test email** button kept for diagnosis. Stale `b4u_demo_smtp_*` rows were never written after this update.
+- The lead pipeline is untouched: form → row in `wp_b4u_demo_leads` → Zoho → notification email, and a Zoho failure never blocks the demo.
+
 ### What is new in 2.0.0
 
 - **The email code step is gone.** A six-digit code was a delivery problem pretending to be a filter: when the host drops mail, real visitors never got a demo. The form now builds immediately. Nothing to wait for, nothing to resend, nothing that can silently eat a lead.
 - **Phone number in the form.** A `type="tel"` field with `inputmode="tel"` and `autocomplete="tel"` sits between email and company. It is required by default (**Demo Studio → Phone number** turns the rule off), validated in the browser *and* on the server, and normalised to `+` and digits only — the shape Zoho accepts. Stored in a new `phone` column, shown in the lead table (tap-to-call, `tel:`), included in the CSV, and in the notification email.
-- **Leads go to Zoho CRM.** Two ways, both server-side:
-  - **Zoho CRM API (OAuth).** Paste the Client ID and Client Secret from the Zoho API console, copy the **Redirect URI** the panel prints, choose the matching data centre (`in` / `com` / `eu` / `com.au` / `jp`), press **Connect Zoho**, approve lead creation, done. The refresh token is stored and the access token is cached until it expires. Leads are created in the **Leads** module with `Last_Name`, `First_Name`, `Email`, `Phone`, `Company`, `City`, `Lead_Source = Demo Studio` and a `Description` listing the industry, what they sell and the demo layout. Zoho insists on `Last_Name`, so a one-word name is used as the last name instead of being rejected.
+- **Leads go to Zoho CRM.** Server-side, in three possible ways (all driven by the field map in 2.0.1):
+  - **Zoho CRM API (OAuth).** Paste the Client ID and Client Secret from the Zoho API console, copy the **Redirect URI** the panel prints, choose the matching data centre (`in` / `com` / `eu` / `com.au` / `jp`), press **Connect to Zoho**, approve lead creation, done. The refresh token is stored and the access token is cached until it expires. Leads are created in the **Leads** module with `Last_Name`, `First_Name`, `Email`, `Phone`, `Company`, `City`, `Lead_Source = Demo Studio` and a `Description` listing the industry, what they sell and the demo layout. Zoho insists on `Last_Name`, so a one-word name is used as the last name instead of being rejected.
   - **Webhook (Zoho Flow / Zapier / Make).** No API console at all: paste a catch-hook URL and the same record is posted as JSON. Used whenever the API is not connected — good enough to have leads flowing in five minutes.
 - **A failed push never costs a lead.** The row is written to `wp_b4u_demo_leads` first, then pushed. `zoho_status`, `zoho_ref` and `zoho_error` are stored per lead, the table shows **sent + record id** or **failed + the reason with a “Push again” link**, and **Send a test lead** proves the connection without touching a real visitor. If Zoho is down, the demo still builds and the notification email reports `Zoho: failed: …`.
 - Mail is now a convenience, not a gate: **lead → database → Zoho → notification email**. A broken mailbox costs a notification, never a lead.
 
-### What is new in 1.9.0
+### Removed in 2.0.1 — built-in SMTP (1.9.0)
 
-- **Built-in SMTP — no extra plugin.** Demo Studio → **Outgoing mail (SMTP)** takes a host, port, encryption (SSL / STARTTLS / none), mailbox address and password, and points the **PHPMailer that already ships inside WordPress** at that server. Shared hosting drops PHP mail for outside recipients, which is exactly why a test to your own domain arrives and a code to Gmail never does; sending through the mailbox's own server fixes that without installing WP Mail SMTP.
-- Hostinger preset in the field hints: `smtp.hostinger.com`, port `465`, SSL, mailbox = the full address, password = the hPanel mailbox password.
-- When SMTP is on and no From address is set, mail is sent **From the authenticated mailbox**, so SPF lines up on its own. The Email delivery panel prints the live path — `SMTP smtp.hostinger.com:465 (SSL)` — and the address in use.
-- The credentials live in `wp_options` exactly as an SMTP plugin would store them; leaving the toggle off keeps the old `wp_mail()` behaviour.
+- The **Outgoing mail (SMTP)** panel is gone: no host, port, encryption, mailbox or password fields, no toggle, no `phpmailer_init` hook, no stored credentials. `wp_options` has no `b4u_demo_smtp_*` rows. The 1.9.0 release notes stay in the changelog only so an older entry is not mistaken for current behaviour.
+- Mail is plain `wp_mail()` again, with the `From` / `Reply-To` and temporary-host logic of 1.8.2, the eight-entry log and **Send a test email** kept so a silent host is still visible in one click.
+- Why: the mail server belongs to the host or to an SMTP plugin, not to a demo builder — and the Zoho connection is what actually needs configuring here.
 
 ### Fixed in 1.8.2
 
@@ -54,7 +61,7 @@ build4u-demo-studio/
 - **Codes that never arrive are now diagnosable.** Every message the plugin sends goes through one mail path: `From: noreply@<your-domain>` (never `wordpress@`), `Reply-To` set to the notification address, `Content-Type: text/plain`, and a **log entry whether it worked or not** — failures carry the exact `wp_mail_failed` message. **Demo Studio → Email delivery** lists the last eight attempts and has a **Send a test email** button, so a silent host is visible in one click instead of guessed at.
 - **Dead domains are refused before a code is sent.** The address's domain is checked for an MX (or A) record, which catches the classic `gmial.com` / `gmail.co` typos. A host that cannot resolve DNS at all is detected first, and the check is skipped there rather than blocking every visitor.
 - **Clearer code panel.** The fine print now says what to do when the mail is slow: check spam, press Resend after the countdown, or Change details if the address was mistyped.
-- If the log says *handed over* and nothing arrives, WordPress has done its part and the host or receiving mailbox dropped it: install an SMTP plugin (WP Mail SMTP / Post SMTP / FluentSMTP) with your mailbox credentials, or untick **Email verification** until mail works.
+- If the log says *handed over* but nothing arrives, WordPress has done its part and the host or receiving mailbox dropped it — a hosting matter. A `From` address on your own domain is the fix; the lead itself is already stored and in Zoho.
 
 ### What is new in 1.8.0
 
