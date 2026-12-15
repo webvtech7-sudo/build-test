@@ -49,6 +49,7 @@
 		thanksTitle: root.querySelector('[data-b4u-demo-thanks-title]'),
 		thanksNote: root.querySelector('[data-b4u-demo-thanks-note]'),
 		thanksClose: root.querySelector('[data-b4u-demo-thanks-close]'),
+		thanksHome: root.querySelector('[data-b4u-demo-thanks-home]'),
 		devices: Array.prototype.slice.call(root.querySelectorAll('[data-b4u-demo-device]'))
 		};
 
@@ -294,10 +295,10 @@
 		restaurant: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
 		medical: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
 		education: ['education-1', 'education-2', 'education-3', 'education-4', 'education-5'],
-		// New industries borrow the closest bundled set: one plugin, no CDN,
-		// and a missing frame still falls back to the gradient artwork.
-		construction: ['real_estate-1', 'real_estate-2', 'real_estate-3', 'real_estate-4', 'real_estate-5'],
-		manufacturing: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5'],
+		// Industries without their own set borrow the closest bundled one: one
+		// plugin, no CDN, and a missing frame still falls back to the gradient.
+		construction: ['construction-1', 'construction-2', 'construction-3', 'construction-4', 'construction-5'],
+		manufacturing: ['manufacturing-1', 'manufacturing-2', 'manufacturing-3', 'manufacturing-4', 'manufacturing-5'],
 		ecommerce: ['saas-1', 'saas-2', 'saas-3', 'saas-4', 'saas-5'],
 		hospitality: ['restaurant-1', 'restaurant-2', 'restaurant-3', 'restaurant-4', 'restaurant-5'],
 		fitness: ['medical-1', 'medical-2', 'medical-3', 'medical-4', 'medical-5'],
@@ -310,7 +311,7 @@
 		real_estate: 'Modern apartment interior and property handover',
 		restaurant: 'Restaurant kitchen, dining room and plated dishes',
 		medical: 'Clinic consultation and treatment room',
-		construction: 'Interior site work and finished rooms',
+		construction: 'Site work and finished interiors',
 		manufacturing: 'Production team and workshop floor',
 		ecommerce: 'Orders, packing and dispatch at work',
 		hospitality: 'Dining room and kitchen service',
@@ -398,7 +399,7 @@
 		var layout = data.layout || { h: 1, t: 0 };
 		var spec = layout.spec || {};
 		var order = Math.max(0, Math.min(5, Number(layout.t) || 0));
-		var hero = Math.min(5, Math.max(1, Number(layout.h) || 1));
+		var hero = Math.max(1, Number(layout.h) || 1);
 
 		el.canvas.textContent = '';
 		el.canvas.className = 'b4u-demo-canvas';
@@ -435,6 +436,7 @@
 			commits: buildCommitments(bp, spec.commits),
 			deliverables: buildDeliverables(bp, spec.deliverables),
 			industries: buildIndustries(bp, data.industry, spec.cards),
+			showcase: buildShowcase(bp, data.industry, spec.showcase),
 			coverage: buildCoverage(bp, profile, spec.coverage),
 			proof: buildProof(bp, spec.proof),
 			pricing: buildPricing(bp, spec.pricing),
@@ -442,12 +444,12 @@
 		};
 
 		var orders = {
-			0: ['commits', 'deliverables', 'industries', 'coverage', 'proof', 'pricing', 'faq'],
-			1: ['deliverables', 'industries', 'coverage', 'commits', 'pricing', 'proof', 'faq'],
-			2: ['industries', 'coverage', 'commits', 'deliverables', 'proof', 'faq', 'pricing'],
-			3: ['coverage', 'proof', 'pricing', 'commits', 'industries', 'deliverables', 'faq'],
-			4: ['deliverables', 'coverage', 'proof', 'industries', 'commits', 'faq', 'pricing'],
-			5: ['pricing', 'faq', 'industries', 'deliverables', 'commits', 'coverage', 'proof']
+			0: ['commits', 'deliverables', 'showcase', 'industries', 'coverage', 'proof', 'pricing', 'faq'],
+			1: ['deliverables', 'industries', 'coverage', 'commits', 'showcase', 'pricing', 'proof', 'faq'],
+			2: ['industries', 'showcase', 'coverage', 'commits', 'deliverables', 'proof', 'faq', 'pricing'],
+			3: ['coverage', 'proof', 'pricing', 'commits', 'showcase', 'industries', 'deliverables', 'faq'],
+			4: ['deliverables', 'coverage', 'showcase', 'proof', 'industries', 'commits', 'faq', 'pricing'],
+			5: ['pricing', 'faq', 'showcase', 'industries', 'deliverables', 'commits', 'coverage', 'proof']
 		};
 
 		var sequence = Array.isArray(spec.order) && spec.order.length ? spec.order : (orders[order] || orders[0]);
@@ -515,6 +517,28 @@
 
 		copy.appendChild(actions);
 
+		/* — two compositions built for the "content left, photo right" brief:
+		   the four facts leave the panel and sit under the copy (6) or above the
+		   headline as chips (7), so the hero does not read the same twice. */
+		if (hero === 6) {
+			var facts = node('div', 'b4u-site-hero-facts');
+			(bp.badges || []).forEach(function (badge) {
+				var cell = node('div', 'b4u-site-fact');
+				cell.appendChild(node('strong', '', badge.value || ''));
+				cell.appendChild(node('span', '', badge.label || ''));
+				facts.appendChild(cell);
+			});
+			copy.appendChild(facts);
+		}
+
+		if (hero === 7) {
+			var chips = node('div', 'b4u-site-hero-chips');
+			(bp.badges || []).forEach(function (badge) {
+				chips.appendChild(node('span', 'b4u-site-hero-chip', (badge.value || '') + ' · ' + (badge.label || '')));
+			});
+			copy.insertBefore(chips, copy.firstChild);
+		}
+
 		/* the visitor's industry photo, with the four facts laid over it */
 		var media = node('div', 'b4u-site-hero-media');
 		var shot = photo(photoName(industryKey, 0), INDUSTRY_ALT[industryKey] || 'Our team at work', 'b4u-site-hero-img');
@@ -522,7 +546,11 @@
 			media.classList.add('has-photo');
 			media.appendChild(shot);
 		}
-		media.appendChild(buildPanel(bp));
+		if (hero !== 6 && hero !== 7) {
+			media.appendChild(buildPanel(bp));
+		} else {
+			media.classList.add('is-bare');
+		}
 
 		inner.appendChild(copy);
 		inner.appendChild(media);
@@ -647,6 +675,31 @@
 		}
 
 		section.appendChild(split);
+		return section;
+	}
+
+	/* 04b — the industry's own photography, as a gallery band */
+	function buildShowcase(bp, industryKey, mode) {
+		var section = node('section', 'b4u-site-section b4u-site-showcase is-' + (mode || 'gallery'));
+		section.appendChild(
+			buildHead('In the field', 'Work that looks like this', 'A look at the places and people these projects are built around.')
+		);
+
+		var grid = node('div', 'b4u-site-shots');
+		(bp.industries || []).slice(0, 3).forEach(function (item, index) {
+			var card = node('figure', 'b4u-site-shot');
+			var shot = photo(photoName(industryKey, 2 + (index % 3)), INDUSTRY_ALT[industryKey] || 'Work in the field', 'b4u-site-shot-img');
+			if (shot) {
+				card.appendChild(shot);
+			}
+			var cap = node('figcaption');
+			cap.appendChild(node('strong', '', item.title || ''));
+			cap.appendChild(node('span', '', item.desc || ''));
+			card.appendChild(cap);
+			grid.appendChild(card);
+		});
+
+		section.appendChild(grid);
 		return section;
 	}
 
@@ -1041,6 +1094,40 @@
 		}
 		if (el.select) {
 			el.select.focus();
+		}
+	}
+
+	/**
+	 * Leave the demo entirely and hand the visitor back to the page they came
+	 * from: close the thanks card, close the preview, restore the scroll and
+	 * put focus back on the floating button.
+	 */
+	function backToSite() {
+		if (el.thanks) {
+			el.thanks.hidden = true;
+		}
+		state.lockCount = 0;
+		document.body.style.overflow = '';
+
+		if (el.preview) {
+			el.preview.hidden = true;
+		}
+		if (el.scrim) {
+			el.scrim.hidden = true;
+		}
+		if (el.dialog) {
+			el.dialog.hidden = true;
+		}
+		state.current = null;
+		state.selected = false;
+
+		// A hash left behind by an older build would keep the page anchored.
+		if (window.location.hash === '#b4u-demo-preview') {
+			window.history.replaceState(null, '', window.location.pathname + window.location.search);
+		}
+
+		if (el.fab) {
+			el.fab.focus();
 		}
 	}
 
@@ -1448,6 +1535,10 @@
 
 		if (el.thanksClose) {
 			el.thanksClose.addEventListener('click', hideThanks);
+		}
+
+		if (el.thanksHome) {
+			el.thanksHome.addEventListener('click', backToSite);
 		}
 
 		if (el.thanks) {

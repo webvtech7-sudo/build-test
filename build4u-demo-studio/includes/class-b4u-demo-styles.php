@@ -161,15 +161,15 @@ final class B4U_Demo_Styles {
 	public static function layout_axes() {
 		$axes = array(
 			// hero composition (index + 1 becomes [data-hero])
-			'hero'         => array( 'split-right', 'split-left', 'centered-wide', 'cover', 'inset' ),
+			'hero'         => array( 'split-right', 'split-left', 'centered-wide', 'cover', 'inset', 'split-badges', 'split-chips' ),
 			// order of the variable sections
 			'order'        => array(
-				'commits,deliverables,industries,coverage,proof,pricing,faq',
-				'deliverables,industries,coverage,commits,pricing,proof,faq',
-				'industries,coverage,commits,deliverables,proof,faq,pricing',
-				'coverage,proof,pricing,commits,industries,deliverables,faq',
-				'deliverables,coverage,proof,industries,commits,faq,pricing',
-				'pricing,faq,industries,deliverables,commits,coverage,proof',
+				'commits,deliverables,showcase,industries,coverage,proof,pricing,faq',
+				'deliverables,industries,coverage,commits,showcase,pricing,proof,faq',
+				'industries,showcase,coverage,commits,deliverables,proof,faq,pricing',
+				'coverage,proof,pricing,commits,showcase,industries,deliverables,faq',
+				'deliverables,coverage,showcase,proof,industries,commits,faq,pricing',
+				'pricing,faq,showcase,industries,deliverables,commits,coverage,proof',
 			),
 			'about'        => array( 'media-right', 'media-left', 'stacked' ),
 			'cards'        => array( 'grid', 'asymmetric', 'rows', 'mosaic' ),
@@ -180,6 +180,7 @@ final class B4U_Demo_Styles {
 			'proof'        => array( 'stack', 'split', 'strip' ),
 			'pricing'      => array( 'cards', 'spotlight', 'table' ),
 			'faq'          => array( 'accordion', 'grid' ),
+			'showcase'     => array( 'gallery', 'strip', 'offset' ),
 			'closing'      => array( 'band', 'split' ),
 			'footer'       => array( 'columns', 'centered', 'compact' ),
 		);
