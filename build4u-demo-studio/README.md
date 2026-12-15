@@ -24,6 +24,13 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### Fixed in 1.8.2
+
+- **The From address no longer follows a temporary host.** On a preview build (`*.hostingersite.com`, WP Engine, Kinsta, localhost, an IP) the site's own hostname has no SPF record, so Gmail and Outlook bin the six-digit codes even though a test to your own mailbox looks fine. `From` is now, in order: the **From address** setting → `noreply@` on your **notification address's** domain → the site host *only if it is a real domain*. Temporary hosts are detected (filter: `build4u_demo_temp_hosts`) and never used.
+- **New setting: From address.** One field in Demo Studio; leave it empty to follow the notification mailbox's domain, or type `codes@yourdomain.com`. The panel prints the address that will actually be used, and warns in yellow when the site is still on a temporary host.
+- **The test email can go anywhere.** The Email delivery form takes an address, so a code can be tested against Gmail — the mailbox your visitors actually use — instead of only the studio inbox.
+- **Blocked code requests are logged too**: rate limits and dead domains now appear in the log as `code-blocked` with the reason, so a missing code has an answer either way.
+
 ### Fixed in 1.8.1
 
 - **Codes that never arrive are now diagnosable.** Every message the plugin sends goes through one mail path: `From: noreply@<your-domain>` (never `wordpress@`), `Reply-To` set to the notification address, `Content-Type: text/plain`, and a **log entry whether it worked or not** — failures carry the exact `wp_mail_failed` message. **Demo Studio → Email delivery** lists the last eight attempts and has a **Send a test email** button, so a silent host is visible in one click instead of guessed at.
