@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. No CDN, no framework, no external requests. No CDN, no framework, no external requests.
- * Version:           1.8.2
+ * Version:           1.9.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.8.2' );
+define( 'B4U_DEMO_VERSION', '1.9.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -116,6 +116,7 @@ final class B4U_Demo_Plugin {
 		add_action( 'admin_post_b4u_demo_snapshot', array( $this, 'view_snapshot' ) );
 		add_action( 'admin_post_b4u_demo_mailtest', array( $this, 'send_test_mail' ) );
 		add_action( 'wp_mail_failed', array( $this, 'log_mail_failure' ) );
+		add_action( 'phpmailer_init', array( $this, 'configure_phpmailer' ) );
 	}
 
 	/* ------------------------------------------------------------------
@@ -137,6 +138,12 @@ final class B4U_Demo_Plugin {
 			'subline'      => 'Three details, one industry, and an eleven-section demo built from real copy for your business.',
 			'require_otp'  => '1',
 			'from_email'   => '',
+			'smtp_enabled' => '0',
+			'smtp_host'    => '',
+			'smtp_port'    => '465',
+			'smtp_user'    => '',
+			'smtp_pass'    => '',
+			'smtp_enc'     => 'ssl',
 		);
 
 		$value = get_option( 'b4u_demo_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
@@ -151,6 +158,12 @@ final class B4U_Demo_Plugin {
 		register_setting( 'b4u_demo_group', 'b4u_demo_button_label', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Preview a free demo' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_show_float', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '1' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_headline', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'See your own website before you pay for one' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_smtp_enabled', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '0' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_smtp_host', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'smtp.hostinger.com' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_smtp_port', array( 'type' => 'string', 'sanitize_callback' => 'absint', 'default' => '465' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_smtp_user', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_smtp_pass', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => '' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_smtp_enc', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_key', 'default' => 'ssl' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_from_email', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email', 'default' => '' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_require_otp', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '1' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_subline', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Three details, one industry, and an eleven-section demo built from real copy for your business.' ) );
@@ -575,16 +588,93 @@ final class B4U_Demo_Plugin {
 	}
 
 	/**
+	 * Is the built-in SMTP path switched on and configured?
+	 *
+	 * @return bool
+	 */
+	private function smtp_ready() {
+		return '1' === self::opt( 'smtp_enabled' ) && '' !== trim( (string) self::opt( 'smtp_host' ) );
+	}
+
+	/**
+	 * Point WordPress's bundled PHPMailer at a real mailbox, so mail leaves
+	 * through an authenticated server instead of PHP mail(), which shared
+	 * hosts silently drop for outside recipients. No extra plugin involved.
+	 *
+	 * @param PHPMailer\PHPMailer\PHPMailer $phpmailer Mailer instance.
+	 */
+	public function configure_phpmailer( $phpmailer ) {
+		if ( ! $this->smtp_ready() || ! is_object( $phpmailer ) ) {
+			return;
+		}
+
+		$host = trim( (string) self::opt( 'smtp_host' ) );
+		$port = (int) self::opt( 'smtp_port' );
+		$user = trim( (string) self::opt( 'smtp_user' ) );
+		$pass = (string) self::opt( 'smtp_pass' );
+		$enc  = strtolower( (string) self::opt( 'smtp_enc' ) );
+
+		$phpmailer->isSMTP();
+		$phpmailer->Host    = $host;
+		$phpmailer->Port    = $port > 0 ? $port : 465;
+		$phpmailer->SMTPAuth = '' !== $user;
+		$phpmailer->Username = $user;
+		$phpmailer->Password = $pass;
+
+		if ( 'ssl' === $enc ) {
+			$phpmailer->SMTPSecure = 'ssl';
+			$phpmailer->SMTPAutoTLS = false;
+		} elseif ( 'tls' === $enc ) {
+			$phpmailer->SMTPSecure = 'tls';
+			$phpmailer->SMTPAutoTLS = true;
+		} else {
+			$phpmailer->SMTPSecure  = '';
+			$phpmailer->SMTPAutoTLS = false;
+		}
+
+		// The authenticated mailbox is the one with SPF behind it.
+		if ( is_email( $user ) && '' === (string) self::opt( 'from_email' ) ) {
+			$phpmailer->setFrom( $user, (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+			$phpmailer->clearReplyTos();
+			$phpmailer->addReplyTo( $user );
+		}
+	}
+
+	/**
 	 * The From address the admin screen should show, without sending anything.
 	 *
 	 * @return string
 	 */
 	public static function mail_from_preview() {
 		try {
-			return self::instance()->mail_from();
+			$plugin = self::instance();
+
+			if ( $plugin->smtp_ready() && is_email( (string) self::opt( 'smtp_user' ) ) && '' === (string) self::opt( 'from_email' ) ) {
+				return (string) self::opt( 'smtp_user' );
+			}
+
+			return $plugin->mail_from();
 		} catch ( \Throwable $e ) {
 			return '';
 		}
+	}
+
+	/**
+	 * Short description of the mail path, for the diagnostics panel.
+	 *
+	 * @return string
+	 */
+	public static function mail_path_preview() {
+		try {
+			$plugin = self::instance();
+			if ( $plugin->smtp_ready() ) {
+				return 'SMTP ' . self::opt( 'smtp_host' ) . ':' . (int) self::opt( 'smtp_port' ) . ' (' . strtoupper( (string) self::opt( 'smtp_enc' ) ) . ')';
+			}
+		} catch ( \Throwable $e ) {
+			return 'wp_mail()';
+		}
+
+		return 'wp_mail() (PHP mail)';
 	}
 
 	/**
@@ -1516,7 +1606,7 @@ register_activation_hook( __FILE__, 'b4u_demo_activate' );
 function b4u_demo_uninstall() {
 	global $wpdb;
 
-	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_otp', 'from_email' ) as $key ) {
+	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_otp', 'from_email', 'smtp_enabled', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'smtp_enc' ) as $key ) {
 		delete_option( 'b4u_demo_' . $key );
 	}
 	delete_option( 'b4u_demo_db_version' );
