@@ -111,7 +111,10 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-demo-scrim {
 	position: fixed;
-	inset: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	z-index: 9990;
 	background: rgba(3, 7, 14, .72);
 	-webkit-backdrop-filter: blur(10px);
@@ -126,6 +129,7 @@ body.admin-bar .b4u-demo-fab {
 	transform: translate(-50%, -50%);
 	width: min(560px, calc(100vw - 32px));
 	max-height: calc(100vh - 40px);
+	max-height: calc(100dvh - 40px);
 	overflow-y: auto;
 	padding: 30px;
 	background: var(--d-card);
@@ -440,11 +444,22 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-demo-preview {
 	position: fixed;
-	inset: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	z-index: 9995;
 	display: flex;
 	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	/* The URL bar on a phone makes 100vh taller than the visible area, which
+	   used to push the bottom of the preview under it. dvh fixes that where it
+	   is supported and 100% keeps older engines exactly as they were. */
+	height: 100dvh;
+	max-height: 100%;
 	background: var(--d-bg);
+	overscroll-behavior: contain;
 }
 
 /* The hidden attribute always wins. Anything the script toggles with
@@ -593,7 +608,10 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-demo-thanks {
 	position: absolute;
-	inset: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -1240,7 +1258,10 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-site-closing-img {
 	position: absolute;
-	inset: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -1723,7 +1744,10 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-site-hero[data-hero="4"] .b4u-site-hero-media {
 	position: absolute;
-	inset: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	min-height: 100%;
 	border: 0;
 	border-radius: 0;
@@ -2198,7 +2222,10 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-site-hero-img {
 	position: absolute;
-	inset: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -2209,7 +2236,10 @@ body.admin-bar .b4u-demo-fab {
 .b4u-site-hero-media::after {
 	content: "";
 	position: absolute;
-	inset: auto 0 0 0;
+	top: auto;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	height: 64%;
 	background: linear-gradient(to top, rgba(4, 8, 16, .8), rgba(4, 8, 16, .18) 58%, transparent);
 	pointer-events: none;
@@ -2550,7 +2580,10 @@ body.admin-bar .b4u-demo-fab {
 .b4u-site-media::before {
 	content: "";
 	position: absolute;
-	inset: -20% -10% auto -10%;
+	top: -20%;
+	right: -10%;
+	bottom: auto;
+	left: -10%;
 	height: 90%;
 	background: radial-gradient(60% 70% at 25% 20%, var(--p-tint-strong), transparent 70%);
 	pointer-events: none;
@@ -2559,7 +2592,10 @@ body.admin-bar .b4u-demo-fab {
 .b4u-site-media::after {
 	content: "";
 	position: absolute;
-	inset: auto -15% -25% auto;
+	top: auto;
+	right: -15%;
+	bottom: -25%;
+	left: auto;
 	width: 70%;
 	height: 60%;
 	background: radial-gradient(60% 70% at 70% 70%, var(--p-tint), transparent 70%);
@@ -2751,7 +2787,10 @@ body.admin-bar .b4u-demo-fab {
 .b4u-site-media-img,
 .b4u-site-card-img {
 	position: absolute;
-	inset: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -2769,7 +2808,10 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-site-media.has-photo::after {
 	content: "";
-	inset: auto 0 0 0;
+	top: auto;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	width: auto;
 	height: 58%;
 	background: linear-gradient(to top, rgba(4, 10, 20, .74), rgba(4, 10, 20, .12) 55%, transparent);
@@ -2803,7 +2845,10 @@ body.admin-bar .b4u-demo-fab {
 .b4u-site-card-media.has-photo::after {
 	content: "";
 	position: absolute;
-	inset: auto 0 0 0;
+	top: auto;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	height: 55%;
 	background: linear-gradient(to top, rgba(6, 12, 22, .58), transparent);
 	pointer-events: none;
