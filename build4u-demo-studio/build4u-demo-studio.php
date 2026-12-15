@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. No CDN, no framework, no external requests. No CDN, no framework, no external requests.
- * Version:           1.7.1
+ * Version:           1.8.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.7.1' );
+define( 'B4U_DEMO_VERSION', '1.8.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -105,6 +105,10 @@ final class B4U_Demo_Plugin {
 		add_action( 'wp_ajax_nopriv_b4u_demo_generate', array( $this, 'handle_ajax' ) );
 		add_action( 'wp_ajax_b4u_demo_select', array( $this, 'handle_select_ajax' ) );
 		add_action( 'wp_ajax_nopriv_b4u_demo_select', array( $this, 'handle_select_ajax' ) );
+		add_action( 'wp_ajax_b4u_demo_otp', array( $this, 'handle_otp_ajax' ) );
+		add_action( 'wp_ajax_nopriv_b4u_demo_otp', array( $this, 'handle_otp_ajax' ) );
+		add_action( 'wp_ajax_b4u_demo_verify', array( $this, 'handle_verify_ajax' ) );
+		add_action( 'wp_ajax_nopriv_b4u_demo_verify', array( $this, 'handle_verify_ajax' ) );
 
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
@@ -128,7 +132,8 @@ final class B4U_Demo_Plugin {
 			'button_label' => 'Preview a free demo',
 			'show_float'   => '1',
 			'headline'     => 'See your own website before you pay for one',
-			'subline'      => 'Three details, one industry, and a nine-section demo built from real copy for your business.',
+			'subline'      => 'Three details, one industry, and an eleven-section demo built from real copy for your business.',
+			'require_otp'  => '1',
 		);
 
 		$value = get_option( 'b4u_demo_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
@@ -143,7 +148,8 @@ final class B4U_Demo_Plugin {
 		register_setting( 'b4u_demo_group', 'b4u_demo_button_label', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Preview a free demo' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_show_float', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '1' ) );
 		register_setting( 'b4u_demo_group', 'b4u_demo_headline', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'See your own website before you pay for one' ) );
-		register_setting( 'b4u_demo_group', 'b4u_demo_subline', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Three details, one industry, and a nine-section demo built from real copy for your business.' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_require_otp', array( 'type' => 'string', 'sanitize_callback' => array( $this, 'sanitize_flag' ), 'default' => '1' ) );
+		register_setting( 'b4u_demo_group', 'b4u_demo_subline', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field', 'default' => 'Three details, one industry, and an eleven-section demo built from real copy for your business.' ) );
 	}
 
 	/**
@@ -280,6 +286,9 @@ final class B4U_Demo_Plugin {
 			array(
 				'restUrl'    => esc_url_raw( rest_url( 'build4u-demo/v1/generate' ) ),
 				'selectUrl'  => esc_url_raw( rest_url( 'build4u-demo/v1/select' ) ),
+				'otpUrl'     => esc_url_raw( rest_url( 'build4u-demo/v1/otp' ) ),
+				'verifyUrl'  => esc_url_raw( rest_url( 'build4u-demo/v1/verify' ) ),
+				'requireOtp' => '1' === self::opt( 'require_otp' ),
 				'ajaxUrl'    => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'industries' => $industries,
 				'imgBase'    => esc_url_raw( B4U_DEMO_URL . 'assets/img/' ),
@@ -392,6 +401,39 @@ final class B4U_Demo_Plugin {
 					<span class="b4u-demo-spinner" aria-hidden="true"></span>
 					<p>Assembling your demo page…</p>
 				</div>
+
+				<div class="b4u-demo-otp" data-b4u-demo-otp hidden>
+					<span class="b4u-demo-otp-badge" aria-hidden="true">
+						<svg viewBox="0 0 24 24" focusable="false"><path d="M3 7.5 12 13l9-5.5"></path><rect x="3" y="5" width="18" height="14" rx="2.5"></rect></svg>
+					</span>
+					<p class="b4u-demo-otp-title">Check your inbox</p>
+					<p class="b4u-demo-otp-note">
+						We sent a six-digit code to <strong data-b4u-demo-otp-mail>your email</strong>.
+						It expires in ten minutes.
+					</p>
+					<label class="b4u-demo-otp-label" for="b4u-demo-otp-code">Six-digit code</label>
+					<input
+						id="b4u-demo-otp-code"
+						class="b4u-demo-otp-input"
+						data-b4u-demo-otp-input
+						type="text"
+						inputmode="numeric"
+						autocomplete="one-time-code"
+						pattern="[0-9]*"
+						maxlength="6"
+						placeholder="123456"
+					/>
+					<p class="b4u-demo-error" data-b4u-demo-otp-error role="alert" hidden></p>
+					<button type="button" class="b4u-demo-submit" data-b4u-demo-otp-verify>
+						<span>Verify and build my demo</span>
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5 9 17.5 20 6.5"></path></svg>
+					</button>
+					<div class="b4u-demo-otp-actions">
+						<button type="button" class="b4u-demo-otp-link" data-b4u-demo-otp-resend disabled>Resend code</button>
+						<button type="button" class="b4u-demo-otp-link" data-b4u-demo-otp-back>Change details</button>
+					</div>
+					<p class="b4u-demo-fine">Only a working address gets a demo — no wrong inbox, no wasted follow-up.</p>
+				</div>
 			</div>
 
 			<div class="b4u-demo-preview" id="b4u-demo-preview" data-lenis-prevent="true" role="dialog" aria-modal="true" aria-label="Demo preview" hidden>
@@ -453,6 +495,26 @@ final class B4U_Demo_Plugin {
 
 		register_rest_route(
 			'build4u-demo/v1',
+			'/otp',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( $this, 'handle_otp' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			'build4u-demo/v1',
+			'/verify',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( $this, 'handle_verify' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			'build4u-demo/v1',
 			'/select',
 			array(
 				'methods'             => 'POST',
@@ -460,6 +522,287 @@ final class B4U_Demo_Plugin {
 				'permission_callback' => '__return_true',
 			)
 		);
+	}
+
+
+	/**
+	 * REST handler: send a verification code.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function handle_otp( WP_REST_Request $request ) {
+		$result = $this->process_otp(
+			array(
+				'name'     => $request->get_param( 'name' ),
+				'email'    => $request->get_param( 'email' ),
+				'company'  => $request->get_param( 'company' ),
+				'industry' => $request->get_param( 'industry' ),
+				'city'     => $request->get_param( 'city' ),
+				'focus'    => $request->get_param( 'focus' ),
+				'hp'       => $request->get_param( 'b4u_hp' ),
+			)
+		);
+
+		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
+		unset( $result['status'] );
+
+		return new WP_REST_Response( $result, $status );
+	}
+
+	/**
+	 * REST handler: check the code and hand back a ticket.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function handle_verify( WP_REST_Request $request ) {
+		$result = $this->process_verify(
+			(string) $request->get_param( 'email' ),
+			(string) $request->get_param( 'code' )
+		);
+
+		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
+		unset( $result['status'] );
+
+		return new WP_REST_Response( $result, $status );
+	}
+
+	/**
+	 * admin-ajax fallback for the code request.
+	 */
+	public function handle_otp_ajax() {
+		$raw     = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : '';
+		$decoded = json_decode( (string) $raw, true );
+
+		if ( ! is_array( $decoded ) ) {
+			wp_send_json( array( 'ok' => false, 'message' => 'Malformed request.' ), 400 );
+		}
+
+		$result = $this->process_otp( $decoded );
+		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
+		unset( $result['status'] );
+
+		wp_send_json( $result, $status );
+	}
+
+	/**
+	 * admin-ajax fallback for the code check.
+	 */
+	public function handle_verify_ajax() {
+		$raw     = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : '';
+		$decoded = json_decode( (string) $raw, true );
+
+		if ( ! is_array( $decoded ) ) {
+			wp_send_json( array( 'ok' => false, 'message' => 'Malformed request.' ), 400 );
+		}
+
+		$result = $this->process_verify(
+			isset( $decoded['email'] ) ? (string) $decoded['email'] : '',
+			isset( $decoded['code'] ) ? (string) $decoded['code'] : ''
+		);
+		$status = isset( $result['status'] ) ? (int) $result['status'] : 200;
+		unset( $result['status'] );
+
+		wp_send_json( $result, $status );
+	}
+
+	/**
+	 * Hide most of an address when echoing it back to the browser.
+	 *
+	 * @param string $email Address.
+	 * @return string
+	 */
+	private function mask_email( $email ) {
+		$parts = explode( '@', (string) $email );
+		if ( 2 !== count( $parts ) ) {
+			return '';
+		}
+		$local = $parts[0];
+		$head  = substr( $local, 0, 1 );
+
+		return $head . str_repeat( '*', max( 2, strlen( $local ) - 1 ) ) . '@' . $parts[1];
+	}
+
+	/**
+	 * Throttle key for one IP address.
+	 *
+	 * @param string $bucket Bucket name.
+	 * @return string
+	 */
+	private function throttle_key( $bucket ) {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'cli';
+
+		return 'b4u_demo_' . $bucket . '_' . md5( $ip );
+	}
+
+	/**
+	 * Send a six-digit code, rate limited per address and per inbox.
+	 *
+	 * @param array<string,mixed> $params Raw parameters.
+	 * @return array<string,mixed>
+	 */
+	private function process_otp( array $params ) {
+		$email = isset( $params['email'] ) ? sanitize_email( (string) $params['email'] ) : '';
+
+		if ( ! is_email( $email ) || strlen( $email ) > 160 ) {
+			return array( 'ok' => false, 'code' => 'email', 'message' => 'Please enter a working email address.', 'status' => 400 );
+		}
+
+		if ( ! empty( $params['hp'] ) ) {
+			return array( 'ok' => false, 'code' => 'hp', 'message' => 'That request looked automated. Please reload the page.', 'status' => 400 );
+		}
+
+		$ip_key    = $this->throttle_key( 'otp' );
+		$inbox_key = 'b4u_demo_inbox_' . md5( strtolower( $email ) );
+		$ip_hits   = (int) get_transient( $ip_key );
+		$inbox     = (int) get_transient( $inbox_key );
+
+		if ( $ip_hits >= 8 ) {
+			return array( 'ok' => false, 'code' => 'throttled', 'message' => 'Too many codes from this connection. Please try again later.', 'status' => 429 );
+		}
+
+		if ( $inbox >= 4 ) {
+			return array( 'ok' => false, 'code' => 'throttled', 'message' => 'We already sent a few codes to that address. Please wait a few minutes.', 'status' => 429 );
+		}
+
+		$code      = (string) wp_rand( 100000, 999999 );
+		$code_key  = 'b4u_demo_otp_' . md5( strtolower( $email ) );
+		$ttl       = 10 * MINUTE_IN_SECONDS;
+
+		set_transient(
+			$code_key,
+			array(
+				'hash'   => wp_hash( $code . '|' . strtolower( $email ) ),
+				'tries'  => 0,
+				'issued' => time(),
+			),
+			$ttl
+		);
+
+		set_transient( $ip_key, $ip_hits + 1, HOUR_IN_SECONDS );
+		set_transient( $inbox_key, $inbox + 1, 10 * MINUTE_IN_SECONDS );
+
+		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$body = "Your demo verification code is {$code}.
+
+"
+			. "Enter it on {$site} to build your demo. The code expires in 10 minutes.
+"
+			. "If you did not ask for a demo, you can ignore this mail.";
+
+		$sent = wp_mail( $email, 'Your demo code: ' . $code, $body );
+
+		if ( ! $sent ) {
+			delete_transient( $code_key );
+			return array(
+				'ok'      => false,
+				'code'    => 'mail',
+				'message' => 'We could not send the code to that address. Please check the spelling or try another email.',
+				'status'  => 500,
+			);
+		}
+
+		return array(
+			'ok'        => true,
+			'step'      => 'otp',
+			'email'     => $this->mask_email( $email ),
+			'ttl'       => $ttl,
+			'resend'    => 45,
+			'message'   => 'We sent a six-digit code to ' . $this->mask_email( $email ) . '.',
+		);
+	}
+
+	/**
+	 * Check a code and issue a single-use ticket for the build request.
+	 *
+	 * @param string $email Address the code went to.
+	 * @param string $code  Six digits the visitor typed.
+	 * @return array<string,mixed>
+	 */
+	private function process_verify( $email, $code ) {
+		$email = sanitize_email( (string) $email );
+		$code  = preg_replace( '/\D+/', '', (string) $code );
+
+		if ( ! is_email( $email ) ) {
+			return array( 'ok' => false, 'code' => 'email', 'message' => 'Please enter a working email address.', 'status' => 400 );
+		}
+
+		if ( 6 !== strlen( $code ) ) {
+			return array( 'ok' => false, 'code' => 'format', 'message' => 'Enter the six digits from the email.', 'status' => 400 );
+		}
+
+		$code_key = 'b4u_demo_otp_' . md5( strtolower( $email ) );
+		$stored   = get_transient( $code_key );
+
+		if ( ! is_array( $stored ) || empty( $stored['hash'] ) ) {
+			return array( 'ok' => false, 'code' => 'expired', 'message' => 'That code has expired. Send a new one.', 'status' => 410 );
+		}
+
+		if ( isset( $stored['tries'] ) && (int) $stored['tries'] >= 5 ) {
+			delete_transient( $code_key );
+			return array( 'ok' => false, 'code' => 'locked', 'message' => 'Too many wrong codes. Send a new one.', 'status' => 429 );
+		}
+
+		$expected = wp_hash( $code . '|' . strtolower( $email ) );
+
+		if ( ! hash_equals( (string) $stored['hash'], (string) $expected ) ) {
+			$stored['tries'] = isset( $stored['tries'] ) ? (int) $stored['tries'] + 1 : 1;
+			set_transient( $code_key, $stored, 10 * MINUTE_IN_SECONDS );
+
+			return array(
+				'ok'      => false,
+				'code'    => 'mismatch',
+				'message' => 'That code does not match. Check the email and try again.',
+				'status'  => 400,
+				'tries'   => $stored['tries'],
+			);
+		}
+
+		delete_transient( $code_key );
+
+		$ticket = wp_generate_password( 32, false, false );
+		set_transient(
+			'b4u_demo_ticket_' . md5( $ticket ),
+			array( 'email' => strtolower( $email ), 'at' => time() ),
+			30 * MINUTE_IN_SECONDS
+		);
+
+		return array(
+			'ok'      => true,
+			'ticket'  => $ticket,
+			'message' => 'Email verified.',
+		);
+	}
+
+	/**
+	 * Spend a ticket issued by process_verify(), if the visitor has one.
+	 *
+	 * @param string $ticket Ticket string from the browser.
+	 * @param string $email  Address being submitted.
+	 * @return bool
+	 */
+	private function use_ticket( $ticket, $email ) {
+		$ticket = preg_replace( '/[^a-zA-Z0-9]/', '', (string) $ticket );
+
+		if ( '' === $ticket || ! is_email( $email ) ) {
+			return false;
+		}
+
+		$key    = 'b4u_demo_ticket_' . md5( $ticket );
+		$stored = get_transient( $key );
+
+		if ( ! is_array( $stored ) || ! isset( $stored['email'] ) ) {
+			return false;
+		}
+
+		if ( strtolower( (string) $stored['email'] ) !== strtolower( (string) $email ) ) {
+			return false;
+		}
+
+		delete_transient( $key );
+
+		return true;
 	}
 
 	/**
@@ -616,6 +959,7 @@ final class B4U_Demo_Plugin {
 			'focus'    => $request->get_param( 'focus' ),
 			'industry' => $request->get_param( 'industry' ),
 			'hp'       => $request->get_param( 'b4u_hp' ),
+			'ticket'   => $request->get_param( 'ticket' ),
 		);
 
 		$result = $this->process( $params );
@@ -737,6 +1081,20 @@ final class B4U_Demo_Plugin {
 			);
 		}
 
+		// A demo is only built for an address the visitor proved they own.
+		if ( '1' === self::opt( 'require_otp' ) ) {
+			$ticket = isset( $p['ticket'] ) ? (string) $p['ticket'] : '';
+
+			if ( ! $this->use_ticket( $ticket, $email ) ) {
+				return array(
+					'ok'      => false,
+					'code'    => 'otp-required',
+					'message' => 'Please verify your email before the demo is built.',
+					'status'  => 403,
+				);
+			}
+		}
+
 		$layout = B4U_Demo_Store::next_layout();
 		$id     = B4U_Demo_Store::insert(
 			array(
@@ -813,7 +1171,7 @@ register_activation_hook( __FILE__, 'b4u_demo_activate' );
 function b4u_demo_uninstall() {
 	global $wpdb;
 
-	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline' ) as $key ) {
+	foreach ( array( 'notify_email', 'button_label', 'show_float', 'headline', 'subline', 'require_otp' ) as $key ) {
 		delete_option( 'b4u_demo_' . $key );
 	}
 	delete_option( 'b4u_demo_db_version' );

@@ -41,6 +41,11 @@ final class B4U_Demo_Blueprints {
 			'restaurant'  => self::restaurant(),
 			'medical'     => self::medical(),
 			'education'   => self::education(),
+			'retail'      => self::retail(),
+			'logistics'   => self::logistics(),
+			'construction' => self::construction(),
+			'hospitality' => self::hospitality(),
+			'legal'       => self::legal(),
 		);
 
 		return apply_filters( 'build4u_demo_blueprints', $data );
@@ -392,6 +397,320 @@ final class B4U_Demo_Blueprints {
 			'faqs'     => array(
 				array( 'q' => 'Can we attend before paying?', 'a' => 'Yes. The first class is free and there is no deposit or registration fee to book it.' ),
 				array( 'q' => 'What if we miss a class?', 'a' => 'The recording and notes are shared the same evening, and the teacher is available in the weekly doubt slot.' ),
+			),
+		);
+	}
+	/**
+	 * Retail, D2C and e-commerce.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function retail() {
+		return array(
+			'label'    => 'Retail, D2C and e-commerce',
+			'tagline'  => 'One stock count for the counter and the website',
+			'headline' => 'A shop and an online store that agree on the stock',
+			'subhead'  => '{company} keeps shelf stock and online orders on one list, so a shirt sold at the counter is never also promised to a delivery later the same day.',
+			'cta'      => 'See a sample storefront',
+			'badges'   => array(
+				array( 'value' => 'Same day', 'label' => 'Dispatch cut-off' ),
+				array( 'value' => 'One list', 'label' => 'Counter and online' ),
+				array( 'value' => 'No', 'label' => 'Double-selling' ),
+				array( 'value' => 'Local', 'label' => 'Delivery team' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Counter', 'title' => 'The till is part of the same system', 'desc' => 'A sale at the counter reduces the online count before the customer leaves the shop, not at midnight.' ),
+				array( 'badge' => 'Online', 'title' => 'Orders arrive with the full context', 'desc' => 'Size, colour, address and payment status on one screen instead of three apps and a notebook.' ),
+				array( 'badge' => 'Returns', 'title' => 'Returns go back into stock with a reason', 'desc' => 'Every returned item is logged with why it came back, so the same sizing mistake shows up in next week’s numbers.' ),
+				array( 'badge' => 'Reorder', 'title' => 'Reorder points you can trust', 'desc' => 'Fast movers get a reorder date when the count drops, instead of an empty shelf on a Saturday.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'List the channels you sell on', 'desc' => 'Counter, WhatsApp catalogue, marketplace or your own website — each channel’s stock and pricing rules get written down first.' ),
+				array( 'title' => 'Agree one SKU list', 'desc' => 'Size and colour variants are settled once, so the same shirt is one line with options, not four unrelated products.' ),
+				array( 'title' => 'Connect the counter and the site', 'desc' => 'Your existing billing software keeps working; the stock list is what starts talking to the website.' ),
+				array( 'title' => 'Run a month together', 'desc' => 'We watch the first month’s returns and stockouts with your team, then hand over the weekly routine in writing.' ),
+			),
+			'about'    => array(
+				'title'  => 'Run by people who count the stock, not just the visits',
+				'body'   => '{company} works with owner-run shops that sell across the counter and online. We start with what is on the shelf, then make the website read from the same list, so the shop and the storefront cannot disagree.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Stock list settled before any integration', 'Your existing billing stays as it is', 'Written weekly routine for the staff' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Apparel', 'title' => 'Clothing and footwear stores', 'desc' => 'Size and colour variants on one line, with returns counted against the right product.' ),
+				array( 'tag' => 'Home', 'title' => 'Home and lifestyle shops', 'desc' => 'Fragile items get their own packing note, and the delivery team sees it before loading.' ),
+				array( 'tag' => 'Grocery', 'title' => 'Grocery and essentials', 'desc' => 'Fast-moving lines with a reorder date, so the shop does not run dry between visits.' ),
+			),
+			'features' => array(
+				array( 'title' => 'A stock count the staff actually update', 'desc' => 'One screen, one number per line, and a short list of what changed at close of day.' ),
+				array( 'title' => 'Orders and counter sales in one daily total', 'desc' => 'The evening total includes both, so the day closes with one figure instead of two arguments.' ),
+				array( 'title' => 'Returns that teach you something', 'desc' => 'Reason codes attached to every return, summarised weekly instead of left in a register.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'The Sunday stock count used to take the whole evening. Now we check the day’s list and know what to reorder before we open on Monday.',
+				'author' => 'Store owner',
+				'role'   => 'Apparel retail, Lucknow',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Counter', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'One shop', 'Stock list and reorder points', 'Daily sales total', 'Email support' ) ),
+				array( 'name' => 'Omnichannel', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Website stock sync', 'Online order queue', 'Returns with reason codes', 'Onboarding workshop' ) ),
+				array( 'name' => 'Multi-store', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Several counters, one list', 'Inter-store transfers', 'Marketplace orders', 'Named account manager' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Do we have to change our billing software?', 'a' => 'No. The billing software keeps printing bills; the stock list is the part that connects to the website.' ),
+				array( 'q' => 'What happens to old stock data?', 'a' => 'Your current SKU list is imported once and checked against a physical count before the website starts selling from it.' ),
+			),
+		);
+	}
+
+	/**
+	 * Transport, logistics and warehousing.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function logistics() {
+		return array(
+			'label'    => 'Transport, logistics and warehousing',
+			'tagline'  => 'Dispatch, trip status and proof of delivery in one board',
+			'headline' => 'A dispatch board that matches the invoice at the end of the day',
+			'subhead'  => '{company} plans the day’s loads in the morning and knows by evening which consignments are delivered, delayed or still on the road — without calling three drivers.',
+			'cta'      => 'Book a dispatch walkthrough',
+			'badges'   => array(
+				array( 'value' => 'Morning', 'label' => 'Dispatch plan' ),
+				array( 'value' => 'Per stop', 'label' => 'Status updates' ),
+				array( 'value' => 'POD', 'label' => 'On file' ),
+				array( 'value' => 'Local', 'label' => 'Operations desk' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Planning', 'title' => 'Routes planned from today’s loads', 'desc' => 'Vehicles, drivers and consignments are matched each morning instead of carrying yesterday’s plan forward.' ),
+				array( 'badge' => 'Updates', 'title' => 'One update per stop', 'desc' => 'Drivers send a short WhatsApp message at pickup and delivery; the board reads it into the consignment record.' ),
+				array( 'badge' => 'Documents', 'title' => 'Proof of delivery attached to the trip', 'desc' => 'The signed slip or photo sits with the consignment, not in a cab folder that reaches the office next week.' ),
+				array( 'badge' => 'Billing', 'title' => 'The invoice waits for the proof', 'desc' => 'A consignment cannot be billed until its delivery proof is on file, so disputes start with the document in hand.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'List the trips', 'desc' => 'Today’s loads, vehicles and drivers written on one board, with the customer’s promised window next to each consignment.' ),
+				array( 'title' => 'Set the checkpoints', 'desc' => 'Two or three checkpoints per trip — loaded, in transit, delivered — because more than that nobody updates.' ),
+				array( 'title' => 'Put drivers on WhatsApp', 'desc' => 'No new app for the driver: one short message per checkpoint, read into the trip record by the office.' ),
+				array( 'title' => 'Close the day with proofs', 'desc' => 'The evening review lists delivered, delayed and undelivered consignments, each with its proof or its reason.' ),
+			),
+			'about'    => array(
+				'title'  => 'A dispatch desk, not a call centre',
+				'body'   => '{company} runs the board with your operations team, not instead of it. The people who speak to drivers stay the same; what changes is that every trip has a written status and a proof, so the evening reconciliation stops being a round of phone calls.',
+				'tag'    => 'Our operations desk',
+				'points' => array( 'Board built around your existing routes', 'Drivers keep using WhatsApp', 'Daily close with proofs attached' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'FTL', 'title' => 'Full-truck-load operators', 'desc' => 'One consignment per vehicle, with loading and unloading checkpoints and a proof for each end.' ),
+				array( 'tag' => 'Last mile', 'title' => 'Last-mile delivery teams', 'desc' => 'Many small stops per route, with failed-delivery reasons captured at the door.' ),
+				array( 'tag' => 'Warehousing', 'title' => 'Warehouses and 3PL', 'desc' => 'Inward, outward and stock movement per client, so a customer query is answered from a record.' ),
+			),
+			'features' => array(
+				array( 'title' => 'A morning board that takes ten minutes', 'desc' => 'Vehicles, drivers and consignments in one view, printed or opened on a phone at the gate.' ),
+				array( 'title' => 'Status that comes from the driver', 'desc' => 'Short WhatsApp messages update the trip, so the office does not chase every stop by call.' ),
+				array( 'title' => 'Proof before invoice', 'desc' => 'Billing waits for the delivery proof, which shortens the argument when a customer disputes a consignment.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'The evening reconciliation used to be six phone calls. Now we open the board, see which proofs are missing and call only those drivers.',
+				'author' => 'Transport manager',
+				'role'   => 'Fleet operator, Kanpur',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Per trip', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Trip board', 'Checkpoint updates', 'Proof upload', 'Email support' ) ),
+				array( 'name' => 'Monthly desk', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Unlimited trips', 'Driver WhatsApp updates', 'Daily close report', 'Onboarding for the desk' ) ),
+				array( 'name' => 'Fleet', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Multiple branches', 'Customer tracking link', 'Billing from proofs', 'Named account manager' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Do drivers need smartphones?', 'a' => 'Any phone that runs WhatsApp is enough. There is no app to install for the driver.' ),
+				array( 'q' => 'Can customers see the status?', 'a' => 'A read-only tracking link can be shared per consignment, showing the checkpoints and the promised window.' ),
+			),
+		);
+	}
+
+	/**
+	 * Construction, interiors and contracting.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function construction() {
+		return array(
+			'label'    => 'Construction, interiors and contracting',
+			'tagline'  => 'Site updates, material lists and handover in one file',
+			'headline' => 'A site file the client and the mason can both follow',
+			'subhead'  => '{company} shares progress, material lists and pending approvals in one place, so a week of work never waits on a phone call that nobody picks up.',
+			'cta'      => 'Request a site walkthrough',
+			'badges'   => array(
+				array( 'value' => 'Weekly', 'label' => 'Progress note' ),
+				array( 'value' => 'One', 'label' => 'Material list' ),
+				array( 'value' => 'Photos', 'label' => 'With every update' ),
+				array( 'value' => 'Written', 'label' => 'Handover' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Progress', 'title' => 'A photo and a paragraph per room', 'desc' => 'Dated updates, so a client who is out of town sees the same site the supervisor sees.' ),
+				array( 'badge' => 'Materials', 'title' => 'One list per stage', 'desc' => 'What is ordered, what has arrived and what is short — before the mason reaches that stage, not after.' ),
+				array( 'badge' => 'Approvals', 'title' => 'Decisions asked once, in writing', 'desc' => 'A tile or fitting choice is recorded with a date and a photo, so nothing is re-argued at handover.' ),
+				array( 'badge' => 'Handover', 'title' => 'The snag list closes with photos', 'desc' => 'Every open item has an owner and a photo; the file closes when the photos match.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Measure and quote', 'desc' => 'A room-by-room measurement and a written scope, so the quote and the site file start from the same numbers.' ),
+				array( 'title' => 'Lock the stage plan', 'desc' => 'Carpentry, electrical, plumbing and paint in the order the site actually runs, with a date per stage.' ),
+				array( 'title' => 'Send a weekly update', 'desc' => 'Photos, work done, work next week and anything the client must decide — one message every Friday.' ),
+				array( 'title' => 'Close with a snag list', 'desc' => 'Open items are listed with an owner and a photo, and the file closes when the photos match the finish.' ),
+			),
+			'about'    => array(
+				'title'  => 'Built on site, documented as it goes',
+				'body'   => '{company} runs a small number of sites at a time so the supervisor is on site, not in traffic. The file is written during the work — measurements, material dates, client decisions — which is why the handover conversation is short.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Room-by-room scope before work starts', 'One supervisor per site', 'Photos attached to every stage' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Interiors', 'title' => 'Home interiors', 'desc' => 'Carpentry, electrical and paint in one stage plan, with client choices recorded as they are made.' ),
+				array( 'tag' => 'Commercial', 'title' => 'Office and retail fit-outs', 'desc' => 'Work scheduled around trading hours, with nightly progress notes the manager can forward.' ),
+				array( 'tag' => 'Civil', 'title' => 'Civil contracting', 'desc' => 'Measurement books, material slips and labour dates kept in the same file as the client updates.' ),
+			),
+			'features' => array(
+				array( 'title' => 'A scope everyone signs once', 'desc' => 'Room-by-room inclusions and exclusions, so the extra charge conversation does not start on the last day.' ),
+				array( 'title' => 'Material dates before the stage', 'desc' => 'Each stage lists what must arrive and when, which turns a delay into a visible date instead of a surprise.' ),
+				array( 'title' => 'A handover file, not a handover speech', 'desc' => 'Photographs per room, warranty papers and the snag list in one folder the client keeps.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'We were in another city for the whole job. The Friday photos and the material list meant we never had to ask what was happening on site.',
+				'author' => 'Homeowner',
+				'role'   => '3BHK interiors, Barra, Kanpur',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Consultation', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Site visit', 'Room-by-room measurement', 'Written scope', 'Stage plan' ) ),
+				array( 'name' => 'Full interiors', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Design and execution', 'Weekly photo updates', 'Material schedule', 'Snag list close-out' ) ),
+				array( 'name' => 'Turnkey', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Civil plus interiors', 'Single point of contact', 'Labour and material tracking', 'Handover file' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'How often will we get updates?', 'a' => 'One written update every week with photographs, plus a message the same day if something needs your decision.' ),
+				array( 'q' => 'Can we visit the site ourselves?', 'a' => 'Yes, and the same file is used on site, so what you see on the visit matches the record.' ),
+			),
+		);
+	}
+
+	/**
+	 * Hotels, travel and hospitality.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function hospitality() {
+		return array(
+			'label'    => 'Hotels, travel and hospitality',
+			'tagline'  => 'Bookings, rooms and guest follow-up on one calendar',
+			'headline' => 'A front desk that answers before the guest asks twice',
+			'subhead'  => '{company} keeps room availability, booking notes and arrival details in one calendar, so check-in takes a minute instead of a phone call to the manager.',
+			'cta'      => 'Request a walkthrough',
+			'badges'   => array(
+				array( 'value' => 'Direct', 'label' => 'Bookings' ),
+				array( 'value' => 'One', 'label' => 'Availability calendar' ),
+				array( 'value' => 'Walk-in', 'label' => 'Friendly' ),
+				array( 'value' => 'Local', 'label' => 'Front desk' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Availability', 'title' => 'One calendar for every channel', 'desc' => 'Walk-ins, phone bookings and travel agents read the same room count, so a room is not sold twice in one evening.' ),
+				array( 'badge' => 'Arrival', 'title' => 'Guest notes arrive with the booking', 'desc' => 'Late arrival, early check-in, a birthday or a Jain meal — written on the booking, visible at the desk.' ),
+				array( 'badge' => 'Rooms', 'title' => 'Housekeeping knows the order', 'desc' => 'The day’s departures and arrivals are printed once, so rooms are cleaned in the order they are needed.' ),
+				array( 'badge' => 'Follow-up', 'title' => 'Review requests after checkout', 'desc' => 'One message the next morning with a direct booking link, instead of a discount war with an aggregator.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'List the room types', 'desc' => 'Each type with its rate card and what is included, so the desk quotes the same price every time.' ),
+				array( 'title' => 'Connect the channels', 'desc' => 'Travel agents, phone bookings and walk-ins feed one calendar instead of three registers.' ),
+				array( 'title' => 'Write the arrival routine', 'desc' => 'A short checklist per arrival — room ready, note read, key and Wi-Fi slip — that the desk follows without asking.' ),
+				array( 'title' => 'Close the loop', 'desc' => 'Departure, review request and any complaint recorded on the guest’s booking for the next stay.' ),
+			),
+			'about'    => array(
+				'title'  => 'Run by people who host, not just manage',
+				'body'   => '{company} keeps the property small enough that the desk knows the guest. The calendar and the booking notes exist to protect that — so a returning guest is recognised, and a special request is not lost between shifts.',
+				'tag'    => 'Who we are',
+				'points' => array( 'One calendar across every channel', 'Notes visible at check-in', 'Direct booking link for repeat guests' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Stays', 'title' => 'Boutique hotels and homestays', 'desc' => 'Few rooms, high care: guest notes on the booking and a direct booking link after checkout.' ),
+				array( 'tag' => 'Events', 'title' => 'Banquets and event venues', 'desc' => 'Halls, catering and decor dates in one calendar, so two events never fight for the same evening.' ),
+				array( 'tag' => 'Travel', 'title' => 'Travel desks and tour operators', 'desc' => 'Itineraries, pickups and hotel confirmations attached to one trip file per guest.' ),
+			),
+			'features' => array(
+				array( 'title' => 'Bookings that carry the details', 'desc' => 'Arrival time, meal preference and occasion stored on the booking, printed with the day sheet.' ),
+				array( 'title' => 'A day sheet the desk actually uses', 'desc' => 'Arrivals, departures and rooms to clean in one page, refreshed each morning.' ),
+				array( 'title' => 'Direct bookings from repeat guests', 'desc' => 'A checkout message with the direct link, so the second stay does not pay commission.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'The guest mentioned a Jain meal while booking, and the kitchen already knew at breakfast. That is the whole point of writing it down once.',
+				'author' => 'Property owner',
+				'role'   => 'Boutique stay, Lucknow',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Per room', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Availability calendar', 'Booking notes', 'Day sheet', 'Email support' ) ),
+				array( 'name' => 'Full property', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'All room types', 'Channel sync', 'Review follow-up', 'Front desk training' ) ),
+				array( 'name' => 'Group', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Multiple properties', 'Banquet and event calendar', 'Travel desk itineraries', 'Named account manager' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Do we have to leave our booking channels?', 'a' => 'No. The calendar can read from the channels you already use; the aim is one room count, not one vendor.' ),
+				array( 'q' => 'Can the desk use it on a phone?', 'a' => 'Yes. The day sheet and check-in notes are built for a phone first, because that is what the desk holds.' ),
+			),
+		);
+	}
+
+	/**
+	 * CA, legal and professional consulting.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function legal() {
+		return array(
+			'label'    => 'CA, legal and professional consulting',
+			'tagline'  => 'Engagements, deadlines and documents in one file',
+			'headline' => 'A practice file that never misses a compliance date',
+			'subhead'  => '{company} keeps every engagement, deadline and document in one place, so a filing date does not depend on a reminder set on someone’s personal phone.',
+			'cta'      => 'Request a consultation',
+			'badges'   => array(
+				array( 'value' => 'Fixed', 'label' => 'Engagement scope' ),
+				array( 'value' => 'One', 'label' => 'File per client' ),
+				array( 'value' => 'Deadline', 'label' => 'Reminders' ),
+				array( 'value' => 'Quarterly', 'label' => 'Review' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Engagements', 'title' => 'Scope agreed before the work', 'desc' => 'What is included, what is billed separately and who at the client sends what — written before the first filing.' ),
+				array( 'badge' => 'Deadlines', 'title' => 'One compliance calendar', 'desc' => 'Every client’s dates on one list, with the documents required and who is waiting on whom.' ),
+				array( 'badge' => 'Documents', 'title' => 'Paper chased in one thread', 'desc' => 'A short list per filing, sent once, with the missing items named instead of a general request.' ),
+				array( 'badge' => 'Review', 'title' => 'A quarterly note, not a surprise bill', 'desc' => 'What was filed, what is coming and what it costs, sent before the client has to ask.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Share the engagement list', 'desc' => 'Every client, the service and the filing frequency written on one page, so nothing is remembered informally.' ),
+				array( 'title' => 'Fix the compliance calendar', 'desc' => 'Dates for each client, with the documents required and the person responsible at both ends.' ),
+				array( 'title' => 'Move documents into one folder', 'desc' => 'One folder per client per year, with a naming rule, so a notice or an old return is found in a minute.' ),
+				array( 'title' => 'Review every quarter', 'desc' => 'A short written note per client: filed, pending and next quarter’s dates.' ),
+			),
+			'about'    => array(
+				'title'  => 'A small practice, deliberately',
+				'body'   => '{company} takes a limited number of clients so the person who understands the file is the person who answers the phone. The calendar and the folders exist so that small size is a promise about attention, not a risk to your filing dates.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Engagement scope in writing', 'One folder per client per year', 'Quarterly note before the invoice' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Tax', 'title' => 'GST and income tax', 'desc' => 'Monthly and quarterly filings on one calendar, with the documents named in advance.' ),
+				array( 'tag' => 'Compliance', 'title' => 'Company and ROC compliance', 'desc' => 'Annual filings and board dates tracked per company, with a reminder before the deadline week.' ),
+				array( 'tag' => 'Advisory', 'title' => 'Litigation and advisory support', 'desc' => 'Case papers, hearing dates and correspondence kept in the same file as the client’s accounts.' ),
+			),
+			'features' => array(
+				array( 'title' => 'A calendar that names the pending item', 'desc' => 'Not “documents awaited” but the exact slip, invoice or signature that is missing.' ),
+				array( 'title' => 'Folders a new assistant can follow', 'desc' => 'Client, year and filing in the path, so work does not stop when one person is on leave.' ),
+				array( 'title' => 'A quarterly note the client reads', 'desc' => 'Filed, pending and next dates in plain language, sent before the client thinks to ask.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'We stopped finding out about a missing document on the last day. The list comes a fortnight early and names exactly what is needed.',
+				'author' => 'Partner',
+				'role'   => 'Chartered accountancy firm, Lucknow',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Compliance retainer', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Monthly filings', 'Document checklist', 'Deadline reminders', 'Email support' ) ),
+				array( 'name' => 'Advisory', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Compliance plus advisory', 'Quarterly review note', 'Notice and query support', 'Named contact' ) ),
+				array( 'name' => 'Full practice', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Multiple entities', 'ROC and board calendar', 'Litigation file tracking', 'Partner review meetings' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Can you take over an existing file?', 'a' => 'Yes. The handover starts with the last filed returns and the open notices, checked against the client’s own records.' ),
+				array( 'q' => 'How are fees agreed?', 'a' => 'The scope is written before work starts, and anything outside it is quoted separately in writing.' ),
 			),
 		);
 	}

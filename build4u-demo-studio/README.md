@@ -1,18 +1,18 @@
 # Build4U Demo Studio
 
-A floating **“Preview a free demo”** button. A visitor gives a few details and picks an industry; the plugin saves the lead, mails you, and builds an eleven-section demo site in a full-screen preview with **its own colours, fonts and layout** — deliberately unlike the host theme, and different for every lead.
+A floating **“Preview a free demo”** button. A visitor gives a few details and picks an industry, proves the address with a six-digit code, and gets an eleven-section demo site in a full-screen preview; the plugin saves the verified lead and mails you with **its own colours, fonts and layout** — deliberately unlike the host theme, and different for every lead.
 
 No React, no Tailwind, no CDN, no external requests. One CSS file, one JS file and a small set of bundled photos.
 
 ```
 build4u-demo-studio/
 ├── build4u-demo-studio.php              bootstrap, options, REST + admin-ajax, footer shell
-├── includes/class-b4u-demo-blueprints.php   five industry content sets
+├── includes/class-b4u-demo-blueprints.php   ten industry content sets
 ├── includes/class-b4u-demo-store.php        leads + picks tables, style/layout picker
 ├── includes/class-b4u-demo-admin.php        settings, lead table, selected templates, CSV export
 ├── assets/demo.css                      trigger, dialog, preview, demo site
 ├── assets/demo.js                       modal, form, request, site renderer
-├── assets/img/                          bundled industry photography (25 photos)
+├── assets/img/                          bundled industry photography (35 photos)
 ├── tools/check-design.py                contrast + theme-isolation audit, no WordPress needed
 └── README.md
 ```
@@ -23,6 +23,12 @@ build4u-demo-studio/
 2. Activate **Build4U Demo Studio**. Two tables are created on activation: `wp_b4u_demo_leads` and `wp_b4u_demo_picks` (`DB_VERSION` 1.3.0). Upgrading from 1.6.x adds the picks table on the next page load — no re-activation needed.
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
+
+### What is new in 1.8.0
+
+- **Email verification (OTP) before a demo is built.** The form now sends a six-digit code to the address the visitor typed. Nothing is built, stored or counted until that code comes back: `/otp` mails it (10-minute expiry, hashed, five attempts, resend on a 45-second countdown), `/verify` returns a single-use ticket, and `/generate` refuses a build without a matching ticket (`403 otp-required`). The offer is rate limited per IP and per inbox, the honeypot is checked at both steps, and **Demo Studio → Email verification** turns the whole step off if the site cannot send mail.
+- **Ten industries instead of five.** Retail/D2C, transport & logistics, construction & interiors, hotels & hospitality, and CA/legal/consulting join the original five — each with its own headline, promises, process, pricing and questions.
+- **Two new photo sets** (retail, logistics) and **shared pools** for related trades — construction reads from the property set, hospitality from the restaurant set, and CA/legal from the office set — so the bundle grows by ten files, not thirty.
 
 ### Fixed in 1.7.1
 
@@ -49,9 +55,21 @@ build4u-demo-studio/
 | Step | What happens |
 | --- | --- |
 | Click | A dialog opens with three fields and an industry picker. Focus moves into the dialog, Escape and backdrop close it, body scroll is locked. |
-| Submit | The lead is stored, you get one email, and the demo payload comes back. |
+| Submit | The form posts to `/otp` for a six-digit code, then `/verify`, then `/generate`. The lead is stored only after the address is proved, you get one email per lead. |
+| Code | A code panel replaces the form: masked address, six-digit input, a resend button on a countdown, and a way back to edit the details. |
 | Preview | A full-screen overlay renders the demo with a desktop/mobile toggle, the combination hash and preset names in the dock, a **Select this template** button and a close button. The demo scrolls inside its own container — the page behind it is locked. |
 | Select | Pressing *Select this template* stores the **whole page the visitor is looking at** — the full `.b4u-site` markup — in `wp_b4u_demo_picks`, next to the lead that asked for it, and confirms with *“Great! Our team will get back to you soon.”* Every pick is listed under **Demo Studio → Selected templates**, with a **View page** button that opens that exact snapshot. |
+
+## How a demo is requested
+
+| Step | What happens |
+| --- | --- |
+| Details | Name, email, company, plus optional city and a one-line focus. The industry chips pick the content set. |
+| Code | `POST /wp-json/build4u-demo/v1/otp` mails a six-digit code to that address. The code is stored hashed for ten minutes, with five attempts and a 45-second resend window. |
+| Verify | `POST /verify` exchanges the code for a single-use ticket held for thirty minutes and bound to that email. |
+| Build | `POST /generate` needs the ticket. Without it the build is refused with `403 otp-required`, so the leads table only ever holds addresses someone can receive mail at. |
+
+Turn the whole step off in **Demo Studio → Email verification** if the host cannot send email; the demo then builds straight from the form.
 
 ## The generated site
 
