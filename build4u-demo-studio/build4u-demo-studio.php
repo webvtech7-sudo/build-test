@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead and builds a nine-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. No CDN, no framework, no external requests. No CDN, no framework, no external requests.
- * Version:           1.7.1
+ * Version:           1.7.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.7.1' );
+define( 'B4U_DEMO_VERSION', '1.7.2' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -221,11 +221,11 @@ final class B4U_Demo_Plugin {
 		header( 'Content-Disposition: attachment; filename=build4u-demo-leads-' . gmdate( 'Y-m-d' ) . '.csv' );
 
 		$out = fopen( 'php://output', 'w' );
-		fputcsv( $out, array( 'ID', 'Name', 'Email', 'Company', 'City', 'Focus', 'Industry', 'Layout', 'Created' ) );
+		fputcsv( $out, array( 'ID', 'Name', 'Email', 'Phone', 'Company', 'City', 'Focus', 'Industry', 'Layout', 'Created' ) );
 		foreach ( $rows as $row ) {
 			fputcsv(
 				$out,
-				array( $row->id, $row->name, $row->email, $row->company, $row->city, $row->focus, $row->industry, $row->layout_hash, $row->created_at )
+				array( $row->id, $row->name, $row->email, isset( $row->phone ) ? $row->phone : '', $row->company, $row->city, $row->focus, $row->industry, $row->layout_hash, $row->created_at )
 			);
 		}
 		fclose( $out );
@@ -357,6 +357,10 @@ final class B4U_Demo_Plugin {
 						<div class="b4u-demo-field">
 							<label for="b4u-demo-email">Work email</label>
 							<input type="email" id="b4u-demo-email" name="email" required autocomplete="email" placeholder="rahul@company.com" />
+						</div>
+						<div class="b4u-demo-field">
+							<label for="b4u-demo-phone">Phone number</label>
+							<input type="tel" id="b4u-demo-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" />
 						</div>
 						<div class="b4u-demo-field">
 							<label for="b4u-demo-company">Company or brand</label>
@@ -612,6 +616,7 @@ final class B4U_Demo_Plugin {
 			'name'     => $request->get_param( 'name' ),
 			'email'    => $request->get_param( 'email' ),
 			'company'  => $request->get_param( 'company' ),
+			'phone'    => $request->get_param( 'phone' ),
 			'city'     => $request->get_param( 'city' ),
 			'focus'    => $request->get_param( 'focus' ),
 			'industry' => $request->get_param( 'industry' ),
@@ -666,6 +671,20 @@ final class B4U_Demo_Plugin {
 		}
 
 		return substr( $value, 0, $limit );
+	}
+
+	/**
+	 * One predictable phone shape: an optional plus and up to fifteen digits.
+	 *
+	 * @param string $raw Raw input.
+	 * @return string
+	 */
+	private static function clean_phone( $raw ) {
+		$raw    = trim( (string) $raw );
+		$plus   = ( '' !== $raw && '+' === substr( $raw, 0, 1 ) ) ? '+' : '';
+		$digits = preg_replace( '/[^0-9]/', '', $raw );
+
+		return $plus . substr( (string) $digits, 0, 15 );
 	}
 
 	/**
@@ -726,6 +745,7 @@ final class B4U_Demo_Plugin {
 
 		$city  = isset( $p['city'] ) ? sanitize_text_field( (string) $p['city'] ) : '';
 		$focus = isset( $p['focus'] ) ? sanitize_text_field( (string) $p['focus'] ) : '';
+		$phone = self::clean_phone( isset( $p['phone'] ) ? (string) $p['phone'] : '' );
 		$city  = self::clip( $city, 80 );
 		$focus = self::clip( $focus, 160 );
 
@@ -737,6 +757,14 @@ final class B4U_Demo_Plugin {
 			);
 		}
 
+		if ( strlen( (string) preg_replace( '/[^0-9]/', '', $phone ) ) < 7 ) {
+			return array(
+				'ok'      => false,
+				'message' => 'Please add a phone number with its country code, for example +91 98765 43210.',
+				'status'  => 400,
+			);
+		}
+
 		$layout = B4U_Demo_Store::next_layout();
 		$id     = B4U_Demo_Store::insert(
 			array(
@@ -744,6 +772,7 @@ final class B4U_Demo_Plugin {
 				'email'       => $email,
 				'company'     => $company,
 				'industry'    => $industry,
+				'phone'       => $phone,
 				'city'        => $city,
 				'focus'       => $focus,
 				'layout_hash' => $layout['hash'],
@@ -755,7 +784,7 @@ final class B4U_Demo_Plugin {
 			wp_mail(
 				$notify,
 				'New demo request: ' . $company,
-				"Name: {$name}\nEmail: {$email}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$layout['hash']}\n\nOpen Demo Studio in wp-admin for the full list."
+				"Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nCompany: {$company}\nCity: {$city}\nDoes: {$focus}\nIndustry: {$industry}\nLayout: {$layout['hash']}\n\nOpen Demo Studio in wp-admin for the full list."
 			);
 		}
 
@@ -765,6 +794,7 @@ final class B4U_Demo_Plugin {
 			'name'     => $name,
 			'email'    => $email,
 			'company'  => $company,
+			'phone'    => $phone,
 			'industry' => $industry,
 			'layout'   => array(
 				'h'    => (int) $layout['h'],

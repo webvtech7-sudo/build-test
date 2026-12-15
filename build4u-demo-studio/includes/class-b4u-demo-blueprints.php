@@ -41,6 +41,12 @@ final class B4U_Demo_Blueprints {
 			'restaurant'  => self::restaurant(),
 			'medical'     => self::medical(),
 			'education'   => self::education(),
+			'construction' => self::construction(),
+			'manufacturing' => self::manufacturing(),
+			'ecommerce'   => self::ecommerce(),
+			'hospitality' => self::hospitality(),
+			'fitness'     => self::fitness(),
+			'finance'     => self::finance(),
 		);
 
 		return apply_filters( 'build4u_demo_blueprints', $data );
@@ -392,6 +398,390 @@ final class B4U_Demo_Blueprints {
 			'faqs'     => array(
 				array( 'q' => 'Can we attend before paying?', 'a' => 'Yes. The first class is free and there is no deposit or registration fee to book it.' ),
 				array( 'q' => 'What if we miss a class?', 'a' => 'The recording and notes are shared the same evening, and the teacher is available in the weekly doubt slot.' ),
+			),
+		);
+	}
+
+	/**
+	 * Construction, interiors and turnkey projects.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function construction() {
+		return array(
+			'label'    => 'Construction, interiors and turnkey projects',
+			'tagline'  => 'Drawings, site visits and handover without the guesswork',
+			'headline' => 'A site your clients can picture before the first brick',
+			'subhead'  => '{company} handles design, material and execution in one contract, with a dated plan the client can hold you to — and a handover list that is signed, not promised.',
+			'cta'      => 'Book a site visit',
+			'badges'   => array(
+				array( 'value' => 'Fixed BOQ', 'label' => 'No surprise add-ons' ),
+				array( 'value' => 'Weekly', 'label' => 'Site photo report' ),
+				array( 'value' => 'One team', 'label' => 'Design to handover' ),
+				array( 'value' => '10-year', 'label' => 'Workmanship warranty' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Design', 'title' => 'Drawings before the quote', 'desc' => 'Layout, elevation and material board agreed in writing, so the budget is measured against a real design.' ),
+				array( 'badge' => 'Estimate', 'title' => 'A BOQ you can compare', 'desc' => 'Line-by-line quantities and brands, not a lump sum. Change one line and the total moves with it.' ),
+				array( 'badge' => 'Execution', 'title' => 'The same supervisor throughout', 'desc' => 'One named engineer owns the site, the labour and the weekly photo report you receive every Saturday.' ),
+				array( 'badge' => 'Handover', 'title' => 'A snag list that gets closed', 'desc' => 'Every finishing item is tracked to done, photographed and signed before the final payment.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Site measurement', 'desc' => 'We measure the actual site, note the services and take photos before promising any date.' ),
+				array( 'title' => 'Design and BOQ', 'desc' => 'Drawings, material choices and a line-item estimate, revised until you approve it.' ),
+				array( 'title' => 'Execution plan', 'desc' => 'Labour, material delivery and inspection dates on one calendar, shared with you.' ),
+				array( 'title' => 'Handover', 'desc' => 'Snag list closed, warranties and drawings filed in one folder you keep.' ),
+			),
+			'about'    => array(
+				'title'  => 'One contractor answerable for the whole job',
+				'body'   => '{company} takes residential and commercial work as a single contract — design, material and labour — so there is no gap between the architect, the vendor and the site supervisor where cost and time usually disappear.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Written BOQ before work starts', 'Weekly photographs from the site', 'Handover checklist signed by both sides' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Homes', 'title' => 'Villas and apartments', 'desc' => 'Full interiors, modular kitchen and civil work under one schedule and one payment plan.' ),
+				array( 'tag' => 'Commercial', 'title' => 'Offices and showrooms', 'desc' => 'Fit-outs that finish on a date, because the rent starts whether the site is ready or not.' ),
+				array( 'tag' => 'Institutional', 'title' => 'Schools and clinics', 'desc' => 'Compliance, safety and phased handover for spaces that cannot stay closed for months.' ),
+			),
+			'features' => array(
+				array( 'title' => 'Transparent measurement and billing', 'desc' => 'Quantities are measured on site and billed against the approved BOQ, with variations signed before work.' ),
+				array( 'title' => 'Material brands written into the contract', 'desc' => 'Tile, ply, paint and fittings are named with grades, so a substitution needs your written approval.' ),
+				array( 'title' => 'Weekly reporting you can forward', 'desc' => 'Photos, progress against plan and the next week of activity, sent every Saturday without asking.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'The estimate was line by line, so we could see exactly what we were paying for. Only two variations, both signed before the work.',
+				'author' => 'Homeowner',
+				'role'   => 'Independent villa, Lucknow',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Design only', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Site measurement', 'Layout and elevation', 'Material board', 'Working drawings' ) ),
+				array( 'name' => 'Design + execution', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Everything in Design', 'Line-item BOQ', 'Labour and supervision', 'Weekly site report' ) ),
+				array( 'name' => 'Turnkey', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Everything in Design + execution', 'Material procurement', 'Snag closure', 'Ten-year workmanship warranty' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'How is the estimate calculated?', 'a' => 'Measured quantities from the drawings, priced per line with the brand and grade named. The BOQ is the contract annexure.' ),
+				array( 'q' => 'Do you work outside the city?', 'a' => 'Yes, with a named supervisor on site. Travel and stay are a separate line in the quote, not hidden in labour.' ),
+				array( 'q' => 'What if we change our mind mid-way?', 'a' => 'A written variation with its own cost and date effect, signed before it is executed. No verbal changes.' ),
+			),
+		);
+	}
+
+	/**
+	 * Manufacturing and industrial supply.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function manufacturing() {
+		return array(
+			'label'    => 'Manufacturing and industrial supply',
+			'tagline'  => 'Drawings, samples and dispatch dates in writing',
+			'headline' => 'Parts that arrive to the drawing you approved',
+			'subhead'  => '{company} quotes from your drawing, sends a sample before the batch and confirms dispatch in writing — so the argument about tolerance happens before production, not after delivery.',
+			'cta'      => 'Send a drawing',
+			'badges'   => array(
+				array( 'value' => 'Sample first', 'label' => 'Before the batch' ),
+				array( 'value' => 'GT/ISO', 'label' => 'Material traceability' ),
+				array( 'value' => '24 hrs', 'label' => 'Quote on a drawing' ),
+				array( 'value' => 'Batch-wise', 'label' => 'Inspection report' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Quote', 'title' => 'Priced from your drawing', 'desc' => 'Material, process, tolerance and quantity broken out per line, so you can compare vendors on the same sheet.' ),
+				array( 'badge' => 'Sample', 'title' => 'A physical sample first', 'desc' => 'You hold the part before the batch runs. Fit, finish and marking are approved against it.' ),
+				array( 'badge' => 'Production', 'title' => 'Batch traceability', 'desc' => 'Heat number, machine and operator recorded per lot, so a complaint can be traced to a batch.' ),
+				array( 'badge' => 'Dispatch', 'title' => 'Packing and paperwork together', 'desc' => 'Invoice, packing list and inspection report travel with the truck, not after it.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Drawing review', 'desc' => 'We mark feasibility, tolerance and the questions that must be answered before quoting.' ),
+				array( 'title' => 'Quote and sample', 'desc' => 'Line-item price and a sample part, both approved by you in writing.' ),
+				array( 'title' => 'Batch production', 'desc' => 'Schedule confirmed, with in-process checks and photographs at first-off and last-off.' ),
+				array( 'title' => 'Inspection and dispatch', 'desc' => 'Inspection report, packing list and invoice issued together with the consignment.' ),
+			),
+			'about'    => array(
+				'title'  => 'A job shop that answers on paper',
+				'body'   => '{company} supplies machined and fabricated parts to OEMs and traders who cannot absorb a wrong batch. Every order has a drawing revision, an approved sample and a named person responsible for dispatch.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Drawing revision recorded per order', 'Sample approved before production', 'Inspection report with every dispatch' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'OEM', 'title' => 'Machine builders', 'desc' => 'Repeat parts with tight tolerance, supplied on a schedule that matches your assembly line.' ),
+				array( 'tag' => 'Traders', 'title' => 'Industrial suppliers', 'desc' => 'Mixed orders consolidated into one dispatch with a single packing list.' ),
+				array( 'tag' => 'Projects', 'title' => 'Plant and fabrication', 'desc' => 'Site-specific structures measured, fabricated and delivered in numbered parts.' ),
+			),
+			'features' => array(
+				array( 'title' => 'One drawing, one revision', 'desc' => 'The revision you approve is the one we manufacture. Any change gets a new number and a new quote line.' ),
+				array( 'title' => 'Inspection you can file', 'desc' => 'Dimensional report and material certificate travel with the consignment, ready for your audit folder.' ),
+				array( 'title' => 'Dispatch dates that hold', 'desc' => 'If a date slips, you hear it before the truck is due — not when the line stops.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'The sample saved us a whole batch. The tolerance was wrong on the drawing and we found it on the bench, not on the line.',
+				'author' => 'Purchase head',
+				'role'   => 'Auto component manufacturer, Pune',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Sample', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Drawing review', 'One-off part', 'Inspection report', 'Dimensional feedback' ) ),
+				array( 'name' => 'Batch', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Approved sample first', 'Batch traceability', 'Packing list and invoice', 'Delivery on schedule' ) ),
+				array( 'name' => 'Annual rate contract', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Fixed price per drawing', 'Monthly schedule', 'Priority production slot', 'Named coordinator' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Can you work from a sample instead of a drawing?', 'a' => 'Yes. We reverse-draw it, send the drawing back for your approval, then manufacture to that revision.' ),
+				array( 'q' => 'What is the minimum order?', 'a' => 'One part for a sample, and a batch quantity agreed per drawing. There is no blanket minimum.' ),
+				array( 'q' => 'How is a complaint handled?', 'a' => 'The lot number in your packing list identifies the heat number, machine and operator, so the cause is found instead of argued.' ),
+			),
+		);
+	}
+
+	/**
+	 * E-commerce, D2C and retail brands.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function ecommerce() {
+		return array(
+			'label'    => 'E-commerce, D2C and retail brands',
+			'tagline'  => 'Catalogue, dispatch and returns in one place',
+			'headline' => 'A store that survives a festival sale',
+			'subhead'  => '{company} keeps catalogue, stock and dispatch on one screen, so a sold-out variant stops selling before the customer complains — and a return does not become a lost order.',
+			'cta'      => 'Book a store review',
+			'badges'   => array(
+				array( 'value' => 'Same day', 'label' => 'Dispatch on stock items' ),
+				array( 'value' => 'One screen', 'label' => 'Stock and orders' ),
+				array( 'value' => '7 days', 'label' => 'Return window tracked' ),
+				array( 'value' => 'COD + prepaid', 'label' => 'Both reconciled' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Catalogue', 'title' => 'Variants that cannot lie', 'desc' => 'Size, colour and pack size carry their own stock and price, so the website cannot sell what the shelf does not have.' ),
+				array( 'badge' => 'Orders', 'title' => 'Marketplace and website together', 'desc' => 'One queue for every channel, with the channel written on the order for reconciliation and returns.' ),
+				array( 'badge' => 'Dispatch', 'title' => 'Packing slips that match', 'desc' => 'Pick list, invoice and courier label generated together — one scan, one bag, no mixed-up shipments.' ),
+				array( 'badge' => 'Returns', 'title' => 'A return is not a lost sale', 'desc' => 'Every return is tied to its original order, with the reason recorded and the stock put back where it belongs.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Catalogue audit', 'desc' => 'We check the products, variants and photos that actually convert, and merge the duplicates.' ),
+				array( 'title' => 'Stock rules', 'desc' => 'Decide what reserves stock, what oversells and what needs prepaid only.' ),
+				array( 'title' => 'Channel setup', 'desc' => 'Website, marketplace and WhatsApp orders land in one queue with the source attached.' ),
+				array( 'title' => 'Sale rehearsal', 'desc' => 'A dry run of a high-volume day, so the bottleneck is found before the discount goes live.' ),
+			),
+			'about'    => array(
+				'title'  => 'Built for the week before Diwali',
+				'body'   => '{company} works with brands that sell on their own site and on marketplaces at the same time. The system is judged on one question: when orders triple for three days, does dispatch still happen on the promised date?',
+				'tag'    => 'Who we are',
+				'points' => array( 'One order queue for every channel', 'Stock reserved at checkout, not after', 'Return reasons recorded, not guessed' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'D2C', 'title' => 'Own-website brands', 'desc' => 'Catalogue, payments and shipping on one dashboard with the ad spend attached to the order.' ),
+				array( 'tag' => 'Marketplace', 'title' => 'Multi-channel sellers', 'desc' => 'Amazon, Flipkart and website orders in one place, with the channel and fee visible per order.' ),
+				array( 'tag' => 'Retail', 'title' => 'Stores with a website', 'desc' => 'Counter sales and online orders drawn from the same stock, so the shelf and the site agree.' ),
+			),
+			'features' => array(
+				array( 'title' => 'Stock that stops overselling', 'desc' => 'Variants hold their own quantity, and the store stops accepting orders the moment the shelf is empty.' ),
+				array( 'title' => 'Dispatch in one scan', 'desc' => 'Pick list, invoice and label printed together, so a two-item order does not become two shipments.' ),
+				array( 'title' => 'Returns with a reason', 'desc' => 'Every return records size, quality or delay — the three numbers that actually reduce returns.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'Last sale season we shipped every order the same day. Two years ago the same volume took us a week and a lot of apologies.',
+				'author' => 'Founder',
+				'role'   => 'Home fragrance brand, Jaipur',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Launch', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Catalogue setup', 'Website orders', 'Stock sync', 'Email support' ) ),
+				array( 'name' => 'Growth', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Marketplace channels', 'Courier integration', 'Return tracking', 'Sale-day rehearsal' ) ),
+				array( 'name' => 'Multi-brand', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Several storefronts', 'Warehouse locations', 'Role-based access', 'Named account manager' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Do we have to move off our current store?', 'a' => 'No. We connect to what you run and fix the stock and dispatch layer around it.' ),
+				array( 'q' => 'Can you handle COD and prepaid together?', 'a' => 'Yes, both are reconciled per order, with the courier remittance matched to the orders in that lot.' ),
+				array( 'q' => 'What about returns?', 'a' => 'Each return is linked to its order and reason, and the stock returns to the right variant automatically.' ),
+			),
+		);
+	}
+
+	/**
+	 * Hotels, resorts and travel.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function hospitality() {
+		return array(
+			'label'    => 'Hotels, resorts and travel',
+			'tagline'  => 'Bookings, housekeeping and reviews in one rhythm',
+			'headline' => 'Rooms filled without double bookings',
+			'subhead'  => '{company} keeps the calendar, the rate card and the housekeeping board in step, so a phone booking and a website booking cannot take the same room twice.',
+			'cta'      => 'Check availability',
+			'badges'   => array(
+				array( 'value' => 'Live', 'label' => 'Room calendar' ),
+				array( 'value' => 'Direct', 'label' => 'Commission-free bookings' ),
+				array( 'value' => 'Same day', 'label' => 'Confirmation' ),
+				array( 'value' => '4.5★', 'label' => 'Guest rating target' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Bookings', 'title' => 'One calendar, every channel', 'desc' => 'Walk-in, phone, website and travel agent reservations on the same board, with the source written on each.' ),
+				array( 'badge' => 'Rates', 'title' => 'Season pricing that applies itself', 'desc' => 'Weekend, festival and long-stay rates set once, applied automatically when a date is picked.' ),
+				array( 'badge' => 'Housekeeping', 'title' => 'The room is ready when the guest arrives', 'desc' => 'Checkout triggers cleaning, cleaning frees the room, and the front desk sees the status without a phone call.' ),
+				array( 'badge' => 'Reviews', 'title' => 'Feedback while the guest is still here', 'desc' => 'A short check-in message during the stay catches a problem before it becomes a public review.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Room and rate audit', 'desc' => 'We list every room type, its real capacity and the rates you actually charge in each season.' ),
+				array( 'title' => 'Calendar connection', 'desc' => 'Website, OTA and phone bookings feed one calendar, with buffer rules for same-day turnover.' ),
+				array( 'title' => 'Front desk workflow', 'desc' => 'Check-in, upgrade, extension and early checkout written as steps the staff can follow at 2 a.m.' ),
+				array( 'title' => 'Review loop', 'desc' => 'Guest feedback during the stay, with an owner for every complaint before checkout.' ),
+			),
+			'about'    => array(
+				'title'  => 'Small properties, run properly',
+				'body'   => '{company} works with independent hotels, resorts and homestays that do not have a revenue manager. The system does the arithmetic, the staff do the hospitality, and the guest never sees the seam.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Direct bookings without commission', 'Housekeeping status live for the desk', 'Guest feedback before checkout' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Hotels', 'title' => 'City and business hotels', 'desc' => 'Corporate rates, repeated guests and late checkouts handled without a paper register.' ),
+				array( 'tag' => 'Resorts', 'title' => 'Weekend and leisure properties', 'desc' => 'Season pricing, packages and activity slots on the same booking.' ),
+				array( 'tag' => 'Homestays', 'title' => 'Small owner-run stays', 'desc' => 'A simple calendar the owner can run from a phone, with no double bookings.' ),
+			),
+			'features' => array(
+				array( 'title' => 'No double bookings', 'desc' => 'Every channel writes to one calendar, and the room is blocked the moment a booking is confirmed.' ),
+				array( 'title' => 'Direct booking page', 'desc' => 'A page with real availability and your rate card, so a guest can book without paying a marketplace commission.' ),
+				array( 'title' => 'Housekeeping you can see', 'desc' => 'Room status changes as the staff mark it, and the front desk stops guessing which rooms are ready.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'Double bookings stopped in the first week. The front desk finally trusts the screen instead of calling housekeeping every hour.',
+				'author' => 'General manager',
+				'role'   => 'Boutique resort, Rishikesh',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Essentials', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Room calendar', 'Direct booking page', 'Rate seasons', 'Email support' ) ),
+				array( 'name' => 'Full house', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'OTA sync', 'Housekeeping board', 'Guest messaging', 'Staff roles' ) ),
+				array( 'name' => 'Group', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Multiple properties', 'Central rate control', 'Corporate accounts', 'Named manager' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Do we lose our OTA listings?', 'a' => 'No. The OTA keeps the listing; the calendar sync stops it from selling a room you already gave away.' ),
+				array( 'q' => 'Can staff use it on a phone?', 'a' => 'Yes, the front desk and housekeeping screens are built for a phone first.' ),
+				array( 'q' => 'How are group bookings handled?', 'a' => 'Rooms are held as a block with a cut-off date, then released automatically if the block is not confirmed.' ),
+			),
+		);
+	}
+
+	/**
+	 * Gyms, fitness and wellness studios.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function fitness() {
+		return array(
+			'label'    => 'Gyms, fitness and wellness studios',
+			'tagline'  => 'Memberships, batches and renewals without chasing',
+			'headline' => 'Members who renew because the routine holds',
+			'subhead'  => '{company} keeps batches, trainers and renewal dates on one board, so a member who stops coming is noticed in week two — not at expiry.',
+			'cta'      => 'Book a trial class',
+			'badges'   => array(
+				array( 'value' => 'Fixed', 'label' => 'Batch sizes' ),
+				array( 'value' => 'Certified', 'label' => 'Trainers on floor' ),
+				array( 'value' => 'Monthly', 'label' => 'Body composition check' ),
+				array( 'value' => 'No lock-in', 'label' => 'Pause or cancel' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Members', 'title' => 'Renewal dates you can see', 'desc' => 'Every membership carries its expiry on the board, with a reminder that goes out a week before.' ),
+				array( 'badge' => 'Batches', 'title' => 'A batch size that stays fixed', 'desc' => 'When a slot is full, the website says so — no member arrives to find sixteen people in a twelve-person class.' ),
+				array( 'badge' => 'Attendance', 'title' => 'Silence is a signal', 'desc' => 'Two missed weeks triggers a call from the trainer, while the habit can still be saved.' ),
+				array( 'badge' => 'Progress', 'title' => 'Numbers the member can feel', 'desc' => 'Monthly measurements and strength logs stored per member, so progress is shown, not claimed.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Trial and assessment', 'desc' => 'A trial class plus a short assessment, so the plan matches the body in front of you.' ),
+				array( 'title' => 'Batch and trainer', 'desc' => 'One batch, one trainer, a fixed time — the routine survives the first busy week.' ),
+				array( 'title' => 'Monthly review', 'desc' => 'Measurements, strength and attendance reviewed with the member, and the plan adjusted.' ),
+				array( 'title' => 'Renewal', 'desc' => 'A week before expiry the member gets the next plan, not a payment reminder.' ),
+			),
+			'about'    => array(
+				'title'  => 'Coaching, not just equipment',
+				'body'   => '{company} is built around small batches and trainers who know each member by name. The programme is written down, reviewed monthly, and adjusted when the body changes — that is why people stay.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Small fixed batches', 'Trainer assigned per member', 'Monthly measured review' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Strength', 'title' => 'Gyms and functional studios', 'desc' => 'Strength and conditioning batches with progression written per member.' ),
+				array( 'tag' => 'Yoga', 'title' => 'Yoga and mobility studios', 'desc' => 'Class passes, batch timings and makeup classes without a paper register.' ),
+				array( 'tag' => 'Wellness', 'title' => 'Physio and rehab', 'desc' => 'Session packages with progress notes, so the next therapist knows what was done.' ),
+			),
+			'features' => array(
+				array( 'title' => 'Renewals that happen on time', 'desc' => 'Expiry dates and reminders are automatic, so the front desk stops calling the same twenty numbers every month.' ),
+				array( 'title' => 'Attendance you can act on', 'desc' => 'A member missing two weeks shows up on the trainer’s list before the membership lapses.' ),
+				array( 'title' => 'Progress kept per person', 'desc' => 'Measurements, lift numbers and notes in one record, reviewable at every monthly check.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'The attendance list changed how we coach. We call people in week two now, and renewals stopped being a surprise.',
+				'author' => 'Head coach',
+				'role'   => 'Strength studio, Kanpur',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Trial', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'One assessment', 'Two trial classes', 'Batch suggestion', 'No commitment' ) ),
+				array( 'name' => 'Monthly', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Fixed batch and trainer', 'Monthly measurement', 'Attendance tracking', 'Pause once a year' ) ),
+				array( 'name' => 'Personal', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'One-to-one sessions', 'Written programme', 'Nutrition guidance', 'Weekly check-in' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Can I change my batch?', 'a' => 'Yes, subject to space. The website shows which batches have room before you ask.' ),
+				array( 'q' => 'What if I travel for work?', 'a' => 'Memberships can be paused once a year for up to a month, with the expiry moved accordingly.' ),
+				array( 'q' => 'Is there a joining fee?', 'a' => 'No. The price you see is the price you pay, monthly, with no lock-in.' ),
+			),
+		);
+	}
+
+	/**
+	 * Finance, CA and insurance services.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function finance() {
+		return array(
+			'label'    => 'Finance, CA and insurance services',
+			'tagline'  => 'Filing dates, documents and follow-ups in one file',
+			'headline' => 'Compliance that does not wait for a reminder call',
+			'subhead'  => '{company} keeps every client’s filing calendar, documents and pending queries in one place, so a due date is a scheduled task — not something remembered at the last minute.',
+			'cta'      => 'Book a consultation',
+			'badges'   => array(
+				array( 'value' => 'Fixed', 'label' => 'Monthly retainer' ),
+				array( 'value' => 'Checklist', 'label' => 'Per filing' ),
+				array( 'value' => 'Same day', 'label' => 'Query response' ),
+				array( 'value' => 'Encrypted', 'label' => 'Document vault' ),
+			),
+			'bento'    => array(
+				array( 'badge' => 'Calendar', 'title' => 'Every due date, one board', 'desc' => 'GST, TDS, ROC and income-tax dates per client, assigned to a person with a reminder before the deadline.' ),
+				array( 'badge' => 'Documents', 'title' => 'A vault, not a WhatsApp folder', 'desc' => 'Invoices, bank statements and acknowledgements stored per client and per month, searchable when a notice arrives.' ),
+				array( 'badge' => 'Queries', 'title' => 'One queue for client questions', 'desc' => 'Each query has an owner and an age, so nothing sits unanswered for a week.' ),
+				array( 'badge' => 'Notices', 'title' => 'A notice is traced, not panicked', 'desc' => 'The filing, the acknowledgement and the working papers for that period in one view.' ),
+			),
+			'process'  => array(
+				array( 'title' => 'Client onboarding', 'desc' => 'Entity type, registrations and past filings recorded once, so the calendar builds itself.' ),
+				array( 'title' => 'Monthly checklist', 'desc' => 'A per-client list of documents and filings, with the person responsible named.' ),
+				array( 'title' => 'Filing and acknowledgement', 'desc' => 'Every filing stores its acknowledgement and working papers against that period.' ),
+				array( 'title' => 'Review call', 'desc' => 'A short monthly call on what was filed, what is pending and what the client must send next.' ),
+			),
+			'about'    => array(
+				'title'  => 'A practice that runs on a checklist',
+				'body'   => '{company} handles compliance for owner-led businesses where the promoter is also the finance department. The work is scheduled, documented and acknowledged — which is what makes a notice answerable months later.',
+				'tag'    => 'Who we are',
+				'points' => array( 'Filing calendar per client', 'Acknowledgements stored per period', 'One named person per client' ),
+			),
+			'industries' => array(
+				array( 'tag' => 'Traders', 'title' => 'Trading and distribution', 'desc' => 'GST returns, reconciliations and stock statements on a monthly rhythm.' ),
+				array( 'tag' => 'Services', 'title' => 'Agencies and consultants', 'desc' => 'TDS, invoices and advance tax tracked without a full-time accountant.' ),
+				array( 'tag' => 'Startups', 'title' => 'Early-stage companies', 'desc' => 'Incorporation, ROC filings and investor-ready books from the first month.' ),
+			),
+			'features' => array(
+				array( 'title' => 'Deadlines assigned to a person', 'desc' => 'Each filing has an owner and a reminder. Nothing depends on someone remembering the 20th.' ),
+				array( 'title' => 'Documents that are found again', 'desc' => 'Stored per client and period, so a notice for FY 2023 does not need a search through email.' ),
+				array( 'title' => 'A monthly call, not a surprise', 'desc' => 'Filed, pending and required documents in one short review you can plan around.' ),
+			),
+			'proof'    => array(
+				'quote'  => 'When the notice came, the acknowledgement and working papers were in one folder. It took an hour to reply, not a week.',
+				'author' => 'Managing partner',
+				'role'   => 'Chartered accountancy firm, Lucknow',
+			),
+			'pricing'  => array(
+				array( 'name' => 'Compliance', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'GST returns', 'TDS filings', 'Document vault', 'Monthly checklist' ) ),
+				array( 'name' => 'Books + compliance', 'price' => '₹—', 'period' => 'sample', 'popular' => true, 'features' => array( 'Everything in Compliance', 'Monthly bookkeeping', 'Reconciliations', 'Review call' ) ),
+				array( 'name' => 'CFO support', 'price' => '₹—', 'period' => 'sample', 'popular' => false, 'features' => array( 'Everything in Books + compliance', 'MIS and budgets', 'Investor reporting', 'Named advisor' ) ),
+			),
+			'faqs'     => array(
+				array( 'q' => 'Do you work with our existing accountant?', 'a' => 'Yes. Many clients keep their bookkeeper and use us for filings, review and notices.' ),
+				array( 'q' => 'How do we send documents?', 'a' => 'Upload to the client folder or email them; each file is filed against the client and the month.' ),
+				array( 'q' => 'What if a deadline is missed?', 'a' => 'It is rare, and when it happens you hear it from us the same day with the remedy and the cost, before the notice arrives.' ),
 			),
 		);
 	}
