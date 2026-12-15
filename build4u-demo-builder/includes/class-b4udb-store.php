@@ -50,9 +50,6 @@ final class B4U_DB_Store {
 			phone varchar(24) NOT NULL DEFAULT '',
 			industry varchar(40) NOT NULL,
 			layout_hash varchar(80) NOT NULL,
-			zoho_status varchar(12) NOT NULL DEFAULT '',
-			zoho_ref varchar(40) NOT NULL DEFAULT '',
-			zoho_error varchar(255) NOT NULL DEFAULT '',
 			created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
 			KEY created_at (created_at),
@@ -79,9 +76,6 @@ final class B4U_DB_Store {
 				phone varchar(24) NOT NULL DEFAULT '',
 				industry varchar(40) NOT NULL,
 				layout_hash varchar(40) NOT NULL,
-				zoho_status varchar(12) NOT NULL DEFAULT '',
-				zoho_ref varchar(40) NOT NULL DEFAULT '',
-				zoho_error varchar(255) NOT NULL DEFAULT '',
 				created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
 				PRIMARY KEY  (id)
 			) {$charset}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -147,7 +141,6 @@ final class B4U_DB_Store {
 				'focus'       => isset( $row['focus'] ) ? $row['focus'] : '',
 				'phone'       => isset( $row['phone'] ) ? $row['phone'] : '',
 				'layout_hash' => $row['layout_hash'],
-				'zoho_status' => isset( $row['zoho_status'] ) ? substr( (string) $row['zoho_status'], 0, 12 ) : '',
 				'created_at'  => current_time( 'mysql' ),
 			),
 			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
@@ -162,49 +155,6 @@ final class B4U_DB_Store {
 	 * @param int $id Row id.
 	 * @return object|null
 	 */
-	/**
-	 * Leads still waiting for the delayed Zoho push.
-	 *
-	 * Used by the cron event and by the wp-admin safety net, so a site with
-	 * WP-Cron switched off still gets its leads across.
-	 *
-	 * @param int $limit      How many rows to return.
-	 * @param int $older_than Seconds a lead may wait before it is due.
-	 * @return object[]
-	 */
-	public static function queued( $limit = 1, $older_than = 180 ) {
-		global $wpdb;
-
-		if ( ! self::exists() ) {
-			return array();
-		}
-
-		$limit = max( 1, (int) $limit );
-		$cut   = gmdate( 'Y-m-d H:i:s', time() - max( 0, (int) $older_than ) );
-		$table = self::table();
-
-		$rows = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT * FROM {$table} WHERE zoho_status = %s AND created_at <= %s ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				'queued',
-				$cut,
-				$limit
-			)
-		);
-
-		$out = array();
-
-		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
-			// The WHERE clause is the real filter; this keeps a stub or a
-			// cache in front of the table from pushing the wrong row.
-			if ( isset( $row->zoho_status ) && 'queued' === $row->zoho_status ) {
-				$out[] = $row;
-			}
-		}
-
-		return $out;
-	}
-
 	public static function lead( $id ) {
 		global $wpdb;
 
@@ -218,35 +168,6 @@ final class B4U_DB_Store {
 		);
 
 		return $row ? $row : null;
-	}
-
-	/**
-	 * Remember what Zoho said about one lead.
-	 *
-	 * @param int    $id     Row id.
-	 * @param string $status sent|failed|''.
-	 * @param string $ref    Zoho record id, when there is one.
-	 * @param string $error  Error text, when it failed.
-	 */
-	public static function set_zoho( $id, $status, $ref = '', $error = '' ) {
-		global $wpdb;
-
-		$id = (int) $id;
-		if ( $id < 1 ) {
-			return;
-		}
-
-		$wpdb->update(
-			self::table(),
-			array(
-				'zoho_status' => substr( (string) $status, 0, 12 ),
-				'zoho_ref'    => substr( (string) $ref, 0, 40 ),
-				'zoho_error'  => substr( (string) $error, 0, 255 ),
-			),
-			array( 'id' => $id ),
-			array( '%s', '%s', '%s' ),
-			array( '%d' )
-		);
 	}
 
 	/**
