@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number and builds an eleven-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. Hands only the contact details to Zoho CRM in the background and can put reCAPTCHA v2/v3 in front of the form. No CDN of its own, no framework, no external request unless you switch Zoho or reCAPTCHA on.
- * Version:           1.13.0
+ * Version:           1.13.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.13.0' );
+define( 'B4U_DEMO_VERSION', '1.13.1' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -538,23 +538,23 @@ final class B4U_Demo_Plugin {
 
 					<form class="b4u-demo-form" data-b4u-demo-form novalidate>
 						<div class="b4u-demo-field">
-							<label for="b4u-demo-first-name">First name</label>
+							<label for="b4u-demo-first-name">First name<span class="b4u-demo-req" aria-hidden="true">*</span></label>
 							<input type="text" id="b4u-demo-first-name" name="firstName" required autocomplete="given-name" placeholder="Rahul" />
 						</div>
 						<div class="b4u-demo-field">
-							<label for="b4u-demo-last-name">Last name</label>
+							<label for="b4u-demo-last-name">Last name<span class="b4u-demo-req" aria-hidden="true">*</span></label>
 							<input type="text" id="b4u-demo-last-name" name="lastName" required autocomplete="family-name" placeholder="Sharma" />
 						</div>
 						<div class="b4u-demo-field">
-							<label for="b4u-demo-email">Work email</label>
+							<label for="b4u-demo-email">Work email<span class="b4u-demo-req" aria-hidden="true">*</span></label>
 							<input type="email" id="b4u-demo-email" name="email" required autocomplete="email" placeholder="rahul@company.com" />
 						</div>
 						<div class="b4u-demo-field">
-							<label for="b4u-demo-phone">Phone number</label>
+							<label for="b4u-demo-phone">Phone number<span class="b4u-demo-req" aria-hidden="true">*</span></label>
 							<input type="tel" id="b4u-demo-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" />
 						</div>
 						<div class="b4u-demo-field">
-							<label for="b4u-demo-company">Company or brand</label>
+							<label for="b4u-demo-company">Company or brand<span class="b4u-demo-req" aria-hidden="true">*</span></label>
 							<input type="text" id="b4u-demo-company" name="company" required autocomplete="organization" placeholder="Skyline Logistics" />
 						</div>
 						<div class="b4u-demo-field">
