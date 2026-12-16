@@ -499,6 +499,9 @@
 		if (style.nav) {
 			site.setAttribute('data-nav', style.nav);
 		}
+		if (spec.density) {
+			site.setAttribute('data-density', spec.density);
+		}
 		if (style.heading) {
 			site.setAttribute('data-heading', style.heading);
 		}
@@ -532,17 +535,26 @@
 			5: ['pricing', 'faq', 'showcase', 'industries', 'deliverables', 'commits', 'coverage', 'proof']
 		};
 
+		var rhythms = {
+			alternate: ['plain', 'band', 'inset'],
+			reverse: ['plain', 'inset', 'band'],
+			sparse: ['plain', 'band', 'plain', 'inset']
+		};
+		var rhythm = rhythms[spec.rhythm] || rhythms.alternate;
+
 		var sequence = Array.isArray(spec.order) && spec.order.length ? spec.order : (orders[order] || orders[0]);
 		sequence.forEach(function (key, index) {
 			var section = sections[key];
 			if (!section) {
 				return;
 			}
-			// Three background treatments in rotation, so a page never reads as
-			// one long column of identical blocks.
-			if (index % 3 === 1) {
+			// Three background treatments in a rhythm the layout picks, so a page
+			// never reads as one long column of identical blocks — and no two
+			// demos share the same rhythm.
+			var phase = rhythm[index % rhythm.length];
+			if (phase === 'band') {
 				section.classList.add('is-band');
-			} else if (index % 3 === 2) {
+			} else if (phase === 'inset') {
 				section.classList.add('is-inset');
 			}
 			site.appendChild(section);

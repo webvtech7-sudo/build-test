@@ -181,6 +181,10 @@ final class B4U_Demo_Styles {
 			'pricing'      => array( 'cards', 'spotlight', 'table' ),
 			'faq'          => array( 'accordion', 'grid' ),
 			'showcase'     => array( 'gallery', 'strip', 'offset' ),
+			// How the section backgrounds alternate, and how much air each
+			// section gets: two more reasons no two demos read the same.
+			'rhythm'       => array( 'alternate', 'reverse', 'sparse' ),
+			'density'      => array( 'airy', 'compact' ),
 			'closing'      => array( 'band', 'split' ),
 			'footer'       => array( 'columns', 'centered', 'compact' ),
 		);

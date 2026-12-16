@@ -26,6 +26,21 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.15.0
+
+**Every customer gets their own layout.** The demo used to alternate section backgrounds on a fixed three-beat loop and pad every section the same way, so two customers with different palettes still *breathed* identically. Two new axes fix that:
+
+| Axis | Values | What the visitor sees |
+| --- | --- | --- |
+| `rhythm` | `alternate`, `reverse`, `sparse` | which sections get a tinted band, which get an inset card, and how often |
+| `density` | `airy`, `compact` | section padding and heading spacing — a roomy page or a tight one |
+
+Both come out of the same layout picker, so `Layout` code (`?b4u_debug=1`) now carries them too. Nothing else moved: order, hero, cards, palettes, photos, sections, Zoho and the lead flow are untouched, and a lead saved by 1.14.x still renders exactly as it did.
+
+Layout space is now **35,271,936** layout combinations (120 billion pages once styling is counted). Fifty customers in a row get fifty different layout codes, fifty different page structures and fifty different palettes — verified in `variety50.php`.
+
+**Deleting test leads no longer recycles a layout.** The counter used to be the row count, so clearing old leads rewound the whole grid and the next visitor could inherit a layout somebody already had. `B4U_Demo_Store::sequence()` now takes whichever is larger — rows in the table, or the highest lead id ever used. Nothing is lost, nothing repeats: a new customer always gets a layout nobody has seen before.
+
 ### What is new in 1.14.2
 
 **The industry goes to the real `Industry` field now.** 1.14.1 sent it to `Description` to be safe; your Zoho already has an Industry picklist, so that was the wrong trade. The default map is `industry → Industry` again, and the safety net moved to where it belongs:
@@ -237,7 +252,7 @@ Sections 03 and 04 stay put (they explain the business). The other seven — com
 
 The demo is a **stranger's website, not your theme**. It carries its own colours, fonts, headline treatment and corner system, and never reads `--accent`, `--font-body`, `--radius-lg`, `--glass` or any other host token — a rule-level audit in the test suite fails the build if a `.b4u-site` rule touches one. Only the widget around it (floating button, form, dock) follows the theme, because that part has to sit on your site.
 
-**Two grids, rotated together.** The *style* grid is 18 palettes × 7 type treatments × 3 headline treatments × 3 corner shapes × 3 header arrangements = **3,402 styles**. The *layout* grid is 5 heroes × 6 section orders × 3 about blocks × 4 card styles × 3 process styles × 3 commitment styles × 2 deliverables × 2 coverage × 3 proof styles × 3 pricing styles × 2 FAQ styles × 2 closings × 3 footers = **1,399,680 layouts**. `B4U_Demo_Store::next_layout()` walks both from the lead count — and every layout axis steps by a number coprime with its own size, so *all thirteen* axes move on every single lead instead of only the fastest ones. 3,402 × 1,399,680 = **4,761,711,360 possible pages**, and two consecutive leads always differ in both colour and structure.
+**Two grids, rotated together.** The *style* grid is 18 palettes × 7 type treatments × 3 headline treatments × 3 corner shapes × 3 header arrangements = **3,402 styles**. The *layout* grid is 7 heroes × 6 section orders × 3 about blocks × 4 card styles × 3 process styles × 3 commitment styles × 2 deliverables × 2 coverage × 3 proof styles × 3 pricing styles × 2 FAQ styles × 3 showcase styles × 3 section rhythms × 2 densities × 2 closings × 3 footers = **35,271,936 layouts**. `B4U_Demo_Store::next_layout()` walks both from the lead count — and every layout axis steps by a number coprime with its own size, so *every* axis moves on every single lead instead of only the fastest ones. 3,402 × 35,271,936 = **119,995,126,272 possible pages**, and two consecutive leads always differ in both colour and structure.
 
 ### Palettes
 

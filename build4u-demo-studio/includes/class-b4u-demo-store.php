@@ -408,7 +408,7 @@ final class B4U_Demo_Store {
 		$pos    = 0;
 
 		// Every axis steps by a number coprime with its own size, so all
-		// thirteen axes move on every lead instead of only the fast ones.
+		// every axis moves on every lead instead of only the fast ones.
 		foreach ( $axes as $key => $values ) {
 			$count          = max( 1, count( $values ) );
 			$picked[ $key ] = ( $index * self::step_for( $count ) + $pos * 7 ) % $count;
@@ -490,14 +490,34 @@ final class B4U_Demo_Store {
 	 *
 	 * @return array<string,mixed>
 	 */
+	/**
+	 * How many demos have been handed out so far — the counter the whole
+	 * variety engine walks.
+	 *
+	 * The row count alone is not enough: delete a test lead and the next
+	 * visitor would inherit that lead's layout all over again. The highest id
+	 * ever used only goes up (the table auto-increments), so taking whichever
+	 * number is larger means a deleted lead can never bring an old layout
+	 * back — every customer still gets a layout nobody else has had.
+	 */
+	private static function sequence() {
+		global $wpdb;
+
+		if ( ! self::exists() ) {
+			return 0;
+		}
+
+		$table = self::table();
+		$rows  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$last  = (int) $wpdb->get_var( "SELECT MAX(id) FROM {$table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		return max( $rows, $last );
+	}
+
 	public static function next_layout() {
 		global $wpdb;
 
-		$leads = 0;
-		if ( self::exists() ) {
-			$table = self::table();
-			$leads = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		}
+		$leads = self::sequence();
 
 		$style  = self::combination_at( $leads );
 		$layout = self::layout_at( $leads );
