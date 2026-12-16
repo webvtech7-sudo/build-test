@@ -559,21 +559,34 @@ body.admin-bar .b4u-demo-fab {
 	--s-shot-ratio: 56%;
 }
 
-.b4u-site-shot figcaption {
-	flex: 1 1 auto;
-	padding: 14px 16px 16px;
+.b4u-site-shot {
+	overflow: hidden;
 }
 
-.b4u-site-shot figcaption strong {
-	display: block;
-	font-size: 15px;
-	margin-bottom: 4px;
+.b4u-site-shot-media img {
+	transition: transform .5s var(--p-ease, cubic-bezier(.2, .7, .2, 1));
 }
 
-.b4u-site-shot figcaption span {
-	font-size: 13px;
-	line-height: 1.5;
-	opacity: 0.72;
+.b4u-site-shot:hover .b4u-site-showcase img,
+.b4u-site-shot:hover img {
+	transform: scale(1.04);
+}
+
+/* three frames, three shapes: gallery, strip and the staggered offset */
+.b4u-site-showcase .b4u-site-shots {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.b4u-site-showcase.is-strip .b4u-site-shots {
+	--s-shot-ratio: 52%;
+}
+
+.b4u-site-showcase.is-offset .b4u-site-shot:nth-child(2) {
+	margin-top: 26px;
+}
+
+.b4u-site-showcase.is-offset .b4u-site-shot:nth-child(3) {
+	margin-top: -18px;
 }
 
 /* ---- thanks card actions (back to preview / back to home) ---- */
@@ -1521,6 +1534,18 @@ body.admin-bar .b4u-demo-fab {
 
 .b4u-site-closing.is-split .b4u-site-actions {
 	justify-content: flex-start;
+}
+
+.b4u-site-closing-mark {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	font-family: var(--p-mono);
+	font-size: clamp(64px, 9vw, 110px);
+	font-weight: 700;
+	color: var(--s-accent);
+	opacity: .22;
 }
 
 .b4u-site-closing-media {
@@ -2665,6 +2690,29 @@ body.admin-bar .b4u-demo-fab {
 	background: var(--p-surface);
 }
 
+/* A section that sits in its own rounded panel: a second rhythm next to the
+   flat band, so the page has three background treatments, not one. */
+.b4u-site-section.is-inset {
+	position: relative;
+	max-width: 1120px;
+	margin: 26px auto;
+	padding: 44px 36px;
+	border-radius: 26px;
+	border: 1px solid var(--s-line);
+	background:
+		radial-gradient(90% 120% at 0% 0%, var(--p-tint), transparent 62%),
+		var(--s-card);
+	box-shadow: 0 24px 60px -46px rgba(2, 8, 20, .7);
+}
+
+@media (max-width: 720px) {
+	.b4u-site-section.is-inset {
+		margin: 18px 10px;
+		padding: 30px 16px;
+		border-radius: 20px;
+	}
+}
+
 .b4u-site-head {
 	max-width: var(--p-head-max);
 	margin: 0 var(--p-head-margin-x) 30px;
@@ -3024,39 +3072,64 @@ body.admin-bar .b4u-demo-fab {
 	border-color: var(--s-accent);
 }
 
+/* The audience cards are typographic on purpose — the gallery owns the
+   photography, so the two sections can never show the same frame. */
+
 .b4u-site-card-media {
 	position: relative;
-	height: 150px;
-	border-bottom: 1px solid var(--s-line);
-	background:
-		radial-gradient(70% 90% at 20% 10%, var(--p-tint-strong), transparent 70%),
-		repeating-linear-gradient(90deg, var(--s-line) 0 1px, transparent 1px 32px),
-		repeating-linear-gradient(0deg, var(--s-line) 0 1px, transparent 1px 32px),
-		var(--s-surface);
 	display: flex;
 	align-items: center;
-	justify-content: center;
+	gap: 12px;
+	height: auto;
+	padding: 16px 18px;
+	border-bottom: 1px solid var(--s-line);
+	background:
+		radial-gradient(80% 120% at 12% 0%, var(--p-tint-strong), transparent 70%),
+		repeating-linear-gradient(90deg, var(--s-line) 0 1px, transparent 1px 34px),
+		var(--s-surface);
 }
 
 .b4u-site-card-icon {
-	width: 52px;
-	height: 52px;
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	border: 1px solid var(--s-line);
+	background: var(--s-card);
 	color: var(--s-accent);
-	stroke-width: 1.35;
+}
+
+.b4u-site-card-icon svg {
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
 .b4u-site-card-media .b4u-site-chip {
-	position: absolute;
-	top: 12px;
-	left: 12px;
+	position: static;
 	background: var(--s-surface-2);
+}
+
+.b4u-site-card-index {
+	margin-left: auto;
+	font-family: var(--p-mono);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	color: var(--s-muted);
+	opacity: .7;
 }
 
 /* Real industry photography, bundled in the plugin. When the file is present
    it becomes the panel background; when it is missing the gradient artwork
    above stays as the fallback, so a partial upload never looks broken. */
-.b4u-site-media-img,
-.b4u-site-card-img {
+.b4u-site-media-img {
 	position: absolute;
 	inset: 0;
 	width: 100%;
