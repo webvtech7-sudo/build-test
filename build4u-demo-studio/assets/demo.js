@@ -41,6 +41,7 @@
 		scroll: root.querySelector('[data-b4u-demo-scroll]'),
 		canvas: root.querySelector('[data-b4u-demo-canvas]'),
 		layout: root.querySelector('[data-b4u-demo-layout]'),
+		layoutTag: root.querySelector('[data-b4u-demo-layout-tag]'),
 		styleTag: root.querySelector('[data-b4u-demo-style]'),
 		company: root.querySelector('[data-b4u-demo-company]'),
 		exit: root.querySelector('[data-b4u-demo-exit]'),
@@ -63,7 +64,8 @@
 		selected: false,
 		current: null,
 		lastFocus: null,
-		lockCount: 0
+		lockCount: 0,
+		device: 'desktop'
 	};
 
 	/* ------------------------------------------------------------- helpers */
@@ -403,6 +405,10 @@
 
 		el.canvas.textContent = '';
 		el.canvas.className = 'b4u-demo-canvas';
+		// a fresh canvas drops the width class, so re-apply the visitor's shape
+		if (state.device === 'mobile') {
+			el.canvas.classList.add('is-mobile');
+		}
 
 		var site = node('div', 'b4u-site');
 
@@ -688,10 +694,13 @@
 		var grid = node('div', 'b4u-site-shots');
 		(bp.industries || []).slice(0, 4).forEach(function (item, index) {
 			var card = node('figure', 'b4u-site-shot');
-			var shot = photo(photoName(industryKey, 2 + (index % 3)), INDUSTRY_ALT[industryKey] || 'Work in the field', 'b4u-site-shot-img');
+			var frame = node('div', 'b4u-site-shot-media');
+			var shot = photo(photoName(industryKey, index + 1), INDUSTRY_ALT[industryKey] || 'Work in the field', 'b4u-site-shot-img');
 			if (shot) {
-				card.appendChild(shot);
+				frame.appendChild(shot);
+				frame.classList.add('has-photo');
 			}
+			card.appendChild(frame);
 			var cap = node('figcaption');
 			cap.appendChild(node('strong', '', item.title || ''));
 			cap.appendChild(node('span', '', item.desc || ''));
@@ -1511,10 +1520,17 @@
 
 		renderChips();
 
-		Array.prototype.forEach.call(root.querySelectorAll('[data-b4u-demo-open]'), function (trigger) {
-			trigger.addEventListener('click', function () {
-				openDialog(trigger);
-			});
+		// Delegated on purpose: a button the site owner drops anywhere in the
+		// theme — <button data-b4u-demo-open> — opens the form too, not only
+		// the ones this plugin prints.
+		document.addEventListener('click', function (event) {
+			var from = event.target;
+			var trigger = from && from.closest ? from.closest('[data-b4u-demo-open]') : null;
+			if (!trigger) {
+				return;
+			}
+			event.preventDefault();
+			openDialog(trigger);
 		});
 
 		if (el.close) {
@@ -1552,13 +1568,25 @@
 
 		el.devices.forEach(function (button) {
 			button.addEventListener('click', function () {
-				var mode = button.getAttribute('data-b4u-demo-device');
-				el.devices.forEach(function (other) {
-					other.classList.toggle('is-active', other === button);
-				});
-				el.canvas.classList.toggle('is-mobile', mode === 'mobile');
+				setDevice(button.getAttribute('data-b4u-demo-device'));
 			});
 		});
+
+		if (window.matchMedia) {
+			var mq = window.matchMedia('(max-width: 768px)');
+			var onFlip = function () {
+				setDevice();
+			};
+			if (mq.addEventListener) {
+				mq.addEventListener('change', onFlip);
+			} else if (mq.addListener) {
+				mq.addListener(onFlip);
+			}
+		}
+
+		setDevice();
+		revealLayoutCode();
+		openFromLink();
 
 		if (el.form) {
 			el.form.addEventListener('submit', submit);
@@ -1584,6 +1612,53 @@
 				trap(event, el.preview);
 			}
 		});
+	}
+
+	/**
+	 * The preview opens in the visitor's own shape: a phone gets the phone
+	 * column and no Desktop/Mobile switch, a desktop gets the wide canvas.
+	 */
+	function setDevice(force) {
+		if (!el.canvas) {
+			return;
+		}
+		var mode = force || (window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 'mobile' : 'desktop');
+		el.devices.forEach(function (button) {
+			button.classList.toggle('is-active', button.getAttribute('data-b4u-demo-device') === mode);
+		});
+		el.canvas.classList.toggle('is-mobile', mode === 'mobile');
+		state.device = mode;
+	}
+
+	/**
+	 * `Layout P8-T0-…` is a support tag, not customer copy. It only appears
+	 * when the page is opened with ?b4u_debug=1.
+	 */
+	function revealLayoutCode() {
+		if (!el.layoutTag) {
+			return;
+		}
+		var debug = /[?&]b4u_debug=1(&|$)/.test(window.location.search) || /[?&]b4u_debug=1/.test(window.location.hash);
+		el.layoutTag.hidden = !debug;
+	}
+
+	/**
+	 * Open the form from any link on the site:
+	 *   /any-page/?b4u_demo=1     or     /any-page/#demo
+	 * so a button placed anywhere can point at the preview.
+	 */
+	function openFromLink() {
+		var hash = (window.location.hash || '').replace('#', '').toLowerCase();
+		var wants = /[?&]b4u_demo=(1|true|open)/.test(window.location.search) || hash === 'demo' || hash === 'b4u-demo' || hash === 'b4u_demo';
+		if (!wants) {
+			return;
+		}
+		window.setTimeout(function () {
+			if (!el.dialog || !el.dialog.hidden || !el.preview.hidden) {
+				return;
+			}
+			openDialog();
+		}, 80);
 	}
 
 	/**

@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number and builds an eleven-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. Hands only the contact details to Zoho CRM in the background and can put reCAPTCHA v2/v3 in front of the form. No CDN of its own, no framework, no external request unless you switch Zoho or reCAPTCHA on.
- * Version:           1.11.0
+ * Version:           1.12.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.11.0' );
+define( 'B4U_DEMO_VERSION', '1.12.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -420,10 +420,15 @@ final class B4U_Demo_Plugin {
 		wp_register_script( 'build4u-demo', B4U_DEMO_URL . 'assets/demo.js', array(), B4U_DEMO_VERSION, true );
 
 		$show = '1' === self::opt( 'show_float' );
-		if ( $show || is_singular() ) {
+
+		// A link from anywhere in the site — /any-page/?b4u_demo=1 — needs the
+		// app on a page that has neither the floating button nor the shortcode.
+		$linked = isset( $_GET['b4u_demo'] ) || isset( $_GET['b4u_debug'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( $show || $linked || is_singular() ) {
 			$post = is_singular() ? get_post() : null;
 			$has  = $post instanceof WP_Post && has_shortcode( (string) $post->post_content, 'build4u_demo' );
-			if ( $show || $has ) {
+			if ( $show || $linked || $has ) {
 				$this->enqueue();
 			}
 		}
@@ -589,7 +594,7 @@ final class B4U_Demo_Plugin {
 			<div class="b4u-demo-preview" id="b4u-demo-preview" data-lenis-prevent="true" role="dialog" aria-modal="true" aria-label="Demo preview" hidden>
 				<div class="b4u-demo-dock">
 					<div class="b4u-demo-dock-left">
-						<span class="b4u-demo-tag">Layout <strong data-b4u-demo-layout>—</strong></span>
+						<span class="b4u-demo-tag" data-b4u-demo-layout-tag hidden>Layout <strong data-b4u-demo-layout>—</strong></span>
 						<span class="b4u-demo-tag is-style" data-b4u-demo-style hidden>—</span>
 						<span class="b4u-demo-dock-name">Preview for <strong data-b4u-demo-company>—</strong></span>
 					</div>
