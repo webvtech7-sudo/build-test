@@ -3701,6 +3701,35 @@ body.admin-bar .b4u-demo-fab {
 	}
 }
 
+/* ------------------------------------------------ 1.15.0 / section density
+
+   Two demos should not even breathe the same way. `data-density` on the site
+   root sets how much air a section gets; the rules use :where() so the phone
+   breakpoints further down still win, exactly as they did before. */
+
+:where(.b4u-site[data-density="compact"]) .b4u-site-section {
+	padding-top: 30px;
+	padding-bottom: 30px;
+}
+
+:where(.b4u-site[data-density="compact"]) .b4u-site-hero {
+	padding-top: 42px;
+	padding-bottom: 36px;
+}
+
+:where(.b4u-site[data-density="compact"]) .b4u-site-head {
+	margin-bottom: 18px;
+}
+
+:where(.b4u-site[data-density="airy"]) .b4u-site-section {
+	padding-top: 62px;
+	padding-bottom: 62px;
+}
+
+:where(.b4u-site[data-density="airy"]) .b4u-site-head {
+	margin-bottom: 30px;
+}
+
 /* ----------------------------------------------- 1.11.0 / every breakpoint
 
    The demo is shown inside a phone as often as on a desktop, so the layout is
