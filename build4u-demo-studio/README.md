@@ -26,6 +26,26 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.12.0
+
+**The gallery can no longer be cropped into columns.** Every showcase picture now sits in a ratio box (`padding-top: 68%`) with an absolutely positioned `object-fit: cover` image, so a stretched grid row cannot turn a landscape photo into a tall strip. The four cards also get four *different* frames instead of repeating the first.
+
+**Copy that wrapped badly now wraps well.** The hero eyebrow was a mono, letter-spaced, uppercase pill — fine for three words, ugly for a sentence like “Filing dates, documents and follow-ups in one file”. It is now a normal sentence in the body face, 12px, wrapping inside a rounded chip, centred on the centred hero.
+
+**The support code is not customer copy.** `Layout P8-T0-S0-X0-N0-H3-O5-…` is hidden by default and only appears when the page is opened with `?b4u_debug=1` (it stays in the admin table and the CSV).
+
+**A phone opens a phone preview.** Under 768px the canvas opens in the mobile column, the Desktop/Mobile switch is hidden, and a resized window re-applies the right shape. The device class is re-applied after the site renders, so a new demo no longer comes back as a desktop canvas.
+
+**The demo can be opened from anywhere.** Three ways, all working on any page:
+
+| How | Markup |
+|---|---|
+| Shortcode (styled button) | `[build4u_demo label="Get a free demo"]` |
+| Your own button | `<button type="button" data-b4u-demo-open>Book a demo</button>` |
+| A plain link | `<a href="/any-page/?b4u_demo=1">` or `…/#demo` |
+
+Triggers are matched with one delegated listener, so a button anywhere in the theme works — not only the ones the plugin prints. A `?b4u_demo=1` link also loads the app on a page that has neither the floating button nor the shortcode.
+
 ### What is new in 1.11.0
 
 **More copy, on every industry.** Each of the eleven blueprints gained two features, a fourth "who we serve" card, two more FAQs, a fourth proof point and one more line on every price plan — merged in `B4U_Demo_Blueprints::enrich()`, so the hand-written blueprints stay readable. A demo page now carries five features, four audience cards, four FAQs, four proof points and five bullets per plan (about 700 words of copy). Four of those blocks show more than before: deliverables list four features plus four proof points, and the showcase gallery shows four frames.
