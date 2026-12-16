@@ -133,10 +133,31 @@
 		el.chips.textContent = '';
 
 		industries.forEach(function (item) {
-			var chip = node('button', 'b4u-demo-chip', item.label);
+			var picked = item.key === state.industry;
+			var chip = node('button', 'b4u-demo-chip');
 			chip.type = 'button';
 			chip.setAttribute('data-key', item.key);
-			chip.setAttribute('aria-pressed', item.key === state.industry ? 'true' : 'false');
+			chip.setAttribute('aria-pressed', picked ? 'true' : 'false');
+			chip.setAttribute('aria-label', item.label || item.key);
+			chip.setAttribute('title', item.label || item.key);
+
+			var mark = node('span', 'b4u-demo-chip-mark', (item.short || item.label || '?').charAt(0));
+			mark.setAttribute('aria-hidden', 'true');
+			chip.appendChild(mark);
+
+			var text = node('span', 'b4u-demo-chip-text', item.short || item.label || '');
+			chip.appendChild(text);
+
+			var tick = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+			tick.setAttribute('viewBox', '0 0 24 24');
+			tick.setAttribute('class', 'b4u-demo-chip-tick');
+			tick.setAttribute('aria-hidden', 'true');
+			tick.setAttribute('focusable', 'false');
+			var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+			path.setAttribute('d', 'M4 12.5 9 17.5 20 6.5');
+			tick.appendChild(path);
+			chip.appendChild(tick);
+
 			chip.addEventListener('click', function () {
 				state.industry = item.key;
 				Array.prototype.forEach.call(el.chips.children, function (sibling) {
