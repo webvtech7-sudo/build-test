@@ -33,6 +33,7 @@ final class B4U_Demo_Admin {
 			'industry'    => 'Industry',
 		);
 		$last_zoho    = (string) get_option( 'b4u_demo_zoho_last_error', '' );
+		$last_note    = (string) get_option( 'b4u_demo_zoho_last_note', '' );
 		$last_captcha = (string) get_option( 'b4u_demo_captcha_last_error', '' );
 		?>
 		<h2 style="margin-top:28px;display:flex;align-items:center;gap:10px">
@@ -102,6 +103,9 @@ final class B4U_Demo_Admin {
 				</tr>
 				<?php if ( '' !== $last_zoho ) : ?>
 					<tr><td><strong>Last Zoho error</strong></td><td style="color:#b32d2e"><?php echo esc_html( $last_zoho ); ?></td></tr>
+				<?php endif; ?>
+				<?php if ( '' !== $last_note ) : ?>
+					<tr><td><strong>Last Zoho note</strong></td><td><?php echo esc_html( $last_note ); ?></td></tr>
 				<?php endif; ?>
 				<?php if ( '' !== $last_captcha ) : ?>
 					<tr><td><strong>Last reCAPTCHA note</strong></td><td style="color:#b32d2e"><?php echo esc_html( $last_captcha ); ?></td></tr>
@@ -206,7 +210,7 @@ final class B4U_Demo_Admin {
 								<?php endforeach; ?>
 							</tbody>
 						</table>
-						<p class="description">Only these fields are ever sent. Leave a box empty to skip that field. The industry is sent as a short label ("Manufacturing", "Finance &amp; CA") — <code>Description</code> works on every Zoho account; switch it to <code>Industry</code> if your picklist already has those values.</p>
+						<p class="description">Only these fields are ever sent. Leave a box empty to skip that field. The industry goes to Zoho's <code>Industry</code> picklist as a short label ("Manufacturing", "Finance &amp; CA"). If your picklist has no such value, the lead is re-sent with the label in <code>Description</code> instead — it is never dropped. Point the box at <code>Description</code> to always use that.</p>
 						<p style="margin:12px 0 4px"><label for="b4u_demo_zoho_lead_source"><strong>Lead source value</strong></label></p>
 						<input type="text" class="regular-text" id="b4u_demo_zoho_lead_source" name="b4u_demo_zoho_lead_source"
 							value="<?php echo esc_attr( '' !== (string) get_option( 'b4u_demo_zoho_lead_source', '' ) ? (string) get_option( 'b4u_demo_zoho_lead_source', '' ) : B4U_Demo_Zoho::DEFAULT_LEAD_SOURCE ); ?>" />

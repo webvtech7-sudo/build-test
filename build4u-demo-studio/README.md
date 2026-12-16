@@ -26,6 +26,18 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.14.2
+
+**The industry goes to the real `Industry` field now.** 1.14.1 sent it to `Description` to be safe; your Zoho already has an Industry picklist, so that was the wrong trade. The default map is `industry → Industry` again, and the safety net moved to where it belongs:
+
+- the lead is posted with `Industry` first;
+- if Zoho answers `INVALID_DATA` — a picklist value the org never defined — the **same lead is sent again with the label in `Description`**, so a visitor is never lost to a picklist;
+- the web-to-lead path does the same when the 200 response is actually an error page ("Invalid data");
+- the fallback is written to **Last Zoho note** in the admin, so it is visible rather than silent;
+- a picklist that already has the value costs exactly one request — no retry, nothing changed.
+
+The label is still the short name (`Manufacturing`, `Construction`, `Finance & CA`), and pointing the box at `Description` in Field mapping still works if you would rather always do that.
+
 ### What is new in 1.14.1
 
 **The industry now reaches Zoho too.** A demo lead used to arrive as pure contact details; the industry the visitor picked stayed on the site. Now it travels with the record as a short, readable label — `SaaS & IT`, `Construction`, `Finance & CA`:
