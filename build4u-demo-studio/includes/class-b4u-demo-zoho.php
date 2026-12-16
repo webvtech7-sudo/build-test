@@ -50,9 +50,10 @@ final class B4U_Demo_Zoho {
 		'phone'       => 'Phone',
 		'company'     => 'Company',
 		'lead_source' => 'Lead_Source',
-		// Description is plain text on every Zoho Lead, so the industry label
-		// lands safely even when the Industry picklist has not been tuned.
-		'industry'    => 'Description',
+		// The real Industry picklist field. If the org's picklist has no value
+		// that matches, create_lead() retries with the label in Description
+		// instead of losing the lead.
+		'industry'    => 'Industry',
 	);
 
 	/** Logical field => default web-to-lead input name. */
@@ -63,7 +64,7 @@ final class B4U_Demo_Zoho {
 		'phone'       => 'Phone',
 		'company'     => 'Company',
 		'lead_source' => 'Lead Source',
-		'industry'    => 'Description',
+		'industry'    => 'Industry',
 	);
 
 	/**
@@ -572,6 +573,35 @@ final class B4U_Demo_Zoho {
 	}
 
 	/**
+	 * The same record with the industry moved out of the picklist.
+	 *
+	 * Zoho's `Industry` is a picklist: a value the org never defined fails the
+	 * call with INVALID_DATA and takes the whole lead with it. The lead matters
+	 * more than the field, so it is sent again with the label written to
+	 * `Description` — plain text on every Zoho org — and the mapping is left
+	 * untouched for the next visitor.
+	 *
+	 * @param array<string,mixed> $record Record built from the map.
+	 * @param array<string,mixed> $values Contact values.
+	 * @param string              $column api|webform.
+	 * @return array<string,mixed>|null
+	 */
+	private static function industry_fallback( array $record, array $values, $column = 'api' ) {
+		$map   = self::map( $column );
+		$field = isset( $map['industry'] ) ? trim( (string) $map['industry'] ) : '';
+		$label = isset( $values['industry'] ) ? trim( (string) $values['industry'] ) : '';
+
+		if ( '' === $field || 'Description' === $field || '' === $label || empty( $record[ $field ] ) ) {
+			return null;
+		}
+
+		unset( $record[ $field ] );
+		$record['Description'] = $label;
+
+		return $record;
+	}
+
+	/**
 	 * Create a Lead with the CRM API.
 	 *
 	 * @param array<string,mixed> $values Values.
@@ -603,6 +633,29 @@ final class B4U_Demo_Zoho {
 		$ok   = in_array( $code, array( 'SUCCESS', 'DUPLICATE_DATA' ), true );
 
 		if ( ! $ok ) {
+			// Looked like a rejected picklist value? Send the lead again with
+			// the industry as plain text so it is not lost.
+			$retry = self::industry_fallback( $record, $values, 'api' );
+			if ( $retry ) {
+				$second = self::api_post( $retry );
+				if ( ! is_wp_error( $second ) ) {
+					$again = isset( $second['data'][0] ) && is_array( $second['data'][0] ) ? $second['data'][0] : array();
+					$code2 = isset( $again['code'] ) ? (string) $again['code'] : '';
+					if ( in_array( $code2, array( 'SUCCESS', 'DUPLICATE_DATA' ), true ) ) {
+						update_option( 'b4u_demo_zoho_last_note', 'The Zoho Industry picklist had no matching value, so the lead was created with the industry in Description.', false );
+						$ref = isset( $again['details']['id'] ) ? (string) $again['details']['id'] : '';
+
+						return array(
+							'ok'      => true,
+							'mode'    => 'api',
+							'ref'     => $ref,
+							'note'    => 'industry_as_description',
+							'message' => '' !== $ref ? 'Lead created: ' . $ref . ' (industry sent as Description)' : 'Lead created (industry sent as Description).',
+						);
+					}
+				}
+			}
+
 			$detail = isset( $item['details']['api_name'] ) ? ' (' . $item['details']['api_name'] . ')' : '';
 			$msg    = isset( $item['message'] ) ? (string) $item['message'] : 'Zoho rejected the record.';
 			update_option( 'b4u_demo_zoho_last_error', sanitize_text_field( $msg . $detail ), false );
@@ -710,9 +763,50 @@ final class B4U_Demo_Zoho {
 	 */
 	public static function send_webform( array $values ) {
 		$record = self::record( $values, 'webform' );
-		$hosts  = self::hosts();
 
-		$body = array_merge(
+		$res = self::webform_post( $record );
+		if ( self::webform_ok( $res ) ) {
+			return array(
+				'ok'      => true,
+				'mode'    => 'webform',
+				'message' => 'Contact created with the Zoho webform.',
+			);
+		}
+
+		// Same safety net as the API path: an Industry value the picklist does
+		// not know turns the post into an error page, so try once more with the
+		// label written to Description.
+		$retry = self::industry_fallback( $record, $values, 'webform' );
+		if ( $retry ) {
+			$again = self::webform_post( $retry );
+			if ( self::webform_ok( $again ) ) {
+				update_option( 'b4u_demo_zoho_last_note', 'The Zoho Industry picklist had no matching value, so the contact was created with the industry in Description.', false );
+
+				return array(
+					'ok'      => true,
+					'mode'    => 'webform',
+					'note'    => 'industry_as_description',
+					'message' => 'Contact created with the industry in Description.',
+				);
+			}
+		}
+
+		return array(
+			'ok'      => false,
+			'mode'    => 'webform',
+			'message' => 'Zoho did not accept the webform post.',
+		);
+	}
+
+	/**
+	 * POST one web-to-lead body.
+	 *
+	 * @param array<string,mixed> $record Field => value.
+	 * @return array|WP_Error
+	 */
+	private static function webform_post( array $record ) {
+		$hosts = self::hosts();
+		$body  = array_merge(
 			$record,
 			array(
 				'xnQsjsdp'   => self::opt( 'org_id' ),
@@ -722,14 +816,33 @@ final class B4U_Demo_Zoho {
 			)
 		);
 
-		$res  = wp_remote_post( 'https://' . $hosts['crm'] . '/crm/WebToLeadForm', array( 'timeout' => 25, 'body' => $body ) );
-		$code = is_wp_error( $res ) ? 0 : (int) wp_remote_retrieve_response_code( $res );
-		$ok   = $code > 0 && $code < 400;
+		return wp_remote_post( 'https://' . $hosts['crm'] . '/crm/WebToLeadForm', array( 'timeout' => 25, 'body' => $body ) );
+	}
 
-		return array(
-			'ok'      => $ok,
-			'mode'    => 'webform',
-			'message' => $ok ? 'Contact created with the Zoho webform.' : 'Zoho did not accept the webform post.',
-		);
+	/**
+	 * Zoho answers a web-to-lead post with a page, not a code: a 2xx that says
+	 * "Invalid data" is still a lost lead.
+	 *
+	 * @param array|WP_Error $res Response.
+	 * @return bool
+	 */
+	private static function webform_ok( $res ) {
+		if ( is_wp_error( $res ) ) {
+			return false;
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $res );
+		if ( $code < 200 || $code >= 400 ) {
+			return false;
+		}
+
+		$body = (string) wp_remote_retrieve_body( $res );
+		foreach ( array( 'INVALID_DATA', 'Invalid data', 'not a valid' ) as $marker ) {
+			if ( false !== stripos( $body, $marker ) ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 }
