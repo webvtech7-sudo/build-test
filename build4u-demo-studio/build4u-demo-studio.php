@@ -3,7 +3,7 @@
  * Plugin Name:       Build4U Demo Studio
  * Plugin URI:        https://build4u.in/
  * Description:       Floating “preview a free demo” button that captures a lead with a phone number and builds an eleven-section industry demo in a full-screen preview with its own palette, headline treatment, fonts and bundled photography. Hands only the contact details to Zoho CRM in the background and can put reCAPTCHA v2/v3 in front of the form. No CDN of its own, no framework, no external request unless you switch Zoho or reCAPTCHA on.
- * Version:           1.12.1
+ * Version:           1.13.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Build4U Engineering
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B4U_DEMO_VERSION', '1.12.1' );
+define( 'B4U_DEMO_VERSION', '1.13.0' );
 define( 'B4U_DEMO_FILE', __FILE__ );
 define( 'B4U_DEMO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'B4U_DEMO_URL', plugin_dir_url( __FILE__ ) );
@@ -450,11 +450,13 @@ final class B4U_Demo_Plugin {
 			B4U_Demo_Recaptcha::enqueue();
 		}
 
+		$short      = B4U_Demo_Blueprints::short_labels();
 		$industries = array();
 		foreach ( B4U_Demo_Blueprints::industries() as $key => $label ) {
 			$industries[] = array(
 				'key'   => $key,
 				'label' => $label,
+				'short' => isset( $short[ $key ] ) ? $short[ $key ] : $label,
 			);
 		}
 
@@ -566,7 +568,8 @@ final class B4U_Demo_Plugin {
 
 						<fieldset class="b4u-demo-field b4u-demo-industries">
 							<legend>Industry</legend>
-							<div class="b4u-demo-chips" data-b4u-demo-industries></div>
+							<p class="b4u-demo-hint">Pick the closest match — the whole demo is written for it.</p>
+							<div class="b4u-demo-chips" data-b4u-demo-industries role="group" aria-label="Industry"></div>
 						</fieldset>
 
 						<input type="text" name="b4u_hp" class="b4u-demo-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />

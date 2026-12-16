@@ -30,6 +30,28 @@ final class B4U_Demo_Blueprints {
 	}
 
 	/**
+	 * Short labels for the picker: the full label explains who the industry is
+	 * for, but eleven of those in a form is a wall of text.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function short_labels() {
+		return array(
+			'saas'          => 'SaaS & IT',
+			'real_estate'   => 'Real estate',
+			'restaurant'    => 'Restaurant',
+			'medical'       => 'Medical',
+			'education'     => 'Education',
+			'construction'  => 'Construction',
+			'manufacturing' => 'Manufacturing',
+			'ecommerce'     => 'E-commerce',
+			'hospitality'   => 'Hospitality',
+			'fitness'       => 'Fitness',
+			'finance'       => 'Finance & CA',
+		);
+	}
+
+	/**
 	 * All blueprints.
 	 *
 	 * @return array<string,array<string,mixed>>
