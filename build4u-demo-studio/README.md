@@ -26,6 +26,12 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.12.1
+
+**The Mobile canvas now behaves like a phone, hero included.** The preview's Mobile mode is a 420px column inside a desktop window, so the viewport media queries never fired inside it and the hero kept its two-column grid: the headline was squeezed into ~165px, the four badges stacked into 90px columns and broke mid-word (“DISPA / TCH”), and the photo survived as a sliver. `.b4u-demo-canvas.is-mobile` now collapses the hero to one column, drops the copy's max width, unwraps the mirrored and centred variants, caps the headline at 27px, moves the panel under the photo, makes facts two-up, stretches the buttons and shrinks the padding. Desktop and real phones are untouched — this is scoped to the Mobile canvas.
+
+A new audit (`/tmp/rendertest/mobilecanvas.mjs`) fails whenever a rule that collapses a grid at a breakpoint has no `.b4u-demo-canvas.is-mobile` twin: 18 nested collapse rules, 6/6 hero rules, 0 gaps.
+
 ### What is new in 1.12.0
 
 **The gallery can no longer be cropped into columns.** Every showcase picture now sits in a ratio box (`padding-top: 68%`) with an absolutely positioned `object-fit: cover` image, so a stretched grid row cannot turn a landscape photo into a tall strip. The four cards also get four *different* frames instead of repeating the first.
