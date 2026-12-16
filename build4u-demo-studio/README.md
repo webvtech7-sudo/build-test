@@ -26,6 +26,19 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.14.0
+
+**No section repeats another.** Two neighbouring blocks were showing the *same* photographs and the *same* captions: “Built for these teams” drew restaurant-2, -3 and -4 into its cards, then “Work that looks like this” drew the same three frames with the same four industry titles underneath. That is gone by splitting the jobs:
+
+- **Audience cards are typographic.** A glyph tile, the tag chip, a `01…04` index, the heading, the copy and the link — no photograph at all.
+- **The gallery owns the photography**, with three frames and no captions, so no sentence appears twice on a page.
+- **The closing panel is artwork** (a large `↗` over the gradient) instead of a fourth copy of the same picture.
+- Result: **five photographs per page, every one unique** — hero 1, about 2, gallery 3-4-5. The harness asserts that no `src` repeats.
+
+**Three background treatments, not one.** Sections rotate `plain → band → inset`: the inset variant sits in its own rounded panel with a tint wash and a soft shadow, so the page has a rhythm instead of a single column of blocks.
+
+**Faster preview.** The image set was re-encoded (max 1000px, quality 74, metadata stripped, progressive): **10.1 MB → 5.7 MB**, average 105 KB. A demo page now loads **five frames (~526 KB) instead of eight (~1.9 MB)**, and the chosen industry's five photos are **pre-warmed** as soon as a visitor picks it, so the preview usually paints with pictures already in cache. Only the hero photo is eager + `fetchpriority="high"`; everything else stays lazy and async.
+
 ### What is new in 1.13.1
 
 **The phone number cannot be skipped, and the form now says so.** It was already `required` in the markup, checked in the browser and refused by the REST route when empty — but nothing on screen told the visitor. Now:

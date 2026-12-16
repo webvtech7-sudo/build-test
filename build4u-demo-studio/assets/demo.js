@@ -160,12 +160,15 @@
 
 			chip.addEventListener('click', function () {
 				state.industry = item.key;
+				warmImages(item.key);
 				Array.prototype.forEach.call(el.chips.children, function (sibling) {
 					sibling.setAttribute('aria-pressed', sibling.getAttribute('data-key') === item.key ? 'true' : 'false');
 				});
 			});
 			el.chips.appendChild(chip);
 		});
+
+		warmImages(state.industry);
 	}
 
 	/* -------------------------------------------------------------- dialog */
@@ -371,6 +374,28 @@
 		education: 'Teacher and students in a bright classroom'
 	};
 
+	/**
+	 * Warm the browser cache for the chosen industry while the visitor is still
+	 * typing, so the preview paints with pictures instead of placeholders.
+	 * Five frames per industry, one request each, skipped once done.
+	 */
+	var warmed = {};
+
+	function warmImages(industry) {
+		if (!cfg.imgBase || !industry || warmed[industry]) {
+			return;
+		}
+		warmed[industry] = true;
+		var list = INDUSTRY_MEDIA[industry] || INDUSTRY_MEDIA.saas;
+		window.setTimeout(function () {
+			list.forEach(function (file) {
+				var img = new window.Image();
+				img.decoding = 'async';
+				img.src = cfg.imgBase + file + '.jpg';
+			});
+		}, 40);
+	}
+
 	function photoName(industry, index) {
 		var list = INDUSTRY_MEDIA[industry] || INDUSTRY_MEDIA.saas;
 		return list[index % list.length];
@@ -513,8 +538,12 @@
 			if (!section) {
 				return;
 			}
-			if (index % 2 === 1) {
+			// Three background treatments in rotation, so a page never reads as
+			// one long column of identical blocks.
+			if (index % 3 === 1) {
 				section.classList.add('is-band');
+			} else if (index % 3 === 2) {
+				section.classList.add('is-inset');
 			}
 			site.appendChild(section);
 		});
@@ -597,6 +626,10 @@
 		/* the visitor's industry photo, with the four facts laid over it */
 		var media = node('div', 'b4u-site-hero-media');
 		var shot = photo(photoName(industryKey, 0), INDUSTRY_ALT[industryKey] || 'Our team at work', 'b4u-site-hero-img');
+		if (shot) {
+			shot.setAttribute('loading', 'eager');
+			shot.setAttribute('fetchpriority', 'high');
+		}
 		if (shot) {
 			media.classList.add('has-photo');
 			media.appendChild(shot);
@@ -741,19 +774,18 @@
 		);
 
 		var grid = node('div', 'b4u-site-shots');
-		(bp.industries || []).slice(0, 4).forEach(function (item, index) {
+		// Frames 2, 3 and 4: the hero uses 0 and the about panel 1, so no
+		// picture appears twice on the page.
+		[2, 3, 4].forEach(function (slot, index) {
 			var card = node('figure', 'b4u-site-shot');
 			var frame = node('div', 'b4u-site-shot-media');
-			var shot = photo(photoName(industryKey, index + 1), INDUSTRY_ALT[industryKey] || 'Work in the field', 'b4u-site-shot-img');
+			var shot = photo(photoName(industryKey, slot), INDUSTRY_ALT[industryKey] || 'Work in the field', 'b4u-site-shot-img');
 			if (shot) {
 				frame.appendChild(shot);
 				frame.classList.add('has-photo');
 			}
 			card.appendChild(frame);
-			var cap = node('figcaption');
-			cap.appendChild(node('strong', '', item.title || ''));
-			cap.appendChild(node('span', '', item.desc || ''));
-			card.appendChild(cap);
+			card.setAttribute('data-shot', String(index + 1));
 			grid.appendChild(card);
 		});
 
@@ -839,14 +871,14 @@
 		(bp.industries || []).forEach(function (item, index) {
 			var card = node('article', 'b4u-site-card');
 
+			// No photograph here on purpose: the gallery further down owns the
+			// pictures, so the two sections never show the same frame twice.
 			var media = node('div', 'b4u-site-card-media');
-			media.appendChild(icon(glyphs[index % glyphs.length], 'b4u-site-card-icon'));
-			var shot = photo(photoName(industryKey, index + 1), item.title || '', 'b4u-site-card-img');
-			if (shot) {
-				media.classList.add('has-photo');
-				media.appendChild(shot);
-			}
+			var mark = node('span', 'b4u-site-card-icon');
+			mark.appendChild(icon(glyphs[index % glyphs.length]));
+			media.appendChild(mark);
 			media.appendChild(node('span', 'b4u-site-chip', item.tag || ''));
+			media.appendChild(node('span', 'b4u-site-card-index', '0' + (index + 1)));
 
 			var body = node('div', 'b4u-site-card-body');
 			body.appendChild(node('h3', '', item.title || ''));
@@ -1051,12 +1083,10 @@
 
 		if (mode === 'split') {
 			section.classList.add('is-split');
+			// The closing panel is deliberately art, not a photograph: every
+			// frame on the page is already spoken for.
 			var media = node('div', 'b4u-site-closing-media');
-			var shot = photo(photoName(industryKey, 2), INDUSTRY_ALT[industryKey] || 'Our team', 'b4u-site-closing-img');
-			if (shot) {
-				media.classList.add('has-photo');
-				media.appendChild(shot);
-			}
+			media.appendChild(node('span', 'b4u-site-closing-mark', '↗'));
 			inner.appendChild(media);
 		}
 
