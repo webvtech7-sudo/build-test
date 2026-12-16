@@ -26,6 +26,15 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.14.1
+
+**The industry now reaches Zoho too.** A demo lead used to arrive as pure contact details; the industry the visitor picked stayed on the site. Now it travels with the record as a short, readable label — `SaaS & IT`, `Construction`, `Finance & CA`:
+
+- it is part of the contact payload (`B4U_Demo_Zoho::CONTACT_KEYS`), so every destination gets it: the CRM API, the Web-to-Lead form and the webhook;
+- the default target is **`Description`**, because that is a plain text field on every Zoho account — a value the `Industry` picklist does not know would make Zoho reject the whole lead;
+- the admin **Field mapping** table has an "Industry" row, so switching the target to `Industry`, or to your own custom field, is one edit;
+- an empty or unknown industry sends nothing at all, and city and "what do you sell?" are still never sent.
+
 ### What is new in 1.14.0
 
 **No section repeats another.** Two neighbouring blocks were showing the *same* photographs and the *same* captions: “Built for these teams” drew restaurant-2, -3 and -4 into its cards, then “Work that looks like this” drew the same three frames with the same four industry titles underneath. That is gone by splitting the jobs:

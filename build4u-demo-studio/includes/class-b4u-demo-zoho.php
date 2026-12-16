@@ -37,7 +37,7 @@ final class B4U_Demo_Zoho {
 	 *
 	 * @var array<int,string>
 	 */
-	const CONTACT_KEYS = array( 'first_name', 'last_name', 'email', 'phone', 'company', 'lead_source' );
+	const CONTACT_KEYS = array( 'first_name', 'last_name', 'email', 'phone', 'company', 'lead_source', 'industry' );
 
 	/** Default Lead_Source value — a fixed marker, never visitor data. */
 	const DEFAULT_LEAD_SOURCE = 'Demo Preview Form';
@@ -50,6 +50,9 @@ final class B4U_Demo_Zoho {
 		'phone'       => 'Phone',
 		'company'     => 'Company',
 		'lead_source' => 'Lead_Source',
+		// Description is plain text on every Zoho Lead, so the industry label
+		// lands safely even when the Industry picklist has not been tuned.
+		'industry'    => 'Description',
 	);
 
 	/** Logical field => default web-to-lead input name. */
@@ -60,6 +63,7 @@ final class B4U_Demo_Zoho {
 		'phone'       => 'Phone',
 		'company'     => 'Company',
 		'lead_source' => 'Lead Source',
+		'industry'    => 'Description',
 	);
 
 	/**
@@ -235,6 +239,33 @@ final class B4U_Demo_Zoho {
 	}
 
 	/**
+	 * The industry a visitor picked, as a short readable label.
+	 *
+	 * The demo stores the key (`saas`, `manufacturing`); Zoho is given the short
+	 * name — "SaaS & IT", "Manufacturing" — because that is what reads well in a
+	 * picklist or a description. An unknown or empty key returns an empty
+	 * string, and the mapping is skipped by the caller.
+	 *
+	 * @param string $key Stored industry key, or an already-human label.
+	 * @return string
+	 */
+	public static function industry_label( $key ) {
+		$key = trim( (string) $key );
+
+		if ( '' === $key ) {
+			return '';
+		}
+
+		$short = class_exists( 'B4U_Demo_Blueprints' ) ? B4U_Demo_Blueprints::short_labels() : array();
+		if ( isset( $short[ $key ] ) ) {
+			return $short[ $key ];
+		}
+
+		// Already a label from an older row or a custom blueprint.
+		return $key;
+	}
+
+	/**
 	 * Contact-only values for one lead row.
 	 *
 	 * Everything the demo knows about the visitor beyond these five fields is
@@ -280,6 +311,7 @@ final class B4U_Demo_Zoho {
 			'phone'       => (string) ( $lead['phone'] ?? '' ),
 			'company'     => (string) ( $lead['company'] ?? '' ),
 			'lead_source' => $source,
+			'industry'    => self::industry_label( isset( $lead['industry'] ) ? (string) $lead['industry'] : '' ),
 		);
 
 		/**

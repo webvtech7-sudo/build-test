@@ -30,6 +30,7 @@ final class B4U_Demo_Admin {
 			'phone'       => 'Phone',
 			'company'     => 'Company',
 			'lead_source' => 'Lead source',
+			'industry'    => 'Industry',
 		);
 		$last_zoho    = (string) get_option( 'b4u_demo_zoho_last_error', '' );
 		$last_captcha = (string) get_option( 'b4u_demo_captcha_last_error', '' );
@@ -205,7 +206,7 @@ final class B4U_Demo_Admin {
 								<?php endforeach; ?>
 							</tbody>
 						</table>
-						<p class="description">Only these contact fields are ever sent. Leave a box empty to skip that field.</p>
+						<p class="description">Only these fields are ever sent. Leave a box empty to skip that field. The industry is sent as a short label ("Manufacturing", "Finance &amp; CA") — <code>Description</code> works on every Zoho account; switch it to <code>Industry</code> if your picklist already has those values.</p>
 						<p style="margin:12px 0 4px"><label for="b4u_demo_zoho_lead_source"><strong>Lead source value</strong></label></p>
 						<input type="text" class="regular-text" id="b4u_demo_zoho_lead_source" name="b4u_demo_zoho_lead_source"
 							value="<?php echo esc_attr( '' !== (string) get_option( 'b4u_demo_zoho_lead_source', '' ) ? (string) get_option( 'b4u_demo_zoho_lead_source', '' ) : B4U_Demo_Zoho::DEFAULT_LEAD_SOURCE ); ?>" />
