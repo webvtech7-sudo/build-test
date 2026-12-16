@@ -26,6 +26,16 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.13.1
+
+**The phone number cannot be skipped, and the form now says so.** It was already `required` in the markup, checked in the browser and refused by the REST route when empty — but nothing on screen told the visitor. Now:
+
+- every required label carries a small accent `*` (first name, last name, email, phone, company), next to the existing `optional` markers on city and "what do you sell?";
+- a field that stops the submit is highlighted — orange border, tinted ring, label in warning colour, `aria-invalid="true"` — and the flag clears as soon as the visitor types;
+- the summary line above the button still reads the message, so screen readers hear the reason.
+
+The rule itself is unchanged: required, not policed. Any number a visitor types is accepted as typed.
+
 ### What is new in 1.13.0
 
 **The form finally looks designed.** Eleven industries used to be a tall column of full sentences — “SaaS, software, agency or IT services”, one under the other — with the selected one simply turning into a blue pill. Now:

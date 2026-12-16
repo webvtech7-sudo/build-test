@@ -282,6 +282,21 @@ body.admin-bar .b4u-demo-fab {
 	border-color: var(--d-muted);
 }
 
+#b4u-demo-dialog .b4u-demo-field.is-invalid input {
+	border-color: var(--d-warn, #f97316);
+	box-shadow: 0 0 0 3px rgba(249, 115, 22, .16);
+}
+
+#b4u-demo-dialog .b4u-demo-field.is-invalid label {
+	color: var(--d-warn, #f97316);
+}
+
+.b4u-demo-req {
+	margin-left: 3px;
+	color: var(--d-accent-text);
+	font-weight: 800;
+}
+
 #b4u-demo-dialog .b4u-demo-field input::placeholder {
 	color: var(--d-muted);
 }

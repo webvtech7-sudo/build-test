@@ -170,6 +170,34 @@
 
 	/* -------------------------------------------------------------- dialog */
 
+	/**
+	 * Highlight the field that stopped the submit, and clear it again as soon
+	 * as the visitor types. The summary line stays for screen readers.
+	 */
+	function markInvalid(input) {
+		if (!input) {
+			return;
+		}
+		input.setAttribute('aria-invalid', 'true');
+		var field = input.closest ? input.closest('.b4u-demo-field') : null;
+		if (field) {
+			field.classList.add('is-invalid');
+		}
+	}
+
+	function clearInvalid() {
+		if (!el.form) {
+			return;
+		}
+		Array.prototype.forEach.call(el.form.querySelectorAll('.b4u-demo-field.is-invalid'), function (field) {
+			field.classList.remove('is-invalid');
+			var input = field.querySelector('input');
+			if (input) {
+				input.removeAttribute('aria-invalid');
+			}
+		});
+	}
+
 	function openDialog(trigger) {
 		if (!el.dialog) {
 			return;
@@ -1431,10 +1459,12 @@
 		var hp = form.elements.b4u_hp ? form.elements.b4u_hp.value : '';
 
 		el.error.hidden = true;
+		clearInvalid();
 
 		if (!first || !last) {
 			showError('Please add your first and last name.');
 			var missing = !first ? form.elements.firstName : form.elements.lastName;
+			markInvalid(missing);
 			if (missing) {
 				missing.focus();
 			}
@@ -1443,6 +1473,12 @@
 
 		if (company.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 			showError('Please add a valid email and your company name.');
+			markInvalid(form.elements.email);
+			markInvalid(form.elements.company);
+			var firstBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? form.elements.email : form.elements.company;
+			if (firstBad) {
+				firstBad.focus();
+			}
 			return;
 		}
 
@@ -1450,6 +1486,7 @@
 		// good enough. Country code, spaces, dashes — all accepted as typed.
 		if ('' === phone) {
 			showError('Please add your phone number.');
+			markInvalid(form.elements.phone);
 			if (form.elements.phone) {
 				form.elements.phone.focus();
 			}
@@ -1611,6 +1648,16 @@
 
 		if (el.form) {
 			el.form.addEventListener('submit', submit);
+			el.form.addEventListener('input', function (event) {
+				var from = event.target;
+				var field = from && from.closest ? from.closest('.b4u-demo-field') : null;
+				if (field && field.classList.contains('is-invalid')) {
+					field.classList.remove('is-invalid');
+					if (from.removeAttribute) {
+						from.removeAttribute('aria-invalid');
+					}
+				}
+			});
 		}
 
 		document.addEventListener('keydown', function (event) {
