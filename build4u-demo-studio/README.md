@@ -26,6 +26,16 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.15.2
+
+**The tab is square and still.** No rounding, no hover.
+
+- `border-radius: 0` on the tab at every width (desktop tab, phone pill, full-width bar).
+- No `transition`, no hover lift, no hover brightness — the button does not move or fade when the pointer crosses it. Focus ring stays, so keyboard users still see where they are.
+- The inline `[build4u_demo]` button inside a page keeps its own hover: it is a normal button in the content flow, not the floating tab.
+
+Simultaneously fixed: the shared hover rule used to rewrite the tab's `transform`, which un-rotated the vertical text for a split second on hover. That rule now applies to the inline button only.
+
 ### What is new in 1.15.1
 
 **The trigger moved to the right edge, mid-screen.** Visitors walk past a bottom-right pill; a tab pinned to the middle of the right edge is the shape they already read as "something is over here" (the same place chat widgets live). It stays put while the page scrolls and slides 4px further out on hover.

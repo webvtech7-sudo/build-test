@@ -87,8 +87,10 @@
 	white-space: nowrap;
 	max-height: calc(100vh - 40px);
 	padding: 16px 13px;
-	border-radius: 14px 0 0 14px;
+	/* square tab: no rounding, no movement, no fade — it simply sits there */
+	border-radius: 0;
 	letter-spacing: .01em;
+	transition: none;
 	/* the tab is rotated 180deg, so a positive x offset still lands on its left */
 	box-shadow: 5px 0 20px rgba(16, 24, 40, .18);
 }
@@ -98,11 +100,14 @@ body.admin-bar .b4u-demo-fab {
 	bottom: auto;
 }
 
-.b4u-demo-fab:hover {
-	transform: translate(-4px, -50%) rotate(180deg);
+/* no hover state on the tab at all: not a slide, not a lift, not a fade */
+.b4u-demo-fab:hover,
+.b4u-demo-fab:active {
+	transform: translate(0, -50%) rotate(180deg);
+	filter: none;
+	transition: none;
 }
 
-.b4u-demo-fab:hover,
 .b4u-demo-inline:hover {
 	transform: translateY(-2px);
 	filter: brightness(1.06);
@@ -3640,12 +3645,16 @@ body.admin-bar .b4u-demo-fab {
 		transform: none;
 		writing-mode: horizontal-tb;
 		max-height: none;
-		border-radius: 999px;
+		border-radius: 0;
+		transition: none;
 		box-shadow: var(--d-glow);
 	}
 
-	.b4u-demo-fab:hover {
-		transform: translateY(-2px);
+	.b4u-demo-fab:hover,
+	.b4u-demo-fab:active {
+		transform: none;
+		filter: none;
+		transition: none;
 	}
 
 	body.admin-bar .b4u-demo-fab {
@@ -4060,7 +4069,8 @@ body.admin-bar .b4u-demo-fab {
 		justify-content: center;
 		transform: none;
 		writing-mode: horizontal-tb;
-		border-radius: 999px;
+		border-radius: 0;
+		transition: none;
 	}
 
 	.b4u-demo-dialog {
