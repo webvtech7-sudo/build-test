@@ -70,15 +70,36 @@
 	transition: transform .2s var(--d-ease), filter .2s var(--d-ease);
 }
 
+/*
+ * The trigger is a tab on the right edge, pinned to the middle of the screen —
+ * the shape visitors already read as "something is over here" (the same idea
+ * as a chat tab). It stays put while the page scrolls, and turns back into the
+ * bottom bar on phones, where a vertical tab would fight the thumb.
+ */
 .b4u-demo-fab {
 	position: fixed;
-	right: 24px;
-	bottom: 26px;
+	top: 50%;
+	right: 0;
+	bottom: auto;
 	z-index: 9990;
+	transform: translate(0, -50%) rotate(180deg);
+	writing-mode: vertical-rl;
+	white-space: nowrap;
+	max-height: calc(100vh - 40px);
+	padding: 16px 13px;
+	border-radius: 14px 0 0 14px;
+	letter-spacing: .01em;
+	/* the tab is rotated 180deg, so a positive x offset still lands on its left */
+	box-shadow: 5px 0 20px rgba(16, 24, 40, .18);
 }
 
 body.admin-bar .b4u-demo-fab {
-	bottom: 58px;
+	top: calc(50% + 16px);
+	bottom: auto;
+}
+
+.b4u-demo-fab:hover {
+	transform: translate(-4px, -50%) rotate(180deg);
 }
 
 .b4u-demo-fab:hover,
@@ -3609,11 +3630,27 @@ body.admin-bar .b4u-demo-fab {
 }
 
 @media (max-width: 620px) {
+	/* back to the familiar bottom pill — no sideways tab on a phone */
 	.b4u-demo-fab {
+		top: auto;
 		right: 14px;
 		bottom: 14px;
 		padding: 11px 16px;
 		font-size: 12.5px;
+		transform: none;
+		writing-mode: horizontal-tb;
+		max-height: none;
+		border-radius: 999px;
+		box-shadow: var(--d-glow);
+	}
+
+	.b4u-demo-fab:hover {
+		transform: translateY(-2px);
+	}
+
+	body.admin-bar .b4u-demo-fab {
+		top: auto;
+		bottom: 58px;
 	}
 
 	.b4u-demo-dialog {
@@ -4016,9 +4053,14 @@ body.admin-bar .b4u-demo-fab {
 	}
 
 	.b4u-demo-fab {
+		top: auto;
 		left: 12px;
 		right: 12px;
+		bottom: 12px;
 		justify-content: center;
+		transform: none;
+		writing-mode: horizontal-tb;
+		border-radius: 999px;
 	}
 
 	.b4u-demo-dialog {

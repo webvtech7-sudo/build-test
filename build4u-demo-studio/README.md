@@ -26,6 +26,14 @@ build4u-demo-studio/
 3. Open **Demo Studio** in wp-admin to set the button label, floating toggle, dialog copy and notification email.
 4. The floating button appears site-wide; `[build4u_demo]` places an extra inline trigger anywhere.
 
+### What is new in 1.15.1
+
+**The trigger moved to the right edge, mid-screen.** Visitors walk past a bottom-right pill; a tab pinned to the middle of the right edge is the shape they already read as "something is over here" (the same place chat widgets live). It stays put while the page scrolls and slides 4px further out on hover.
+
+- **Desktop:** `right: 0`, `top: 50%`, vertical text, rounded on its left side only, soft shadow on the left. Under the WordPress admin bar it drops 16px so nothing overlaps.
+- **Phones (≤620px):** unchanged — the same bottom pill as before, full-width bar at ≤420px. A sideways tab fights the thumb, so it never appears there.
+- **Nothing else moved:** same button element, same `data-b4u-demo-open` hook, same label option, same dialog, same demo, same lead flow. The trigger still sits under the scrim while the dialog is open, so it never floats over the preview.
+
 ### What is new in 1.15.0
 
 **Every customer gets their own layout.** The demo used to alternate section backgrounds on a fixed three-beat loop and pad every section the same way, so two customers with different palettes still *breathed* identically. Two new axes fix that:
