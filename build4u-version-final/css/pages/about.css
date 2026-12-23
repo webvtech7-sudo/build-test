@@ -2557,3 +2557,17 @@ body.admin-bar #main.b4u-final-content{--b4u-wp-admin-offset:32px}
 @media (prefers-reduced-motion:reduce){
   #main.b4u-final-content .abt2-orbit-chip{animation:none}
 }
+
+/* About-only fix: bento tags were styled for dark cards only (pale #D2E8FF
+   text on rgba(255,255,255,.08)), washing out on light cards. */
+#main.b4u-final-content .w4u-bento-tags span{
+  background:rgba(0,150,199,.1);
+  box-shadow:none;
+  border:1px solid rgba(0,150,199,.22);
+  color:#00708F;
+}
+#main.b4u-final-content .w4u-bento-card--hero .w4u-bento-tags span{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.22);
+  color:#D2E8FF;
+}
