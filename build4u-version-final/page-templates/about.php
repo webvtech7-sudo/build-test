@@ -32,62 +32,35 @@ get_header();
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
 
 <!-- ==========================================================================
-     HERO: About Build4U (.tech-hero)
+     HERO: About Build4U — unique banner (centered, orbit of services)
      ========================================================================== -->
-<section class="tech-hero" aria-labelledby="tech-title">
-    <div class="container tech-hero-grid">
-      <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">About Build4U</span>
-        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Your website, your CRM,</span><span>your data.</span><span class="gradient">Built to stay yours.</span></h1>
-        <p class="reveal" style="--delay:120ms">Build4U is a CRM solution and digital engineering partner for Indian businesses. We connect your website, forms, WhatsApp chats and campaigns into one pipeline — so every enquiry becomes a lead with its source attached, and follow-up is tracked instead of remembered.</p>
-        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="/contact/">Talk to us <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a></div>
-        <ul class="tech-hero-points reveal" style="--delay:240ms">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>100% client-owned — no vendor lock-in</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Six connected services, one pipeline</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Custom plugins. No plugin bloat.</li>
-        </ul>
-      </div>
-
-      <div class="tech-stage reveal" id="dashboard" style="--delay:140ms" aria-label="Illustrative Build4U company console">
-        <div class="tech-console">
-          <div class="console-bar"><span></span><span></span><span></span><strong>Build4U · Company Console</strong><span class="console-live"><i></i>Client-owned · live</span></div>
-          <div class="console-body">
-            <div class="console-head"><strong>Company at a glance</strong><span>Illustrative data</span></div>
-            <div class="console-metrics">
-              <div class="console-metric"><span>Client ownership</span><strong>100%</strong><small>Accounts, data &amp; code</small></div>
-              <div class="console-metric"><span>Connected services</span><strong>6</strong><small>One CRM4U pipeline</small></div>
-              <div class="console-metric"><span>Vendor lock-in</span><strong>Zero</strong><small>No plugin bloat</small></div>
-            </div>
-            <div class="console-grid">
-              <div class="console-panel">
-                <div class="console-panel-head">Services connected <span>Live sample</span></div>
-                <div class="console-chart"><svg viewBox="0 0 360 138" preserveAspectRatio="none" role="img" aria-label="Services connected">
-                  <defs><linearGradient id="techChartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0096C7"/><stop offset=".55" stop-color="#00D2FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient><linearGradient id="techAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00D2FF" stop-opacity=".3"/><stop offset="1" stop-color="#00D2FF" stop-opacity="0"/></linearGradient></defs>
-                  <path class="tech-chart-grid" d="M0 24H360M0 56H360M0 88H360M0 120H360"/>
-                  <path class="tech-chart-area" d="M0 112C24 112 30 93 54 98S88 112 112 84 148 92 172 66 208 82 232 52 270 62 292 34 330 40 360 16V138H0Z" fill="url(#techAreaGradient)"/>
-                  <path class="tech-chart-line" d="M0 112C24 112 30 93 54 98S88 112 112 84 148 92 172 66 208 82 232 52 270 62 292 34 330 40 360 16" stroke="url(#techChartGradient)"/>
-                  <circle class="tech-chart-dot" cx="360" cy="16" r="5"/>
-                </svg></div>
-              </div>
-              <div class="console-panel console-panel--list">
-                <div class="console-panel-head">Connected features <span>Sample</span></div>
-                <div class="console-list">
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="console-list-copy"><strong>CRM4U Pipeline</strong>Every lead, one place</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span class="console-list-copy"><strong>Website4U</strong>Forms that look like you</span><span class="console-list-time">2m</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="console-list-copy"><strong>WhatsApp4U</strong>Shared team inbox</span><span class="console-list-time">5m</span></div>
-                </div>
-                <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-users"/></svg>Based in Kanpur, India</div><div class="tech-float-value">ASRSBot Technology <small>parent</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
-        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@build4u.in</div><div class="tech-float-value">+91 70076 07191 <small>WhatsApp</small></div></div>
-        <div class="tech-sample"><span></span>Illustrative Build4U sample · not actual business performance</div>
-        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
-      </div>
+<section class="abt2-hero" aria-labelledby="abt2-title">
+  <div class="container abt2-hero-inner">
+    <span class="abt2-eyebrow reveal">About Build4U · by ASRSBot Technology</span>
+    <h1 class="abt2-title reveal" id="abt2-title" style="--delay:60ms">Your website. Your CRM.<br><span class="abt2-gradient">Your data — built to stay yours.</span></h1>
+    <p class="abt2-lead reveal" style="--delay:120ms">Build4U is a CRM solution and digital engineering partner for Indian businesses. We connect your website, forms, WhatsApp chats and campaigns into one pipeline — so every enquiry becomes a lead with its source attached, and follow-up is tracked instead of remembered.</p>
+    <div class="abt2-actions reveal" style="--delay:180ms">
+      <a class="btn btn-primary" href="/contact/">Talk to us <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-outline-light" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
     </div>
-  </section>
+
+    <div class="abt2-orbit reveal" style="--delay:240ms" aria-label="Six connected services">
+      <span class="abt2-orbit-core">Build4U</span>
+      <span class="abt2-orbit-chip" style="--float:0s"><svg aria-hidden="true"><use href="#i-chart"/></svg>CRM4U</span>
+      <span class="abt2-orbit-chip" style="--float:.35s"><svg aria-hidden="true"><use href="#i-web"/></svg>Website4U</span>
+      <span class="abt2-orbit-chip" style="--float:.7s"><svg aria-hidden="true"><use href="#i-seo"/></svg>SEO4U</span>
+      <span class="abt2-orbit-chip" style="--float:1.05s"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp4U</span>
+      <span class="abt2-orbit-chip" style="--float:1.4s"><svg aria-hidden="true"><use href="#i-social"/></svg>SMO4U</span>
+      <span class="abt2-orbit-chip" style="--float:1.75s"><svg aria-hidden="true"><use href="#i-mail"/></svg>Marketing4U</span>
+    </div>
+
+    <div class="abt2-contactbar reveal" style="--delay:300ms">
+      <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Kanpur, Uttar Pradesh, India</span>
+      <a href="mailto:support@build4u.in"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@build4u.in</a>
+      <a href="https://wa.me/917007607191"><svg aria-hidden="true"><use href="#i-phone"/></svg>+91 70076 07191</a>
+    </div>
+  </div>
+</section>
 
 <!-- ==========================================================================
      SECTION 01: Who we are (.w4u-split)

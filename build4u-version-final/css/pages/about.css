@@ -2527,3 +2527,33 @@ body.admin-bar #main.b4u-final-content{--b4u-wp-admin-offset:32px}
 /* About-only: links inside bento tags (service templates use plain spans). */
 #main.b4u-final-content .w4u-bento-tags a{font-weight:700;color:var(--blue-600)}
 #main.b4u-final-content .w4u-bento-tags a:hover{color:var(--blue-700);text-decoration:underline}
+
+/* ---------- About-only hero (unique banner, replaces .tech-hero look) ---------- */
+#main.b4u-final-content .abt2-hero{position:relative;overflow:clip;text-align:center;color:#EAF2FB;padding:clamp(158px,15vw,214px) 0 clamp(56px,6vw,80px);background:radial-gradient(820px 480px at 50% -12%,rgba(0,150,199,.5),transparent 62%),radial-gradient(560px 380px at 8% 22%,rgba(0,210,255,.22),transparent 55%),radial-gradient(560px 380px at 94% 26%,rgba(0,150,199,.26),transparent 55%),linear-gradient(165deg,#0B1626 0%,#0E2036 58%,#142A3D 100%)}
+#main.b4u-final-content .abt2-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(720px 420px at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(720px 420px at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+#main.b4u-final-content .abt2-hero-inner{position:relative;max-width:920px}
+#main.b4u-final-content .abt2-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+#main.b4u-final-content .abt2-eyebrow::before,#main.b4u-final-content .abt2-eyebrow::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+#main.b4u-final-content .abt2-eyebrow::after{background:linear-gradient(90deg,var(--cyan),transparent)}
+#main.b4u-final-content .abt2-title{font-size:clamp(42px,6vw,76px);line-height:1.03;font-weight:700;margin:22px 0 20px;text-wrap:balance}
+#main.b4u-final-content .abt2-gradient{background:linear-gradient(92deg,#0096C7,#00D2FF 60%,#7ADFFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+#main.b4u-final-content .abt2-lead{font-size:clamp(16.5px,1.5vw,19px);line-height:1.7;color:#B9CBDD;margin:0 auto 30px;max-width:680px}
+#main.b4u-final-content .abt2-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:52px}
+#main.b4u-final-content .abt2-orbit{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-bottom:36px}
+#main.b4u-final-content .abt2-orbit::before{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,210,255,.55),rgba(0,150,199,.55),transparent);z-index:0}
+#main.b4u-final-content .abt2-orbit-core{position:relative;z-index:1;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;color:#0B1626;background:linear-gradient(135deg,#0096C7,#00D2FF);border-radius:999px;padding:10px 20px;box-shadow:0 12px 32px -10px rgba(0,210,255,.6)}
+#main.b4u-final-content .abt2-orbit-chip{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#EAF2FB;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px;backdrop-filter:blur(6px);animation:abt2-float 5s ease-in-out infinite;animation-delay:var(--float,0s)}
+#main.b4u-final-content .abt2-orbit-chip svg{width:17px;height:17px;color:var(--cyan);flex:0 0 auto}
+@keyframes abt2-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#main.b4u-final-content .abt2-contactbar{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:14px 24px;backdrop-filter:blur(8px)}
+#main.b4u-final-content .abt2-contactbar span,#main.b4u-final-content .abt2-contactbar a{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;color:#DCE9F5;overflow-wrap:anywhere}
+#main.b4u-final-content .abt2-contactbar svg{width:18px;height:18px;color:var(--cyan);flex:0 0 auto}
+#main.b4u-final-content .abt2-contactbar a:hover{color:var(--cyan)}
+@media (max-width:760px){
+  #main.b4u-final-content .abt2-orbit::before{display:none}
+  #main.b4u-final-content .abt2-actions .btn{width:100%}
+  #main.b4u-final-content .abt2-contactbar{width:100%;flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  #main.b4u-final-content .abt2-orbit-chip{animation:none}
+}
