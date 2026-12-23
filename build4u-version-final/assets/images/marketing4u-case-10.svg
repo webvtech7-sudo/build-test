@@ -4,13 +4,13 @@
       <stop offset="0%" stop-color="#08172E"/><stop offset="55%" stop-color="#0D274B"/><stop offset="100%" stop-color="#091E3A"/>
     </linearGradient>
     <radialGradient id="c310glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(624 110) rotate(135) scale(360 240)">
-      <stop stop-color="#F59E0B" stop-opacity=".28"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop stop-color="#14B8A6" stop-opacity=".28"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="c310acc" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+      <stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#6D28D9"/>
     </linearGradient>
     <linearGradient id="c310bar" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+      <stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#6D28D9"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#c310bg)"/>
@@ -19,7 +19,7 @@
     <path d="M0 90H800M0 180H800M0 270H800M0 360H800M0 450H800"/>
     <path d="M120 0V500M260 0V500M400 0V500M540 0V500M680 0V500"/>
   </g>
-  <text x="54" y="56" fill="#FCD34D" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">HOSPITALITY · SEASONAL</text>
+  <text x="54" y="56" fill="#DDD6FE" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">HOSPITALITY · SEASONAL</text>
   <text x="54" y="88" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="22" font-weight="700">Seasonal guest return invitations</text>
   <rect x="54" y="120" width="510" height="330" rx="20" fill="#F8FBFF" stroke="#BAE6FD" stroke-opacity=".35"/>
   <rect x="54" y="120" width="510" height="42" rx="20" fill="#E9F2FC"/>
@@ -28,16 +28,16 @@
   <rect x="136" y="130" width="min(260,400)" height="22" rx="11" fill="#FFFFFF"/>
   <text x="148" y="145" fill="#475569" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600">yourbrand.in</text>
   <rect x="80" y="186" width="260" height="96" rx="14" fill="#FFFFFF"/>
-  <rect x="96" y="202" width="140" height="10" rx="5" fill="#EA580C"/>
+  <rect x="96" y="202" width="140" height="10" rx="5" fill="#6D28D9"/>
   <rect x="96" y="222" width="200" height="8" rx="4" fill="#C7D7E8"/>
   <rect x="96" y="238" width="180" height="8" rx="4" fill="#C7D7E8"/>
   <rect x="96" y="258" width="110" height="16" rx="8" fill="url(#c310acc)"/>
   <rect x="362" y="186" width="178" height="96" rx="14" fill="#EEF4FB"/>
-  <rect x="380" y="204" width="120" height="9" rx="4.5" fill="#EA580C"/>
+  <rect x="380" y="204" width="120" height="9" rx="4.5" fill="#6D28D9"/>
   <rect x="380" y="222" width="142" height="8" rx="4" fill="#B9CFE8"/>
   <rect x="380" y="238" width="100" height="8" rx="4" fill="#B9CFE8"/>
   <rect x="80" y="302" width="460" height="118" rx="14" fill="#F1F6FC"/>
-  <text x="100" y="330" fill="#EA580C" font-family="IBM Plex Sans,sans-serif" font-size="17" font-weight="700">Live pipeline</text>
+  <text x="100" y="330" fill="#6D28D9" font-family="IBM Plex Sans,sans-serif" font-size="17" font-weight="700">Live pipeline</text>
   <rect x="100" y="386" width="30" height="18" rx="8" fill="url(#c310bar)"/>
   <rect x="142" y="374" width="30" height="30" rx="8" fill="url(#c310bar)"/>
   <rect x="184" y="379" width="30" height="25" rx="8" fill="url(#c310bar)"/>
@@ -47,7 +47,7 @@
   <rect x="352" y="359" width="30" height="45" rx="8" fill="url(#c310bar)"/>
   <rect x="394" y="348" width="30" height="56" rx="8" fill="url(#c310bar)"/>
   <rect x="590" y="120" width="156" height="330" rx="20" fill="#FFFFFF"/>
-  <rect x="610" y="144" width="116" height="12" rx="6" fill="#EA580C"/>
+  <rect x="610" y="144" width="116" height="12" rx="6" fill="#6D28D9"/>
   <rect x="610" y="172" width="116" height="86" rx="16" fill="#FFFFFF"/>
   <text x="626" y="204" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="24" font-weight="700">#1</text>
   <text x="626" y="230" fill="#5A6B82" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600">Top result</text>

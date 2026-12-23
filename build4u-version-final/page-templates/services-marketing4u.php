@@ -72,7 +72,7 @@ get_header();
               <div class="console-panel">
                 <div class="console-panel-head">Open-to-click progression <span>Last 30 days</span></div>
                 <div class="console-chart"><svg viewBox="0 0 360 138" preserveAspectRatio="none" role="img" aria-label="Open-to-click progression">
-                  <defs><linearGradient id="mktChartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#EA580C"/><stop offset=".55" stop-color="#F97316"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="mktAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F97316" stop-opacity=".3"/><stop offset="1" stop-color="#F97316" stop-opacity="0"/></linearGradient></defs>
+                  <defs><linearGradient id="mktChartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6D28D9"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#14B8A6"/></linearGradient><linearGradient id="mktAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8B5CF6" stop-opacity=".3"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs>
                   <path class="tech-chart-grid" d="M0 24H360M0 56H360M0 88H360M0 120H360"/>
                   <path class="tech-chart-area" d="M0 112C24 112 30 93 54 98S88 112 112 84 148 92 172 66 208 82 232 52 270 62 292 34 330 40 360 16V138H0Z" fill="url(#mktAreaGradient)"/>
                   <path class="tech-chart-line" d="M0 112C24 112 30 93 54 98S88 112 112 84 148 92 172 66 208 82 232 52 270 62 292 34 330 40 360 16" stroke="url(#mktChartGradient)"/>
@@ -145,12 +145,12 @@ get_header();
         <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step Marketing4U flowchart: 01 CRM Segment and Consent Trigger leads to 02 Authenticated Send, then 03 Timed Value Sequence, then 04 Engagement Score, then 05A Tailored Booking Page and 05B CRM Deal Activity plus Sales Call Task">
           <defs>
             <linearGradient id="mktFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#EA580C"/>
-              <stop offset="100%" stop-color="#F97316"/>
+              <stop offset="0%" stop-color="#6D28D9"/>
+              <stop offset="100%" stop-color="#8B5CF6"/>
             </linearGradient>
             <linearGradient id="mktFcDiamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#EA580C"/>
-              <stop offset="100%" stop-color="#9A3412"/>
+              <stop offset="0%" stop-color="#6D28D9"/>
+              <stop offset="100%" stop-color="#4C1D95"/>
             </linearGradient>
             <filter id="w4uFcOrbGlow" x="-200%" y="-200%" width="500%" height="500%">
               <feGaussianBlur stdDeviation="3.5" result="blur"/>
@@ -198,11 +198,11 @@ get_header();
             </g>
 
             <g id="w4uFcPacketA" class="w4u-fc-packet-group" opacity="0" transform="translate(222,210)">
-              <circle r="9" fill="#F97316" opacity=".24"/>
+              <circle r="9" fill="#8B5CF6" opacity=".24"/>
               <circle class="w4u-fc-packet" r="4.2"/>
             </g>
             <g id="w4uFcPacketB" class="w4u-fc-packet-group" opacity="0" transform="translate(1026,210)">
-              <circle r="9" fill="#F97316" opacity=".24"/>
+              <circle r="9" fill="#8B5CF6" opacity=".24"/>
               <circle class="w4u-fc-packet" r="4.2"/>
             </g>
 
@@ -216,9 +216,9 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · CRM Segment &amp;amp; Consent Trigger:&lt;/strong&gt; Audience segments are built from real enquiries with recorded opt-ins — never purchased lists." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="111" height="22" rx="11" fill="#FFF1E6"/>
+            <rect x="34" y="114" width="111" height="22" rx="11" fill="#EDE9FE"/>
             <text class="w4u-fc-badge w4u-fc-badge--blue" x="90" y="128.5" text-anchor="middle">01 · SEGMENT</text>
-            <rect x="34" y="150" width="46" height="46" rx="14" fill="#FFF1E6"/>
+            <rect x="34" y="150" width="46" height="46" rx="14" fill="#EDE9FE"/>
             <use href="#i-users" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Segment &amp; Consent</text>
             <text class="w4u-fc-desc" x="34" y="243">CRM segments by service,</text>
@@ -233,9 +233,9 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Authenticated Send (SPF / DKIM / DMARC):&lt;/strong&gt; Domain authentication and warm-up keep sends out of spam from day one." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
-            <rect x="302" y="114" width="155" height="22" rx="11" fill="#FEF3C7"/>
+            <rect x="302" y="114" width="155" height="22" rx="11" fill="#CCFBF1"/>
             <text class="w4u-fc-badge w4u-fc-badge--cyan" x="380" y="128.5" text-anchor="middle">02 · AUTHENTICATED</text>
-            <rect x="302" y="150" width="46" height="46" rx="14" fill="#FEF3C7"/>
+            <rect x="302" y="150" width="46" height="46" rx="14" fill="#CCFBF1"/>
             <use href="#i-shield" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Authenticated Send</text>
             <text class="w4u-fc-desc" x="302" y="243">SPF, DKIM and DMARC</text>
@@ -250,9 +250,9 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Timed Value &amp;amp; Case-Proof Sequence:&lt;/strong&gt; Each step earns the next — welcome, proof, then a clear, low-pressure next action." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="118" height="22" rx="11" fill="#FFF1E6"/>
+            <rect x="570" y="114" width="118" height="22" rx="11" fill="#EDE9FE"/>
             <text class="w4u-fc-badge w4u-fc-badge--blue" x="629" y="128.5" text-anchor="middle">03 · SEQUENCE</text>
-            <rect x="570" y="150" width="46" height="46" rx="14" fill="#FFF1E6"/>
+            <rect x="570" y="150" width="46" height="46" rx="14" fill="#EDE9FE"/>
             <use href="#i-mail" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Timed Value Sequence</text>
             <text class="w4u-fc-desc" x="570" y="243">Day 0 welcome, Day 3 proof,</text>
@@ -267,9 +267,9 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · High-Intent Link Click &amp;amp; Engagement Score:&lt;/strong&gt; Clicks on booking, pricing or consultation links flag hot leads for immediate human follow-up." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="133" height="22" rx="11" fill="#FEF3C7"/>
+            <rect x="838" y="114" width="133" height="22" rx="11" fill="#CCFBF1"/>
             <text class="w4u-fc-badge w4u-fc-badge--deep" x="904" y="128.5" text-anchor="middle">04 · ENGAGEMENT</text>
-            <rect x="838" y="150" width="46" height="46" rx="14" fill="#FEF3C7"/>
+            <rect x="838" y="150" width="46" height="46" rx="14" fill="#CCFBF1"/>
             <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Click &amp; Score</text>
             <text class="w4u-fc-desc" x="838" y="243">High-intent link clicks</text>
@@ -298,9 +298,9 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · CRM4U Deal Activity + Sales Call Task:&lt;/strong&gt; Clicks bump the deal stage in CRM4U or Zoho and alert the rep with a timed call task." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
-            <rect x="1118" y="265" width="155" height="20" rx="10" fill="#FFF1E6"/>
+            <rect x="1118" y="265" width="155" height="20" rx="10" fill="#EDE9FE"/>
             <text class="w4u-fc-badge w4u-fc-badge--blue" x="1196" y="278.5" text-anchor="middle">05B · CRM ACTIVITY</text>
-            <rect x="1118" y="298" width="42" height="42" rx="13" fill="#FFF1E6"/>
+            <rect x="1118" y="298" width="42" height="42" rx="13" fill="#EDE9FE"/>
             <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">CRM Deal + Call Task</text>
             <text class="w4u-fc-desc" x="1172" y="331">Deal activity syncs and a</text>
@@ -377,19 +377,19 @@ get_header();
           <svg class="w4u-mfc-strands" viewBox="0 0 360 58" fill="none">
             <defs>
               <linearGradient id="mktMfcStrandL" x1="180" y1="0" x2="87" y2="54" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#F97316"/>
+                <stop offset="0%" stop-color="#6D28D9"/><stop offset="100%" stop-color="#8B5CF6"/>
               </linearGradient>
               <linearGradient id="mktMfcStrandR" x1="180" y1="0" x2="273" y2="54" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#9A3412"/>
+                <stop offset="0%" stop-color="#6D28D9"/><stop offset="100%" stop-color="#4C1D95"/>
               </linearGradient>
             </defs>
             <path d="M 180 0 V 14 Q 180 26 168 26 H 99 Q 87 26 87 38 V 49" stroke="url(#mktMfcStrandL)" stroke-width="2.4" stroke-linecap="round"/>
             <path d="M 180 0 V 14 Q 180 26 192 26 H 261 Q 273 26 273 38 V 49" stroke="url(#mktMfcStrandR)" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="180" cy="14" r="3.2" fill="#EA580C"/>
-            <polygon points="81.5,47 87,56 92.5,47" fill="#F97316"/>
-            <polygon points="267.5,47 273,56 278.5,47" fill="#9A3412"/>
-            <circle r="3.8" fill="#F97316"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 180 0 V 14 Q 180 26 168 26 H 99 Q 87 26 87 38 V 49"/></circle>
-            <circle r="3.8" fill="#9A3412"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 180 0 V 14 Q 180 26 192 26 H 261 Q 273 26 273 38 V 49"/></circle>
+            <circle cx="180" cy="14" r="3.2" fill="#6D28D9"/>
+            <polygon points="81.5,47 87,56 92.5,47" fill="#8B5CF6"/>
+            <polygon points="267.5,47 273,56 278.5,47" fill="#4C1D95"/>
+            <circle r="3.8" fill="#8B5CF6"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 180 0 V 14 Q 180 26 168 26 H 99 Q 87 26 87 38 V 49"/></circle>
+            <circle r="3.8" fill="#4C1D95"><animateMotion dur="2.3s" repeatCount="indefinite" path="M 180 0 V 14 Q 180 26 192 26 H 261 Q 273 26 273 38 V 49"/></circle>
           </svg>
         </div>
 
@@ -862,16 +862,16 @@ get_header();
             <svg viewBox="-12 -6 704 348" role="img" aria-label="Marketing4U architecture showing a segmented CRM contact card with consent tick connected through the Marketing4U Authenticated Drip Engine to a Day 0 Day 3 Day 7 inbox journey, a consent and reputation guard and a CRM4U hot-lead sales alert">
               <defs>
                 <linearGradient id="mktHbCore" x1="278" y1="110" x2="394" y2="226" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#9A3412"/>
+                  <stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#4C1D95"/>
                 </linearGradient>
                 <linearGradient id="mktHbWireIn" x1="206" y1="168" x2="278" y2="168" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FDE68A" stop-opacity=".55"/><stop offset="100%" stop-color="#F97316"/>
+                  <stop offset="0%" stop-color="#DDD6FE" stop-opacity=".55"/><stop offset="100%" stop-color="#6D28D9"/>
                 </linearGradient>
                 <linearGradient id="mktHbWireOut" x1="394" y1="168" x2="460" y2="168" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#F59E0B"/>
+                  <stop offset="0%" stop-color="#6D28D9"/><stop offset="100%" stop-color="#14B8A6"/>
                 </linearGradient>
                 <radialGradient id="mktHbHalo" cx="336" cy="168" r="112" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F97316" stop-opacity=".32"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#6D28D9" stop-opacity=".32"/><stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
                 </radialGradient>
               </defs>
 
@@ -892,78 +892,78 @@ get_header();
                 <path id="mktHbWireOut-bot" d="M 394 186 C 426 186, 428 261, 460 261" stroke="url(#mktHbWireOut)" stroke-width="2.3"/>
               </g>
 
-              <circle r="4.2" fill="#FDE68A"><animateMotion dur="1.9s" repeatCount="indefinite" path="M 206 168 H 278"/></circle>
-              <circle r="4" fill="#FDE68A"><animateMotion dur="2.2s" begin="0.15s" repeatCount="indefinite" path="M 394 150 C 426 150, 428 75, 460 75"/></circle>
-              <circle r="4" fill="#F59E0B"><animateMotion dur="2.0s" begin="0.55s" repeatCount="indefinite" path="M 394 168 H 460"/></circle>
-              <circle r="4" fill="#F59E0B"><animateMotion dur="2.3s" begin="0.95s" repeatCount="indefinite" path="M 394 186 C 426 186, 428 261, 460 261"/></circle>
+              <circle r="4.2" fill="#DDD6FE"><animateMotion dur="1.9s" repeatCount="indefinite" path="M 206 168 H 278"/></circle>
+              <circle r="4" fill="#DDD6FE"><animateMotion dur="2.2s" begin="0.15s" repeatCount="indefinite" path="M 394 150 C 426 150, 428 75, 460 75"/></circle>
+              <circle r="4" fill="#14B8A6"><animateMotion dur="2.0s" begin="0.55s" repeatCount="indefinite" path="M 394 168 H 460"/></circle>
+              <circle r="4" fill="#14B8A6"><animateMotion dur="2.3s" begin="0.95s" repeatCount="indefinite" path="M 394 186 C 426 186, 428 261, 460 261"/></circle>
 
               <!-- Left Zone: Segmented CRM Contact Card -->
               <g>
-                <rect x="22" y="46" width="184" height="244" rx="20" fill="#2A1608"/>
-                <rect x="22" y="46" width="184" height="32" rx="20" fill="#EA580C"/>
-                <rect x="22" y="62" width="184" height="16" fill="#EA580C"/>
+                <rect x="22" y="46" width="184" height="244" rx="20" fill="#1E1435"/>
+                <rect x="22" y="46" width="184" height="32" rx="20" fill="#6D28D9"/>
+                <rect x="22" y="62" width="184" height="16" fill="#6D28D9"/>
                 <circle cx="40" cy="62" r="9" fill="#FFFFFF" opacity=".22"/>
                 <rect x="55" y="56" width="74" height="12" rx="6" fill="#FFFFFF" opacity=".9"/>
-                <circle cx="114" cy="120" r="24" fill="#F59E0B"/>
+                <circle cx="114" cy="120" r="24" fill="#8B5CF6"/>
                 <rect x="88" y="156" width="52" height="10" rx="5" fill="#FFFFFF"/>
-                <rect x="98" y="174" width="32" height="7" rx="3.5" fill="#FDBA74"/>
-                <rect x="36" y="198" width="80" height="22" rx="11" fill="#F59E0B"/>
-                <text x="76" y="212.5" text-anchor="middle" fill="#431407" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Enquiry segment</text>
-                <rect x="124" y="198" width="58" height="22" rx="11" fill="none" stroke="#F97316" stroke-width="1.6"/>
-                <text x="153" y="212.5" text-anchor="middle" fill="#FDBA74" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Opt-in ✓</text>
-                <rect x="36" y="232" width="154" height="44" rx="11" fill="#F97316"/>
+                <rect x="98" y="174" width="32" height="7" rx="3.5" fill="#C4B5FD"/>
+                <rect x="36" y="198" width="80" height="22" rx="11" fill="#8B5CF6"/>
+                <text x="76" y="212.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Enquiry segment</text>
+                <rect x="124" y="198" width="58" height="22" rx="11" fill="none" stroke="#6D28D9" stroke-width="1.6"/>
+                <text x="153" y="212.5" text-anchor="middle" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Opt-in ✓</text>
+                <rect x="36" y="232" width="154" height="44" rx="11" fill="#6D28D9"/>
                 <text x="113" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="9" font-weight="700">Day 0 · Welcome send</text>
                 <text x="113" y="268" text-anchor="middle" fill="#FFEDD5" font-family="Inter,sans-serif" font-size="8" font-weight="600">SPF · DKIM · DMARC aligned</text>
-                <rect x="36" y="288" width="154" height="8" rx="4" fill="#7A4A2A"/>
-                <rect x="36" y="304" width="120" height="8" rx="4" fill="#5A3820"/>
-                <text x="113" y="340" text-anchor="middle" fill="#FCD34D" font-family="Inter,sans-serif" font-size="9" font-weight="700">Clicks sync to CRM4U</text>
+                <rect x="36" y="288" width="154" height="8" rx="4" fill="#5B4A8A"/>
+                <rect x="36" y="304" width="120" height="8" rx="4" fill="#423A63"/>
+                <text x="113" y="340" text-anchor="middle" fill="#DDD6FE" font-family="Inter,sans-serif" font-size="9" font-weight="700">Clicks sync to CRM4U</text>
                 <circle cx="206" cy="168" r="5" fill="#0B1F3A"/>
-                <circle cx="206" cy="168" r="3.2" fill="#F59E0B"/>
+                <circle cx="206" cy="168" r="3.2" fill="#8B5CF6"/>
               </g>
 
               <!-- Center Zone: Routing / Entity Core Hub -->
               <g>
-                <rect x="270" y="102" width="132" height="132" rx="30" fill="#F97316" fill-opacity=".09"/>
+                <rect x="270" y="102" width="132" height="132" rx="30" fill="#6D28D9" fill-opacity=".09"/>
                 <rect x="278" y="110" width="116" height="116" rx="26" fill="url(#mktHbCore)"/>
                 <rect x="317" y="125" width="38" height="38" rx="12" fill="rgba(255,255,255,.2)"/>
                 <use href="#i-mail" x="326" y="134" width="20" height="20" color="#FFFFFF"/>
                 <text x="336" y="185" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">Drip Engine</text>
                 <text x="336" y="203" text-anchor="middle" fill="#D4F1FF" font-family="Inter,sans-serif" font-size="10" font-weight="600">Marketing4U · Authenticated</text>
-                <circle cx="278" cy="168" r="4.8" fill="#08243E"/><circle cx="278" cy="168" r="3" fill="#F97316"/>
-                <circle cx="394" cy="150" r="3.2" fill="#F97316"/><circle cx="394" cy="168" r="3.4" fill="#F59E0B"/><circle cx="394" cy="186" r="3.2" fill="#F59E0B"/>
+                <circle cx="278" cy="168" r="4.8" fill="#08243E"/><circle cx="278" cy="168" r="3" fill="#6D28D9"/>
+                <circle cx="394" cy="150" r="3.2" fill="#6D28D9"/><circle cx="394" cy="168" r="3.4" fill="#14B8A6"/><circle cx="394" cy="186" r="3.2" fill="#14B8A6"/>
               </g>
 
               <!-- Node: Day 0 / 3 / 7 Journey -->
               <g>
                 <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="56" width="38" height="38" rx="12" fill="#33200F"/>
-                <use href="#i-mail" x="485" y="66" width="18" height="18" color="#FCD34D"/>
+                <rect x="475" y="56" width="38" height="38" rx="12" fill="#2A1B4A"/>
+                <use href="#i-mail" x="485" y="66" width="18" height="18" color="#DDD6FE"/>
                 <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Day 0 / 3 / 7 Journey</text>
-                <text x="525" y="89" fill="#FDBA74" font-family="Inter,sans-serif" font-size="10.5">Welcome · Proof · Invite</text>
+                <text x="525" y="89" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="10.5">Welcome · Proof · Invite</text>
                 <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="75" r="3" fill="#F59E0B"/>
+                <circle cx="460" cy="75" r="3" fill="#14B8A6"/>
               </g>
 
               <!-- Node: Consent &amp; Reputation Guard -->
               <g>
                 <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="149" width="38" height="38" rx="12" fill="#33200F"/>
-                <use href="#i-shield" x="485" y="159" width="18" height="18" color="#FCD34D"/>
+                <rect x="475" y="149" width="38" height="38" rx="12" fill="#2A1B4A"/>
+                <use href="#i-shield" x="485" y="159" width="18" height="18" color="#DDD6FE"/>
                 <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Consent &amp; Reputation Guard</text>
-                <text x="525" y="182" fill="#FDBA74" font-family="Inter,sans-serif" font-size="10.5">SPF · DKIM · DMARC · Opt-In</text>
+                <text x="525" y="182" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="10.5">SPF · DKIM · DMARC · Opt-In</text>
                 <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="168" r="3" fill="#F59E0B"/>
+                <circle cx="460" cy="168" r="3" fill="#14B8A6"/>
               </g>
 
               <!-- Node: CRM4U Hot-Lead Alert -->
               <g>
                 <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="242" width="38" height="38" rx="12" fill="#33200F"/>
-                <use href="#i-bell" x="485" y="252" width="18" height="18" color="#FCD34D"/>
+                <rect x="475" y="242" width="38" height="38" rx="12" fill="#2A1B4A"/>
+                <use href="#i-bell" x="485" y="252" width="18" height="18" color="#DDD6FE"/>
                 <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">CRM4U Hot-Lead Alert</text>
-                <text x="525" y="275" fill="#FDBA74" font-family="Inter,sans-serif" font-size="10.5">deal_stage · rep_alerted</text>
+                <text x="525" y="275" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="10.5">deal_stage · rep_alerted</text>
                 <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="261" r="3" fill="#F59E0B"/>
+                <circle cx="460" cy="261" r="3" fill="#14B8A6"/>
               </g>
             </svg>
           </div>

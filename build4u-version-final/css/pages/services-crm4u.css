@@ -1212,9 +1212,9 @@ body.admin-bar #main.b4u-final-content{--b4u-wp-admin-offset:32px}
 #main.b4u-final-content .w4u-flow-head .eyebrow{margin-bottom:14px}
 #main.b4u-final-content .w4u-flow-head .section-title{margin:0 auto 14px;font-size:clamp(30px,3.5vw,46px)!important;line-height:1.08;letter-spacing:-.04em;color:#0B1626}
 #main.b4u-final-content .w4u-flow-head .section-copy{max-width:680px!important;margin:0 auto!important;color:#5A6B82;font-size:16px;line-height:1.65}
-#main.b4u-final-content .w4u-fc-canvas{max-width:1360px;margin:0 auto;padding:28px 22px 24px;border-radius:32px;background-color:#F8FBFF;background-image:radial-gradient(rgba(148,176,208,.32) 1.15px,transparent 1.25px);background-size:22px 22px;box-shadow:0 26px 56px -28px rgba(11,22,38,.16),inset 0 1px 0 #FFFFFF}
+#main.b4u-final-content .w4u-fc-canvas{min-width:0;overflow:clip;max-width:1360px;margin:0 auto;padding:28px 22px 24px;border-radius:32px;background-color:#F8FBFF;background-image:radial-gradient(rgba(148,176,208,.32) 1.15px,transparent 1.25px);background-size:22px 22px;box-shadow:0 26px 56px -28px rgba(11,22,38,.16),inset 0 1px 0 #FFFFFF}
 #main.b4u-final-content .w4u-fc-desktop{width:100%}
-#main.b4u-final-content .w4u-fc-desktop > svg{display:block;width:100%;height:auto;overflow:visible}
+#main.b4u-final-content .w4u-fc-desktop svg{display:block;width:100%;max-width:100%;height:auto;overflow:visible}
 #main.b4u-final-content .w4u-fc-wire-base{fill:none;stroke:#C7DFF0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #main.b4u-final-content .w4u-fc-wire-glow{fill:none;stroke:url(#crmFcGrad);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #main.b4u-final-content .w4u-fc-arrow{fill:#68B7DC}
