@@ -1239,6 +1239,7 @@ body.admin-bar #main.b4u-final-content{--b4u-wp-admin-offset:32px}
 #main.b4u-final-content .w4u-fc-ico--green{color:#10B981}
 #main.b4u-final-content .w4u-fc-title{font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;font-weight:700;letter-spacing:-.02em;fill:#0B1626}
 #main.b4u-final-content .w4u-fc-desc{font-family:Inter,sans-serif;font-size:12px;font-weight:400;fill:#5A6B82}
+#main.b4u-final-content .w4u-fc-stepnum{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;fill:#8AA0B8}
 #main.b4u-final-content .w4u-fc-tag{font-family:Inter,sans-serif;font-size:11px;font-weight:600;fill:#00708F}
 #main.b4u-final-content .w4u-fc-tag--green{fill:#0D8A5E}
 #main.b4u-final-content .w4u-fc-port{fill:#0096C7}

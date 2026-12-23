@@ -216,6 +216,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Social Audit:&lt;/strong&gt; Review existing profiles, content, and engagement performance." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="34" y="122">Step 01</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Audit</text>
@@ -231,6 +232,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Understand customer interests, demographics, and platform preferences." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="302" y="122">Step 02</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-users" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Research</text>
@@ -246,6 +248,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Competitor Analysis:&lt;/strong&gt; Evaluate competitor content strategies and engagement patterns." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="570" y="122">Step 03</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-chart" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Analysis</text>
@@ -261,6 +264,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Profile Optimization:&lt;/strong&gt; Improve branding, descriptions, links, and business information." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="838" y="122">Step 04</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-cursor" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Optimize</text>
@@ -276,6 +280,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Content Planning:&lt;/strong&gt; Develop engaging content themes and publishing schedules." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="248" height="132" rx="20"/>
+            <text class="w4u-fc-stepnum" x="1118" y="66">Step 05A</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-layers" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Plan</text>
@@ -290,6 +295,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Monitoring:&lt;/strong&gt; Track audience growth, reach, engagement, and content performance." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="248" height="132" rx="20"/>
+            <text class="w4u-fc-stepnum" x="1118" y="278">Step 05B</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
             <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Monitor</text>
@@ -833,7 +839,7 @@ get_header();
             <span class="w4u-hbento-gmeta">Monthly Calendar → Publishing &amp; DM Hub → CRM4U</span>
           </div>
           <div class="w4u-hbento-art">
-            <svg viewBox="-12 -6 704 348" role="img" aria-label="SMO4U architecture showing a social profile and content calendar connected through the SMO4U Publishing and DM Hub to Instagram and Reels, LinkedIn B2B Authority and CRM4U Lead and Human Hand-Off">
+            <svg viewBox="-12 -6 692 348" role="img" aria-label="SMO4U architecture showing a social profile and content calendar connected through the SMO4U Publishing and DM Hub to Instagram and Reels, LinkedIn B2B Authority and CRM4U Lead and Human Hand-Off">
               <defs>
                 <linearGradient id="smoHbCore" x1="278" y1="110" x2="394" y2="226" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#0096C7"/><stop offset="100%" stop-color="#0B3FA0"/>
@@ -841,7 +847,7 @@ get_header();
                 <linearGradient id="smoHbWireIn" x1="206" y1="168" x2="278" y2="168" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#7ADFFF" stop-opacity=".55"/><stop offset="100%" stop-color="#0096C7"/>
                 </linearGradient>
-                <linearGradient id="smoHbWireOut" x1="394" y1="168" x2="460" y2="168" gradientUnits="userSpaceOnUse">
+                <linearGradient id="smoHbWireOut" x1="394" y1="168" x2="448" y2="168" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#0096C7"/><stop offset="100%" stop-color="#00D2FF"/>
                 </linearGradient>
                 <radialGradient id="smoHbHalo" cx="336" cy="168" r="112" gradientUnits="userSpaceOnUse">
@@ -850,26 +856,26 @@ get_header();
               </defs>
 
               <g opacity=".08" stroke="#7DD3FC" stroke-width="1">
-                <path d="M22 84H658M22 168H658M22 252H658"/>
-                <path d="M206 28V308M336 28V308M460 28V308"/>
+                <path d="M22 84H640M22 168H640M22 252H640"/>
+                <path d="M206 28V308M336 28V308M448 28V308"/>
               </g>
               <circle cx="336" cy="168" r="110" fill="url(#smoHbHalo)"/>
 
               <g fill="none" stroke-linecap="round">
                 <path d="M 206 168 H 278" stroke="#183B63" stroke-width="4"/>
                 <path id="smoHbWireIn-path" d="M 206 168 H 278" stroke="url(#smoHbWireIn)" stroke-width="2.4"/>
-                <path d="M 394 150 C 426 150, 428 75, 460 75" stroke="#183B63" stroke-width="4"/>
-                <path id="smoHbWireOut-top" d="M 394 150 C 426 150, 428 75, 460 75" stroke="url(#smoHbWireOut)" stroke-width="2.3"/>
-                <path d="M 394 168 H 460" stroke="#183B63" stroke-width="4"/>
-                <path id="smoHbWireOut-mid" d="M 394 168 H 460" stroke="url(#smoHbWireOut)" stroke-width="2.4"/>
-                <path d="M 394 186 C 426 186, 428 261, 460 261" stroke="#183B63" stroke-width="4"/>
-                <path id="smoHbWireOut-bot" d="M 394 186 C 426 186, 428 261, 460 261" stroke="url(#smoHbWireOut)" stroke-width="2.3"/>
+                <path d="M 394 150 C 426 150, 428 75, 448 75" stroke="#183B63" stroke-width="4"/>
+                <path id="smoHbWireOut-top" d="M 394 150 C 426 150, 428 75, 448 75" stroke="url(#smoHbWireOut)" stroke-width="2.3"/>
+                <path d="M 394 168 H 448" stroke="#183B63" stroke-width="4"/>
+                <path id="smoHbWireOut-mid" d="M 394 168 H 448" stroke="url(#smoHbWireOut)" stroke-width="2.4"/>
+                <path d="M 394 186 C 426 186, 428 261, 448 261" stroke="#183B63" stroke-width="4"/>
+                <path id="smoHbWireOut-bot" d="M 394 186 C 426 186, 428 261, 448 261" stroke="url(#smoHbWireOut)" stroke-width="2.3"/>
               </g>
 
               <circle r="4.2" fill="#7ADFFF"><animateMotion dur="1.9s" repeatCount="indefinite" path="M 206 168 H 278"/></circle>
-              <circle r="4" fill="#7ADFFF"><animateMotion dur="2.2s" begin="0.15s" repeatCount="indefinite" path="M 394 150 C 426 150, 428 75, 460 75"/></circle>
-              <circle r="4" fill="#00D2FF"><animateMotion dur="2.0s" begin="0.55s" repeatCount="indefinite" path="M 394 168 H 460"/></circle>
-              <circle r="4" fill="#00D2FF"><animateMotion dur="2.3s" begin="0.95s" repeatCount="indefinite" path="M 394 186 C 426 186, 428 261, 460 261"/></circle>
+              <circle r="4" fill="#7ADFFF"><animateMotion dur="2.2s" begin="0.15s" repeatCount="indefinite" path="M 394 150 C 426 150, 428 75, 448 75"/></circle>
+              <circle r="4" fill="#00D2FF"><animateMotion dur="2.0s" begin="0.55s" repeatCount="indefinite" path="M 394 168 H 448"/></circle>
+              <circle r="4" fill="#00D2FF"><animateMotion dur="2.3s" begin="0.95s" repeatCount="indefinite" path="M 394 186 C 426 186, 428 261, 448 261"/></circle>
 
               <!-- Left Zone: Social Profile + Content Calendar Card -->
               <g>
@@ -911,35 +917,35 @@ get_header();
 
               <!-- Node: Instagram &amp; Reels -->
               <g>
-                <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="56" width="38" height="38" rx="12" fill="#102545"/>
-                <use href="#i-social" x="485" y="66" width="18" height="18" color="#7ADFFF"/>
-                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Instagram &amp; Reels</text>
-                <text x="525" y="89" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Carousels · Reels · DM Funnel</text>
-                <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="75" r="3" fill="#00D2FF"/>
+                <rect x="448" y="38" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="56" width="38" height="38" rx="12" fill="#102545"/>
+                <use href="#i-social" x="473" y="66" width="18" height="18" color="#7ADFFF"/>
+                <text x="513" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Instagram &amp; Reels</text>
+                <text x="513" y="89" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Carousels · Reels · DM Funnel</text>
+                <circle cx="448" cy="75" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="75" r="3" fill="#00D2FF"/>
               </g>
 
               <!-- Node: LinkedIn B2B -->
               <g>
-                <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="149" width="38" height="38" rx="12" fill="#102545"/>
-                <use href="#i-users" x="485" y="159" width="18" height="18" color="#7ADFFF"/>
-                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">LinkedIn B2B</text>
-                <text x="525" y="182" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Founder · Company · Proof</text>
-                <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="168" r="3" fill="#00D2FF"/>
+                <rect x="448" y="131" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="149" width="38" height="38" rx="12" fill="#102545"/>
+                <use href="#i-users" x="473" y="159" width="18" height="18" color="#7ADFFF"/>
+                <text x="513" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">LinkedIn B2B</text>
+                <text x="513" y="182" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Founder · Company · Proof</text>
+                <circle cx="448" cy="168" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="168" r="3" fill="#00D2FF"/>
               </g>
 
               <!-- Node: CRM4U Lead -->
               <g>
-                <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="242" width="38" height="38" rx="12" fill="#102545"/>
-                <use href="#i-chart" x="485" y="252" width="18" height="18" color="#7ADFFF"/>
-                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM4U Lead</text>
-                <text x="525" y="275" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Hand-Off · channel · owner</text>
-                <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="261" r="3" fill="#00D2FF"/>
+                <rect x="448" y="224" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="242" width="38" height="38" rx="12" fill="#102545"/>
+                <use href="#i-chart" x="473" y="252" width="18" height="18" color="#7ADFFF"/>
+                <text x="513" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM4U Lead</text>
+                <text x="513" y="275" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Hand-Off · channel · owner</text>
+                <circle cx="448" cy="261" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="261" r="3" fill="#00D2FF"/>
               </g>
             </svg>
           </div>
