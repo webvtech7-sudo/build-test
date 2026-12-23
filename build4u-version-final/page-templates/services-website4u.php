@@ -788,7 +788,7 @@ get_header();
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · FAST WEBSITE PERFORMANCE</span>
+          <span class="w4u-std-num">02 · FAST PERFORMANCE</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Fast Website Performance</h3>
@@ -802,7 +802,7 @@ get_header();
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">03 · SEO-READY ARCHITECTURE</span>
+          <span class="w4u-std-num">03 · SEO ARCHITECTURE</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>SEO-Ready Architecture</h3>

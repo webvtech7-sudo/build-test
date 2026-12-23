@@ -774,7 +774,7 @@ get_header();
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · ADVANCED AUDIENCE TARGETING</span>
+          <span class="w4u-std-num">01 · AUDIENCE TARGETING</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Advanced Audience Targeting</h3>

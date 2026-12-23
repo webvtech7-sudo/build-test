@@ -774,7 +774,7 @@ get_header();
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · SHARED WHATSAPP TEAM INBOX</span>
+          <span class="w4u-std-num">01 · SHARED TEAM INBOX</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Shared WhatsApp Team Inbox</h3>
@@ -788,7 +788,7 @@ get_header();
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · AI-ASSISTED CUSTOMER REPLIES</span>
+          <span class="w4u-std-num">02 · AI-ASSISTED REPLIES</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>AI-Assisted Customer Replies</h3>
@@ -802,7 +802,7 @@ get_header();
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">03 · AUTOMATED WHATSAPP MESSAGING</span>
+          <span class="w4u-std-num">03 · WHATSAPP MESSAGING</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Automated WhatsApp Messaging</h3>
