@@ -216,8 +216,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Business Discovery:&lt;/strong&gt; Understand your products, customers, and marketing goals." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="126" height="22" rx="11" fill="#EDE9FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="97" y="128.5" text-anchor="middle">01 · DISCOVERY</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#EDE9FE"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Discovery</text>
@@ -225,8 +223,6 @@ get_header();
             <text class="w4u-fc-desc" x="34" y="254">products, customers,</text>
             <text class="w4u-fc-desc" x="34" y="268">and marketing goals.</text>
             
-            <rect x="34" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="44" y="313">✓ Discovery</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
@@ -235,8 +231,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Identify relevant customer segments and online behavior." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
-            <rect x="302" y="114" width="118" height="22" rx="11" fill="#CCFBF1"/>
-            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="361" y="128.5" text-anchor="middle">02 · RESEARCH</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#CCFBF1"/>
             <use href="#i-target" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Research</text>
@@ -244,8 +238,6 @@ get_header();
             <text class="w4u-fc-desc" x="302" y="254">customer segments</text>
             <text class="w4u-fc-desc" x="302" y="268">and online behavior.</text>
             
-            <rect x="302" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="312" y="313">✓ Research</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
@@ -254,8 +246,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Campaign Planning:&lt;/strong&gt; Develop suitable channels, messaging, and marketing objectives." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="89" height="22" rx="11" fill="#EDE9FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="614" y="128.5" text-anchor="middle">03 · PLAN</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#EDE9FE"/>
             <use href="#i-layers" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Plan</text>
@@ -263,8 +253,6 @@ get_header();
             <text class="w4u-fc-desc" x="570" y="254">channels, messaging, and</text>
             <text class="w4u-fc-desc" x="570" y="268">marketing objectives.</text>
             
-            <rect x="570" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="313">✓ Plan</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
@@ -273,8 +261,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Campaign Execution:&lt;/strong&gt; Launch approved advertising and marketing activities." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="111" height="22" rx="11" fill="#CCFBF1"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="894" y="128.5" text-anchor="middle">04 · EXECUTE</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#CCFBF1"/>
             <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Execute</text>
@@ -282,8 +268,6 @@ get_header();
             <text class="w4u-fc-desc" x="838" y="254">and marketing activities.</text>
             
             
-            <rect x="838" y="296" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="313">✓ Execute</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
@@ -292,8 +276,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Campaign Optimization:&lt;/strong&gt; Improve targeting, creative messaging, and conversion opportunities." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="248" height="132" rx="20"/>
-            <rect x="1118" y="53" width="126" height="20" rx="10" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--green" x="1181" y="66.5" text-anchor="middle">05A · OPTIMIZE</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-cursor" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Optimize</text>
@@ -308,8 +290,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Reporting:&lt;/strong&gt; Monitor campaign results and identify areas for improvement." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="248" height="132" rx="20"/>
-            <rect x="1118" y="265" width="111" height="20" rx="10" fill="#EDE9FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1174" y="278.5" text-anchor="middle">05B · REPORT</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#EDE9FE"/>
             <use href="#i-chart" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Report</text>
@@ -325,10 +305,6 @@ get_header();
       <!-- Tablet & Mobile Vertical Flowchart -->
       <div class="w4u-fc-mobile" aria-label="Step-by-step Marketing4U digital marketing process">
         <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Business Discovery:&lt;/strong&gt; Understand your products, customers, and marketing goals.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVERY</span>
-            <span class="w4u-mfc-check">✓ Discovery</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
             <div><strong>Discovery</strong><small>Understand your products, customers, and marketing goals.</small></div>
@@ -340,10 +316,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Identify relevant customer segments and online behavior.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · RESEARCH</span>
-            <span class="w4u-mfc-check">✓ Research</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
             <div><strong>Research</strong><small>Identify relevant customer segments and online behavior.</small></div>
@@ -355,10 +327,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Campaign Planning:&lt;/strong&gt; Develop suitable channels, messaging, and marketing objectives.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · PLAN</span>
-            <span class="w4u-mfc-check">✓ Plan</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
             <div><strong>Plan</strong><small>Develop suitable channels, messaging, and marketing objectives.</small></div>
@@ -370,10 +338,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Campaign Execution:&lt;/strong&gt; Launch approved advertising and marketing activities.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · EXECUTE</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Execute</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
             <div><strong>Execute</strong><small>Launch approved advertising and marketing activities.</small></div>
@@ -408,7 +372,6 @@ get_header();
         <div class="w4u-mfc-branches">
           <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Campaign Optimization:&lt;/strong&gt; Improve targeting, creative messaging, and conversion opportunities.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · OPTIMIZE</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
               <div><strong>Optimize</strong><small>Improve targeting, creative messaging, and conversion opportunities.</small></div>
@@ -416,7 +379,6 @@ get_header();
           </div>
           <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Reporting:&lt;/strong&gt; Monitor campaign results and identify areas for improvement.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · REPORT</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
               <div><strong>Report</strong><small>Monitor campaign results and identify areas for improvement.</small></div>
