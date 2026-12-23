@@ -61,7 +61,7 @@
   <rect x="368" y="300" width="156" height="38" rx="11" fill="url(#gold4)"/>
   <text x="446" y="323" text-anchor="middle" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">Unlock Floor Plan →</text>
   <text x="368" y="362" fill="#0D9488" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700">✓ UTM: meta-luxury-3bhk</text>
-  <text x="368" y="378" fill="#64748B" font-family="Inter,system-ui,sans-serif" font-size="10">Synced to Zoho Deal #4819</text>
+  <text x="368" y="378" fill="#64748B" font-family="Inter,system-ui,sans-serif" font-size="10">Synced to CRM4U Deal #4819</text>
   <!-- Floating CRM + WhatsApp Pass Card -->
   <rect x="488" y="234" width="266" height="218" rx="22" fill="#071529" stroke="#38BDF8" stroke-opacity=".45" stroke-width="1.5"/>
   <rect x="510" y="256" width="118" height="24" rx="12" fill="#0E3A2F"/>
@@ -71,6 +71,6 @@
   <text x="510" y="325" fill="#94A3B8" font-family="Inter,system-ui,sans-serif" font-size="12">PDF brochure + Google Map pin</text>
   <text x="510" y="342" fill="#94A3B8" font-family="Inter,system-ui,sans-serif" font-size="12">sent automatically to buyer.</text>
   <rect x="510" y="362" width="222" height="66" rx="14" fill="#0E2442"/>
-  <text x="526" y="385" fill="#7DD3FC" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700">ZOHO CRM AUTO-ASSIGN</text>
+  <text x="526" y="385" fill="#7DD3FC" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700">CRM4U AUTO-ASSIGN</text>
   <text x="526" y="406" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="600">Owner: Rohan (Luxury Desk)</text>
 </svg>

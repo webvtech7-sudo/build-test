@@ -841,7 +841,7 @@ get_header();
             <span class="w4u-hbento-gmeta">Official Meta Cloud API → WACRM → CRM4U</span>
           </div>
           <div class="w4u-hbento-art">
-            <svg viewBox="-12 -6 692 348" role="img" aria-label="WhatsApp4U architecture showing a mobile WhatsApp chat with verified tick and quick-reply pills connected through the WhatsApp4U Routing Core to the Meta Template Engine, Multi-Agent Sales Desk and CRM4U / Zoho Deal Sync">
+            <svg viewBox="-12 -6 692 348" role="img" aria-label="WhatsApp4U architecture showing a mobile WhatsApp chat with verified tick and quick-reply pills connected through the WhatsApp4U Routing Core to the Meta Template Engine, Multi-Agent Sales Desk and CRM4U Deal Sync">
               <defs>
                 <linearGradient id="waHbCore" x1="278" y1="110" x2="394" y2="226" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#0B6E5F"/>
@@ -938,12 +938,12 @@ get_header();
                 <circle cx="448" cy="168" r="3" fill="#25D366"/>
               </g>
 
-              <!-- Node: CRM / Zoho Sync -->
+              <!-- Node: CRM4U Sync -->
               <g>
                 <rect x="448" y="224" width="192" height="74" rx="18" fill="#102545"/>
                 <rect x="463" y="242" width="38" height="38" rx="12" fill="#0F3D2E"/>
                 <use href="#i-chart" x="473" y="252" width="18" height="18" color="#4ADE80"/>
-                <text x="513" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM / Zoho Sync</text>
+                <text x="513" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM4U Sync</text>
                 <text x="513" y="275" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">wa_id · UTM · Owner</text>
                 <circle cx="448" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="448" cy="261" r="3" fill="#25D366"/>
