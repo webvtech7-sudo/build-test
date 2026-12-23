@@ -221,10 +221,12 @@ get_header();
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E0F2FE"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Discover</text>
-            <text class="w4u-fc-desc" x="34" y="243">Understand your business goals,</text>
-            <text class="w4u-fc-desc" x="34" y="260">audience, and website requirements.</text>
-            <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="44" y="297">✓ Discover</text>
+            <text class="w4u-fc-desc" x="34" y="240">Understand your business</text>
+            <text class="w4u-fc-desc" x="34" y="254">goals, audience, and</text>
+            <text class="w4u-fc-desc" x="34" y="268">website requirements.</text>
+            
+            <rect x="34" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="44" y="313">✓ Discover</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
@@ -238,10 +240,12 @@ get_header();
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-layers" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Plan</text>
-            <text class="w4u-fc-desc" x="302" y="243">Develop the best website structure,</text>
-            <text class="w4u-fc-desc" x="302" y="260">content hierarchy, and user journey.</text>
-            <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="312" y="297">✓ Plan</text>
+            <text class="w4u-fc-desc" x="302" y="240">Develop the best</text>
+            <text class="w4u-fc-desc" x="302" y="254">website structure, content</text>
+            <text class="w4u-fc-desc" x="302" y="268">hierarchy, and user journey.</text>
+            
+            <rect x="302" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="312" y="313">✓ Plan</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
@@ -255,10 +259,12 @@ get_header();
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E0F2FE"/>
             <use href="#i-web" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Design</text>
-            <text class="w4u-fc-desc" x="570" y="243">Create attractive, responsive,</text>
-            <text class="w4u-fc-desc" x="570" y="260">and professional UI/UX layouts.</text>
-            <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="297">✓ Design</text>
+            <text class="w4u-fc-desc" x="570" y="240">Create</text>
+            <text class="w4u-fc-desc" x="570" y="254">attractive, responsive, and</text>
+            <text class="w4u-fc-desc" x="570" y="268">professional UI/UX layouts.</text>
+            
+            <rect x="570" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="580" y="313">✓ Design</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
@@ -272,39 +278,45 @@ get_header();
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-code" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Develop</text>
-            <text class="w4u-fc-desc" x="838" y="243">Build custom functionality using</text>
-            <text class="w4u-fc-desc" x="838" y="260">suitable modern technologies.</text>
-            <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Develop</text>
+            <text class="w4u-fc-desc" x="838" y="240">Build custom functionality</text>
+            <text class="w4u-fc-desc" x="838" y="254">using suitable</text>
+            <text class="w4u-fc-desc" x="838" y="268">modern technologies.</text>
+            
+            <rect x="838" y="296" width="170" height="26" rx="8" fill="#E7F7EF"/>
+            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="313">✓ Develop</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Test:&lt;/strong&gt; Review website speed, responsiveness, accessibility, and functionality." tabindex="0">
-            <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
-            <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
+            <rect class="w4u-fc-halo" x="1098" y="36" width="256" height="136" rx="22" opacity="0"/>
+            <rect class="w4u-fc-card" x="1100" y="38" width="248" height="132" rx="20"/>
             <rect x="1118" y="53" width="96" height="20" rx="10" fill="#E7F7EF"/>
             <text class="w4u-fc-badge w4u-fc-badge--green" x="1166" y="66.5" text-anchor="middle">05A · TEST</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-bolt" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Test</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Review website speed, responsiveness,</text>
-            <text class="w4u-fc-desc" x="1172" y="135">accessibility, and functionality.</text>
+            <text class="w4u-fc-desc" x="1172" y="118">Review website speed,</text>
+            <text class="w4u-fc-desc" x="1172" y="131">responsiveness,</text>
+            <text class="w4u-fc-desc" x="1172" y="144">accessibility,</text>
+            <text class="w4u-fc-desc" x="1172" y="157">and functionality.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Launch:&lt;/strong&gt; Publish your website and provide agreed technical support." tabindex="0">
-            <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
-            <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
+            <rect class="w4u-fc-halo" x="1098" y="248" width="256" height="136" rx="22" opacity="0"/>
+            <rect class="w4u-fc-card" x="1100" y="250" width="248" height="132" rx="20"/>
             <rect x="1118" y="265" width="111" height="20" rx="10" fill="#E8F3FF"/>
             <text class="w4u-fc-badge w4u-fc-badge--blue" x="1174" y="278.5" text-anchor="middle">05B · LAUNCH</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
             <use href="#i-check" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Launch</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Publish your website and provide</text>
-            <text class="w4u-fc-desc" x="1172" y="347">agreed technical support.</text>
+            <text class="w4u-fc-desc" x="1172" y="330">Publish your website</text>
+            <text class="w4u-fc-desc" x="1172" y="343">and provide agreed</text>
+            <text class="w4u-fc-desc" x="1172" y="356">technical support.</text>
+            
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
