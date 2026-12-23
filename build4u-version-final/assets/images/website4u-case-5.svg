@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1930"/>
+      <stop offset="55%" stop-color="#142952"/>
+      <stop offset="100%" stop-color="#0A1B36"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 120) scale(340 240)">
+      <stop stop-color="#6366F1" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg5)"/>
+  <rect width="800" height="500" fill="url(#glow5)"/>
+  <!-- Mobile Course Finder Phone -->
+  <rect x="74" y="44" width="248" height="412" rx="34" fill="#071122" stroke="#60A5FA" stroke-opacity=".4" stroke-width="2"/>
+  <rect x="88" y="60" width="220" height="380" rx="24" fill="#F8FAFC"/>
+  <rect x="164" y="70" width="68" height="6" rx="3" fill="#CBD5E1"/>
+  <text x="108" y="104" fill="#4F46E5" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing="1">ADMISSIONS 2026</text>
+  <text x="108" y="125" fill="#0F172A" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="700">Find Your Batch</text>
+  <rect x="108" y="140" width="180" height="58" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="122" y="162" fill="#312E81" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="700">Foundation + Test Series</text>
+  <text x="122" y="182" fill="#4F46E5" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600">Starts 15 Jul · Morning Slot</text>
+  <rect x="108" y="208" width="180" height="52" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="122" y="230" fill="#0F172A" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600">Weekend Hybrid Batch</text>
+  <text x="122" y="247" fill="#64748B" font-family="Inter,system-ui,sans-serif" font-size="10.5">Sat–Sun · Live + Classroom</text>
+  <rect x="108" y="274" width="180" height="72" rx="14" fill="#0F172A"/>
+  <text x="122" y="297" fill="#93C5FD" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">DIRECT SEAT REGISTRATION</text>
+  <text x="122" y="321" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="700">₹1,500 <tspan font-size="11" fill="#94A3B8">UPI / Card</tspan></text>
+  <rect x="108" y="362" width="180" height="42" rx="12" fill="url(#accent5)"/>
+  <text x="198" y="388" text-anchor="middle" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="700">Reserve Seat via UPI →</text>
+  <!-- Right Side Direct Payment + Counsellor Pipeline -->
+  <rect x="364" y="72" width="366" height="168" rx="22" fill="#FFFFFF"/>
+  <rect x="388" y="96" width="128" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="452" y="112" text-anchor="middle" fill="#15803D" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700">✓ UPI VERIFIED · 0.9s</text>
+  <text x="388" y="146" fill="#0F172A" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="700">Zero-WooCommerce Fee Desk</text>
+  <text x="388" y="170" fill="#475569" font-family="Inter,system-ui,sans-serif" font-size="12.5">Official gateway API issues PDF receipt, roll</text>
+  <text x="388" y="188" fill="#475569" font-family="Inter,system-ui,sans-serif" font-size="12.5">token &amp; updates CRM student stage instantly.</text>
+  <rect x="388" y="202" width="98" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="437" y="217" text-anchor="middle" fill="#0369A1" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700">Receipt #ADM-904</text>
+  <!-- Bottom Card -->
+  <rect x="364" y="264" width="366" height="172" rx="22" fill="#0D213F" stroke="#38BDF8" stroke-opacity=".35"/>
+  <text x="388" y="296" fill="#7DD3FC" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">COUNSELLOR ROUND-ROBIN</text>
+  <text x="388" y="322" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="17" font-weight="700">Assigned: Neha Verma · Academic Desk</text>
+  <rect x="388" y="342" width="318" height="70" rx="14" fill="#132D54"/>
+  <circle cx="414" cy="377" r="14" fill="#25D366"/>
+  <text x="414" y="382" text-anchor="middle" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">W</text>
+  <text x="440" y="371" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="600">Syllabus PDF + Orientation Link Sent</text>
+  <text x="440" y="391" fill="#93C5FD" font-family="Inter,system-ui,sans-serif" font-size="11">Student &amp; parent notified automatically</text>
+</svg>

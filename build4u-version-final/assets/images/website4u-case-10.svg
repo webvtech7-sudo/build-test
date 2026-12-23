@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081C24"/>
+      <stop offset="55%" stop-color="#0F313C"/>
+      <stop offset="100%" stop-color="#071820"/>
+    </linearGradient>
+    <linearGradient id="emerald10" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg10)"/>
+  <!-- Direct Resort Booking Portal -->
+  <rect x="56" y="52" width="688" height="396" rx="26" fill="#FFFFFF"/>
+  <rect x="56" y="52" width="688" height="56" rx="26" fill="#0B2530"/>
+  <rect x="56" y="84" width="688" height="24" fill="#0B2530"/>
+  <text x="90" y="86" fill="#FFFFFF" font-family="IBM Plex Sans,Inter,sans-serif" font-size="14.5" font-weight="700">VANA RETREAT · DIRECT GUEST BOOKING DESK</text>
+  <rect x="548" y="68" width="168" height="24" rx="12" fill="#113B47"/>
+  <text x="632" y="84" text-anchor="middle" fill="#6EE7B7" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700">0% OTA COMMISSION</text>
+  <!-- Left Suite & Date Picker -->
+  <rect x="88" y="132" width="376" height="288" rx="18" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="112" y="162" fill="#0D9488" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">DIRECT STAY RESERVATION</text>
+  <text x="112" y="188" fill="#0F172A" font-family="Inter,system-ui,sans-serif" font-size="19" font-weight="700">Forest Pool Villa · 2 Nights</text>
+  <rect x="112" y="206" width="156" height="52" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="126" y="226" fill="#64748B" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">CHECK-IN</text>
+  <text x="126" y="246" fill="#0F172A" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">Fri, 14 Nov</text>
+  <rect x="282" y="206" width="156" height="52" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="296" y="226" fill="#64748B" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">CHECK-OUT</text>
+  <text x="296" y="246" fill="#0F172A" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">Sun, 16 Nov</text>
+  <rect x="112" y="274" width="326" height="62" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="128" y="298" fill="#065F46" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="700">Direct Advance Deposit (30% via Official UPI)</text>
+  <text x="128" y="320" fill="#047857" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800">₹8,400 <tspan font-size="11" font-weight="600">· Balance at Front Desk</tspan></text>
+  <rect x="112" y="354" width="326" height="44" rx="12" fill="url(#emerald10)"/>
+  <text x="275" y="381" text-anchor="middle" fill="#04221B" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="800">Pay Deposit &amp; Confirm Villa →</text>
+  <!-- Right WhatsApp Concierge + CRM Card -->
+  <rect x="484" y="132" width="228" height="288" rx="18" fill="#09202A"/>
+  <circle cx="516" cy="166" r="14" fill="#25D366"/>
+  <text x="516" y="171" text-anchor="middle" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="800">W</text>
+  <text x="538" y="162" fill="#6EE7B7" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">INSTANT VOUCHER</text>
+  <text x="538" y="178" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">Guest + Concierge</text>
+  <rect x="504" y="198" width="188" height="94" rx="13" fill="#DCF8C6"/>
+  <text x="518" y="220" fill="#14532D" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">Booking #VR-208 Confirmed!</text>
+  <text x="518" y="239" fill="#166534" font-family="Inter,system-ui,sans-serif" font-size="10.5">Deposit ₹8,400 received.</text>
+  <text x="518" y="256" fill="#166534" font-family="Inter,system-ui,sans-serif" font-size="10.5">Route pin &amp; meal preferences</text>
+  <text x="518" y="273" fill="#166534" font-family="Inter,system-ui,sans-serif" font-size="10.5">attached below ✓✓</text>
+  <rect x="504" y="308" width="188" height="92" rx="13" fill="#103240"/>
+  <text x="518" y="332" fill="#67E8F9" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">FRONT-DESK CRM DEAL</text>
+  <text x="518" y="353" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">Stage: Deposit Paid</text>
+  <text x="518" y="372" fill="#94A3B8" font-family="Inter,system-ui,sans-serif" font-size="10.5">Zero booking-engine bloat</text>
+  <text x="518" y="388" fill="#6EE7B7" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="600">✓ Arrival task scheduled</text>
+</svg>

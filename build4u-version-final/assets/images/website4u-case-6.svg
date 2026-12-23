@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091322"/>
+      <stop offset="60%" stop-color="#11223B"/>
+      <stop offset="100%" stop-color="#081220"/>
+    </linearGradient>
+    <linearGradient id="teal6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg6)"/>
+  <!-- Confidential Legal & CA Intake Portal -->
+  <rect x="64" y="56" width="672" height="388" rx="24" fill="#F8FAFC"/>
+  <rect x="64" y="56" width="672" height="52" rx="24" fill="#0F1E36"/>
+  <rect x="64" y="88" width="672" height="20" fill="#0F1E36"/>
+  <text x="96" y="87" fill="#FFFFFF" font-family="IBM Plex Sans,Inter,sans-serif" font-size="14" font-weight="700">VERMA &amp; ASSOCIATES · CORPORATE &amp; TAX ADVISORY</text>
+  <rect x="556" y="70" width="154" height="24" rx="12" fill="#12354A"/>
+  <text x="633" y="86" text-anchor="middle" fill="#5EEAD4" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700">🔒 NONCE &amp; TLS HARDENED</text>
+  <!-- Left Practice Intake -->
+  <rect x="92" y="132" width="352" height="284" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="116" y="162" fill="#0284C7" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">CONFIDENTIAL MATTER INTAKE</text>
+  <text x="116" y="186" fill="#0F172A" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="700">Select Practice Desk</text>
+  <rect x="116" y="204" width="146" height="44" rx="11" fill="#E0F2FE" stroke="#38BDF8"/>
+  <text x="130" y="224" fill="#0369A1" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="700">✓ GST &amp; Cross-Border</text>
+  <text x="130" y="239" fill="#0284C7" font-family="Inter,system-ui,sans-serif" font-size="10">Partner: CA S. Verma</text>
+  <rect x="272" y="204" width="148" height="44" rx="11" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="286" y="224" fill="#334155" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="600">M&amp;A / ROC Compliance</text>
+  <text x="286" y="239" fill="#64748B" font-family="Inter,system-ui,sans-serif" font-size="10">Partner: Adv. M. Rao</text>
+  <rect x="116" y="262" width="304" height="36" rx="9" fill="#F1F5F9"/>
+  <text x="130" y="284" fill="#334155" font-family="Inter,system-ui,sans-serif" font-size="11.5">Entity: Apex Precision Pvt. Ltd. · CIN Verified</text>
+  <rect x="116" y="308" width="304" height="36" rx="9" fill="#F1F5F9"/>
+  <text x="130" y="330" fill="#334155" font-family="Inter,system-ui,sans-serif" font-size="11.5">Consent &amp; NDA Timestamp Logged Server-Side</text>
+  <rect x="116" y="358" width="304" height="40" rx="11" fill="url(#teal6)"/>
+  <text x="268" y="383" text-anchor="middle" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="700">Book Advisory Retainer · ₹4,500 →</text>
+  <!-- Right Security & Retainer Ledger -->
+  <rect x="464" y="132" width="244" height="134" rx="18" fill="#0B1D35"/>
+  <text x="486" y="160" fill="#5EEAD4" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing="1">ZERO MARKETPLACE BLOAT</text>
+  <text x="486" y="186" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="700">12 KB Custom Intake</text>
+  <text x="486" y="208" fill="#94A3B8" font-family="Inter,system-ui,sans-serif" font-size="11.5">Rate-limited, sanitized &amp; API</text>
+  <text x="486" y="225" fill="#94A3B8" font-family="Inter,system-ui,sans-serif" font-size="11.5">keys isolated on server.</text>
+  <text x="486" y="248" fill="#38BDF8" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">✓ Audit-Ready Handover</text>
+  <rect x="464" y="282" width="244" height="134" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="486" y="310" fill="#0D9488" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing="1">DIRECT RETAINER FLOW</text>
+  <text x="486" y="335" fill="#0F172A" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="700">Invoice + Calendar + CRM</text>
+  <rect x="486" y="350" width="200" height="24" rx="8" fill="#ECFDF5"/>
+  <text x="498" y="366" fill="#047857" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">✓ GST Receipt Auto-Issued</text>
+  <rect x="486" y="380" width="200" height="24" rx="8" fill="#EFF6FF"/>
+  <text x="498" y="396" fill="#1D4ED8" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">✓ Routed to Tax Partner Desk</text>
+</svg>
