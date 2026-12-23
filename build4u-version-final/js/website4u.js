@@ -186,16 +186,28 @@
     const section = $('#connected');
     if (!section) return;
 
+    // Per-page captions: templates declare data-fc-default on #connected and
+    // data-fc-step-caption on each stage node. Website4U keeps its original
+    // hardcoded fallbacks so its behaviour is unchanged.
     const defaultCaption =
+      section.dataset.fcDefault ||
       '<strong>Automated pipeline:</strong> Hover or tap any stage above — every website enquiry syncs to Zoho / CRM, creates a Deal and assigns your salesperson automatically.';
 
-    const captions = [
+    const captions = [];
+    $$('[data-fc-step-caption]', section).forEach((node) => {
+      const idx = Number(node.dataset.fcStep);
+      if (idx >= 0 && !captions[idx]) captions[idx] = node.dataset.fcStepCaption;
+    });
+    const fallbackCaptions = [
       '<strong>01 · SEO &amp; AI Discovery:</strong> Clean semantic HTML and structured schema help Google rank your pages and AI tools recommend your business.',
       '<strong>02 · Website Form Submit:</strong> Visitor submits your fast native enquiry form — spam-checked and tagged with exact service &amp; source page.',
       '<strong>03 · Zoho / CRM Auto-Sync:</strong> Verified enquiry syncs immediately to Zoho / CRM and creates a Contact &amp; Deal record automatically.',
       '<strong>04 · Salesperson Auto-Assign:</strong> Routing rules match service or city and assign the Deal to the right salesperson automatically.',
       '<strong>05 · Parallel Follow-Up Alerts:</strong> Instant WhatsApp/email confirmation goes to the buyer while a live alert &amp; CRM task notifies your salesperson.'
     ];
+    for (let i = 0; i < fallbackCaptions.length; i++) {
+      if (!captions[i]) captions[i] = fallbackCaptions[i];
+    }
 
     const desktopNodes = $$('.w4u-fc-desktop [data-fc-step]', section);
     const allNodes = $$('[data-fc-step]', section);
