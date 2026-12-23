@@ -216,6 +216,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Business Discovery:&lt;/strong&gt; Understand your enquiry sources, sales stages, and CRM requirements." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="34" y="122">Step 01</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#EEF2FF"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Discovery</text>
@@ -231,6 +232,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · CRM Planning:&lt;/strong&gt; Define customer fields, lead ownership, pipeline stages, and automation rules." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="302" y="122">Step 02</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#ECFEFF"/>
             <use href="#i-layers" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Plan</text>
@@ -246,6 +248,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · API Integration:&lt;/strong&gt; Connect website forms and supported applications through compatible CRM APIs." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="570" y="122">Step 03</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#EEF2FF"/>
             <use href="#i-code" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Integrate</text>
@@ -261,6 +264,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Workflow Automation:&lt;/strong&gt; Configure lead routing, follow-up reminders, and sales activity tracking." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="838" y="122">Step 04</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#ECFEFF"/>
             <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Automate</text>
@@ -276,6 +280,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Integration Testing:&lt;/strong&gt; Validate submissions, field mapping, duplicate handling, and error scenarios." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="248" height="132" rx="20"/>
+            <text class="w4u-fc-stepnum" x="1118" y="66">Step 05A</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-check" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Test</text>
@@ -290,6 +295,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · CRM Optimization:&lt;/strong&gt; Review lead management performance and improve workflows." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="248" height="132" rx="20"/>
+            <text class="w4u-fc-stepnum" x="1118" y="278">Step 05B</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#EEF2FF"/>
             <use href="#i-cursor" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Optimize</text>
@@ -833,7 +839,7 @@ get_header();
             <span class="w4u-hbento-gmeta">All Sources → CRM4U Pipeline Core → Deal Board &amp; Nurture</span>
           </div>
           <div class="w4u-hbento-art">
-            <svg viewBox="-12 -6 704 348" role="img" aria-label="CRM4U architecture showing a mini pipeline board connected through the CRM4U Pipeline Core to the Deal Board, Team Task Desk and Marketing4U Nurture Sync">
+            <svg viewBox="-12 -6 692 348" role="img" aria-label="CRM4U architecture showing a mini pipeline board connected through the CRM4U Pipeline Core to the Deal Board, Team Task Desk and Marketing4U Nurture Sync">
               <defs>
                 <linearGradient id="crmHbCore" x1="278" y1="110" x2="394" y2="226" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#818CF8"/><stop offset="100%" stop-color="#312E81"/>
@@ -841,7 +847,7 @@ get_header();
                 <linearGradient id="crmHbWireIn" x1="206" y1="168" x2="278" y2="168" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#C7D2FE" stop-opacity=".55"/><stop offset="100%" stop-color="#6366F1"/>
                 </linearGradient>
-                <linearGradient id="crmHbWireOut" x1="394" y1="168" x2="460" y2="168" gradientUnits="userSpaceOnUse">
+                <linearGradient id="crmHbWireOut" x1="394" y1="168" x2="448" y2="168" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#22D3EE"/>
                 </linearGradient>
                 <radialGradient id="crmHbHalo" cx="336" cy="168" r="112" gradientUnits="userSpaceOnUse">
@@ -850,26 +856,26 @@ get_header();
               </defs>
 
               <g opacity=".08" stroke="#7DD3FC" stroke-width="1">
-                <path d="M22 84H658M22 168H658M22 252H658"/>
-                <path d="M206 28V308M336 28V308M460 28V308"/>
+                <path d="M22 84H640M22 168H640M22 252H640"/>
+                <path d="M206 28V308M336 28V308M448 28V308"/>
               </g>
               <circle cx="336" cy="168" r="110" fill="url(#crmHbHalo)"/>
 
               <g fill="none" stroke-linecap="round">
                 <path d="M 206 168 H 278" stroke="#183B63" stroke-width="4"/>
                 <path id="crmHbWireIn-path" d="M 206 168 H 278" stroke="url(#crmHbWireIn)" stroke-width="2.4"/>
-                <path d="M 394 150 C 426 150, 428 75, 460 75" stroke="#183B63" stroke-width="4"/>
-                <path id="crmHbWireOut-top" d="M 394 150 C 426 150, 428 75, 460 75" stroke="url(#crmHbWireOut)" stroke-width="2.3"/>
-                <path d="M 394 168 H 460" stroke="#183B63" stroke-width="4"/>
-                <path id="crmHbWireOut-mid" d="M 394 168 H 460" stroke="url(#crmHbWireOut)" stroke-width="2.4"/>
-                <path d="M 394 186 C 426 186, 428 261, 460 261" stroke="#183B63" stroke-width="4"/>
-                <path id="crmHbWireOut-bot" d="M 394 186 C 426 186, 428 261, 460 261" stroke="url(#crmHbWireOut)" stroke-width="2.3"/>
+                <path d="M 394 150 C 426 150, 428 75, 448 75" stroke="#183B63" stroke-width="4"/>
+                <path id="crmHbWireOut-top" d="M 394 150 C 426 150, 428 75, 448 75" stroke="url(#crmHbWireOut)" stroke-width="2.3"/>
+                <path d="M 394 168 H 448" stroke="#183B63" stroke-width="4"/>
+                <path id="crmHbWireOut-mid" d="M 394 168 H 448" stroke="url(#crmHbWireOut)" stroke-width="2.4"/>
+                <path d="M 394 186 C 426 186, 428 261, 448 261" stroke="#183B63" stroke-width="4"/>
+                <path id="crmHbWireOut-bot" d="M 394 186 C 426 186, 428 261, 448 261" stroke="url(#crmHbWireOut)" stroke-width="2.3"/>
               </g>
 
               <circle r="4.2" fill="#C7D2FE"><animateMotion dur="1.9s" repeatCount="indefinite" path="M 206 168 H 278"/></circle>
-              <circle r="4" fill="#C7D2FE"><animateMotion dur="2.2s" begin="0.15s" repeatCount="indefinite" path="M 394 150 C 426 150, 428 75, 460 75"/></circle>
-              <circle r="4" fill="#22D3EE"><animateMotion dur="2.0s" begin="0.55s" repeatCount="indefinite" path="M 394 168 H 460"/></circle>
-              <circle r="4" fill="#22D3EE"><animateMotion dur="2.3s" begin="0.95s" repeatCount="indefinite" path="M 394 186 C 426 186, 428 261, 460 261"/></circle>
+              <circle r="4" fill="#C7D2FE"><animateMotion dur="2.2s" begin="0.15s" repeatCount="indefinite" path="M 394 150 C 426 150, 428 75, 448 75"/></circle>
+              <circle r="4" fill="#22D3EE"><animateMotion dur="2.0s" begin="0.55s" repeatCount="indefinite" path="M 394 168 H 448"/></circle>
+              <circle r="4" fill="#22D3EE"><animateMotion dur="2.3s" begin="0.95s" repeatCount="indefinite" path="M 394 186 C 426 186, 428 261, 448 261"/></circle>
 
               <!-- Left Zone: Mini Pipeline Board -->
               <g>
@@ -916,35 +922,35 @@ get_header();
 
               <!-- Node: Deal Board -->
               <g>
-                <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="56" width="38" height="38" rx="12" fill="#1B1B45"/>
-                <use href="#i-chart" x="485" y="66" width="18" height="18" color="#C7D2FE"/>
-                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Deal Board</text>
-                <text x="525" y="89" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Stages · Owners · Value</text>
-                <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="75" r="3" fill="#6366F1"/>
+                <rect x="448" y="38" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="56" width="38" height="38" rx="12" fill="#1B1B45"/>
+                <use href="#i-chart" x="473" y="66" width="18" height="18" color="#C7D2FE"/>
+                <text x="513" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Deal Board</text>
+                <text x="513" y="89" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Stages · Owners · Value</text>
+                <circle cx="448" cy="75" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="75" r="3" fill="#6366F1"/>
               </g>
 
               <!-- Node: Team Task Desk -->
               <g>
-                <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="149" width="38" height="38" rx="12" fill="#1B1B45"/>
-                <use href="#i-bell" x="485" y="159" width="18" height="18" color="#C7D2FE"/>
-                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Team Task Desk</text>
-                <text x="525" y="182" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Tasks · SLA · Reminders</text>
-                <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="168" r="3" fill="#22D3EE"/>
+                <rect x="448" y="131" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="149" width="38" height="38" rx="12" fill="#1B1B45"/>
+                <use href="#i-bell" x="473" y="159" width="18" height="18" color="#C7D2FE"/>
+                <text x="513" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Team Task Desk</text>
+                <text x="513" y="182" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Tasks · SLA · Reminders</text>
+                <circle cx="448" cy="168" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="168" r="3" fill="#22D3EE"/>
               </g>
 
               <!-- Node: Nurture Sync -->
               <g>
-                <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="242" width="38" height="38" rx="12" fill="#1B1B45"/>
-                <use href="#i-mail" x="485" y="252" width="18" height="18" color="#C7D2FE"/>
-                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Nurture Sync</text>
-                <text x="525" y="275" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Marketing4U · click → stage</text>
-                <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="261" r="3" fill="#22D3EE"/>
+                <rect x="448" y="224" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="242" width="38" height="38" rx="12" fill="#1B1B45"/>
+                <use href="#i-mail" x="473" y="252" width="18" height="18" color="#C7D2FE"/>
+                <text x="513" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Nurture Sync</text>
+                <text x="513" y="275" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Marketing4U · click → stage</text>
+                <circle cx="448" cy="261" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="261" r="3" fill="#22D3EE"/>
               </g>
             </svg>
           </div>

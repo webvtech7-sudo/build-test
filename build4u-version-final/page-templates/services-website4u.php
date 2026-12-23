@@ -216,6 +216,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your business goals, audience, and website requirements." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="34" y="122">Step 01</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E0F2FE"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Discover</text>
@@ -231,6 +232,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Plan:&lt;/strong&gt; Develop the best website structure, content hierarchy, and user journey." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="302" y="122">Step 02</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-layers" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Plan</text>
@@ -246,6 +248,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Design:&lt;/strong&gt; Create attractive, responsive, and professional UI/UX layouts." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="570" y="122">Step 03</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E0F2FE"/>
             <use href="#i-web" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Design</text>
@@ -261,6 +264,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Develop:&lt;/strong&gt; Build custom functionality using suitable modern technologies." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
+            <text class="w4u-fc-stepnum" x="838" y="122">Step 04</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-code" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Develop</text>
@@ -276,6 +280,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Test:&lt;/strong&gt; Review website speed, responsiveness, accessibility, and functionality." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="248" height="132" rx="20"/>
+            <text class="w4u-fc-stepnum" x="1118" y="66">Step 05A</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-bolt" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Test</text>
@@ -290,6 +295,7 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Launch:&lt;/strong&gt; Publish your website and provide agreed technical support." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="248" height="132" rx="20"/>
+            <text class="w4u-fc-stepnum" x="1118" y="278">Step 05B</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
             <use href="#i-check" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Launch</text>
@@ -833,7 +839,7 @@ get_header();
             <span class="w4u-hbento-gmeta">Clean WordPress Core → Direct Integrations</span>
           </div>
           <div class="w4u-hbento-art">
-            <svg viewBox="-12 -6 704 348" role="img" aria-label="Website4U architectural graphic showing desktop and mobile storefront connected through a lean 14 KB WordPress core to Google and AI Schema, Direct UPI and Card Checkout, and CRM plus WhatsApp alerts">
+            <svg viewBox="-12 -6 692 348" role="img" aria-label="Website4U architectural graphic showing desktop and mobile storefront connected through a lean 14 KB WordPress core to Google and AI Schema, Direct UPI and Card Checkout, and CRM plus WhatsApp alerts">
               <defs>
                 <linearGradient id="w4uHbCore" x1="278" y1="110" x2="394" y2="226" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#06B6E8"/><stop offset="100%" stop-color="#006D9C"/>
@@ -841,7 +847,7 @@ get_header();
                 <linearGradient id="w4uHbWireIn" x1="206" y1="168" x2="278" y2="168" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#38BDF8" stop-opacity=".55"/><stop offset="100%" stop-color="#00D2FF"/>
                 </linearGradient>
-                <linearGradient id="w4uHbWireOut" x1="394" y1="168" x2="460" y2="168" gradientUnits="userSpaceOnUse">
+                <linearGradient id="w4uHbWireOut" x1="394" y1="168" x2="448" y2="168" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#00D2FF"/><stop offset="100%" stop-color="#34D399"/>
                 </linearGradient>
                 <radialGradient id="w4uHbHalo" cx="336" cy="168" r="112" gradientUnits="userSpaceOnUse">
@@ -850,26 +856,26 @@ get_header();
               </defs>
 
               <g opacity=".08" stroke="#7DD3FC" stroke-width="1">
-                <path d="M22 84H658M22 168H658M22 252H658"/>
-                <path d="M206 28V308M336 28V308M460 28V308"/>
+                <path d="M22 84H640M22 168H640M22 252H640"/>
+                <path d="M206 28V308M336 28V308M448 28V308"/>
               </g>
               <circle cx="336" cy="168" r="110" fill="url(#w4uHbHalo)"/>
 
               <g fill="none" stroke-linecap="round">
                 <path d="M 206 168 H 278" stroke="#183B63" stroke-width="4"/>
                 <path id="w4uHbWireIn-path" d="M 206 168 H 278" stroke="url(#w4uHbWireIn)" stroke-width="2.4"/>
-                <path d="M 394 150 C 426 150, 428 75, 460 75" stroke="#183B63" stroke-width="4"/>
-                <path id="w4uHbWireOut-top" d="M 394 150 C 426 150, 428 75, 460 75" stroke="url(#w4uHbWireOut)" stroke-width="2.3"/>
-                <path d="M 394 168 H 460" stroke="#183B63" stroke-width="4"/>
-                <path id="w4uHbWireOut-mid" d="M 394 168 H 460" stroke="url(#w4uHbWireOut)" stroke-width="2.4"/>
-                <path d="M 394 186 C 426 186, 428 261, 460 261" stroke="#183B63" stroke-width="4"/>
-                <path id="w4uHbWireOut-bot" d="M 394 186 C 426 186, 428 261, 460 261" stroke="url(#w4uHbWireOut)" stroke-width="2.3"/>
+                <path d="M 394 150 C 426 150, 428 75, 448 75" stroke="#183B63" stroke-width="4"/>
+                <path id="w4uHbWireOut-top" d="M 394 150 C 426 150, 428 75, 448 75" stroke="url(#w4uHbWireOut)" stroke-width="2.3"/>
+                <path d="M 394 168 H 448" stroke="#183B63" stroke-width="4"/>
+                <path id="w4uHbWireOut-mid" d="M 394 168 H 448" stroke="url(#w4uHbWireOut)" stroke-width="2.4"/>
+                <path d="M 394 186 C 426 186, 428 261, 448 261" stroke="#183B63" stroke-width="4"/>
+                <path id="w4uHbWireOut-bot" d="M 394 186 C 426 186, 428 261, 448 261" stroke="url(#w4uHbWireOut)" stroke-width="2.3"/>
               </g>
 
               <circle r="4.2" fill="#38BDF8"><animateMotion dur="1.9s" repeatCount="indefinite" path="M 206 168 H 278"/></circle>
-              <circle r="4" fill="#38BDF8"><animateMotion dur="2.2s" begin="0.15s" repeatCount="indefinite" path="M 394 150 C 426 150, 428 75, 460 75"/></circle>
-              <circle r="4" fill="#34D399"><animateMotion dur="2.0s" begin="0.55s" repeatCount="indefinite" path="M 394 168 H 460"/></circle>
-              <circle r="4" fill="#34D399"><animateMotion dur="2.3s" begin="0.95s" repeatCount="indefinite" path="M 394 186 C 426 186, 428 261, 460 261"/></circle>
+              <circle r="4" fill="#38BDF8"><animateMotion dur="2.2s" begin="0.15s" repeatCount="indefinite" path="M 394 150 C 426 150, 428 75, 448 75"/></circle>
+              <circle r="4" fill="#34D399"><animateMotion dur="2.0s" begin="0.55s" repeatCount="indefinite" path="M 394 168 H 448"/></circle>
+              <circle r="4" fill="#34D399"><animateMotion dur="2.3s" begin="0.95s" repeatCount="indefinite" path="M 394 186 C 426 186, 428 261, 448 261"/></circle>
 
               <!-- Left Zone: Desktop Storefront + Docked Mobile Vitals Card -->
               <g>
@@ -921,35 +927,35 @@ get_header();
 
               <!-- Node: Google &amp; AI Schema -->
               <g>
-                <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="56" width="38" height="38" rx="12" fill="#173866"/>
-                <use href="#i-seo" x="485" y="66" width="18" height="18" color="#7DD3FC"/>
-                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Google &amp; AI Schema</text>
-                <text x="525" y="89" fill="#93C5FD" font-family="Inter,sans-serif" font-size="10.5">JSON-LD · 301-Safe URLs</text>
-                <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="75" r="3" fill="#38BDF8"/>
+                <rect x="448" y="38" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="56" width="38" height="38" rx="12" fill="#173866"/>
+                <use href="#i-seo" x="473" y="66" width="18" height="18" color="#7DD3FC"/>
+                <text x="513" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Google &amp; AI Schema</text>
+                <text x="513" y="89" fill="#93C5FD" font-family="Inter,sans-serif" font-size="10.5">JSON-LD · 301-Safe URLs</text>
+                <circle cx="448" cy="75" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="75" r="3" fill="#38BDF8"/>
               </g>
 
               <!-- Node: Direct UPI &amp; Cards -->
               <g>
-                <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="149" width="38" height="38" rx="12" fill="#133D4E"/>
-                <use href="#i-bolt" x="485" y="159" width="18" height="18" color="#5EEAD4"/>
-                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Direct UPI &amp; Cards</text>
-                <text x="525" y="182" fill="#6EE7B7" font-family="Inter,sans-serif" font-size="10.5">Official API · Zero Store</text>
-                <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="168" r="3" fill="#34D399"/>
+                <rect x="448" y="131" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="149" width="38" height="38" rx="12" fill="#133D4E"/>
+                <use href="#i-bolt" x="473" y="159" width="18" height="18" color="#5EEAD4"/>
+                <text x="513" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Direct UPI &amp; Cards</text>
+                <text x="513" y="182" fill="#6EE7B7" font-family="Inter,sans-serif" font-size="10.5">Official API · Zero Store</text>
+                <circle cx="448" cy="168" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="168" r="3" fill="#34D399"/>
               </g>
 
               <!-- Node: CRM + WhatsApp -->
               <g>
-                <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
-                <rect x="475" y="242" width="38" height="38" rx="12" fill="#0F3D2E"/>
-                <use href="#i-whatsapp" x="485" y="252" width="18" height="18" color="#4ADE80"/>
-                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM + WhatsApp</text>
-                <text x="525" y="275" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">Deal Assigned · 1.2s Ping</text>
-                <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
-                <circle cx="460" cy="261" r="3" fill="#25D366"/>
+                <rect x="448" y="224" width="192" height="74" rx="18" fill="#102545"/>
+                <rect x="463" y="242" width="38" height="38" rx="12" fill="#0F3D2E"/>
+                <use href="#i-whatsapp" x="473" y="252" width="18" height="18" color="#4ADE80"/>
+                <text x="513" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM + WhatsApp</text>
+                <text x="513" y="275" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">Deal Assigned · 1.2s Ping</text>
+                <circle cx="448" cy="261" r="4.8" fill="#0A1E3A"/>
+                <circle cx="448" cy="261" r="3" fill="#25D366"/>
               </g>
             </svg>
           </div>
