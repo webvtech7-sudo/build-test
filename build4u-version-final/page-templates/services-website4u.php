@@ -934,7 +934,7 @@ get_header();
             <span class="w4u-hbento-gmeta">Clean WordPress Core → Direct Integrations</span>
           </div>
           <div class="w4u-hbento-art">
-            <svg viewBox="0 0 680 336" role="img" aria-label="Website4U architectural graphic showing desktop and mobile storefront connected through a lean 14 KB WordPress core to Google and AI Schema, Direct UPI and Card Checkout, and CRM plus WhatsApp alerts">
+            <svg viewBox="-12 -6 704 348" role="img" aria-label="Website4U architectural graphic showing desktop and mobile storefront connected through a lean 14 KB WordPress core to Google and AI Schema, Direct UPI and Card Checkout, and CRM plus WhatsApp alerts">
               <defs>
                 <linearGradient id="w4uHbCore" x1="278" y1="110" x2="394" y2="226" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#06B6E8"/>

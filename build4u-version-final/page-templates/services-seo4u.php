@@ -859,7 +859,7 @@ get_header();
             <span class="w4u-hbento-gmeta">Clean URL → Entity Core → SERP · AI · CRM</span>
           </div>
           <div class="w4u-hbento-art">
-            <svg viewBox="0 0 680 336" role="img" aria-label="SEO4U architecture showing a clean site URL and semantic HTML frame connected through the SEO4U Entity and Crawl Core to a Google SERP number one rich snippet, an AI Overview citation graph and a CRM4U attributed organic deal">
+            <svg viewBox="-12 -6 704 348" role="img" aria-label="SEO4U architecture showing a clean site URL and semantic HTML frame connected through the SEO4U Entity and Crawl Core to a Google SERP number one rich snippet, an AI Overview citation graph and a CRM4U attributed organic deal">
               <defs>
                 <linearGradient id="seoHbCore" x1="278" y1="110" x2="394" y2="226" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#155EEA"/><stop offset="100%" stop-color="#0096C7"/>
