@@ -67,14 +67,14 @@ flowchart TD
   2. *`span-5` Card:* Consent & Meta Template Guardrails (Opt-in timestamps, Utility vs Marketing category compliance, 24-hour session window rules).
   3. *`span-4` Card:* Interactive Buttons, List Menus & Media Catalogues.
   4. *`span-4` Card:* Payment Links, Appointment Reminders & Order Updates.
-  5. *`span-4` Accent Card:* Full-Context CRM4U / Zoho Deal Sync Payload (`wa_id`, `utm_campaign`, `assigned_owner`).
+  5. *`span-4` Accent Card:* Full-Context CRM4U Deal Sync Payload (`wa_id`, `utm_campaign`, `assigned_owner`).
 - **Section 05 (`05 · Case Studies & Deployments` — `#case-studies`):** **10 bespoke WhatsApp4U deployments** (Multi-specialty clinic appointment reminders, real-estate brochure & site-visit pass bot, D2C COD-to-prepaid verification, B2B distributor reorder desk, coaching admissions counsellor routing, automobile service booking desk, diagnostic lab PDF report delivery, CA/advisory document checklist flow, hospitality direct room-reservation concierge, wholesale catalogue quote flow) — each with a bespoke `800×500` SVG visual (`assets/images/whatsapp4u-case-1.svg`..`10.svg`).
 - **Section 06 (`06 · Craft & Compliance Standards` — `#device-lab`):** `01 · OFFICIAL META API` (Zero grey-market browser bots), `02 · CONSENT & QUALITY RATING` (High green quality score & opt-out respect), `03 · HUMAN HAND-OFF` (Bot qualifies, real salesperson closes).
 - **Section 07 (`07 · Architecture & Ownership Bento` — `#handover-bento`):**
   - *Row 1 Left (`span-5`):* Your Own Verified WABA & Business Phone Number (`100%` Client-owned WABA · `Official` Meta Cloud API · `Zero` Lock-in).
-  - *Row 1 Right (`span-7`):* **Bespoke SVG Blueprint** — Mobile WhatsApp Chat UI (`Verified Green Check` + Quick-Reply pills) → Central `WhatsApp4U Routing Core` → `Meta Template Engine`, `Multi-Agent Sales Desk`, and `CRM4U / Zoho Deal Sync`.
+  - *Row 1 Right (`span-7`):* **Bespoke SVG Blueprint** — Mobile WhatsApp Chat UI (`Verified Green Check` + Quick-Reply pills) → Central `WhatsApp4U Routing Core` → `Meta Template Engine`, `Multi-Agent Sales Desk`, and `CRM4U Deal Sync`.
   - *Row 2 (`3 × span-4`):* Number Migration & Green-Tick Guidance · Role-Based Team Access · Template Library & Playbook Handover.
-- **Section 08 (`08 · Frequently Asked Questions` — `#faq` & `#launch-cta`):** 5 executive FAQs (Official WhatsApp Business API vs normal WhatsApp Business app; keeping your existing phone number; preventing number bans through consent-aware templates; multi-salesperson shared inbox; CRM4U/Zoho integration & transparent Meta conversation billing).
+- **Section 08 (`08 · Frequently Asked Questions` — `#faq` & `#launch-cta`):** 5 executive FAQs (Official WhatsApp Business API vs normal WhatsApp Business app; keeping your existing phone number; preventing number bans through consent-aware templates; multi-salesperson shared inbox; CRM4U integration & transparent Meta conversation billing).
 
 ---
 
@@ -140,7 +140,7 @@ flowchart TD
   - *Row 1 Left (`span-5`):* Your Domain Reputation, Subscriber Lists & Templates Stay 100% Yours (`100%` List & ESP Ownership · `Zero` Purchased Lists · `2-Way` CRM Sync).
   - *Row 1 Right (`span-7`):* **Bespoke SVG Blueprint** — Segmented CRM Contact Card → Central `Marketing4U Authenticated Drip Engine` → `Day 0 / Day 3 / Day 7 Inbox Journey`, `Consent & Reputation Guard`, and `CRM4U Hot-Lead Sales Alert`.
   - *Row 2 (`3 × span-4`):* Domain DNS & Postmaster Setup · Reusable Modular Email System · Clear Conversion & Hygiene Reports.
-- **Section 08 (`08 · Frequently Asked Questions` — `#faq` & `#launch-cta`):** 5 executive FAQs (Why we never use purchased email lists and how we build clean opt-in segments; how SPF/DKIM/DMARC keep emails out of spam; how email clicks sync back to Zoho/CRM4U for sales follow-up; what types of automated sequences work best for Indian SMEs/B2B; full ownership of subscriber data and templates).
+- **Section 08 (`08 · Frequently Asked Questions` — `#faq` & `#launch-cta`):** 5 executive FAQs (Why we never use purchased email lists and how we build clean opt-in segments; how SPF/DKIM/DMARC keep emails out of spam; how email clicks sync back to CRM4U for sales follow-up; what types of automated sequences work best for Indian SMEs/B2B; full ownership of subscriber data and templates).
 
 ---
 

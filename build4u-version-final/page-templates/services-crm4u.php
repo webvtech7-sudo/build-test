@@ -60,7 +60,7 @@ get_header();
 
       <div class="tech-stage reveal" id="dashboard" style="--delay:140ms" aria-label="Illustrative CRM pipeline console">
         <div class="tech-console">
-          <div class="console-bar"><span></span><span></span><span></span><strong>CRM4U · Pipeline Console</strong><span class="console-live"><i></i>Zoho-powered · live</span></div>
+          <div class="console-bar"><span></span><span></span><span></span><strong>CRM4U · Pipeline Console</strong><span class="console-live"><i></i>Client-owned · live</span></div>
           <div class="console-body">
             <div class="console-head"><strong>Pipeline command centre</strong><span>Illustrative data</span></div>
             <div class="console-metrics">
@@ -822,10 +822,10 @@ get_header();
           <h3>CRM Integration That Supports Business Growth</h3>
           <p>Connect your website, enquiries, and sales activities through one organized CRM workflow.</p>
           <div class="w4u-hbento-metrics" aria-hidden="true">
-            <div><strong>100%</strong><span>Client-Owned CRM</span></div><div><strong>Zoho</strong><span>Powered Platform</span></div><div><strong>Zero</strong><span>Lock-In</span></div>
+            <div><strong>100%</strong><span>Client-Owned CRM</span></div><div><strong>CRM4U</strong><span>Powered Platform</span></div><div><strong>Zero</strong><span>Lock-In</span></div>
           </div>
           <ul class="w4u-hbento-checks">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own Zoho account, users &amp; pipelines</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own CRM4U account, users &amp; pipelines</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Documented automations, reports &amp; exports</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Field mapping &amp; API documentation handed over</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Duplicate handling &amp; error logs you control</li>
@@ -917,7 +917,7 @@ get_header();
                 <rect x="317" y="125" width="38" height="38" rx="12" fill="rgba(255,255,255,.2)"/>
                 <use href="#i-users" x="326" y="134" width="20" height="20" color="#FFFFFF"/>
                 <text x="336" y="185" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Pipeline Core</text>
-                <text x="336" y="203" text-anchor="middle" fill="#D4F1FF" font-family="Inter,sans-serif" font-size="10" font-weight="600">CRM4U · Zoho Powered</text>
+                <text x="336" y="203" text-anchor="middle" fill="#D4F1FF" font-family="Inter,sans-serif" font-size="10" font-weight="600">CRM4U · Client-Owned</text>
                 <circle cx="278" cy="168" r="4.8" fill="#08243E"/><circle cx="278" cy="168" r="3" fill="#6366F1"/>
                 <circle cx="394" cy="150" r="3.2" fill="#6366F1"/><circle cx="394" cy="168" r="3.4" fill="#22D3EE"/><circle cx="394" cy="186" r="3.2" fill="#22D3EE"/>
               </g>
