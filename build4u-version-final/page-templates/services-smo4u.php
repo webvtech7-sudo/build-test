@@ -216,8 +216,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Social Audit:&lt;/strong&gt; Review existing profiles, content, and engagement performance." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="96" height="22" rx="11" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="82" y="128.5" text-anchor="middle">01 · AUDIT</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Audit</text>
@@ -225,8 +223,6 @@ get_header();
             <text class="w4u-fc-desc" x="34" y="254">profiles, content, and</text>
             <text class="w4u-fc-desc" x="34" y="268">engagement performance.</text>
             
-            <rect x="34" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="44" y="313">✓ Audit</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
@@ -235,8 +231,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Understand customer interests, demographics, and platform preferences." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
-            <rect x="302" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
-            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="361" y="128.5" text-anchor="middle">02 · RESEARCH</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-users" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Research</text>
@@ -244,8 +238,6 @@ get_header();
             <text class="w4u-fc-desc" x="302" y="254">interests, demographics,</text>
             <text class="w4u-fc-desc" x="302" y="268">and platform preferences.</text>
             
-            <rect x="302" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="312" y="313">✓ Research</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
@@ -254,8 +246,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Competitor Analysis:&lt;/strong&gt; Evaluate competitor content strategies and engagement patterns." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="118" height="22" rx="11" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="629" y="128.5" text-anchor="middle">03 · ANALYSIS</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-chart" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Analysis</text>
@@ -263,8 +253,6 @@ get_header();
             <text class="w4u-fc-desc" x="570" y="254">content strategies and</text>
             <text class="w4u-fc-desc" x="570" y="268">engagement patterns.</text>
             
-            <rect x="570" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="313">✓ Analysis</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
@@ -273,8 +261,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Profile Optimization:&lt;/strong&gt; Improve branding, descriptions, links, and business information." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="897" y="128.5" text-anchor="middle">04 · OPTIMIZE</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-cursor" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Optimize</text>
@@ -282,8 +268,6 @@ get_header();
             <text class="w4u-fc-desc" x="838" y="254">descriptions, links, and</text>
             <text class="w4u-fc-desc" x="838" y="268">business information.</text>
             
-            <rect x="838" y="296" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="313">✓ Optimize</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
@@ -292,8 +276,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Content Planning:&lt;/strong&gt; Develop engaging content themes and publishing schedules." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="248" height="132" rx="20"/>
-            <rect x="1118" y="53" width="96" height="20" rx="10" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--green" x="1166" y="66.5" text-anchor="middle">05A · PLAN</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-layers" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Plan</text>
@@ -308,8 +290,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Monitoring:&lt;/strong&gt; Track audience growth, reach, engagement, and content performance." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="248" height="132" rx="20"/>
-            <rect x="1118" y="265" width="118" height="20" rx="10" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1177" y="278.5" text-anchor="middle">05B · MONITOR</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
             <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Monitor</text>
@@ -325,10 +305,6 @@ get_header();
       <!-- Tablet & Mobile Vertical Flowchart -->
       <div class="w4u-fc-mobile" aria-label="Step-by-step SMO4U social media optimization process">
         <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Social Audit:&lt;/strong&gt; Review existing profiles, content, and engagement performance.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · AUDIT</span>
-            <span class="w4u-mfc-check">✓ Audit</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
             <div><strong>Audit</strong><small>Review existing profiles, content, and engagement performance.</small></div>
@@ -340,10 +316,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Understand customer interests, demographics, and platform preferences.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · RESEARCH</span>
-            <span class="w4u-mfc-check">✓ Research</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
             <div><strong>Research</strong><small>Understand customer interests, demographics, and platform preferences.</small></div>
@@ -355,10 +327,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Competitor Analysis:&lt;/strong&gt; Evaluate competitor content strategies and engagement patterns.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · ANALYSIS</span>
-            <span class="w4u-mfc-check">✓ Analysis</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
             <div><strong>Analysis</strong><small>Evaluate competitor content strategies and engagement patterns.</small></div>
@@ -370,10 +338,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Profile Optimization:&lt;/strong&gt; Improve branding, descriptions, links, and business information.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · OPTIMIZE</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Optimize</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
             <div><strong>Optimize</strong><small>Improve branding, descriptions, links, and business information.</small></div>
@@ -408,7 +372,6 @@ get_header();
         <div class="w4u-mfc-branches">
           <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Content Planning:&lt;/strong&gt; Develop engaging content themes and publishing schedules.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · PLAN</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
               <div><strong>Plan</strong><small>Develop engaging content themes and publishing schedules.</small></div>
@@ -416,7 +379,6 @@ get_header();
           </div>
           <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Monitoring:&lt;/strong&gt; Track audience growth, reach, engagement, and content performance.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · MONITOR</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
               <div><strong>Monitor</strong><small>Track audience growth, reach, engagement, and content performance.</small></div>

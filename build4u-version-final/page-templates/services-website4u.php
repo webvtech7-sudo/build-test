@@ -216,8 +216,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your business goals, audience, and website requirements." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="118" height="22" rx="11" fill="#E0F2FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="93" y="128.5" text-anchor="middle">01 · DISCOVER</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E0F2FE"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Discover</text>
@@ -225,8 +223,6 @@ get_header();
             <text class="w4u-fc-desc" x="34" y="254">goals, audience, and</text>
             <text class="w4u-fc-desc" x="34" y="268">website requirements.</text>
             
-            <rect x="34" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="44" y="313">✓ Discover</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
@@ -235,8 +231,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Plan:&lt;/strong&gt; Develop the best website structure, content hierarchy, and user journey." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
-            <rect x="302" y="114" width="89" height="22" rx="11" fill="#E6F6FA"/>
-            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="346" y="128.5" text-anchor="middle">02 · PLAN</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-layers" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Plan</text>
@@ -244,8 +238,6 @@ get_header();
             <text class="w4u-fc-desc" x="302" y="254">website structure, content</text>
             <text class="w4u-fc-desc" x="302" y="268">hierarchy, and user journey.</text>
             
-            <rect x="302" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="312" y="313">✓ Plan</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
@@ -254,8 +246,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Design:&lt;/strong&gt; Create attractive, responsive, and professional UI/UX layouts." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="103" height="22" rx="11" fill="#E0F2FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="622" y="128.5" text-anchor="middle">03 · DESIGN</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E0F2FE"/>
             <use href="#i-web" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Design</text>
@@ -263,8 +253,6 @@ get_header();
             <text class="w4u-fc-desc" x="570" y="254">attractive, responsive, and</text>
             <text class="w4u-fc-desc" x="570" y="268">professional UI/UX layouts.</text>
             
-            <rect x="570" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="313">✓ Design</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
@@ -273,8 +261,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Develop:&lt;/strong&gt; Build custom functionality using suitable modern technologies." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="111" height="22" rx="11" fill="#E6F6FA"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="894" y="128.5" text-anchor="middle">04 · DEVELOP</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-code" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Develop</text>
@@ -282,8 +268,6 @@ get_header();
             <text class="w4u-fc-desc" x="838" y="254">using suitable</text>
             <text class="w4u-fc-desc" x="838" y="268">modern technologies.</text>
             
-            <rect x="838" y="296" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="313">✓ Develop</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
@@ -292,8 +276,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Test:&lt;/strong&gt; Review website speed, responsiveness, accessibility, and functionality." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="248" height="132" rx="20"/>
-            <rect x="1118" y="53" width="96" height="20" rx="10" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--green" x="1166" y="66.5" text-anchor="middle">05A · TEST</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-bolt" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Test</text>
@@ -308,8 +290,6 @@ get_header();
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Launch:&lt;/strong&gt; Publish your website and provide agreed technical support." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="256" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="248" height="132" rx="20"/>
-            <rect x="1118" y="265" width="111" height="20" rx="10" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1174" y="278.5" text-anchor="middle">05B · LAUNCH</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
             <use href="#i-check" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Launch</text>
@@ -325,10 +305,6 @@ get_header();
       <!-- Tablet & Mobile Vertical Flowchart -->
       <div class="w4u-fc-mobile" aria-label="Step-by-step Website4U website development process">
         <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your business goals, audience, and website requirements.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVER</span>
-            <span class="w4u-mfc-check">✓ Discover</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
             <div><strong>Discover</strong><small>Understand your business goals, audience, and website requirements.</small></div>
@@ -340,10 +316,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Plan:&lt;/strong&gt; Develop the best website structure, content hierarchy, and user journey.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · PLAN</span>
-            <span class="w4u-mfc-check">✓ Plan</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
             <div><strong>Plan</strong><small>Develop the best website structure, content hierarchy, and user journey.</small></div>
@@ -355,10 +327,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Design:&lt;/strong&gt; Create attractive, responsive, and professional UI/UX layouts.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · DESIGN</span>
-            <span class="w4u-mfc-check">✓ Design</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-web"/></svg></span>
             <div><strong>Design</strong><small>Create attractive, responsive, and professional UI/UX layouts.</small></div>
@@ -370,10 +338,6 @@ get_header();
           <span class="w4u-mfc-tip"></span>
         </div>
         <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Develop:&lt;/strong&gt; Build custom functionality using suitable modern technologies.">
-          <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · DEVELOP</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Develop</span>
-          </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
             <div><strong>Develop</strong><small>Build custom functionality using suitable modern technologies.</small></div>
@@ -408,7 +372,6 @@ get_header();
         <div class="w4u-mfc-branches">
           <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Test:&lt;/strong&gt; Review website speed, responsiveness, accessibility, and functionality.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · TEST</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
               <div><strong>Test</strong><small>Review website speed, responsiveness, accessibility, and functionality.</small></div>
@@ -416,7 +379,6 @@ get_header();
           </div>
           <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Launch:&lt;/strong&gt; Publish your website and provide agreed technical support.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · LAUNCH</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
               <div><strong>Launch</strong><small>Publish your website and provide agreed technical support.</small></div>
