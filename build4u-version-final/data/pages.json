@@ -166,6 +166,27 @@
     ],
     "head_extra": "<meta name=\"theme-color\" content=\"#f7fbff\" />\n    <meta name=\"robots\" content=\"index, follow, max-image-preview:large\" />\n    <link rel=\"canonical\" href=\"https://build4u.in/about/\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Build4U\" />\n    <meta property=\"og:locale\" content=\"en_IN\" />\n    <meta property=\"og:url\" content=\"https://build4u.in/about/\" />\n    <meta property=\"og:title\" content=\"About Build4U | CRM & Website Development in India\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"geo.region\" content=\"IN-UP\" />\n    <meta name=\"geo.placename\" content=\"Kanpur\" />\n    <meta name=\"author\" content=\"Build4U\" />\n    <script>\n      try { if (sessionStorage.getItem('b4-intro') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}\n    </script>\n    <noscript>\n      <style>.reveal{opacity:1!important;transform:none!important}</style>\n    </noscript>"
   },
+  "contact": {
+    "key": "contact",
+    "label": "Contact",
+    "path": "/contact/",
+    "template": "page-templates/contact.php",
+    "title": "Contact Build4U | CRM & Website Development in India",
+    "description": "Contact Build4U in Kanpur, Uttar Pradesh. Reach us on WhatsApp at +91 70076 07191 or support@build4u.in for websites, CRM4U, SEO, WhatsApp and marketing — book a free digital presence assessment.",
+    "schema": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"ProfessionalService\",\"@id\":\"https://build4u.in/#organization\",\"name\":\"Build4U\",\"url\":\"https://build4u.in\",\"email\":\"support@build4u.in\",\"telephone\":\"+917007607191\",\"description\":\"CRM solution and digital engineering partner: we connect websites to CRMs and build websites, custom plugins, SEO, WhatsApp, social and email for Indian businesses.\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"MIG-49, Barra-6\",\"addressLocality\":\"Kanpur\",\"addressRegion\":\"Uttar Pradesh\",\"postalCode\":\"208027\",\"addressCountry\":\"IN\"},\"areaServed\":\"IN\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"ASRSBot Technology\"}},{\"@type\":\"ContactPage\",\"@id\":\"https://build4u.in/contact/#contact\",\"url\":\"https://build4u.in/contact/\",\"name\":\"Contact Build4U\",\"isPartOf\":{\"@id\":\"https://build4u.in/#website\"},\"about\":{\"@id\":\"https://build4u.in/#organization\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://build4u.in/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Contact\",\"item\":\"https://build4u.in/contact/\"}]}]}</script>",
+    "htmlAttrs": "lang=\"en-IN\" class=\"rd\" data-theme=\"light\"",
+    "bodyAttrs": "",
+    "head_assets": [
+        "<link rel=\"stylesheet\" href=\"{{THEME}}/css/common.css\">",
+        "<script defer src=\"{{THEME}}/vendor/gsap/gsap.min.js\"></script>",
+        "<script defer src=\"{{THEME}}/vendor/gsap/ScrollTrigger.min.js\"></script>",
+        "<script defer src=\"{{THEME}}/vendor/gsap/lenis.min.js\"></script>",
+        "<script defer src=\"{{THEME}}/js/theme.js\"></script>",
+        "<script defer src=\"{{THEME}}/js/technology.js\"></script>",
+        "<script defer src=\"{{THEME}}/js/website4u.js\"></script>"
+    ],
+    "head_extra": "<meta name=\"theme-color\" content=\"#f7fbff\" />\n    <meta name=\"robots\" content=\"index, follow, max-image-preview:large\" />\n    <link rel=\"canonical\" href=\"https://build4u.in/contact/\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Build4U\" />\n    <meta property=\"og:locale\" content=\"en_IN\" />\n    <meta property=\"og:url\" content=\"https://build4u.in/contact/\" />\n    <meta property=\"og:title\" content=\"Contact Build4U | CRM & Website Development in India\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"geo.region\" content=\"IN-UP\" />\n    <meta name=\"geo.placename\" content=\"Kanpur\" />\n    <meta name=\"author\" content=\"Build4U\" />\n    <script>\n      try { if (sessionStorage.getItem('b4-intro') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}\n    </script>\n    <noscript>\n      <style>.reveal{opacity:1!important;transform:none!important}</style>\n    </noscript>"
+  },
   "404": {
     "key": "404",
     "label": "404",

@@ -7,7 +7,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Current setup revision. Bump only when provisioning rules change. */
-const BUILD4U_PAGES_SETUP_VERSION = '4';
+const BUILD4U_PAGES_SETUP_VERSION = '5';
 
 /**
  * The title shown in Pages; service labels in the data include a prefix.
