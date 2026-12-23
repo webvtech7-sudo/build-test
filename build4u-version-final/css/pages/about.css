@@ -2574,3 +2574,9 @@ body.admin-bar #main.b4u-final-content{--b4u-wp-admin-offset:32px}
 
 /* About-only fix: FAQ aside actions sat flush against the concierge card. */
 #main.b4u-final-content .w4u-pfaq-actions{margin-top:20px}
+
+/* About-only: hero illustration caption + concierge contact links. */
+#main.b4u-final-content .abt2-illustration{margin:0 0 28px;color:#9FB4C9;font-size:14px}
+#main.b4u-final-content .abt2-illustration strong{display:block;color:#EAF2FB;font-family:'IBM Plex Sans',sans-serif;font-size:16px;margin-bottom:2px}
+#main.b4u-final-content .w4u-pfaq-concierge p a{font-weight:700;color:var(--blue-600)}
+#main.b4u-final-content .w4u-pfaq-concierge p a:hover{color:var(--blue-700);text-decoration:underline}

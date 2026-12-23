@@ -37,14 +37,14 @@ get_header();
 <section class="abt2-hero" aria-labelledby="abt2-title">
   <div class="container abt2-hero-inner">
     <span class="abt2-eyebrow reveal">About Build4U · by ASRSBot Technology</span>
-    <h1 class="abt2-title reveal" id="abt2-title" style="--delay:60ms">Your website. Your CRM.<br><span class="abt2-gradient">Your data — built to stay yours.</span></h1>
-    <p class="abt2-lead reveal" style="--delay:120ms">Build4U is a CRM solution and digital engineering partner for Indian businesses. We connect your website, forms, WhatsApp chats and campaigns into one pipeline — so every enquiry becomes a lead with its source attached, and follow-up is tracked instead of remembered.</p>
+    <h1 class="abt2-title reveal" id="abt2-title" style="--delay:60ms">Your Website. Your CRM.<br><span class="abt2-gradient">Your Business Growth.</span></h1>
+    <p class="abt2-lead reveal" style="--delay:120ms">Build4U is a professional digital engineering and CRM integration partner. We connect websites, WhatsApp, marketing campaigns, and customer enquiries into one powerful system that helps businesses manage leads, automate follow-ups, and grow smarter.</p>
     <div class="abt2-actions reveal" style="--delay:180ms">
-      <a class="btn btn-primary" href="/contact/">Talk to us <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-primary" href="#stack-bento">Explore Our Solutions <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       <a class="btn btn-outline-light" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
     </div>
 
-    <div class="abt2-orbit reveal" style="--delay:240ms" aria-label="Six connected services">
+    <div class="abt2-orbit reveal" style="--delay:240ms" aria-label="Build4U · CRM4U · Website4U · SEO4U · WhatsApp4U · SMO4U · Marketing4U">
       <span class="abt2-orbit-core">Build4U</span>
       <span class="abt2-orbit-chip" style="--float:0s"><svg aria-hidden="true"><use href="#i-chart"/></svg>CRM4U</span>
       <span class="abt2-orbit-chip" style="--float:.35s"><svg aria-hidden="true"><use href="#i-web"/></svg>Website4U</span>
@@ -53,9 +53,10 @@ get_header();
       <span class="abt2-orbit-chip" style="--float:1.4s"><svg aria-hidden="true"><use href="#i-social"/></svg>SMO4U</span>
       <span class="abt2-orbit-chip" style="--float:1.75s"><svg aria-hidden="true"><use href="#i-mail"/></svg>Marketing4U</span>
     </div>
+    <p class="abt2-illustration reveal" style="--delay:280ms"><strong>Connected Business Pipeline</strong><span>Leads · Automation · Sales Growth</span></p>
 
-    <div class="abt2-contactbar reveal" style="--delay:300ms">
-      <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Kanpur, Uttar Pradesh, India</span>
+    <div class="abt2-contactbar reveal" style="--delay:320ms">
+      <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Kanpur, Uttar Pradesh</span>
       <a href="mailto:support@build4u.in"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@build4u.in</a>
       <a href="https://wa.me/917007607191"><svg aria-hidden="true"><use href="#i-phone"/></svg>+91 70076 07191</a>
     </div>
@@ -69,38 +70,38 @@ get_header();
   <div class="container w4u-split-grid">
     <figure class="w4u-split-figure reveal" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--left w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/website4u-craft.jpg' ) ); ?>" width="960" height="720" alt="Web designers collaborating on a business website." loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/website4u-craft.jpg' ) ); ?>" width="960" height="720" alt="A professional development team working on connected website and CRM dashboards." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>Connected Pipeline</strong><small>Capture · Owners · Follow-Ups</small></div>
+        <div><strong>Connected Business System</strong><small>Websites · CRM · Automation</small></div>
       </figcaption>
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · Who we are</span>
-      <h2 class="section-title" id="split-craft-title">A digital engineering partner, not another <span class="text-gradient">template vendor.</span></h2>
-      <p class="section-copy">Most businesses do not have a traffic problem. They have a follow-up problem — enquiries arrive on a website form, a WhatsApp chat and a campaign, and nobody can see the whole picture. Build4U fixes that at the source: we set up the CRM and connect every channel to it.</p>
+      <span class="eyebrow">01 · Who We Are</span>
+      <h2 class="section-title" id="split-craft-title">Your Professional Digital Engineering &amp; CRM Integration <span class="text-gradient">Partner.</span></h2>
+      <p class="section-copy">Build4U helps businesses create modern websites, connect customer enquiries, and automate sales workflows. We combine advanced web development, CRM integration, and digital marketing solutions to build connected systems that simplify daily operations.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Forms that look like your website.</strong><p>Your own theme, fonts and buttons. Visitors never leave the page — the CRM receives the lead in the background.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Custom, not bloated.</strong><p>We develop our own small, purpose-built plugins for forms, payments and CRM sync. Rarely market plugins — they load twenty features when you need three.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Websites Built Around Your Brand</strong><p>Your website keeps its own design, fonts, and identity. We connect enquiry forms directly to your CRM without unnecessary redirects or external branding.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Clean Code, Powerful Performance</strong><p>We develop lightweight, purpose-built solutions that focus on essential functionality, website performance, and long-term flexibility.</p></div>
       </div>
-      <a class="btn btn-secondary" href="/contact/" style="margin-top:24px">Start a conversation <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="/contact/" style="margin-top:24px">Start a Conversation <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     SECTION 02: Six connected services (.w4u-bento)
+     SECTION 02: Six powerful services (.w4u-bento)
      ========================================================================== -->
 <section class="w4u-section w4u-bento" id="stack-bento" aria-labelledby="bento-title">
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">02 · What we do</span>
-        <h2 class="section-title" id="bento-title">Six services. <span class="text-gradient">One connected system.</span></h2>
+        <span class="eyebrow">02 · Our Professional Digital Services</span>
+        <h2 class="section-title" id="bento-title">Six Powerful Services. <span class="text-gradient">One Connected Business System.</span></h2>
       </div>
-      <p class="section-copy">Each service works on its own — and together they feed a single CRM4U pipeline, so marketing is judged by deals, not traffic.</p>
+      <p class="section-copy">From website development to CRM automation and digital marketing, Build4U provides professional solutions that help businesses attract customers, manage enquiries, and improve sales workflows.</p>
     </header>
 
     <div class="w4u-bento-grid reveal" style="--delay:80ms" data-spot-group>
@@ -108,11 +109,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <span class="w4u-bento-kicker">01 · The core</span><span class="w4u-bento-pill">Connected</span>
+            <span class="w4u-bento-kicker">01 · CRM Integration &amp; Automation</span><span class="w4u-bento-pill">Connected</span>
           </div>
-          <h3>CRM4U — the pipeline everything feeds</h3>
-          <p>Connect your website and sales workflows with CRM4U: custom CRM integration, automated lead capture, API connections and sales automation.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Website CRM Integration</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Connect native enquiry forms.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Centralized Lead Management</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize customer information.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Sales Workflow Automation</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Assign owners and reminders.</small></div></div><div class="w4u-bento-tags"><span>WhatsApp CRM Integration</span><span>CRM Analytics &amp; Reporting</span><a href="/services/crm4u/">Explore CRM4U</a></div>
+          <h3>Advanced CRM Integration for Smarter Business Growth.</h3>
+          <p>Connect your website, customer enquiries, and sales activities through professional CRM integration services. Automate lead capture, organize customer data, and manage follow-ups in one powerful system.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Website CRM Integration</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Connect website enquiry forms directly to your CRM.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Centralized Lead Management</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize customer information and sales opportunities.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Sales Workflow Automation</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Automate lead assignments and follow-up reminders.</small></div></div><div class="w4u-bento-tags"><span>WhatsApp CRM Integration</span><span>CRM Analytics &amp; Reporting</span><a href="/services/crm4u/">Explore CRM4U</a></div>
         </div>
       </article>
 
@@ -120,11 +121,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-web"/></svg></span>
-            <span class="w4u-bento-kicker">02 · Websites</span>
+            <span class="w4u-bento-kicker">02 · Professional Website Development</span>
           </div>
-          <h3>Website4U</h3>
-          <p>Professional, responsive and SEO-friendly websites with custom web development, modern design and powerful business websites.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Your own domain, hosting &amp; payment keys</span><strong>✓ Included</strong></div><div><span>Clean code any developer can read and extend</span><strong>✓</strong></div></div>
+          <h3>Modern Websites Built for Better Business Growth.</h3>
+          <p>Create professional, responsive, and SEO-friendly websites with advanced web development solutions designed to improve user experience and support customer enquiries.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Custom Website Development</span><strong>✓</strong></div><div><span>Professional websites built around your business requirements.</span><strong>✓</strong></div><div><span>SEO-Friendly &amp; Responsive Design</span><strong>✓</strong></div><div><span>Modern layouts optimized for different devices.</span><strong>✓</strong></div></div>
           <div class="w4u-bento-tags"><a href="/services/website4u/">Explore Website4U</a></div>
         </div>
       </article>
@@ -133,10 +134,10 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-seo"/></svg></span>
-            <span class="w4u-bento-kicker">03 · Search</span>
+            <span class="w4u-bento-kicker">03 · Search Engine Optimization</span>
           </div>
-          <h3>SEO4U</h3>
-          <p>Improve organic search visibility with technical SEO, keyword research, on-page optimisation and professional SEO services.</p>
+          <h3>Advanced SEO Strategies for Better Search Visibility.</h3>
+          <p>Improve your website's organic search presence with professional SEO services, technical optimization, keyword research, and content strategies based on industry best practices.</p>
           <div class="w4u-bento-tags"><a href="/services/seo4u/">Explore SEO4U</a></div>
         </div>
       </article>
@@ -145,10 +146,10 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-            <span class="w4u-bento-kicker">04 · Conversations</span>
+            <span class="w4u-bento-kicker">04 · WhatsApp Business CRM</span>
           </div>
-          <h3>WhatsApp4U</h3>
-          <p>Manage customer chats on the official WhatsApp Business API — advanced WhatsApp Business CRM, automated messaging, shared inboxes and sales management.</p>
+          <h3>Powerful WhatsApp Automation for Better Customer Engagement.</h3>
+          <p>Manage customer conversations, automate supported messaging workflows, and organize sales activities with advanced WhatsApp Business CRM solutions.</p>
           <div class="w4u-bento-tags"><a href="/services/whatsapp4u/">Explore WhatsApp4U</a></div>
         </div>
       </article>
@@ -157,11 +158,23 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-social"/></svg></span>
-            <span class="w4u-bento-kicker">05 · Social</span>
+            <span class="w4u-bento-kicker">05 · Social Media Optimization</span>
           </div>
-          <h3>SMO4U</h3>
-          <p>Build a stronger social presence with professional social media optimisation, content planning, profile management and engagement strategies.</p>
+          <h3>Professional Social Media Strategies for Stronger Branding.</h3>
+          <p>Build a powerful social media presence with advanced profile optimization, engaging content strategies, and audience-focused social media solutions.</p>
           <div class="w4u-bento-tags"><a href="/services/smo4u/">Explore SMO4U</a></div>
+        </div>
+      </article>
+
+      <article class="w4u-bento-card w4u-spot" style="grid-column:1 / -1">
+        <div class="w4u-bento-inner">
+          <div class="w4u-bento-top">
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="w4u-bento-kicker">06 · Digital Marketing &amp; Automation</span>
+          </div>
+          <h3>Smarter Marketing Campaigns for Better Business Growth.</h3>
+          <p>Reach relevant audiences, generate business enquiries, and improve customer engagement with professional digital marketing, lead generation, and marketing automation solutions.</p>
+          <div class="w4u-bento-tags"><a href="/services/marketing4u/">Explore Marketing4U</a></div>
         </div>
       </article>
     </div>
@@ -169,19 +182,19 @@ get_header();
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: How it connects (.w4u-split--reverse)
+     SECTION 03: How our services connect (.w4u-split--reverse)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · How it connects</span>
-      <h2 class="section-title" id="split-scale-title">Every enquiry lands in <span class="text-gradient">one pipeline.</span></h2>
-      <p class="section-copy">No matter where a lead starts, it arrives in CRM4U with its source attached — and follow-up is tracked, not remembered. Marketing4U closes the loop: consent-based email sequences sync clicks back to the CRM, so every campaign is judged by deals.</p>
+      <span class="eyebrow">03 · How Our Digital Solutions Work Together</span>
+      <h2 class="section-title" id="split-scale-title">Every Customer Enquiry. <span class="text-gradient">One Powerful CRM Pipeline.</span></h2>
+      <p class="section-copy">Build4U connects your website, WhatsApp conversations, and marketing channels with CRM4U. Customer enquiries are organized with available source information, assigned to your team, and managed through structured follow-up workflows.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>01 · Website enquiry</strong><p>A form on your own website — your theme, your fonts, your buttons.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>02 · WhatsApp chat</strong><p>Shared team inbox on your verified number, with approved templates.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>03 · Campaign follow-up</strong><p>Consent-based email sequences that sync clicks back to the CRM.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>04 · One CRM4U pipeline</strong><p>Source-tagged leads, owners and reminders in a single view.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Step 1: Website Enquiries</strong><p>Capture customer enquiries through professional website forms that match your existing design.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Step 2: WhatsApp Conversations</strong><p>Manage customer chats and supported WhatsApp Business Platform interactions through a shared workspace.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Step 3: Marketing Automation</strong><p>Connect consent-based email campaigns and supported marketing activities with CRM workflows.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Step 4: Centralized CRM Pipeline</strong><p>Organize customer leads, assign responsibilities, track follow-ups, and monitor sales opportunities.</p></div>
       </div>
       <a class="btn btn-secondary" href="/services/marketing4u/" style="margin-top:24px">Explore Marketing4U <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
@@ -192,107 +205,107 @@ get_header();
       </div>
       <figcaption class="w4u-split-badge w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>One Pipeline</strong><small>Website · WhatsApp · Email · CRM</small></div>
+        <div><strong>One Connected Business Pipeline</strong><small>Website · WhatsApp · Marketing · CRM</small></div>
       </figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ==========================================================================
-     SECTION 04: Craft & Standards (.w4u-standards)
+     SECTION 04: Development standards (.w4u-standards)
      ========================================================================== -->
 <section class="w4u-section w4u-standards" id="device-lab" aria-labelledby="standards-title">
   <div class="container">
     <header class="w4u-head w4u-head--dark reveal">
       <div>
-        <span class="eyebrow eyebrow--light">04 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">Built for better follow-up, connected data, <span class="w4u-cyan-grad">and client ownership.</span></h2>
+        <span class="eyebrow eyebrow--light">04 · Our Professional Development Standards</span>
+        <h2 class="section-title section-title--light" id="standards-title">Built for Better Performance, Security, <span class="w4u-cyan-grad">and Business Ownership.</span></h2>
       </div>
-      <p class="section-copy">Principles we build on, every time — tap any card to see the standard.</p>
+      <p class="section-copy">We follow modern development principles and industry best practices to create professional digital solutions focused on transparency, flexibility, and long-term business value.</p>
     </header>
 
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · 100% Ownership</span>
+          <span class="w4u-std-num">01 · Complete Business Ownership</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Your accounts, your data</h3>
-        <p class="w4u-std-summary">Your domain, hosting, payment keys, CRM account, WABA, Search Console and social handles — registered in your name.</p>
+        <h3>Your Accounts. Your Data. Your Control.</h3>
+        <p class="w4u-std-summary">Your domain, hosting, CRM accounts, payment credentials, and connected business platforms remain under your ownership.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own domain, hosting &amp; payment gateway keys.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own WABA, number &amp; Meta Business Manager.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own Search Console &amp; GA4 accounts.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your domain and hosting remain under your ownership.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>CRM accounts and payment credentials remain yours.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connected business platforms remain under your ownership.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · No Vendor Lock-In</span>
+          <span class="w4u-std-num">02 · Flexible Development</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Clean code, open handover</h3>
-        <p class="w4u-std-summary">Clean code any developer can read and extend. You are never locked to a page builder, a form vendor, or us.</p>
+        <h3>Clean Code Without Vendor Lock-In.</h3>
+        <p class="w4u-std-summary">We build maintainable solutions designed for future improvements, integrations, and developer handovers.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Code built to be extended, not re-built.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Automations, reports &amp; exports documented.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Field mappings &amp; API documentation handed over.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintainable code designed for future improvements.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Built for integrations and developer handovers.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No vendor lock-in — clean code, open handover.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">03 · Consent-Aware</span>
+          <span class="w4u-std-num">03 · Consent-Based Marketing</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Opt-in only, always</h3>
-        <p class="w4u-std-summary">We never use purchased email lists or bought contacts. Segments are built from real opt-ins.</p>
+        <h3>Responsible Customer Communication.</h3>
+        <p class="w4u-std-summary">We prioritize permission-based messaging, appropriate consent management, and responsible customer data handling.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Consent-based lists with unsubscribe control.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Approved templates and consent-aware messaging.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Documented sequences, DNS &amp; guardrails.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Permission-based messaging only.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Appropriate consent management.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Responsible customer data handling.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">04 · Honest Reporting</span>
+          <span class="w4u-std-num">04 · Transparent Reporting</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Transparent, not promised</h3>
-        <p class="w4u-std-summary">SEO movement usually appears from six to twelve weeks and compounds after that. We commit to research, content and transparency.</p>
+        <h3>Clear Insights. Honest Performance Tracking.</h3>
+        <p class="w4u-std-summary">Monitor relevant website, SEO, marketing, and CRM performance indicators without unrealistic ranking or growth promises.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>We explain every change we make.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Raw ranking &amp; traffic data exportable anytime.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No guaranteed rankings — nobody controls search results.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Website, SEO, marketing and CRM indicators.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Honest performance tracking.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No unrealistic ranking or growth promises.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">05 · Custom, Not Bloated</span>
+          <span class="w4u-std-num">05 · Lightweight Custom Solutions</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Purpose-built plugins</h3>
-        <p class="w4u-std-summary">Small purpose-built plugins load only what matters — faster pages, less attack surface, no twenty-feature plugins.</p>
+        <h3>Powerful Features Without Unnecessary Complexity.</h3>
+        <p class="w4u-std-summary">We develop purpose-built integrations and plugins that focus on essential functionality and efficient performance.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Forms, payments and CRM sync built in-house.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Payments connected directly — no WooCommerce store to maintain.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Visitors never leave the page to submit a form.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Purpose-built integrations and plugins.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Focus on essential functionality.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Efficient performance, no unnecessary complexity.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">06 · Documented Handover</span>
+          <span class="w4u-std-num">06 · Professional Documentation</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Your team can run it</h3>
-        <p class="w4u-std-summary">Every engagement ends with documentation — so your team can run, extend and audit everything we build.</p>
+        <h3>Clear Handover. Better Long-Term Control.</h3>
+        <p class="w4u-std-summary">We provide relevant technical documentation and implementation details to help your team manage and maintain connected systems.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Template libraries &amp; routing rules documented.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Content &amp; schema files handed over in full.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Duplicate handling &amp; error logs you control.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Relevant technical documentation.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Implementation details for your team.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Manage and maintain connected systems long-term.</li>
         </ul>
       </article>
     </div>
@@ -306,10 +319,10 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">05 · What you own</span>
-        <h2 class="section-title" id="own-title">When we hand over, <span class="text-gradient">it is yours.</span></h2>
+        <span class="eyebrow">05 · Your Business. Your Digital Assets.</span>
+        <h2 class="section-title" id="own-title">Complete Ownership. <span class="text-gradient">Better Control. Long-Term Flexibility.</span></h2>
       </div>
-      <p class="section-copy">Every engagement ends with the same promise: the accounts, the data and the documentation live with you — not with us.</p>
+      <p class="section-copy">Your website, customer information, and connected business accounts should remain under your control. Build4U focuses on transparent ownership and documented digital solutions.</p>
     </header>
 
     <div class="w4u-bento-grid reveal" style="--delay:80ms" data-spot-group>
@@ -317,11 +330,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-web"/></svg></span>
-            <span class="w4u-bento-kicker">Your website</span>
+            <span class="w4u-bento-kicker">Your Website</span>
           </div>
-          <h3>Domain, hosting &amp; payments</h3>
-          <p>Your own domain, hosting &amp; payment gateway keys. Search Console &amp; analytics in your own name.</p>
-          <div class="w4u-bento-tags"><span>301-safe URLs</span></div>
+          <h3>Domain, Hosting &amp; Website Access</h3>
+          <p>Maintain control of your domain, hosting, website files, and supported payment integrations.</p>
+          <div class="w4u-bento-tags"><span>Website Ownership</span><span>Hosting Access</span></div>
         </div>
       </article>
 
@@ -329,11 +342,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <span class="w4u-bento-kicker">Your CRM4U workspace</span>
+            <span class="w4u-bento-kicker">Your CRM Workspace</span>
           </div>
-          <h3>Account, users &amp; pipelines</h3>
-          <p>Your own account, users &amp; pipelines. Documented automations, reports &amp; exports.</p>
-          <div class="w4u-bento-tags"><span>API documentation</span></div>
+          <h3>Customer Data, Pipelines &amp; Automation</h3>
+          <p>Manage your CRM account, customer records, team access, and configured sales workflows.</p>
+          <div class="w4u-bento-tags"><span>CRM Access</span><span>Data Management</span></div>
         </div>
       </article>
 
@@ -341,11 +354,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-            <span class="w4u-bento-kicker">Your WhatsApp channel</span>
+            <span class="w4u-bento-kicker">Your WhatsApp Channel</span>
           </div>
-          <h3>WABA, number &amp; approvals</h3>
-          <p>Your own WABA, number &amp; Meta Business Manager. Template approvals &amp; quality rating in your name.</p>
-          <div class="w4u-bento-tags"><span>Agent roles</span></div>
+          <h3>Business Number &amp; Messaging Access</h3>
+          <p>Maintain control of your WhatsApp Business Account, messaging number, and supported platform settings.</p>
+          <div class="w4u-bento-tags"><span>WhatsApp Business API</span><span>Team Access</span></div>
         </div>
       </article>
 
@@ -353,11 +366,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-seo"/></svg></span>
-            <span class="w4u-bento-kicker">Your search data</span>
+            <span class="w4u-bento-kicker">Your SEO Data</span>
           </div>
-          <h3>Search Console &amp; GA4</h3>
-          <p>Your own Search Console &amp; GA4 accounts. Raw ranking &amp; traffic data exportable anytime.</p>
-          <div class="w4u-bento-tags"><span>Schema &amp; link map</span></div>
+          <h3>Search Console &amp; Website Analytics</h3>
+          <p>Access your Google Search Console and Google Analytics 4 accounts to review organic search and website performance.</p>
+          <div class="w4u-bento-tags"><span>SEO Analytics</span><span>Search Performance</span></div>
         </div>
       </article>
 
@@ -365,11 +378,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-social"/></svg></span>
-            <span class="w4u-bento-kicker">Your social presence</span>
+            <span class="w4u-bento-kicker">Your Social Media Presence</span>
           </div>
-          <h3>Handles, logins &amp; audience</h3>
-          <p>Your own handles, logins &amp; audience data. Editable source brand templates &amp; calendars.</p>
-          <div class="w4u-bento-tags"><span>Calendar approval</span></div>
+          <h3>Social Accounts, Branding &amp; Content</h3>
+          <p>Maintain ownership of your business profiles, published content, and available creative assets.</p>
+          <div class="w4u-bento-tags"><span>Social Profiles</span><span>Brand Assets</span></div>
         </div>
       </article>
 
@@ -377,11 +390,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-            <span class="w4u-bento-kicker">Your email programme</span>
+            <span class="w4u-bento-kicker">Your Marketing Workspace</span>
           </div>
-          <h3>ESP workspace &amp; lists</h3>
-          <p>Your own ESP workspace, lists &amp; templates. Documented sequences, DNS &amp; guardrails.</p>
-          <div class="w4u-bento-tags"><span>Consent control</span></div>
+          <h3>Campaigns, Contacts &amp; Automation</h3>
+          <p>Manage your marketing accounts, consent-based contact lists, campaign assets, and supported automation workflows.</p>
+          <div class="w4u-bento-tags"><span>Marketing Automation</span><span>Customer Data</span></div>
         </div>
       </article>
     </div>
@@ -394,17 +407,17 @@ get_header();
 <section class="w4u-section w4u-pfaq" id="faq" aria-labelledby="faq-title">
   <div class="container w4u-pfaq-grid">
     <aside class="w4u-pfaq-aside reveal">
-      <span class="eyebrow">06 · Questions</span>
-      <h2 class="section-title" id="faq-title">Answers to the questions we hear <span class="text-gradient">most.</span></h2>
-      <p class="section-copy">Something else on your mind? We answer every enquiry personally.</p>
+      <span class="eyebrow">06 · Frequently Asked Questions</span>
+      <h2 class="section-title" id="faq-title">Answers to Your Most Important Questions About <span class="text-gradient">Build4U.</span></h2>
+      <p class="section-copy">Learn more about our professional digital services, CRM integration, website development, and connected business solutions.</p>
       <div class="w4u-pfaq-concierge">
         <div class="w4u-pfaq-status"><i></i>Build4U desk online</div>
-        <strong>Kanpur · Uttar Pradesh</strong>
-        <p>support@build4u.in · +91 70076 07191</p>
+        <strong>Need Help Choosing the Right Solution?</strong>
+        <p>Tell us about your business requirements. We can help you understand suitable website, CRM, and marketing solutions.<br>Kanpur, Uttar Pradesh · <a href="mailto:support@build4u.in">support@build4u.in</a> · <a href="https://wa.me/917007607191">+91 70076 07191</a></p>
       </div>
       <div class="w4u-pfaq-actions">
-        <a class="btn btn-primary" href="/contact/">Ask a question <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-        <a class="btn btn-ghost" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp us</a>
+        <a class="btn btn-primary" href="/contact/">Ask a Question <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn btn-ghost" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
       </div>
     </aside>
     <div class="w4u-pfaq-list reveal" style="--delay:80ms" data-faq-list>
@@ -418,7 +431,7 @@ get_header();
         </h3>
         <div class="faq-a w4u-pfaq-a" id="abt-faq-answer-1" aria-hidden="false">
           <div>
-            <p>Build4U is a CRM solution and digital engineering partner for Indian businesses. We connect websites to CRMs and build websites, custom plugins, SEO, WhatsApp, social and email — so forms, chats and campaigns land in one pipeline.</p>
+            <p>Build4U is a digital engineering and CRM integration service brand by ASRSBot Technology. We provide professional website development, CRM integration, SEO, social media optimization, WhatsApp CRM, and digital marketing solutions designed to help businesses connect customer enquiries and improve workflows.</p>
           </div>
         </div>
       </article>
@@ -432,7 +445,7 @@ get_header();
         </h3>
         <div class="faq-a w4u-pfaq-a" id="abt-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>We are based in Kanpur, Uttar Pradesh, India (MIG-49, Barra-6, 208027), and we serve businesses across India. Reach us at support@build4u.in or +91 70076 07191.</p>
+            <p>Build4U is based in Kanpur, Uttar Pradesh. We provide digital solutions for businesses looking to improve their websites, customer management, online visibility, and business automation.</p>
           </div>
         </div>
       </article>
@@ -440,13 +453,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="abt-faq-answer-3">
             <span class="w4u-pfaq-num">03</span>
-            <span class="w4u-pfaq-question">Who owns my website, CRM and data?</span>
+            <span class="w4u-pfaq-question">Who owns my website, CRM, and business data?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="abt-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>You do — 100%. Your domain, hosting and payment gateway keys, your CRM4U account and pipelines, your WhatsApp number and Meta Business Manager, your Search Console and GA4 accounts, your social handles and your email workspace are all registered in your name, with documentation handed over.</p>
+            <p>Your business accounts and digital assets remain under your ownership. We focus on transparent access, documented integrations, and solutions that give you control over your website, CRM, and connected platforms.</p>
           </div>
         </div>
       </article>
@@ -454,13 +467,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="abt-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">What services do you offer?</span>
+            <span class="w4u-pfaq-question">What professional digital services does Build4U offer?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="abt-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>Six connected services: CRM4U for CRM integration and automation, Website4U for websites, SEO4U for search visibility, WhatsApp4U for WhatsApp Business CRM and automation, SMO4U for social media, and Marketing4U for email and marketing automation.</p>
+            <p>Build4U offers six connected services: Website4U for website development, SEO4U for search optimization, SMO4U for social media optimization, Marketing4U for digital marketing, WhatsApp4U for WhatsApp CRM, and CRM4U for CRM integration and automation.</p>
           </div>
         </div>
       </article>
@@ -468,13 +481,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="abt-faq-answer-5">
             <span class="w4u-pfaq-num">05</span>
-            <span class="w4u-pfaq-question">How do I get started?</span>
+            <span class="w4u-pfaq-question">How can I get started with Build4U?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="abt-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>Book a free digital presence assessment. We review your website, enquiries and search visibility, then tell you what to fix first — including when a smaller first step makes more sense. Message us on WhatsApp at +91 70076 07191 or email support@build4u.in.</p>
+            <p>Contact our team with your business requirements, existing website details, and goals. We can review your needs and discuss suitable digital development, CRM integration, or marketing solutions.</p>
           </div>
         </div>
       </article>
