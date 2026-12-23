@@ -47,14 +47,14 @@ get_header();
 <section class="tech-hero" aria-labelledby="tech-title">
     <div class="container tech-hero-grid">
       <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">Official WhatsApp Business API · WACRM</span>
-        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Chats That Become</span><span>Tracked Revenue,</span><span class="gradient">On WhatsApp.</span></h1>
-        <p class="reveal" style="--delay:120ms">One official WhatsApp Business API inbox for your whole team — campaigns, pipeline, AI replies and CRM sync, hosted on WACRM. No personal-phone chaos, no grey-market bots.</p>
-        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Plan My WhatsApp Setup <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="https://whatsapp.asrsbot.in/login?mode=demo" target="_blank" rel="noopener noreferrer">Try WACRM Live Demo <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        <span class="eyebrow eyebrow--light reveal">Professional WhatsApp Business CRM</span>
+        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful WhatsApp CRM</span><span>for Smarter Customer</span><span class="gradient">Communication.</span></h1>
+        <p class="reveal" style="--delay:120ms">Manage conversations, automate messaging, and organize sales activities with advanced WhatsApp Business CRM solutions.</p>
+        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Explore WhatsApp4U <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="https://whatsapp.asrsbot.in/login?mode=demo" target="_blank" rel="noopener noreferrer">Request Live Demo <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         <ul class="tech-hero-points reveal" style="--delay:240ms">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Official Meta Cloud API · consent-aware templates</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Shared team inbox, pipeline &amp; analytics</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own WABA &amp; number — zero lock-in</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Shared Team Inbox</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>WhatsApp Automation</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sales Pipeline</li>
         </ul>
       </div>
 
@@ -64,13 +64,13 @@ get_header();
           <div class="console-body">
             <div class="console-head"><strong>WhatsApp command centre</strong><span>Illustrative data</span></div>
             <div class="console-metrics">
-              <div class="console-metric"><span>Median response</span><strong>&lt;1.8 min</strong><small>+38% faster</small></div>
-              <div class="console-metric"><span>Verified delivery</span><strong>98.6%</strong><small>+2.4 pts</small></div>
-              <div class="console-metric"><span>Routed threads</span><strong>42</strong><small>+12.4%</small></div>
+              <div class="console-metric"><span>Shared Team Inbox</span><strong>✓ Built-in</strong><small>Manage team conversations</small></div>
+              <div class="console-metric"><span>WhatsApp Automation</span><strong>✓ Built-in</strong><small>Use approved templates</small></div>
+              <div class="console-metric"><span>Sales Pipeline</span><strong>✓ Built-in</strong><small>Track leads and opportunities</small></div>
             </div>
             <div class="console-grid">
               <div class="console-panel">
-                <div class="console-panel-head">Template performance <span>Last 7 days</span></div>
+                <div class="console-panel-head">Template performance <span>Live sample</span></div>
                 <div class="console-chart"><svg viewBox="0 0 360 138" preserveAspectRatio="none" role="img" aria-label="Template performance">
                   <defs><linearGradient id="waChartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#128C7E"/><stop offset=".55" stop-color="#25D366"/><stop offset="1" stop-color="#6EE7B7"/></linearGradient><linearGradient id="waAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#25D366" stop-opacity=".3"/><stop offset="1" stop-color="#25D366" stop-opacity="0"/></linearGradient></defs>
                   <path class="tech-chart-grid" d="M0 24H360M0 56H360M0 88H360M0 120H360"/>
@@ -80,19 +80,19 @@ get_header();
                 </svg></div>
               </div>
               <div class="console-panel console-panel--list">
-                <div class="console-panel-head">Live signals <span>Sample</span></div>
+                <div class="console-panel-head">Connected features <span>Sample</span></div>
                 <div class="console-list">
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="console-list-copy"><strong>New buyer chat</strong>Click-to-WhatsApp ad</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Assigned to desk</strong>Lucknow · Priya</span><span class="console-list-time">2m</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="console-list-copy"><strong>Deal created</strong>CRM sync · quote requested</span><span class="console-list-time">5m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Shared Inbox</strong>Manage team conversations</span><span class="console-list-time">now</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-message"/></svg></span><span class="console-list-copy"><strong>Broadcast Campaigns</strong>Send approved message templates</span><span class="console-list-time">2m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="console-list-copy"><strong>Sales Pipeline</strong>Track leads and opportunities</span><span class="console-list-time">5m</span></div>
                 </div>
                 <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Verified delivery</div><div class="tech-float-value">98.6% <small>verified</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
-        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-bolt"/></svg>Median response</div><div class="tech-float-value">&lt;1.8 min <small>routed</small></div></div>
+        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Shared Team Inbox</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
+        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-bolt"/></svg>WhatsApp Automation</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
         <div class="tech-sample"><span></span>Illustrative WACRM dashboard · not actual business performance</div>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
       </div>
@@ -100,29 +100,29 @@ get_header();
   </section>
 
 <!-- ==========================================================================
-     SECTION 01: Instant Buyer Entry — Split Showcase (#split-craft)
+     SECTION 01: WhatsApp CRM Built for Businesses — Split Showcase (#split-craft)
      ========================================================================== -->
 <section class="w4u-section w4u-split" id="split-craft" aria-labelledby="split-craft-title">
   <div class="container w4u-split-grid">
     <figure class="w4u-split-figure reveal" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--left w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-craft.svg' ) ); ?>" width="960" height="720" alt="Mobile WhatsApp chat with quick-reply buttons beside a shared inbox showing 42 routed threads and delivery metrics" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-craft.svg' ) ); ?>" width="960" height="720" alt="Team managing WhatsApp customer conversations." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>One Inbox, Every Entry</strong><small>Ad · Website · QR</small></div>
+        <div><strong>One Workspace</strong><small>Inbox · Profiles · Team</small></div>
       </figcaption>
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · Instant Buyer Entry</span>
-      <h2 class="section-title" id="split-craft-title">Every tap lands in one inbox — <span class="text-gradient">not on a personal phone.</span></h2>
-      <p class="section-copy">Click-to-WhatsApp ads, website chat triggers and QR entry points all open in your official WACRM inbox with the visitor's context attached — instead of dropping leads into an unmonitored handset.</p>
+      <span class="eyebrow">01 · WhatsApp CRM Built for Businesses</span>
+      <h2 class="section-title" id="split-craft-title">Manage every customer conversation <span class="text-gradient">in one workspace.</span></h2>
+      <p class="section-copy">The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Entry context captured automatically</strong><p>UTM campaign, service and city travel with every chat, so the first reply already knows what the buyer wanted.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>No lead dropped, ever</strong><p>If the buyer writes at midnight, SmartFlow AI greets them instantly and routes the qualified chat to the right agent.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Centralized Conversations</strong><p>Manage customer chats through a shared inbox.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Sales Lead Management</strong><p>Track customer enquiries and sales opportunities.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Plan Your WhatsApp Entry <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore WhatsApp CRM <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -130,19 +130,19 @@ get_header();
 <!-- ==========================================================================
      SECTION 02: End-to-End Flowchart (#connected)
      ========================================================================== -->
-<section class="w4u-section w4u-flow-section" id="connected" aria-labelledby="connected-title" data-fc-default="&lt;strong&gt;Automated pipeline:&lt;/strong&gt; Hover or tap any stage above — every WhatsApp entry is greeted by the official Meta API, tagged, routed to the right agent and synced to CRM4U.">
+<section class="w4u-section w4u-flow-section" id="connected" aria-labelledby="connected-title" data-fc-default="&lt;strong&gt;CRM pipeline:&lt;/strong&gt; Our process combines WhatsApp Business Platform setup, CRM configuration, automation, and team onboarding.">
   <div class="w4u-flow-ambient w4u-flow-ambient--tl" aria-hidden="true"></div>
   <div class="w4u-flow-ambient w4u-flow-ambient--br" aria-hidden="true"></div>
   <div class="container">
     <header class="w4u-flow-head reveal">
-      <span class="eyebrow eyebrow--center">02 · End-to-End Conversation Flowchart</span>
-      <h2 class="section-title" id="connected-title">Step by step: from first tap to <span class="text-gradient">CRM deal and salesperson.</span></h2>
-      <p class="section-copy">Follow one buyer journey — ad, website or QR — through the official Meta API greeting, intent tagging and routing, into a live deal your salesperson can close.</p>
+      <span class="eyebrow eyebrow--center">02 · Our WhatsApp CRM Implementation Process</span>
+      <h2 class="section-title" id="connected-title">Step by step: from WhatsApp setup to <span class="text-gradient">smarter workflows.</span></h2>
+      <p class="section-copy">Our process combines WhatsApp Business Platform setup, CRM configuration, automation, and team onboarding.</p>
     </header>
 
     <div class="w4u-fc-canvas reveal" style="--delay:80ms">
       <div class="w4u-fc-desktop">
-        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step WhatsApp4U flowchart: 01 Entry Trigger leads to 02 Meta API Greeting, then 03 Intent and Opt-In Tagging, then 04 City Owner Routing, then 05A Instant Buyer Reply and 05B CRM Deal plus Rep Alert">
+        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step WhatsApp4U process: 01 Discover leads to 02 Connect, then 03 Organize, then 04 Automate, then 05A Collaborate and 05B Monitor">
           <defs>
             <linearGradient id="waFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#25D366"/>
@@ -160,28 +160,28 @@ get_header();
           </defs>
 
           <g class="w4u-fc-connectors" aria-hidden="true">
-            <!-- Arrow: Tap -->
+            <!-- Arrow: Connect -->
             <g class="w4u-fc-edge" data-fc-edge="0">
               <rect class="w4u-fc-edge-pill" x="225" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="253" y="191.5" text-anchor="middle">Tap</text>
+              <text class="w4u-fc-edge-label" x="253" y="191.5" text-anchor="middle">Connect</text>
               <path class="w4u-fc-wire-base" d="M 222 210 H 274"/>
               <path id="w4u-fc-wire-1" class="w4u-fc-wire-glow" d="M 222 210 H 274" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="272,204.5 283,210 272,215.5"/>
             </g>
 
-            <!-- Arrow: API -->
+            <!-- Arrow: Organize -->
             <g class="w4u-fc-edge" data-fc-edge="1">
               <rect class="w4u-fc-edge-pill" x="493" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">API</text>
+              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Organize</text>
               <path class="w4u-fc-wire-base" d="M 490 210 H 542"/>
               <path id="w4u-fc-wire-2" class="w4u-fc-wire-glow" d="M 490 210 H 542" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="540,204.5 551,210 540,215.5"/>
             </g>
 
-            <!-- Arrow: Route -->
+            <!-- Arrow: Automate -->
             <g class="w4u-fc-edge" data-fc-edge="2">
               <rect class="w4u-fc-edge-pill" x="761" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Route</text>
+              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Automate</text>
               <path class="w4u-fc-wire-base" d="M 758 210 H 810"/>
               <path id="w4u-fc-wire-3" class="w4u-fc-wire-glow" d="M 758 210 H 810" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="808,204.5 819,210 808,215.5"/>
@@ -212,159 +212,159 @@ get_header();
             </g>
           </g>
 
-          <!-- STAGE 01: ENTRY -->
-          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Entry Trigger:&lt;/strong&gt; Click-to-WhatsApp ads, website chat triggers and QR codes open in one official inbox — with UTM, service and city attached." tabindex="0">
+          <!-- STAGE 01: DISCOVER -->
+          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand communication requirements." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="96" height="22" rx="11" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="82" y="128.5" text-anchor="middle">01 · ENTRY</text>
+            <rect x="34" y="114" width="118" height="22" rx="11" fill="#E7F7EF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="93" y="128.5" text-anchor="middle">01 · DISCOVER</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E7F7EF"/>
-            <use href="#i-cursor" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="34" y="222">Ad · Web · QR</text>
-            <text class="w4u-fc-desc" x="34" y="243">Click-to-WhatsApp, site chat</text>
-            <text class="w4u-fc-desc" x="34" y="260">&amp; QR entry points</text>
+            <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="34" y="222">Discover</text>
+            <text class="w4u-fc-desc" x="34" y="243">Understand communication</text>
+            <text class="w4u-fc-desc" x="34" y="260">requirements</text>
             <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="44" y="297">✓ Context Captured</text>
+            <text class="w4u-fc-tag" x="44" y="297">✓ Discover</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 02: API GREETING -->
-          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Official Meta API Greeting:&lt;/strong&gt; An approved template welcomes the buyer instantly and offers quick-reply choices — no grey-market browser bots." tabindex="0">
+          <!-- STAGE 02: CONNECT -->
+          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Connect:&lt;/strong&gt; Configure WhatsApp Business Platform." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
-            <rect x="302" y="114" width="148" height="22" rx="11" fill="#EAF6F0"/>
-            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="376" y="128.5" text-anchor="middle">02 · API GREETING</text>
-            <rect x="302" y="150" width="46" height="46" rx="14" fill="#EAF6F0"/>
+            <rect x="302" y="114" width="111" height="22" rx="11" fill="#E6F6FA"/>
+            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="358" y="128.5" text-anchor="middle">02 · CONNECT</text>
+            <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-whatsapp" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
-            <text class="w4u-fc-title" x="302" y="222">Meta API Greeting</text>
-            <text class="w4u-fc-desc" x="302" y="243">Official template +</text>
-            <text class="w4u-fc-desc" x="302" y="260">quick-reply buttons</text>
+            <text class="w4u-fc-title" x="302" y="222">Connect</text>
+            <text class="w4u-fc-desc" x="302" y="243">Configure WhatsApp</text>
+            <text class="w4u-fc-desc" x="302" y="260">Business Platform</text>
             <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="312" y="297">✓ Consent Checked</text>
+            <text class="w4u-fc-tag" x="312" y="297">✓ Connect</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 03: INTENT -->
-          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Intent &amp;amp; Opt-In Tagging:&lt;/strong&gt; The chat is tagged by service, city and intent, and the opt-in timestamp is recorded for consent-aware follow-up." tabindex="0">
+          <!-- STAGE 03: ORGANIZE -->
+          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Organize:&lt;/strong&gt; Set up contacts and CRM pipelines." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="103" height="22" rx="11" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="622" y="128.5" text-anchor="middle">03 · INTENT</text>
+            <rect x="570" y="114" width="118" height="22" rx="11" fill="#E7F7EF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="629" y="128.5" text-anchor="middle">03 · ORGANIZE</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E7F7EF"/>
-            <use href="#i-target" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="570" y="222">Intent &amp; Opt-In Tag</text>
-            <text class="w4u-fc-desc" x="570" y="243">Service, city &amp; buyer intent</text>
-            <text class="w4u-fc-desc" x="570" y="260">captured automatically</text>
-            <rect x="570" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="580" y="297">✓ Tagged</text>
+            <use href="#i-layers" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="570" y="222">Organize</text>
+            <text class="w4u-fc-desc" x="570" y="243">Set up contacts</text>
+            <text class="w4u-fc-desc" x="570" y="260">and CRM pipelines</text>
+            <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="580" y="297">✓ Organize</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 04: ROUTING -->
-          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Multi-Agent Routing:&lt;/strong&gt; Routing rules match city or service and assign the chat to the right salesperson — with an SLA timer running." tabindex="0">
+          <!-- STAGE 04: AUTOMATE -->
+          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Automate:&lt;/strong&gt; Configure supported messaging workflows." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="111" height="22" rx="11" fill="#EAF6F0"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="894" y="128.5" text-anchor="middle">04 · ROUTING</text>
-            <rect x="838" y="150" width="46" height="46" rx="14" fill="#EAF6F0"/>
-            <use href="#i-users" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
-            <text class="w4u-fc-title" x="838" y="222">City Owner Routing</text>
-            <text class="w4u-fc-desc" x="838" y="243">Routes to the right agent</text>
-            <text class="w4u-fc-desc" x="838" y="260">by city or service line</text>
+            <rect x="838" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
+            <text class="w4u-fc-badge w4u-fc-badge--deep" x="897" y="128.5" text-anchor="middle">04 · AUTOMATE</text>
+            <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
+            <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
+            <text class="w4u-fc-title" x="838" y="222">Automate</text>
+            <text class="w4u-fc-desc" x="838" y="243">Configure supported</text>
+            <text class="w4u-fc-desc" x="838" y="260">messaging workflows</text>
             <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Owner Assigned</text>
+            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Automate</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Instant Buyer Reply:&lt;/strong&gt; The buyer gets a booking link, catalogue or payment link in seconds — while the agent is still being notified." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Collaborate:&lt;/strong&gt; Assign team roles and conversations." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
             <rect x="1118" y="53" width="148" height="20" rx="10" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--green" x="1192" y="66.5" text-anchor="middle">05A · BUYER REPLY</text>
+            <text class="w4u-fc-badge w4u-fc-badge--green" x="1192" y="66.5" text-anchor="middle">05A · COLLABORATE</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
-            <use href="#i-bolt" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
-            <text class="w4u-fc-title" x="1172" y="100">Instant Buyer Reply</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Booking link /</text>
-            <text class="w4u-fc-desc" x="1172" y="135">catalogue delivery</text>
+            <use href="#i-users" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
+            <text class="w4u-fc-title" x="1172" y="100">Collaborate</text>
+            <text class="w4u-fc-desc" x="1172" y="119">Assign team roles</text>
+            <text class="w4u-fc-desc" x="1172" y="135">and conversations</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · CRM Deal + Rep Alert:&lt;/strong&gt; A full-context deal syncs to CRM4U or Zoho and the assigned rep gets a live WhatsApp ping and follow-up task." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Monitor:&lt;/strong&gt; Review customer and campaign activity." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
-            <rect x="1118" y="265" width="126" height="20" rx="10" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1181" y="278.5" text-anchor="middle">05B · CRM DEAL</text>
+            <rect x="1118" y="265" width="118" height="20" rx="10" fill="#E8F3FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1177" y="278.5" text-anchor="middle">05B · MONITOR</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
-            <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="1172" y="312">CRM Deal + Alert</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Deal synced · rep pinged</text>
-            <text class="w4u-fc-desc" x="1172" y="347">in CRM4U / Zoho</text>
+            <use href="#i-chart" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="1172" y="312">Monitor</text>
+            <text class="w4u-fc-desc" x="1172" y="331">Review customer and</text>
+            <text class="w4u-fc-desc" x="1172" y="347">campaign activity</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
       </div>
 
       <!-- Tablet & Mobile Vertical Flowchart -->
-      <div class="w4u-fc-mobile" aria-label="Step-by-step WhatsApp4U conversation flowchart">
-        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Entry Trigger:&lt;/strong&gt; Click-to-WhatsApp ads, website chat triggers and QR codes open in one official inbox — with UTM, service and city attached.">
+      <div class="w4u-fc-mobile" aria-label="Step-by-step WhatsApp4U CRM implementation process">
+        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand communication requirements.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · ENTRY</span>
-            <span class="w4u-mfc-check">✓ Context Captured</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVER</span>
+            <span class="w4u-mfc-check">✓ Discover</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
-            <div><strong>Ad · Web · QR</strong><small>Click-to-WhatsApp, site chat &amp; QR entry points</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <div><strong>Discover</strong><small>Understand communication requirements</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Tap</span>
+          <span class="w4u-mfc-label">Connect</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Official Meta API Greeting:&lt;/strong&gt; An approved template welcomes the buyer instantly and offers quick-reply choices — no grey-market browser bots.">
+        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Connect:&lt;/strong&gt; Configure WhatsApp Business Platform.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · API GREETING</span>
-            <span class="w4u-mfc-check">✓ Consent Checked</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · CONNECT</span>
+            <span class="w4u-mfc-check">✓ Connect</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-            <div><strong>Meta API Greeting</strong><small>Official template + quick-reply buttons</small></div>
+            <div><strong>Connect</strong><small>Configure WhatsApp Business Platform</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">API</span>
+          <span class="w4u-mfc-label">Organize</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Intent &amp;amp; Opt-In Tagging:&lt;/strong&gt; The chat is tagged by service, city and intent, and the opt-in timestamp is recorded for consent-aware follow-up.">
+        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Organize:&lt;/strong&gt; Set up contacts and CRM pipelines.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · INTENT</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Tagged</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · ORGANIZE</span>
+            <span class="w4u-mfc-check">✓ Organize</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
-            <div><strong>Intent &amp; Opt-In Tag</strong><small>Service, city &amp; buyer intent captured automatically</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <div><strong>Organize</strong><small>Set up contacts and CRM pipelines</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Route</span>
+          <span class="w4u-mfc-label">Automate</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Multi-Agent Routing:&lt;/strong&gt; Routing rules match city or service and assign the chat to the right salesperson — with an SLA timer running.">
+        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Automate:&lt;/strong&gt; Configure supported messaging workflows.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · ROUTING</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Owner Assigned</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · AUTOMATE</span>
+            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Automate</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-            <div><strong>City Owner Routing</strong><small>Routes to the right agent by city or service line</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <div><strong>Automate</strong><small>Configure supported messaging workflows</small></div>
           </div>
         </div>
 
@@ -372,7 +372,7 @@ get_header();
           <span class="w4u-mfc-stem"></span>
           <div class="w4u-mfc-hub">
             <span class="w4u-mfc-diamond"><svg><use href="#i-bolt"/></svg></span>
-            <span class="w4u-mfc-label">Parallel instant alerts</span>
+            <span class="w4u-mfc-label">Final stages</span>
           </div>
           <svg class="w4u-mfc-strands" viewBox="0 0 360 58" fill="none">
             <defs>
@@ -394,20 +394,20 @@ get_header();
         </div>
 
         <div class="w4u-mfc-branches">
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Instant Buyer Reply:&lt;/strong&gt; The buyer gets a booking link, catalogue or payment link in seconds — while the agent is still being notified.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Collaborate:&lt;/strong&gt; Assign team roles and conversations.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · BUYER REPLY</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · COLLABORATE</span></div>
             <div class="w4u-mfc-body">
-              <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-              <div><strong>Instant Buyer Reply</strong><small>Booking link / catalogue delivery</small></div>
+              <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+              <div><strong>Collaborate</strong><small>Assign team roles and conversations</small></div>
             </div>
           </div>
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · CRM Deal + Rep Alert:&lt;/strong&gt; A full-context deal syncs to CRM4U or Zoho and the assigned rep gets a live WhatsApp ping and follow-up task.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Monitor:&lt;/strong&gt; Review customer and campaign activity.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · CRM DEAL</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · MONITOR</span></div>
             <div class="w4u-mfc-body">
-              <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-              <div><strong>CRM Deal + Alert</strong><small>Deal synced · rep pinged in CRM4U / Zoho</small></div>
+              <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+              <div><strong>Monitor</strong><small>Review customer and campaign activity</small></div>
             </div>
           </div>
         </div>
@@ -415,35 +415,35 @@ get_header();
 
       <div class="w4u-fc-statusbar" aria-live="polite">
         <span class="w4u-fc-live-dot" aria-hidden="true"></span>
-        <p data-fc-caption><strong>Automated pipeline:</strong> Hover or tap any stage above — every WhatsApp entry is greeted by the official Meta API, tagged, routed to the right agent and synced to CRM4U.</p>
+        <p data-fc-caption><strong>CRM pipeline:</strong> Our process combines WhatsApp Business Platform setup, CRM configuration, automation, and team onboarding.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: Shared Team Inbox & Governance — Reverse Split Showcase (#split-scale)
+     SECTION 03: Advanced WhatsApp Business Automation — Reverse Split Showcase (#split-scale)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · Shared Team Inbox &amp; Governance</span>
-      <h2 class="section-title" id="split-scale-title">One number. Every agent. <span class="text-gradient">No lost conversations.</span></h2>
-      <p class="section-copy">Multiple salespeople work one verified number from the WACRM team desk — with assignment, SLA timers and conversation ownership, while the full history stays attached to the CRM deal.</p>
+      <span class="eyebrow">03 · Advanced WhatsApp Business Automation</span>
+      <h2 class="section-title" id="split-scale-title">Better conversations, smarter workflows, <span class="text-gradient">stronger connections.</span></h2>
+      <p class="section-copy">WhatsApp4U helps businesses organize customer communication through professional CRM and automation features.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>SLA timers &amp; ownership</strong><p>Every chat has an owner and a response deadline. Unanswered chats escalate instead of disappearing into a personal phone.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Role-based team access</strong><p>Agents see their own chats, supervisors see all, and workload balancing keeps busy hours covered.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Automated Communication</strong><p>Streamline supported replies, templates, and follow-ups.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Connected Sales Management</strong><p>Organize customer enquiries and sales activities.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">See the Team Desk <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Plan My WhatsApp Solution <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
 
     <figure class="w4u-split-figure reveal" style="--delay:80ms" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--right w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-scale.svg' ) ); ?>" width="960" height="720" alt="WACRM team desk listing four agents with SLA badges beside a sales pipeline showing deals won" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-scale.svg' ) ); ?>" width="960" height="720" alt="Team reviewing WhatsApp automation workflows." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-split-badge--left w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>Shared Inbox Governance</strong><small>SLA · Ownership · History</small></div>
+        <div><strong>Advanced Automation</strong><small>Replies · Templates · Sales</small></div>
       </figcaption>
     </figure>
   </div>
@@ -456,34 +456,34 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">04 · WhatsApp System Bento Matrix</span>
-        <h2 class="section-title" id="bento-title">One API inbox, <span class="text-gradient">built like a CRM.</span></h2>
+        <span class="eyebrow">04 · Advanced WhatsApp CRM Features</span>
+        <h2 class="section-title" id="bento-title">Five powerful features. <span class="text-gradient">One connected CRM platform.</span></h2>
       </div>
-      <p class="section-copy">Instead of a single-phone WhatsApp app, WhatsApp4U runs on the official Meta Cloud API through WACRM — inbox, campaigns, pipeline and analytics in one Azure-hosted dashboard.</p>
+      <p class="section-copy">Manage customer communication with professional WhatsApp CRM capabilities.</p>
     </header>
 
     <div class="w4u-bento-grid reveal" style="--delay:80ms" data-spot-group>
       <article class="w4u-bento-card w4u-bento-card--hero w4u-bento-span-7 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-            <span class="w4u-bento-kicker">01 · Official Meta Cloud API</span><span class="w4u-bento-pill">98.6% Delivered</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span class="w4u-bento-kicker">01 · Connected Feature</span><span class="w4u-bento-pill">Connected</span>
           </div>
-          <h3>Sub-2-second delivery, verified by webhook</h3>
-          <p>Messages send through Meta's official Cloud API and every delivery receipt returns by webhook — so you know what landed, what was read and what needs a human.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Delivered</span><strong>98.6%</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Approved templates only</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Webhook</span><strong>1.4s</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Delivery receipts in real time</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Ban scrapers</span><strong>0</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>No browser bots or automation</small></div></div><div class="w4u-bento-tags"><span>Meta Cloud API</span><span>WACRM Inbox</span><span>Azure-Hosted</span></div>
+          <h3>Shared Inbox</h3>
+          <p>Manage team conversations.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Shared Inbox</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Manage team conversations.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Contact Management</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize customer profiles.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Broadcast Campaigns</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Send approved message templates.</small></div></div><div class="w4u-bento-tags"><span>Sales Pipeline</span><span>CRM Analytics</span></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-span-5 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <span class="w4u-bento-kicker">02 · Consent &amp; Guardrails</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span class="w4u-bento-kicker">02 · Connected Feature</span>
           </div>
-          <h3>Template rules that protect your number</h3>
-          <p>Every outbound message uses an approved template, recorded opt-in and the right category — utility inside the 24-hour window, marketing only to opted-in buyers.</p>
-          <div class="w4u-bento-shields" aria-hidden="true"><div class="w4u-bshield"><span>01</span><strong>Opt-in timestamps recorded</strong><em>Verified</em></div><div class="w4u-bshield"><span>02</span><strong>Utility vs Marketing categories</strong><em>Enforced</em></div><div class="w4u-bshield"><span>03</span><strong>24-hour session window rules</strong><em>Active</em></div></div>
+          <h3>Contact Management</h3>
+          <p>Organize customer profiles.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Contact Management</span><strong>✓ Included</strong></div><div><span>Organize customer profiles.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -491,35 +491,35 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-message"/></svg></span>
-            <span class="w4u-bento-kicker">03 · Interactive Messages</span>
+            <span class="w4u-bento-kicker">03 · Connected Feature</span>
           </div>
-          <h3>Buttons, lists &amp; media catalogues</h3>
-          <p>Quick-reply buttons, list menus and product catalogues turn a chat into a guided buying flow — without the buyer leaving WhatsApp.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Quick replies</span><strong>✓ Live</strong></div><div><span>List menus</span><strong>✓ Live</strong></div><div><span>Product catalogue</span><strong>✓ Synced</strong></div></div>
+          <h3>Broadcast Campaigns</h3>
+          <p>Send approved message templates.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Broadcast Campaigns</span><strong>✓ Included</strong></div><div><span>Send approved message templates.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-            <span class="w4u-bento-kicker">04 · Reminders &amp; Payments</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <span class="w4u-bento-kicker">04 · Connected Feature</span>
           </div>
-          <h3>Reminders, order updates &amp; payment links</h3>
-          <p>Appointment reminders, dispatch updates and payment links go out as approved templates — timed, tracked and attached to the deal.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Payment link sent</span><strong>✓ Verified</strong></div><div><span>Appointment reminder</span><strong>Delivered</strong></div><div><span>Order update</span><strong>Tracked</strong></div></div>
+          <h3>Sales Pipeline</h3>
+          <p>Track leads and opportunities.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Sales Pipeline</span><strong>✓ Included</strong></div><div><span>Track leads and opportunities.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-card--accent w4u-bento-span-4 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-            <span class="w4u-bento-kicker">05 · CRM Payload</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <span class="w4u-bento-kicker">05 · Connected Feature</span>
           </div>
-          <h3>Full-context deal sync payload</h3>
-          <p>Every chat forwards its phone, source campaign and assigned owner into CRM4U or Zoho — so follow-up starts with context, not a blank name.</p>
-          <div class="w4u-bento-payload" aria-hidden="true"><code>wa_id: 91••••••4821</code><code>utm_campaign: diwali-sale</code><code>assigned_owner: priya</code></div>
+          <h3>CRM Analytics</h3>
+          <p>Review messaging and sales activity.</p>
+          <div class="w4u-bento-payload" aria-hidden="true"><code>shared_inbox: true</code><code>contact_management: true</code><code>broadcast_campaigns: true</code><code>crm_analytics: true</code></div>
         </div>
       </article>
     </div>
@@ -534,209 +534,209 @@ get_header();
     <header class="w4u-head reveal">
       <div>
         <span class="eyebrow">05 · Case Studies &amp; Deployments</span>
-        <h2 class="section-title" id="cases-title">10 WhatsApp deployments <span class="text-gradient">working on the official API.</span></h2>
+        <h2 class="section-title" id="cases-title">Professional WhatsApp CRM Solutions <span class="text-gradient">Powerful WhatsApp workflows for different industries.</span></h2>
       </div>
-      <p class="section-copy">Explore 10 real WhatsApp4U deployments — from clinic reminders to wholesale catalogue quotes — each on the official Meta API, inside WACRM and synced to CRM.</p>
+      <p class="section-copy">Support customer communication with industry-relevant CRM solutions.</p>
     </header>
 
     <div class="w4u-cases-grid reveal" style="--delay:80ms" data-coverflow="cases">
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">01 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-1.svg' ) ); ?>" width="800" height="500" alt="WhatsApp appointment reminder chat beside delivery and median reply metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-1.svg' ) ); ?>" width="800" height="500" alt="E-commerce &amp; Retail WhatsApp CRM case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">HEALTHCARE &amp; CLINICS · REMINDERS</span>
-          <h3>Appointment reminders that stop no-shows before they happen</h3>
-          <p>Template reminders 24 hours and 2 hours before the visit, with one-tap Confirm and Reschedule buttons and a live walk-in queue in the shared inbox.</p>
+          <span class="w4u-kicker">PROFESSIONAL WHATSAPP CRM SOLUTIONS</span>
+          <h3>E-commerce &amp; Retail</h3>
+          <p>Manage product enquiries and supported order updates.</p>
           <div class="w4u-case-tags">
-            <span>Approved Templates</span>
-            <span>Confirm Buttons</span>
-            <span>Shared Inbox</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Phone reminders were missed and patients arrived without confirmation.<br><strong>Solution:</strong> Consent-aware reminder templates with one-tap actions, synced to the appointment record.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Manage product enquiries and supported order updates.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">02 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Real estate brochure chat flow with live pipeline" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Real Estate WhatsApp CRM case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">REAL ESTATE · BROCHURE BOT</span>
-          <h3>A brochure bot that books site visits while you sleep</h3>
-          <p>Ad taps open a guided flow — project, budget and preferred slot — then deliver the brochure and a site-visit pass on WhatsApp and create the deal.</p>
+          <span class="w4u-kicker">PROFESSIONAL WHATSAPP CRM SOLUTIONS</span>
+          <h3>Real Estate</h3>
+          <p>Organize buyer enquiries, property details, and follow-ups.</p>
           <div class="w4u-case-tags">
-            <span>Brochure Bot</span>
-            <span>Site-Visit Pass</span>
-            <span>UTM Routing</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Ad visitors downloaded 12 MB PDFs and vanished without attribution.<br><strong>Solution:</strong> A lightweight chat flow with instant brochure delivery and budget-band assignment.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Organize buyer enquiries, property details, and follow-ups.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">03 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-3.svg' ) ); ?>" width="800" height="500" alt="COD verification chat with delivery metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Healthcare &amp; Clinics WhatsApp CRM case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">E-COMMERCE &amp; RETAIL · COD CHECK</span>
-          <h3>COD-to-prepaid verification that cuts fake orders</h3>
-          <p>New COD orders get a WhatsApp verification and a prepaid payment link; only verified orders enter packing, with catalogue re-ordering in the same thread.</p>
+          <span class="w4u-kicker">PROFESSIONAL WHATSAPP CRM SOLUTIONS</span>
+          <h3>Healthcare &amp; Clinics</h3>
+          <p>Support appointment reminders and clinic enquiries.</p>
           <div class="w4u-case-tags">
-            <span>COD Verification</span>
-            <span>Payment Links</span>
-            <span>Catalogue</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Fake COD orders consumed stock and delivery slots daily.<br><strong>Solution:</strong> One-tap verification and prepaid links before packing, with full order history.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Support appointment reminders and clinic enquiries.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">04 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Kanban pipeline for distributor reorders" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Shared Team Inbox case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">B2B DISTRIBUTION · REORDER DESK</span>
-          <h3>A reorder desk distributors actually answer</h3>
-          <p>Dealers reorder by catalogue code or photo of a handwritten list; stock-aware agents confirm quantities and the deal lands in CRM with margin context.</p>
+          <span class="w4u-kicker">WHATSAPP BUSINESS API &amp; AUTOMATION</span>
+          <h3>Shared Team Inbox</h3>
+          <p>Manage customer conversations across authorized agents.</p>
           <div class="w4u-case-tags">
-            <span>Catalogue Reorder</span>
-            <span>Agent Confirm</span>
-            <span>CRM Sync</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Reorders arrived by phone and email with no record of who promised what.<br><strong>Solution:</strong> A guided reorder flow with agent confirmation and a complete audit trail.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Manage customer conversations across authorized agents.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">05 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Weekly booking and follow-up calendar" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-5.svg' ) ); ?>" width="800" height="500" alt="AI-Assisted Replies case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">EDUCATION &amp; COACHING · ADMISSIONS</span>
-          <h3>Admissions counsellors routed in under two minutes</h3>
-          <p>Enquiry chats capture course, city and exam date, then route to the right counsellor with fee reminders and follow-up tasks until enrolment.</p>
+          <span class="w4u-kicker">WHATSAPP BUSINESS API &amp; AUTOMATION</span>
+          <h3>AI-Assisted Replies</h3>
+          <p>Support responses using available AI assistance features.</p>
           <div class="w4u-case-tags">
-            <span>Counsellor Routing</span>
-            <span>Fee Reminders</span>
-            <span>Follow-up Tasks</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Peak-season chats queued for days and counsellors worked from personal phones.<br><strong>Solution:</strong> Intent-tagged routing with SLA timers and automatic follow-up tasks.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Support responses using available AI assistance features.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">06 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Service booking calendar with reminders" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Automated Messaging case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">AUTOMOBILE · SERVICE BOOKING</span>
-          <h3>Service bookings without the phone queue</h3>
-          <p>Owners pick a slot, upload the registration number and receive a reminder plus a live status update — all inside one thread owned by the service desk.</p>
+          <span class="w4u-kicker">WHATSAPP BUSINESS API &amp; AUTOMATION</span>
+          <h3>Automated Messaging</h3>
+          <p>Use approved templates and supported workflows.</p>
           <div class="w4u-case-tags">
-            <span>Slot Booking</span>
-            <span>Status Updates</span>
-            <span>Shared Desk</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Service bookings depended on one phone line and paper registers.<br><strong>Solution:</strong> Self-serve slot booking with reminders and status updates from the shared inbox.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Use approved templates and supported workflows.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">07 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Report delivery chat with template metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-7.svg' ) ); ?>" width="800" height="500" alt="WhatsApp CRM business growth case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">DIAGNOSTICS · REPORT DELIVERY</span>
-          <h3>PDF reports delivered to WhatsApp, not to spam</h3>
-          <p>After collection, patients receive a secure report link and a follow-up nudge if the report is unread — with the complete history on the patient record.</p>
+          <span class="w4u-kicker">WHY CHOOSE WHATSAPP4U</span>
+          <h3>WhatsApp CRM That Supports Business Growth</h3>
+          <p>Organize customer conversations, manage leads, and improve team collaboration through one connected workspace.</p>
           <div class="w4u-case-tags">
-            <span>PDF Report Links</span>
-            <span>Read Receipts</span>
-            <span>Follow-up Nudge</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Email reports landed in spam and patients called repeatedly for re-sends.<br><strong>Solution:</strong> WhatsApp report delivery with read receipts and a polite follow-up.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Organize customer conversations, manage leads, and improve team collaboration through one connected workspace.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">08 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Dashboard with checklist progress and team metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Advanced contact management case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CA &amp; ADVISORY · CHECKLIST</span>
-          <h3>Document checklists that stop advisory delays</h3>
-          <p>Clients receive a step-by-step document checklist with secure upload links; missing documents ping the right associate until the filing is complete.</p>
+          <span class="w4u-kicker">WHY CHOOSE WHATSAPP4U</span>
+          <h3>Advanced Contact Management</h3>
+          <p>Maintain customer information.</p>
           <div class="w4u-case-tags">
-            <span>Document Checklist</span>
-            <span>Secure Upload</span>
-            <span>Associate Alerts</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> GST and compliance filings stalled on missing documents tracked in spreadsheets.<br><strong>Solution:</strong> A guided checklist flow with associate alerts and a complete document record.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Maintain customer information.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">09 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Hospitality direct booking chat with pipeline" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Sales pipeline tracking case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">HOSPITALITY · DIRECT BOOKINGS</span>
-          <h3>A direct-booking concierge that beats OTA fees</h3>
-          <p>Guests check availability, reserve directly and receive an instant WhatsApp voucher and route pin — no third-party commission, no booking widget bloat.</p>
+          <span class="w4u-kicker">WHY CHOOSE WHATSAPP4U</span>
+          <h3>Sales Pipeline Tracking</h3>
+          <p>Monitor leads and deals.</p>
           <div class="w4u-case-tags">
-            <span>Direct Reservation</span>
-            <span>Stay Voucher</span>
-            <span>Route Pin</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Third-party booking widgets loaded slowly and charged steep commissions.<br><strong>Solution:</strong> A native direct-booking flow wired to the front desk and CRM.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Monitor leads and deals.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">10 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Wholesale catalogue quote flow with pipeline" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/whatsapp4u-case-10.svg' ) ); ?>" width="800" height="500" alt="CRM performance insights case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">WHOLESALE · CATALOGUE QUOTES</span>
-          <h3>Catalogue quotes answered in minutes, not days</h3>
-          <p>Buyers browse the catalogue, pick SKUs and send a quantity list; the quote returns on WhatsApp and the deal syncs with the exact items and margin band.</p>
+          <span class="w4u-kicker">WHY CHOOSE WHATSAPP4U</span>
+          <h3>CRM Performance Insights</h3>
+          <p>Review conversation activity.</p>
           <div class="w4u-case-tags">
-            <span>Catalogue Quotes</span>
-            <span>Quantity Lists</span>
-            <span>CRM Deal Sync</span>
+            <span>Shared Team Inbox</span>
+            <span>WhatsApp Automation</span>
+            <span>Sales Pipeline</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Quote requests arrived as scanned images and took two days to answer.<br><strong>Solution:</strong> Catalogue-based quote capture with instant CRM sync and owner alerts.</p>
+            <p><strong>Challenge:</strong> The best WhatsApp CRM workflows combine organized conversations, customer profiles, and team collaboration.<br><strong>Solution:</strong> Review conversation activity.</p>
           </div>
         </div>
       </article>
@@ -753,7 +753,7 @@ get_header();
     </div>
 
     <div class="w4u-cases-footer reveal" style="--delay:120ms">
-      <a class="btn btn-primary" href="#contact">Scope Similar WhatsApp Flow <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn-primary" href="#contact">Explore WhatsApp Solutions <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -766,51 +766,51 @@ get_header();
     <header class="w4u-head w4u-head--dark reveal">
       <div>
         <span class="eyebrow eyebrow--light">06 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">Official API, consent-first — <span class="w4u-cyan-grad">and a human who closes.</span></h2>
+        <h2 class="section-title section-title--light" id="standards-title">Built for better communication, teamwork, <span class="w4u-cyan-grad">and customer engagement.</span></h2>
       </div>
-      <p class="section-copy">Every WhatsApp4U deployment follows three non-negotiable standards. Flip any card to inspect the checklist behind it.</p>
+      <p class="section-copy">Improve business messaging through supported WhatsApp Business Platform capabilities.</p>
     </header>
 
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · OFFICIAL META API</span>
+          <span class="w4u-std-num">01 · SHARED TEAM INBOX</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Zero grey-market browser bots</h3>
-        <p class="w4u-std-summary">Messages send only through Meta's official Cloud API from your own verified WABA — never through unofficial browser automation or scrapers.</p>
+        <h3>Shared Team Inbox</h3>
+        <p class="w4u-std-summary">Manage customer conversations across authorized agents.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Official Meta Cloud API &amp; verified WABA only</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No browser automation, unofficial clients or scrapers</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Webhook-verified delivery, read and failure receipts</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Manage team conversations.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer profiles.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Send approved message templates.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · CONSENT &amp; QUALITY</span>
+          <span class="w4u-std-num">02 · AI-ASSISTED REPLIES</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Consent &amp; quality rating</h3>
-        <p class="w4u-std-summary">High green quality scores come from sending the right message to opted-in buyers — and respecting opt-outs instantly.</p>
+        <h3>AI-Assisted Replies</h3>
+        <p class="w4u-std-summary">Support responses using available AI assistance features.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Opt-in timestamp recorded on every contact</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Utility vs marketing template categories enforced</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Instant STOP / opt-out handling with quality alerts</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Manage team conversations.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer profiles.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Send approved message templates.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">03 · HUMAN HAND-OFF</span>
+          <span class="w4u-std-num">03 · AUTOMATED MESSAGING</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Bot qualifies, human closes</h3>
-        <p class="w4u-std-summary">SmartFlow AI answers common questions and qualifies intent, then a real salesperson takes over with full context.</p>
+        <h3>Automated Messaging</h3>
+        <p class="w4u-std-summary">Use approved templates and supported workflows.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI handles FAQs, then hands off to a named agent</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Qualified chats route by city, service and workload</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Full conversation history stays on the CRM deal</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Manage team conversations.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer profiles.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Send approved message templates.</li>
         </ul>
       </article>
 
@@ -825,10 +825,10 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">07 · Architecture &amp; Ownership Bento</span>
-        <h2 class="section-title" id="hbento-title">Built on the official API — <span class="text-gradient">and handed over 100% yours.</span></h2>
+        <span class="eyebrow">07 · Why Choose WhatsApp4U</span>
+        <h2 class="section-title" id="hbento-title">Build smarter customer relationships <span class="text-gradient">with connected CRM tools.</span></h2>
       </div>
-      <p class="section-copy">A transparent look at how a WhatsApp chat moves from entry to template, agent and CRM — while your number, WABA and template library stay in your own name.</p>
+      <p class="section-copy">Professional WhatsApp CRM combines communication, automation, and sales management.</p>
     </header>
 
     <div class="w4u-bento-grid w4u-hbento-grid reveal" style="--delay:80ms" data-spot-group>
@@ -839,8 +839,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
             <span class="w4u-bento-kicker">01 · Full Ownership</span>
           </div>
-          <h3>Your own verified WABA &amp; business phone number</h3>
-          <p>Your WhatsApp Business Account, verified business name and number belong to you — registered under your own Meta Business Manager, with every template and routing rule documented.</p>
+          <h3>WhatsApp CRM That Supports Business Growth</h3>
+          <p>Organize customer conversations, manage leads, and improve team collaboration through one connected workspace.</p>
           <div class="w4u-hbento-metrics" aria-hidden="true">
             <div><strong>100%</strong><span>Client-owned WABA</span></div><div><strong>Official</strong><span>Meta Cloud API</span></div><div><strong>Zero</strong><span>Lock-in</span></div>
           </div>
@@ -977,8 +977,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
             <span class="w4u-bento-kicker">02 · Number Migration</span>
           </div>
-          <h3>Number migration &amp; green-tick guidance</h3>
-          <p>Keep your existing number where Meta allows migration, and work through business verification for the green tick — step by step, with our team alongside.</p>
+          <h3>Advanced Contact Management</h3>
+          <p>Maintain customer information.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Existing Number</span><i>→</i><b>Green-Tick Guidance</b></div>
         </div>
       </article>
@@ -989,8 +989,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
             <span class="w4u-bento-kicker">03 · Team Access</span>
           </div>
-          <h3>Role-based team access</h3>
-          <p>Agents, supervisors and admins see exactly what their role needs — with workload balancing so busy hours never fall back to one personal phone.</p>
+          <h3>Sales Pipeline Tracking</h3>
+          <p>Monitor leads and deals.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Roles &amp; Permissions</span><i>→</i><b>Workload Balancing</b></div>
         </div>
       </article>
@@ -1001,8 +1001,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
             <span class="w4u-bento-kicker">04 · Handover</span>
           </div>
-          <h3>Template library &amp; playbook handover</h3>
-          <p>Every approved template, routing rule and campaign playbook is handed over in writing, with a recorded walkthrough for your team.</p>
+          <h3>CRM Performance Insights</h3>
+          <p>Review conversation activity.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Template Library</span><i>→</i><b>Recorded Playbook</b></div>
         </div>
       </article>
@@ -1018,16 +1018,16 @@ get_header();
   <div class="container w4u-pfaq-grid">
     <aside class="w4u-pfaq-aside reveal">
       <span class="eyebrow">08 · Frequently Asked Questions</span>
-      <h2 class="section-title" id="faq-title">Five clear answers <span class="text-gradient">before we connect your number.</span></h2>
-      <p class="section-copy">Direct answers on the official WhatsApp Business API versus the free app, keeping your number, preventing bans, the shared inbox and CRM sync.</p>
+      <h2 class="section-title" id="faq-title">Answers to your most important <span class="text-gradient">WhatsApp CRM questions.</span></h2>
+      <p class="section-copy">Manage customer communication with powerful WhatsApp CRM and automation solutions.</p>
 
       <div class="w4u-pfaq-concierge">
-        <div class="w4u-pfaq-status"><i></i>Direct WhatsApp desk</div>
-        <strong>Which plan fits your team size?</strong>
-        <p>Share your monthly chat volume and team size — we will recommend a right-sized WACRM plan and setup scope.</p>
+        <div class="w4u-pfaq-status"><i></i>WhatsApp4U desk online</div>
+        <strong>Your WhatsApp shouldn’t just receive messages. Turn conversations into business opportunities.</strong>
+        <p>Manage customer communication with powerful WhatsApp CRM and automation solutions.</p>
         <div class="w4u-pfaq-actions">
-          <a class="btn btn-primary" href="#contact">Ask About Your Project <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-          <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%20have%20a%20question%20about%20WhatsApp4U." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
+          <a class="btn btn-primary" href="#contact">Explore WhatsApp4U <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20WhatsApp4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
         </div>
       </div>
     </aside>
@@ -1037,13 +1037,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="true" aria-controls="whatsapp-faq-answer-1">
             <span class="w4u-pfaq-num">01</span>
-            <span class="w4u-pfaq-question">Official WhatsApp Business API vs the normal WhatsApp Business app — what actually changes?</span>
+            <span class="w4u-pfaq-question">What is WhatsApp Business CRM?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="whatsapp-faq-answer-1" aria-hidden="false">
           <div>
-            <p>The free app runs on one phone with one user. The official WhatsApp Business API (through WACRM) gives your whole team a shared inbox, approved template campaigns, a visual sales pipeline, AI-assisted replies and analytics — from a secure web dashboard, hosted on Microsoft Azure. It is the same WhatsApp your customers already use, operated properly.</p>
+            <p>It connects WhatsApp conversations with contact management, team collaboration, and sales workflows.</p>
           </div>
         </div>
       </article>
@@ -1052,13 +1052,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="whatsapp-faq-answer-2">
             <span class="w4u-pfaq-num">02</span>
-            <span class="w4u-pfaq-question">Can I keep my existing phone number?</span>
+            <span class="w4u-pfaq-question">What are the best WhatsApp CRM features?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="whatsapp-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>In most cases, yes. We migrate your existing number into a WhatsApp Business Account (WABA) on the official Meta Cloud API and guide you through Meta business verification, including green-tick eligibility. Your customers keep chatting on the same number — only now every conversation is organised, assigned and tracked.</p>
+            <p>Shared inboxes, automation, contact profiles, sales pipelines, and reporting.</p>
           </div>
         </div>
       </article>
@@ -1067,13 +1067,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="whatsapp-faq-answer-3">
             <span class="w4u-pfaq-num">03</span>
-            <span class="w4u-pfaq-question">How do you prevent my number from getting banned?</span>
+            <span class="w4u-pfaq-question">Can WhatsApp4U automate customer messages?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="whatsapp-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>Bans come from grey-market browser bots, spammy unsolicited sends and unapproved messages. WhatsApp4U uses only the official Meta Cloud API, approved templates, recorded opt-ins, correct utility-versus-marketing categories, the 24-hour session window and instant opt-out handling — with quality-rating monitoring so issues are fixed before they escalate.</p>
+            <p>Supported workflows can use approved templates and configured automation.</p>
           </div>
         </div>
       </article>
@@ -1082,13 +1082,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="whatsapp-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">How do multiple salespeople use one number without chaos?</span>
+            <span class="w4u-pfaq-question">Can multiple agents manage WhatsApp chats?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="whatsapp-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>One shared WACRM inbox with role-based access: chats are assigned by city, service or workload, each has an owner and an SLA timer, and the full history stays attached to the CRM deal. Supervisors see everything, agents see theirs — and nobody answers from a personal phone again.</p>
+            <p>Yes. The underlying WACRM platform supports team access and conversation assignments.</p>
           </div>
         </div>
       </article>
@@ -1097,13 +1097,28 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="whatsapp-faq-answer-5">
             <span class="w4u-pfaq-num">05</span>
-            <span class="w4u-pfaq-question">Does it sync with CRM4U or Zoho, and how is billing handled?</span>
+            <span class="w4u-pfaq-question">Does WhatsApp4U support broadcast campaigns?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="whatsapp-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>Yes — every chat syncs with its phone number (wa_id), source campaign and assigned owner, so follow-up starts with full context. WACRM plans start free, with paid plans from ₹999/month and no hidden platform fees; WhatsApp conversation fees are charged separately by Meta at standard rates, and we explain exactly how they work before you commit.</p>
+            <p>The platform supports approved template campaigns for eligible recipients.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq w4u-pfaq-item">
+        <h3>
+          <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="whatsapp-faq-answer-6">
+            <span class="w4u-pfaq-num">06</span>
+            <span class="w4u-pfaq-question">Can WhatsApp CRM manage sales leads?</span>
+            <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+          </button>
+        </h3>
+        <div class="faq-a w4u-pfaq-a" id="whatsapp-faq-answer-6" aria-hidden="true" inert>
+          <div>
+            <p>Yes. CRM workflows can organize enquiries, deal stages, and follow-ups.</p>
           </div>
         </div>
       </article>
@@ -1118,11 +1133,11 @@ get_header();
     <div class="w4u-launchpad">
       <div class="w4u-launchpad-copy">
         <span class="eyebrow eyebrow--light">Ready when you are</span>
-        <h2>Your customers are already on WhatsApp. Answer them like it.</h2>
-        <p>Official API, shared inbox and CRM sync — built on WACRM, owned by you.</p>
+        <h2>Your WhatsApp shouldn’t just receive messages. Turn conversations into business opportunities.</h2>
+        <p>Manage customer communication with powerful WhatsApp CRM and automation solutions.</p>
       </div>
       <div class="w4u-launchpad-actions">
-        <a class="btn btn-primary" href="#contact">Plan My WhatsApp Setup <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn btn-primary" href="#contact">Request My CRM Demo <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         <a class="btn btn-outline-light" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20WhatsApp4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
       </div>
     </div>

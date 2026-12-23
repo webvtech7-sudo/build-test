@@ -47,14 +47,14 @@ get_header();
 <section class="tech-hero" aria-labelledby="tech-title">
     <div class="container tech-hero-grid">
       <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">CRM4U · Zoho-Powered Pipeline for Indian Teams</span>
-        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Every Lead, Every Deal,</span><span>One Clear</span><span class="gradient">Pipeline.</span></h1>
-        <p class="reveal" style="--delay:120ms">One CRM for website, WhatsApp, ads, calls and walk-ins — with owners, stages, follow-up SLAs and source attribution, so no enquiry ever falls through the cracks.</p>
-        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Plan My CRM Setup <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#dashboard">Explore the Console <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        <span class="eyebrow eyebrow--light reveal">Professional CRM Integration Services</span>
+        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful CRM Integration</span><span>for Smarter Business</span><span class="gradient">Growth.</span></h1>
+        <p class="reveal" style="--delay:120ms">Connect your website, customer enquiries, WhatsApp conversations, and sales workflows with advanced CRM integration services.</p>
+        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Connect My CRM <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#connected">Get Free Consultation <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         <ul class="tech-hero-points reveal" style="--delay:240ms">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every source captured automatically</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Owners, stages &amp; follow-up SLAs</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your data, exportable — zero lock-in</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>CRM API Integration</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Automated Lead Capture</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sales Automation</li>
         </ul>
       </div>
 
@@ -64,13 +64,13 @@ get_header();
           <div class="console-body">
             <div class="console-head"><strong>Pipeline command centre</strong><span>Illustrative data</span></div>
             <div class="console-metrics">
-              <div class="console-metric"><span>Leads captured</span><strong>1,284</strong><small>+12.6%</small></div>
-              <div class="console-metric"><span>Pipeline value</span><strong>₹84.6L</strong><small>+18.4%</small></div>
-              <div class="console-metric"><span>Follow-ups on time</span><strong>96.2%</strong><small>+4.1 pts</small></div>
+              <div class="console-metric"><span>CRM API Integration</span><strong>✓ Built-in</strong><small>Connect compatible applications</small></div>
+              <div class="console-metric"><span>Automated Lead Capture</span><strong>✓ Built-in</strong><small>Send website enquiries directly into your CRM</small></div>
+              <div class="console-metric"><span>Sales Automation</span><strong>✓ Built-in</strong><small>Assign owners and organize reminders</small></div>
             </div>
             <div class="console-grid">
               <div class="console-panel">
-                <div class="console-panel-head">Pipeline value growth <span>Last 90 days</span></div>
+                <div class="console-panel-head">Pipeline value growth <span>Live sample</span></div>
                 <div class="console-chart"><svg viewBox="0 0 360 138" preserveAspectRatio="none" role="img" aria-label="Pipeline value growth">
                   <defs><linearGradient id="crmChartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4F46E5"/><stop offset=".55" stop-color="#6366F1"/><stop offset="1" stop-color="#22D3EE"/></linearGradient><linearGradient id="crmAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6366F1" stop-opacity=".3"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/></linearGradient></defs>
                   <path class="tech-chart-grid" d="M0 24H360M0 56H360M0 88H360M0 120H360"/>
@@ -80,19 +80,19 @@ get_header();
                 </svg></div>
               </div>
               <div class="console-panel console-panel--list">
-                <div class="console-panel-head">Live signals <span>Sample</span></div>
+                <div class="console-panel-head">Connected features <span>Sample</span></div>
                 <div class="console-list">
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span class="console-list-copy"><strong>Website lead</strong>Assigned → Priya · Lucknow</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="console-list-copy"><strong>WhatsApp lead</strong>Deal created · CRM sync</span><span class="console-list-time">2m</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="console-list-copy"><strong>Email click</strong>Deal stage bumped · hot</span><span class="console-list-time">5m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span class="console-list-copy"><strong>Website Integration</strong>Connect native enquiry forms</span><span class="console-list-time">now</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Lead Management</strong>Organize customer records</span><span class="console-list-time">2m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="console-list-copy"><strong>Sales Automation</strong>Assign owners and reminders</span><span class="console-list-time">5m</span></div>
                 </div>
                 <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-users"/></svg>Leads captured</div><div class="tech-float-value">1,284 <small>+12.6%</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
-        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-chart"/></svg>Pipeline value</div><div class="tech-float-value">₹84.6L <small>+18.4%</small></div></div>
+        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-users"/></svg>CRM API Integration</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
+        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-chart"/></svg>Automated Lead Capture</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
         <div class="tech-sample"><span></span>Illustrative CRM4U sample · not actual business performance</div>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
       </div>
@@ -100,29 +100,29 @@ get_header();
   </section>
 
 <!-- ==========================================================================
-     SECTION 01: One Source of Truth — Split Showcase (#split-craft)
+     SECTION 01: CRM Integration Built for Businesses — Split Showcase (#split-craft)
      ========================================================================== -->
 <section class="w4u-section w4u-split" id="split-craft" aria-labelledby="split-craft-title">
   <div class="container w4u-split-grid">
     <figure class="w4u-split-figure reveal" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--left w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-craft.svg' ) ); ?>" width="960" height="720" alt="CRM pipeline board with new, qualified and won deal columns" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-craft.svg' ) ); ?>" width="960" height="720" alt="Team reviewing customer enquiries and sales pipeline data." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>Single Pipeline</strong><small>Web · WhatsApp · Ads · Calls</small></div>
+        <div><strong>Connected Pipeline</strong><small>Capture · Owners · Follow-Ups</small></div>
       </figcaption>
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · One Source of Truth</span>
-      <h2 class="section-title" id="split-craft-title">Stop hunting leads across five tools. <span class="text-gradient">One pipeline. Every source.</span></h2>
-      <p class="section-copy">Website forms, WhatsApp chats, ads, calls and walk-ins all land in one CRM4U pipeline — enriched, deduplicated and scored before a human even sees them.</p>
+      <span class="eyebrow">01 · CRM Integration Built for Businesses</span>
+      <h2 class="section-title" id="split-craft-title">Keep every enquiry connected <span class="text-gradient">to your sales pipeline.</span></h2>
+      <p class="section-copy">The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Capture, not chaos</strong><p>Every enquiry arrives with source, campaign and context attached — no more leads living in personal phones and spreadsheets.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Deduplicated &amp; scored</strong><p>Duplicates merge automatically and intent scoring puts hot leads first, so reps work the pipeline in the right order.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Centralized Lead Capture</strong><p>Send website enquiries directly into your CRM.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Automated Sales Follow-Ups</strong><p>Assign lead owners and organize reminders.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Unify My Leads <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore CRM Solutions <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -130,19 +130,19 @@ get_header();
 <!-- ==========================================================================
      SECTION 02: End-to-End Flowchart (#connected)
      ========================================================================== -->
-<section class="w4u-section w4u-flow-section" id="connected" aria-labelledby="connected-title" data-fc-default="&lt;strong&gt;Lead pipeline:&lt;/strong&gt; Hover or tap any stage above — every enquiry moves from automatic capture and scoring into owned, staged deals with timed follow-up and either a close-ready brief or a nurture journey.">
+<section class="w4u-section w4u-flow-section" id="connected" aria-labelledby="connected-title" data-fc-default="&lt;strong&gt;Integration pipeline:&lt;/strong&gt; Our process combines CRM planning, API integration, automation, and testing.">
   <div class="w4u-flow-ambient w4u-flow-ambient--tl" aria-hidden="true"></div>
   <div class="w4u-flow-ambient w4u-flow-ambient--br" aria-hidden="true"></div>
   <div class="container">
     <header class="w4u-flow-head reveal">
-      <span class="eyebrow eyebrow--center">02 · End-to-End Lead Flowchart</span>
-      <h2 class="section-title" id="connected-title">Step by step: from first enquiry to <span class="text-gradient">close-ready deal.</span></h2>
-      <p class="section-copy">Follow one lead from capture through enrichment, ownership and timed follow-up — into a close-ready brief or a nurture journey that keeps it warm.</p>
+      <span class="eyebrow eyebrow--center">02 · Our Professional CRM Implementation Process</span>
+      <h2 class="section-title" id="connected-title">Step by step: from website enquiries to <span class="text-gradient">connected workflows.</span></h2>
+      <p class="section-copy">Our process combines CRM planning, API integration, automation, and testing.</p>
     </header>
 
     <div class="w4u-fc-canvas reveal" style="--delay:80ms">
       <div class="w4u-fc-desktop">
-        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step CRM4U flowchart: 01 Capture from Every Source leads to 02 Enrich Deduplicate and Score, then 03 Assign Owner and Stage, then 04 Follow-Up Tasks and SLA, then 05A Close-Ready Deal Brief and 05B Nurture Journey">
+        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step CRM4U process: 01 Discover leads to 02 Plan, then 03 Connect, then 04 Automate, then 05A Test and 05B Optimize">
           <defs>
             <linearGradient id="crmFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#4F46E5"/>
@@ -160,28 +160,28 @@ get_header();
           </defs>
 
           <g class="w4u-fc-connectors" aria-hidden="true">
-            <!-- Arrow: Capture -->
+            <!-- Arrow: Plan -->
             <g class="w4u-fc-edge" data-fc-edge="0">
               <rect class="w4u-fc-edge-pill" x="225" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="253" y="191.5" text-anchor="middle">Capture</text>
+              <text class="w4u-fc-edge-label" x="253" y="191.5" text-anchor="middle">Plan</text>
               <path class="w4u-fc-wire-base" d="M 222 210 H 274"/>
               <path id="w4u-fc-wire-1" class="w4u-fc-wire-glow" d="M 222 210 H 274" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="272,204.5 283,210 272,215.5"/>
             </g>
 
-            <!-- Arrow: Score -->
+            <!-- Arrow: Connect -->
             <g class="w4u-fc-edge" data-fc-edge="1">
               <rect class="w4u-fc-edge-pill" x="493" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Score</text>
+              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Connect</text>
               <path class="w4u-fc-wire-base" d="M 490 210 H 542"/>
               <path id="w4u-fc-wire-2" class="w4u-fc-wire-glow" d="M 490 210 H 542" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="540,204.5 551,210 540,215.5"/>
             </g>
 
-            <!-- Arrow: Assign -->
+            <!-- Arrow: Automate -->
             <g class="w4u-fc-edge" data-fc-edge="2">
               <rect class="w4u-fc-edge-pill" x="761" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Assign</text>
+              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Automate</text>
               <path class="w4u-fc-wire-base" d="M 758 210 H 810"/>
               <path id="w4u-fc-wire-3" class="w4u-fc-wire-glow" d="M 758 210 H 810" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="808,204.5 819,210 808,215.5"/>
@@ -212,159 +212,159 @@ get_header();
             </g>
           </g>
 
-          <!-- STAGE 01: CAPTURE -->
-          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Capture from Every Source:&lt;/strong&gt; Forms, WhatsApp chats, ad leads and calls enter one pipeline with source and campaign context attached." tabindex="0">
+          <!-- STAGE 01: DISCOVER -->
+          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your sales process." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="111" height="22" rx="11" fill="#EEF2FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="90" y="128.5" text-anchor="middle">01 · CAPTURE</text>
+            <rect x="34" y="114" width="118" height="22" rx="11" fill="#EEF2FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="93" y="128.5" text-anchor="middle">01 · DISCOVER</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#EEF2FF"/>
-            <use href="#i-web" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="34" y="222">Capture Every Lead</text>
-            <text class="w4u-fc-desc" x="34" y="243">Website, WhatsApp, ads,</text>
-            <text class="w4u-fc-desc" x="34" y="260">calls &amp; walk-ins — one door</text>
-            <rect x="34" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="44" y="297">✓ 1,284 Captured</text>
+            <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="34" y="222">Discover</text>
+            <text class="w4u-fc-desc" x="34" y="243">Understand your sales</text>
+            <text class="w4u-fc-desc" x="34" y="260">process</text>
+            <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="44" y="297">✓ Discover</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 02: ENRICH &amp; SCORE -->
-          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Enrich, Deduplicate &amp;amp; Score:&lt;/strong&gt; Records merge automatically and intent scoring surfaces hot leads first, so reps work in the right order." tabindex="0">
+          <!-- STAGE 02: PLAN -->
+          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Plan:&lt;/strong&gt; Define CRM fields and pipeline stages." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
-            <rect x="302" y="114" width="163" height="22" rx="11" fill="#ECFEFF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="384" y="128.5" text-anchor="middle">02 · ENRICH &amp; SCORE</text>
+            <rect x="302" y="114" width="89" height="22" rx="11" fill="#ECFEFF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="346" y="128.5" text-anchor="middle">02 · PLAN</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#ECFEFF"/>
-            <use href="#i-target" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
-            <text class="w4u-fc-title" x="302" y="222">Enrich &amp; Score</text>
-            <text class="w4u-fc-desc" x="302" y="243">Duplicates merge, intent</text>
-            <text class="w4u-fc-desc" x="302" y="260">scoring prioritises hot leads</text>
+            <use href="#i-layers" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
+            <text class="w4u-fc-title" x="302" y="222">Plan</text>
+            <text class="w4u-fc-desc" x="302" y="243">Define CRM fields</text>
+            <text class="w4u-fc-desc" x="302" y="260">and pipeline stages</text>
             <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="312" y="297">✓ 0 Duplicates</text>
+            <text class="w4u-fc-tag" x="312" y="297">✓ Plan</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 03: OWNER &amp; STAGE -->
-          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Assign to Owner &amp;amp; Stage:&lt;/strong&gt; Routing rules by city, service and workload give every deal a named owner and a clear stage." tabindex="0">
+          <!-- STAGE 03: CONNECT -->
+          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Connect:&lt;/strong&gt; Integrate website forms through APIs." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="155" height="22" rx="11" fill="#EEF2FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="648" y="128.5" text-anchor="middle">03 · OWNER &amp; STAGE</text>
+            <rect x="570" y="114" width="111" height="22" rx="11" fill="#EEF2FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="626" y="128.5" text-anchor="middle">03 · CONNECT</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#EEF2FF"/>
-            <use href="#i-users" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="570" y="222">Owner &amp; Stage</text>
-            <text class="w4u-fc-desc" x="570" y="243">Named owner and pipeline</text>
-            <text class="w4u-fc-desc" x="570" y="260">stage for every deal</text>
+            <use href="#i-code" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="570" y="222">Connect</text>
+            <text class="w4u-fc-desc" x="570" y="243">Integrate website forms</text>
+            <text class="w4u-fc-desc" x="570" y="260">through APIs</text>
             <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="297">✓ Owned</text>
+            <text class="w4u-fc-tag" x="580" y="297">✓ Connect</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 04: FOLLOW-UP SLA -->
-          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Timed Follow-Up Tasks &amp;amp; SLA:&lt;/strong&gt; Reminders and escalations fire automatically — unanswered leads surface instead of disappearing." tabindex="0">
+          <!-- STAGE 04: AUTOMATE -->
+          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Automate:&lt;/strong&gt; Configure lead assignments and reminders." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="155" height="22" rx="11" fill="#ECFEFF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="916" y="128.5" text-anchor="middle">04 · FOLLOW-UP SLA</text>
+            <rect x="838" y="114" width="118" height="22" rx="11" fill="#ECFEFF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--deep" x="897" y="128.5" text-anchor="middle">04 · AUTOMATE</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#ECFEFF"/>
-            <use href="#i-bell" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
-            <text class="w4u-fc-title" x="838" y="222">Follow-Up &amp; SLA</text>
-            <text class="w4u-fc-desc" x="838" y="243">Timed tasks and SLA timers</text>
-            <text class="w4u-fc-desc" x="838" y="260">keep follow-up automatic</text>
+            <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
+            <text class="w4u-fc-title" x="838" y="222">Automate</text>
+            <text class="w4u-fc-desc" x="838" y="243">Configure lead assignments</text>
+            <text class="w4u-fc-desc" x="838" y="260">and reminders</text>
             <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ 96.2% On Time</text>
+            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Automate</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Close-Ready Deal Brief:&lt;/strong&gt; The rep opens a complete brief — history, source, proof and next step — and closes without re-asking anything." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Test:&lt;/strong&gt; Validate submissions and CRM data." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
-            <rect x="1118" y="53" width="148" height="20" rx="10" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--green" x="1192" y="66.5" text-anchor="middle">05A · CLOSE-READY</text>
+            <rect x="1118" y="53" width="96" height="20" rx="10" fill="#E7F7EF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--green" x="1166" y="66.5" text-anchor="middle">05A · TEST</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-check" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
-            <text class="w4u-fc-title" x="1172" y="100">Close-Ready Brief</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Full history, proof and next</text>
-            <text class="w4u-fc-desc" x="1172" y="135">step — ready to close</text>
+            <text class="w4u-fc-title" x="1172" y="100">Test</text>
+            <text class="w4u-fc-desc" x="1172" y="119">Validate submissions</text>
+            <text class="w4u-fc-desc" x="1172" y="135">and CRM data</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Nurture Journey:&lt;/strong&gt; Not-ready leads enter a consent-first Marketing4U journey, and clicks bump the deal stage back into the pipeline." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Optimize:&lt;/strong&gt; Improve workflows and reporting." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
-            <rect x="1118" y="265" width="118" height="20" rx="10" fill="#EEF2FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1177" y="278.5" text-anchor="middle">05B · NURTURE</text>
+            <rect x="1118" y="265" width="126" height="20" rx="10" fill="#EEF2FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1181" y="278.5" text-anchor="middle">05B · OPTIMIZE</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#EEF2FF"/>
-            <use href="#i-mail" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="1172" y="312">Nurture Journey</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Not ready? Marketing4U keeps</text>
-            <text class="w4u-fc-desc" x="1172" y="347">them warm until they are</text>
+            <use href="#i-cursor" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="1172" y="312">Optimize</text>
+            <text class="w4u-fc-desc" x="1172" y="331">Improve workflows</text>
+            <text class="w4u-fc-desc" x="1172" y="347">and reporting</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
       </div>
 
       <!-- Tablet & Mobile Vertical Flowchart -->
-      <div class="w4u-fc-mobile" aria-label="Step-by-step CRM4U lead flowchart">
-        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Capture from Every Source:&lt;/strong&gt; Forms, WhatsApp chats, ad leads and calls enter one pipeline with source and campaign context attached.">
+      <div class="w4u-fc-mobile" aria-label="Step-by-step CRM4U integration process">
+        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your sales process.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · CAPTURE</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ 1,284 Captured</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVER</span>
+            <span class="w4u-mfc-check">✓ Discover</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-web"/></svg></span>
-            <div><strong>Capture Every Lead</strong><small>Website, WhatsApp, ads, calls &amp; walk-ins — one door</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <div><strong>Discover</strong><small>Understand your sales process</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Capture</span>
+          <span class="w4u-mfc-label">Plan</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Enrich, Deduplicate &amp;amp; Score:&lt;/strong&gt; Records merge automatically and intent scoring surfaces hot leads first, so reps work in the right order.">
+        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Plan:&lt;/strong&gt; Define CRM fields and pipeline stages.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · ENRICH &amp; SCORE</span>
-            <span class="w4u-mfc-check">✓ 0 Duplicates</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · PLAN</span>
+            <span class="w4u-mfc-check">✓ Plan</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
-            <div><strong>Enrich &amp; Score</strong><small>Duplicates merge, intent scoring prioritises hot leads</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <div><strong>Plan</strong><small>Define CRM fields and pipeline stages</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Score</span>
+          <span class="w4u-mfc-label">Connect</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Assign to Owner &amp;amp; Stage:&lt;/strong&gt; Routing rules by city, service and workload give every deal a named owner and a clear stage.">
+        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Connect:&lt;/strong&gt; Integrate website forms through APIs.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · OWNER &amp; STAGE</span>
-            <span class="w4u-mfc-check">✓ Owned</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · CONNECT</span>
+            <span class="w4u-mfc-check">✓ Connect</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-            <div><strong>Owner &amp; Stage</strong><small>Named owner and pipeline stage for every deal</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+            <div><strong>Connect</strong><small>Integrate website forms through APIs</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Assign</span>
+          <span class="w4u-mfc-label">Automate</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Timed Follow-Up Tasks &amp;amp; SLA:&lt;/strong&gt; Reminders and escalations fire automatically — unanswered leads surface instead of disappearing.">
+        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Automate:&lt;/strong&gt; Configure lead assignments and reminders.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · FOLLOW-UP SLA</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ 96.2% On Time</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · AUTOMATE</span>
+            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Automate</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-            <div><strong>Follow-Up &amp; SLA</strong><small>Timed tasks and SLA timers keep follow-up automatic</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <div><strong>Automate</strong><small>Configure lead assignments and reminders</small></div>
           </div>
         </div>
 
@@ -372,7 +372,7 @@ get_header();
           <span class="w4u-mfc-stem"></span>
           <div class="w4u-mfc-hub">
             <span class="w4u-mfc-diamond"><svg><use href="#i-bolt"/></svg></span>
-            <span class="w4u-mfc-label">Parallel buyer outcomes</span>
+            <span class="w4u-mfc-label">Final stages</span>
           </div>
           <svg class="w4u-mfc-strands" viewBox="0 0 360 58" fill="none">
             <defs>
@@ -394,20 +394,20 @@ get_header();
         </div>
 
         <div class="w4u-mfc-branches">
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Close-Ready Deal Brief:&lt;/strong&gt; The rep opens a complete brief — history, source, proof and next step — and closes without re-asking anything.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Test:&lt;/strong&gt; Validate submissions and CRM data.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · CLOSE-READY</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · TEST</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div><strong>Close-Ready Brief</strong><small>Full history, proof and next step — ready to close</small></div>
+              <div><strong>Test</strong><small>Validate submissions and CRM data</small></div>
             </div>
           </div>
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Nurture Journey:&lt;/strong&gt; Not-ready leads enter a consent-first Marketing4U journey, and clicks bump the deal stage back into the pipeline.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Optimize:&lt;/strong&gt; Improve workflows and reporting.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · NURTURE</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · OPTIMIZE</span></div>
             <div class="w4u-mfc-body">
-              <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-              <div><strong>Nurture Journey</strong><small>Not ready? Marketing4U keeps them warm until they are</small></div>
+              <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
+              <div><strong>Optimize</strong><small>Improve workflows and reporting</small></div>
             </div>
           </div>
         </div>
@@ -415,35 +415,35 @@ get_header();
 
       <div class="w4u-fc-statusbar" aria-live="polite">
         <span class="w4u-fc-live-dot" aria-hidden="true"></span>
-        <p data-fc-caption><strong>Lead pipeline:</strong> Hover or tap any stage above — every enquiry moves from automatic capture and scoring into owned, staged deals with timed follow-up and either a close-ready brief or a nurture journey.</p>
+        <p data-fc-caption><strong>Integration pipeline:</strong> Our process combines CRM planning, API integration, automation, and testing.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: Follow-Up Discipline — Reverse Split Showcase (#split-scale)
+     SECTION 03: Advanced Website-to-CRM Integration — Reverse Split Showcase (#split-scale)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · Follow-Up Discipline</span>
-      <h2 class="section-title" id="split-scale-title">Deals don't die from bad products. <span class="text-gradient">They die from missed follow-ups.</span></h2>
-      <p class="section-copy">Timed tasks, SLA timers and owner accountability make follow-up automatic — reminders fire, escalations surface, and every rep knows exactly what is due today.</p>
+      <span class="eyebrow">03 · Advanced Website-to-CRM Integration</span>
+      <h2 class="section-title" id="split-scale-title">Your website design stays yours. <span class="text-gradient">Your CRM works behind it.</span></h2>
+      <p class="section-copy">CRM4U connects your existing website directly with compatible CRM systems without forcing visitors onto external CRM-branded forms.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>SLA timers on every deal</strong><p>Unanswered leads escalate instead of disappearing. Supervisors see workload, reps see only their own queue.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Activity on every record</strong><p>Calls, messages, emails and notes stay attached to the deal — the next rep picks up with full context.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Native Website Forms</strong><p>Keep your existing website design and enquiry experience.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Secure API Connections</strong><p>Connect validated form data with supported CRM platforms.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Build Follow-Up Discipline <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore CRM Integration <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
 
     <figure class="w4u-split-figure reveal" style="--delay:80ms" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--right w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-scale.svg' ) ); ?>" width="960" height="720" alt="CRM dashboard with pipeline revenue, rep performance and a live activity feed" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-scale.svg' ) ); ?>" width="960" height="720" alt="Developers reviewing a website-to-CRM integration." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-split-badge--left w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>Follow-Up Engine</strong><small>Tasks · SLAs · Activity</small></div>
+        <div><strong>Native Integration</strong><small>Forms · APIs · Security</small></div>
       </figcaption>
     </figure>
   </div>
@@ -456,34 +456,34 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">04 · CRM System Bento Matrix</span>
-        <h2 class="section-title" id="bento-title">A pipeline your team <span class="text-gradient">actually uses.</span></h2>
+        <span class="eyebrow">04 · Advanced CRM Automation Features</span>
+        <h2 class="section-title" id="bento-title">Five powerful features. <span class="text-gradient">One connected sales system.</span></h2>
       </div>
-      <p class="section-copy">Deal board, attribution integrity, qualification scoring and SLA discipline — CRM4U is built for Indian sales teams, on Zoho, owned by you.</p>
+      <p class="section-copy">Organize customer enquiries and sales activities through professional CRM integration.</p>
     </header>
 
     <div class="w4u-bento-grid reveal" style="--delay:80ms" data-spot-group>
       <article class="w4u-bento-card w4u-bento-card--hero w4u-bento-span-7 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <span class="w4u-bento-kicker">01 · Deal Board</span><span class="w4u-bento-pill">₹84.6L Pipeline</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-web"/></svg></span>
+            <span class="w4u-bento-kicker">01 · Connected Feature</span><span class="w4u-bento-pill">Connected</span>
           </div>
-          <h3>See every deal. Miss none.</h3>
-          <p>A drag-and-drop pipeline by stage and owner, with value, cycle time and win rate always visible — the board your morning stand-up actually runs on.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Pipeline value</span><strong>₹84.6L</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>+18.4% vs last month</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Win rate</span><strong>34%</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Qualified leads only</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Avg. sales cycle</span><strong>21 days</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>-6 days vs spreadsheets</small></div></div><div class="w4u-bento-tags"><span>Kanban Board</span><span>Stages &amp; Owners</span><span>Forecast</span></div>
+          <h3>Website Integration</h3>
+          <p>Connect native enquiry forms.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Website Integration</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Connect native enquiry forms.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Lead Management</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize customer records.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Sales Automation</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Assign owners and reminders.</small></div></div><div class="w4u-bento-tags"><span>WhatsApp Integration</span><span>CRM Analytics</span></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-span-5 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
-            <span class="w4u-bento-kicker">02 · Attribution</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span class="w4u-bento-kicker">02 · Connected Feature</span>
           </div>
-          <h3>Know which source sells</h3>
-          <p>UTM, landing page and campaign survive into the deal record, so marketing spend is judged on revenue — not clicks.</p>
-          <div class="w4u-bento-shields" aria-hidden="true"><div class="w4u-bshield"><span>01</span><strong>UTM integrity preserved</strong><em>Active</em></div><div class="w4u-bshield"><span>02</span><strong>Source → deal linkage</strong><em>Live</em></div><div class="w4u-bshield"><span>03</span><strong>Campaign reporting</strong><em>Monthly</em></div></div>
+          <h3>Lead Management</h3>
+          <p>Organize customer records.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Lead Management</span><strong>✓ Included</strong></div><div><span>Organize customer records.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -491,35 +491,35 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-            <span class="w4u-bento-kicker">03 · Qualification</span>
+            <span class="w4u-bento-kicker">03 · Connected Feature</span>
           </div>
-          <h3>Lead scoring &amp; qualification</h3>
-          <p>Intent signals — service asked, budget band, response speed — score leads automatically so reps chase the right ones first.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Intent scoring</span><strong>✓ Live</strong></div><div><span>Duplicate merge</span><strong>✓ Auto</strong></div><div><span>Hot-lead flags</span><strong>✓ Daily</strong></div></div>
+          <h3>Sales Automation</h3>
+          <p>Assign owners and reminders.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Sales Automation</span><strong>✓ Included</strong></div><div><span>Assign owners and reminders.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-            <span class="w4u-bento-kicker">04 · Tasks &amp; SLA</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+            <span class="w4u-bento-kicker">04 · Connected Feature</span>
           </div>
-          <h3>Tasks, reminders &amp; SLA</h3>
-          <p>Follow-up tasks, call reminders and SLA escalation keep every deal moving — with workload balancing across the team.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Follow-up tasks</span><strong>✓ Timed</strong></div><div><span>SLA escalation</span><strong>✓ Active</strong></div><div><span>Workload balancing</span><strong>✓ Fair</strong></div></div>
+          <h3>WhatsApp Integration</h3>
+          <p>Connect supported conversations.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>WhatsApp Integration</span><strong>✓ Included</strong></div><div><span>Connect supported conversations.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-card--accent w4u-bento-span-4 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-            <span class="w4u-bento-kicker">05 · Sync Payload</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <span class="w4u-bento-kicker">05 · Connected Feature</span>
           </div>
-          <h3>Full-context sync payload</h3>
-          <p>Website, WhatsApp, SEO and email leads sync with source, campaign and owner — follow-up starts with context, not a blank name.</p>
-          <div class="w4u-bento-payload" aria-hidden="true"><code>lead_id: CRM-4821</code><code>source_channel: whatsapp</code><code>assigned_owner: priya</code></div>
+          <h3>CRM Analytics</h3>
+          <p>Monitor leads and conversions.</p>
+          <div class="w4u-bento-payload" aria-hidden="true"><code>website_integration: true</code><code>lead_management: true</code><code>sales_automation: true</code><code>crm_analytics: true</code></div>
         </div>
       </article>
     </div>
@@ -534,209 +534,209 @@ get_header();
     <header class="w4u-head reveal">
       <div>
         <span class="eyebrow">05 · Case Studies &amp; Deployments</span>
-        <h2 class="section-title" id="cases-title">10 CRM deployments <span class="text-gradient">one pipeline, zero leaks.</span></h2>
+        <h2 class="section-title" id="cases-title">Professional CRM Integration Solutions <span class="text-gradient">Powerful CRM connections for better business operations.</span></h2>
       </div>
-      <p class="section-copy">Explore 10 real CRM4U deployments — clinic pipelines, unified real-estate leads, multi-city branches and distributor CRM — each on Zoho and owned by the client.</p>
+      <p class="section-copy">Connect important customer touchpoints with your CRM.</p>
     </header>
 
     <div class="w4u-cases-grid reveal" style="--delay:80ms" data-coverflow="cases">
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">01 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Clinic lead pipeline board with owner and stage metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Website CRM integration case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CLINIC · LEAD PIPELINE</span>
-          <h3>A clinic pipeline that stops no-shows and lost enquiries</h3>
-          <p>Enquiries from Google, walk-ins and WhatsApp landed in one pipeline with owners and reminder tasks — booking conversion rose without more ads.</p>
+          <span class="w4u-kicker">PROFESSIONAL CRM INTEGRATION SOLUTIONS</span>
+          <h3>Website CRM Integration</h3>
+          <p>Capture website enquiries directly in your CRM.</p>
           <div class="w4u-case-tags">
-            <span>Lead Pipeline</span>
-            <span>Owners</span>
-            <span>Reminders</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Enquiries lived in five places and follow-up depended on memory.<br><strong>Solution:</strong> One CRM pipeline with owners, stages and timed reminders.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Capture website enquiries directly in your CRM.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">02 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Real estate lead browser with source metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-2.svg' ) ); ?>" width="800" height="500" alt="WhatsApp CRM integration case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">REAL ESTATE · UNIFIED LEADS</span>
-          <h3>Ad, website and WhatsApp leads, unified</h3>
-          <p>Property enquiries from ads, website and WhatsApp merged into one deal record with source and budget band, so reps never re-asked.</p>
+          <span class="w4u-kicker">PROFESSIONAL CRM INTEGRATION SOLUTIONS</span>
+          <h3>WhatsApp CRM Integration</h3>
+          <p>Connect supported WhatsApp enquiries with customer records.</p>
           <div class="w4u-case-tags">
-            <span>Unified Leads</span>
-            <span>Deduplication</span>
-            <span>Budget Bands</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The same buyer appeared three times in three tools.<br><strong>Solution:</strong> Deduplicated capture with source and budget context.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Connect supported WhatsApp enquiries with customer records.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">03 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-3.svg' ) ); ?>" width="800" height="500" alt="SaaS trial pipeline dashboard with conversion metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Sales pipeline automation case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">SAAS · TRIAL AUTOMATION</span>
-          <h3>Trial-to-demo automation that converts</h3>
-          <p>Trial signups triggered onboarding, scoring and demo tasks automatically — sales saw only qualified, warm trials.</p>
+          <span class="w4u-kicker">PROFESSIONAL CRM INTEGRATION SOLUTIONS</span>
+          <h3>Sales Pipeline Automation</h3>
+          <p>Track lead stages, assignments, and follow-ups.</p>
           <div class="w4u-case-tags">
-            <span>Trial Automation</span>
-            <span>Scoring</span>
-            <span>Demo Tasks</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Trials went cold while sales worked a spreadsheet.<br><strong>Solution:</strong> Scored trial pipeline with timed demo tasks.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Track lead stages, assignments, and follow-ups.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">04 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Branch pipeline map with city owner metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-4.svg' ) ); ?>" width="800" height="500" alt="CRM API integration case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">HEALTHCARE · BRANCHES</span>
-          <h3>Multi-city branch tracking without chaos</h3>
-          <p>Ten branches ran one pipeline with city owners and SLA timers — headquarters finally saw every branch's performance in one view.</p>
+          <span class="w4u-kicker">CRM API INTEGRATION &amp; AUTOMATION</span>
+          <h3>CRM API Integration</h3>
+          <p>Connect compatible business applications.</p>
           <div class="w4u-case-tags">
-            <span>Multi-City</span>
-            <span>Branch Owners</span>
-            <span>SLA</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Each branch kept its own register; HQ saw nothing.<br><strong>Solution:</strong> City-routed pipeline with SLA escalation.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Connect compatible business applications.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">05 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Admissions follow-up calendar with counsellor tasks" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Automated lead routing case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">EDUCATION · ADMISSIONS</span>
-          <h3>An admissions board that fills batches</h3>
-          <p>Course, city and exam-date routing put every enquiry with the right counsellor, with fee reminders and follow-up tasks until enrolment.</p>
+          <span class="w4u-kicker">CRM API INTEGRATION &amp; AUTOMATION</span>
+          <h3>Automated Lead Routing</h3>
+          <p>Assign leads using configured rules.</p>
           <div class="w4u-case-tags">
-            <span>Admissions Board</span>
-            <span>Counsellor Routing</span>
-            <span>Fee Reminders</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Peak-season enquiries queued for days.<br><strong>Solution:</strong> Routed admissions pipeline with timed follow-ups.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Assign leads using configured rules.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">06 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Distributor reorder pipeline board" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Lead source tracking case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">B2B · DISTRIBUTOR CRM</span>
-          <h3>Distributor reorders with one record</h3>
-          <p>Dealer reorders, stock promises and margins lived in one CRM record per distributor — no more phone-and-email guesswork.</p>
+          <span class="w4u-kicker">CRM API INTEGRATION &amp; AUTOMATION</span>
+          <h3>Lead Source Tracking</h3>
+          <p>Capture available page and campaign details.</p>
           <div class="w4u-case-tags">
-            <span>Distributor CRM</span>
-            <span>Reorders</span>
-            <span>Margin Context</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Reorders arrived by phone with no audit trail.<br><strong>Solution:</strong> Guided reorder capture synced to the distributor record.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Capture available page and campaign details.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">07 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Service booking calendar with history metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-7.svg' ) ); ?>" width="800" height="500" alt="CRM integration business growth case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">AUTOMOBILE · SERVICE CRM</span>
-          <h3>Service history that sells the next service</h3>
-          <p>Vehicle history, service records and reminders in one CRM made repeat bookings automatic and upsells effortless.</p>
+          <span class="w4u-kicker">WHY CHOOSE CRM4U</span>
+          <h3>CRM Integration That Supports Business Growth</h3>
+          <p>Connect your website, enquiries, and sales activities through one organized CRM workflow.</p>
           <div class="w4u-case-tags">
-            <span>Service CRM</span>
-            <span>History</span>
-            <span>Reminders</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Service records were paper registers; repeats depended on memory.<br><strong>Solution:</strong> Vehicle-linked pipeline with reminder journeys.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Connect your website, enquiries, and sales activities through one organized CRM workflow.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">08 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Report delivery dashboard with follow-up metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Native website experience case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">DIAGNOSTICS · REPORT CRM</span>
-          <h3>Report follow-ups that never slip</h3>
-          <p>Report delivery, read receipts and follow-up nudges tracked per patient, with pending reports escalated by SLA.</p>
+          <span class="w4u-kicker">WHY CHOOSE CRM4U</span>
+          <h3>Native Website Experience</h3>
+          <p>Preserve existing website design.</p>
           <div class="w4u-case-tags">
-            <span>Report Tracking</span>
-            <span>Read Receipts</span>
-            <span>SLA</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Unread reports meant repeated calls and complaints.<br><strong>Solution:</strong> Report-linked pipeline with follow-up nudges.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Preserve existing website design.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">09 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Compliance deadline dashboard with associate metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Advanced lead automation case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CA &amp; ADVISORY · COMPLIANCE</span>
-          <h3>A compliance ledger for every client</h3>
-          <p>Filing deadlines, document checklists and associate tasks in one ledger — no client deadline ever missed again.</p>
+          <span class="w4u-kicker">WHY CHOOSE CRM4U</span>
+          <h3>Advanced Lead Automation</h3>
+          <p>Organize assignments and follow-ups.</p>
           <div class="w4u-case-tags">
-            <span>Compliance Ledger</span>
-            <span>Checklists</span>
-            <span>Deadlines</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Deadlines were tracked in spreadsheets and memory.<br><strong>Solution:</strong> Client-linked compliance pipeline with escalations.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Organize assignments and follow-ups.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">10 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Guest booking pipeline board with return metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-10.svg' ) ); ?>" width="800" height="500" alt="CRM performance insights case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">HOSPITALITY · GUEST CRM</span>
-          <h3>A guest pipeline that returns guests</h3>
-          <p>Enquiries, bookings and stay history in one guest record — seasonal offers reached exactly the right past guests.</p>
+          <span class="w4u-kicker">WHY CHOOSE CRM4U</span>
+          <h3>CRM Performance Insights</h3>
+          <p>Track lead sources and sales activity.</p>
           <div class="w4u-case-tags">
-            <span>Guest CRM</span>
-            <span>Bookings</span>
-            <span>Seasonal Offers</span>
+            <span>CRM API Integration</span>
+            <span>Automated Lead Capture</span>
+            <span>Sales Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Guest history was scattered across booking platforms.<br><strong>Solution:</strong> Unified guest pipeline with seasonal journeys.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Track lead sources and sales activity.</p>
           </div>
         </div>
       </article>
@@ -753,7 +753,7 @@ get_header();
     </div>
 
     <div class="w4u-cases-footer reveal" style="--delay:120ms">
-      <a class="btn btn-primary" href="#contact">Scope Similar CRM Pipeline <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn-primary" href="#contact">Explore CRM Services <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -766,51 +766,51 @@ get_header();
     <header class="w4u-head w4u-head--dark reveal">
       <div>
         <span class="eyebrow eyebrow--light">06 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">One source of truth — <span class="w4u-cyan-grad">and your data stays yours.</span></h2>
+        <h2 class="section-title section-title--light" id="standards-title">Built for better lead tracking, data flow, <span class="w4u-cyan-grad">and sales efficiency.</span></h2>
       </div>
-      <p class="section-copy">Every CRM4U deployment follows three standards. Flip any card to inspect the checklist behind it.</p>
+      <p class="section-copy">Improve customer management through secure connections and structured workflows.</p>
     </header>
 
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · SINGLE SOURCE OF TRUTH</span>
+          <span class="w4u-std-num">01 · CRM API INTEGRATION</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>One record, always current</h3>
-        <p class="w4u-std-summary">Every lead has one master record — enriched, deduplicated and owned. No more conflicting versions across tools.</p>
+        <h3>CRM API Integration</h3>
+        <p class="w4u-std-summary">Connect compatible business applications.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One master record per lead and deal</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Automatic duplicate detection and merge</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Source and campaign preserved on every record</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer records.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Assign owners and reminders.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · PRIVACY &amp; CONSENT</span>
+          <span class="w4u-std-num">02 · AUTOMATED LEAD ROUTING</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Privacy &amp; consent, recorded</h3>
-        <p class="w4u-std-summary">Contact consent, data access and exports are handled with DPDP-aware records and role-based permissions.</p>
+        <h3>Automated Lead Routing</h3>
+        <p class="w4u-std-summary">Assign leads using configured rules.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Consent timestamps on every lead</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Role-based access for agents and managers</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One-click export — your data, always portable</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer records.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Assign owners and reminders.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">03 · FOLLOW-UP DISCIPLINE</span>
+          <span class="w4u-std-num">03 · LEAD SOURCE TRACKING</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Follow-up, enforced by the system</h3>
-        <p class="w4u-std-summary">Tasks, reminders and SLA escalation make follow-up automatic — the system nags, so your team doesn't have to.</p>
+        <h3>Lead Source Tracking</h3>
+        <p class="w4u-std-summary">Capture available page and campaign details.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Timed tasks on every stage change</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>SLA timers with supervisor escalation</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Activity log on every record, forever</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer records.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Assign owners and reminders.</li>
         </ul>
       </article>
 
@@ -825,10 +825,10 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">07 · Architecture &amp; Ownership Bento</span>
-        <h2 class="section-title" id="hbento-title">Built on Zoho — <span class="text-gradient">and handed over 100% yours.</span></h2>
+        <span class="eyebrow">07 · Why Choose CRM4U</span>
+        <h2 class="section-title" id="hbento-title">Build a connected sales system <span class="text-gradient">with advanced CRM integration.</span></h2>
       </div>
-      <p class="section-copy">A transparent look at how a lead moves from any source into an owned, staged deal — while your Zoho workspace, data and automations stay in your own name.</p>
+      <p class="section-copy">Professional CRM integration helps centralize customer information and reduce repetitive work.</p>
     </header>
 
     <div class="w4u-bento-grid w4u-hbento-grid reveal" style="--delay:80ms" data-spot-group>
@@ -839,8 +839,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
             <span class="w4u-bento-kicker">01 · Full Ownership</span>
           </div>
-          <h3>Your Zoho CRM workspace &amp; data — 100% yours</h3>
-          <p>Your CRM4U workspace, users, pipelines and data belong to you — registered under your own Zoho account, with every automation and report documented.</p>
+          <h3>CRM Integration That Supports Business Growth</h3>
+          <p>Connect your website, enquiries, and sales activities through one organized CRM workflow.</p>
           <div class="w4u-hbento-metrics" aria-hidden="true">
             <div><strong>100%</strong><span>Client-Owned CRM</span></div><div><strong>Zoho</strong><span>Powered Platform</span></div><div><strong>Zero</strong><span>Lock-In</span></div>
           </div>
@@ -983,8 +983,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
             <span class="w4u-bento-kicker">02 · Migration</span>
           </div>
-          <h3>Migration from spreadsheets &amp; tools</h3>
-          <p>Leads, deals and history imported cleanly from Excel, Google Sheets or your old CRM — deduplicated, mapped and verified before go-live.</p>
+          <h3>Native Website Experience</h3>
+          <p>Preserve existing website design.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Clean Import</span><i>→</i><b>Verified Mapping</b></div>
         </div>
       </article>
@@ -995,8 +995,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
             <span class="w4u-bento-kicker">03 · Team Access</span>
           </div>
-          <h3>Role-based team access</h3>
-          <p>Agents see their own pipeline, supervisors see all branches, admins manage automations — with workload balancing built in.</p>
+          <h3>Advanced Lead Automation</h3>
+          <p>Organize assignments and follow-ups.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Roles &amp; Permissions</span><i>→</i><b>Workload Balancing</b></div>
         </div>
       </article>
@@ -1007,8 +1007,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
             <span class="w4u-bento-kicker">04 · Reporting</span>
           </div>
-          <h3>Reporting &amp; data export</h3>
-          <p>Pipeline, win-rate and follow-up reports your team actually reads — and one-click export of every record, whenever you want it.</p>
+          <h3>CRM Performance Insights</h3>
+          <p>Track lead sources and sales activity.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Live Reports</span><i>→</i><b>One-Click Export</b></div>
         </div>
       </article>
@@ -1024,15 +1024,15 @@ get_header();
   <div class="container w4u-pfaq-grid">
     <aside class="w4u-pfaq-aside reveal">
       <span class="eyebrow">08 · Frequently Asked Questions</span>
-      <h2 class="section-title" id="faq-title">Five clear answers <span class="text-gradient">before your pipeline goes live.</span></h2>
-      <p class="section-copy">Platform, migration, sources, data and follow-up — the questions every team asks before moving to CRM4U.</p>
+      <h2 class="section-title" id="faq-title">Answers to your most important <span class="text-gradient">CRM questions.</span></h2>
+      <p class="section-copy">Centralize customer information with professional CRM integration and advanced sales automation.</p>
 
       <div class="w4u-pfaq-concierge">
-        <div class="w4u-pfaq-status"><i></i>CRM desk online</div>
-        <strong>Leads scattered across phones and sheets?</strong>
-        <p>Tell us where enquiries land today and we will map one pipeline — sources, owners, stages and SLAs — before anything is built.</p>
+        <div class="w4u-pfaq-status"><i></i>CRM4U desk online</div>
+        <strong>Your leads shouldn’t get lost. Connect every enquiry to a smarter sales workflow.</strong>
+        <p>Centralize customer information with professional CRM integration and advanced sales automation.</p>
         <div class="w4u-pfaq-actions">
-          <a class="btn btn-primary" href="#contact">Plan My CRM Setup <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn-primary" href="#contact">Connect My CRM <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20CRM4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
         </div>
       </div>
@@ -1043,13 +1043,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="true" aria-controls="crm-faq-answer-1">
             <span class="w4u-pfaq-num">01</span>
-            <span class="w4u-pfaq-question">Is CRM4U Zoho, or a custom-built CRM?</span>
+            <span class="w4u-pfaq-question">What are CRM integration services?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-1" aria-hidden="false">
           <div>
-            <p>CRM4U is built on Zoho CRM — the battle-tested platform behind the CRM, with automations, pipelines and reports configured for your sales process. You get Zoho's reliability plus Build4U's setup, integrations and training, without the blank-canvas learning curve.</p>
+            <p>CRM integration connects websites, communication channels, and business applications with CRM systems.</p>
           </div>
         </div>
       </article>
@@ -1058,13 +1058,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-2">
             <span class="w4u-pfaq-num">02</span>
-            <span class="w4u-pfaq-question">Can you migrate us from Excel, Google Sheets or another CRM?</span>
+            <span class="w4u-pfaq-question">What are the best CRM integration practices?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>Yes. We import leads, deals and history with field mapping, deduplication and verification before go-live — and keep your old data readable during transition. Most SME migrations run in days, not months.</p>
+            <p>Secure APIs, accurate field mapping, validation, duplicate handling, and error monitoring.</p>
           </div>
         </div>
       </article>
@@ -1073,13 +1073,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-3">
             <span class="w4u-pfaq-num">03</span>
-            <span class="w4u-pfaq-question">Do website, WhatsApp and ad leads enter automatically?</span>
+            <span class="w4u-pfaq-question">Can CRM4U connect my existing website?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>Yes — website forms, WhatsApp chats via WhatsApp4U, ad leads and SEO enquiries sync automatically with source, campaign and context. Reps pick up owned, staged deals instead of hunting across tools.</p>
+            <p>Yes, where the website and chosen CRM support suitable integration methods.</p>
           </div>
         </div>
       </article>
@@ -1088,13 +1088,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">Do I own my data, and can I export it?</span>
+            <span class="w4u-pfaq-question">Will CRM integration change my website design?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>100%. Your Zoho workspace, users and data are registered in your name, and every record exports with one click. No lock-in: if you ever move, your pipeline moves with you.</p>
+            <p>CRM4U prioritizes native forms that preserve your website's appearance.</p>
           </div>
         </div>
       </article>
@@ -1103,13 +1103,28 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-5">
             <span class="w4u-pfaq-num">05</span>
-            <span class="w4u-pfaq-question">How does CRM4U stop follow-ups from slipping?</span>
+            <span class="w4u-pfaq-question">Can CRM4U automate lead management?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>Stage changes create timed tasks, SLA timers escalate unanswered leads to supervisors, and workload balancing keeps queues fair. The system nags automatically, so follow-up stops depending on memory.</p>
+            <p>Supported workflows can assign leads, create reminders, and track sales activities.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq w4u-pfaq-item">
+        <h3>
+          <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-6">
+            <span class="w4u-pfaq-num">06</span>
+            <span class="w4u-pfaq-question">Can WhatsApp connect with my CRM?</span>
+            <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+          </button>
+        </h3>
+        <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-6" aria-hidden="true" inert>
+          <div>
+            <p>Compatible WhatsApp Business Platform workflows can connect with supported CRM systems.</p>
           </div>
         </div>
       </article>
@@ -1124,11 +1139,11 @@ get_header();
     <div class="w4u-launchpad">
       <div class="w4u-launchpad-copy">
         <span class="eyebrow eyebrow--light">Ready when you are</span>
-        <h2>One pipeline. Every lead. Zero leaks.</h2>
-        <p>Capture, score, own and follow up — on Zoho, in your name, with every automation documented and exportable.</p>
+        <h2>Your leads shouldn’t get lost. Connect every enquiry to a smarter sales workflow.</h2>
+        <p>Centralize customer information with professional CRM integration and advanced sales automation.</p>
       </div>
       <div class="w4u-launchpad-actions">
-        <a class="btn btn-primary" href="#contact">Plan My CRM Setup <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn btn-primary" href="#contact">Start My CRM Project <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         <a class="btn btn-outline-light" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20CRM4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
       </div>
     </div>
