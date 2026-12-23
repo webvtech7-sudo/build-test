@@ -47,14 +47,14 @@ get_header();
 <section class="tech-hero" aria-labelledby="tech-title">
     <div class="container tech-hero-grid">
       <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">Professional Social Media Optimization</span>
-        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful Social Media</span><span>Strategies for Better</span><span class="gradient">Brand Growth.</span></h1>
-        <p class="reveal" style="--delay:120ms">Improve your brand visibility with advanced social media optimization, engaging content, and professional profile management.</p>
+        <span class="eyebrow eyebrow--light reveal">PROFESSIONAL SOCIAL MEDIA OPTIMIZATION SERVICES</span>
+        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful Social Media</span><span>Strategies That Strengthen Your</span><span class="gradient">Brand.</span></h1>
+        <p class="reveal" style="--delay:120ms">Build a professional social media presence with advanced SMO services. SMO4U combines profile optimization, engaging content, and audience-focused strategies to improve brand visibility and meaningful customer interactions.</p>
         <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Grow My Social Presence <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#connected">Explore SMO Services <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         <ul class="tech-hero-points reveal" style="--delay:240ms">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Profile Optimization</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Social Profile Optimization</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Content Strategy</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organic Engagement</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Audience Engagement</li>
         </ul>
       </div>
 
@@ -64,9 +64,9 @@ get_header();
           <div class="console-body">
             <div class="console-head"><strong>Social command centre</strong><span>Illustrative data</span></div>
             <div class="console-metrics">
-              <div class="console-metric"><span>Profile Optimization</span><strong>✓ Built-in</strong><small>Improve business profiles</small></div>
+              <div class="console-metric"><span>Social Profile Optimization</span><strong>✓ Built-in</strong><small>Improve business profiles</small></div>
               <div class="console-metric"><span>Content Strategy</span><strong>✓ Built-in</strong><small>Organize engaging posts</small></div>
-              <div class="console-metric"><span>Organic Engagement</span><strong>✓ Built-in</strong><small>Encourage interactions</small></div>
+              <div class="console-metric"><span>Audience Engagement</span><strong>✓ Built-in</strong><small>Encourage interactions</small></div>
             </div>
             <div class="console-grid">
               <div class="console-panel">
@@ -83,16 +83,16 @@ get_header();
                 <div class="console-panel-head">Connected features <span>Sample</span></div>
                 <div class="console-list">
                   <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-social"/></svg></span><span class="console-list-copy"><strong>Profile Optimization</strong>Improve business profiles</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="console-list-copy"><strong>Content Planning</strong>Organize engaging posts</span><span class="console-list-time">2m</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="console-list-copy"><strong>Scheduled Publishing</strong>Maintain consistency</span><span class="console-list-time">5m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="console-list-copy"><strong>Content Strategy</strong>Develop relevant posts</span><span class="console-list-time">2m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Audience Engagement</strong>Encourage interactions</span><span class="console-list-time">5m</span></div>
                 </div>
                 <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-social"/></svg>Profile Optimization</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
-        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-chart"/></svg>Social Analytics</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
+        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-social"/></svg>Social Profile Optimization</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
+        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-chart"/></svg>Content Strategy</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
         <div class="tech-sample"><span></span>Illustrative Social Studio sample · not actual business performance</div>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
       </div>
@@ -100,7 +100,7 @@ get_header();
   </section>
 
 <!-- ==========================================================================
-     SECTION 01: Social Media Built for Real Brands — Split Showcase (#split-craft)
+     SECTION 01: SOCIAL MEDIA OPTIMIZATION FOR BUSINESSES — Split Showcase (#split-craft)
      ========================================================================== -->
 <section class="w4u-section w4u-split" id="split-craft" aria-labelledby="split-craft-title">
   <div class="container w4u-split-grid">
@@ -115,14 +115,14 @@ get_header();
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · Social Media Built for Real Brands</span>
-      <h2 class="section-title" id="split-craft-title">Build stronger connections <span class="text-gradient">with your audience.</span></h2>
-      <p class="section-copy">The best social media strategies combine consistent branding, relevant content, and meaningful engagement.</p>
+      <span class="eyebrow">01 · SOCIAL MEDIA OPTIMIZATION FOR BUSINESSES</span>
+      <h2 class="section-title" id="split-craft-title">Build stronger connections with <span class="text-gradient">the audience that matters.</span></h2>
+      <p class="section-copy">The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Professional Branding</strong><p>Create a consistent brand identity across social platforms.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Audience Engagement</strong><p>Build meaningful interactions through useful content.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Professional Brand Optimization</strong><p>Create consistent social media profiles with recognizable branding, clear business information, and engaging visuals.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Audience Engagement Strategy</strong><p>Develop relevant content and interaction strategies that help strengthen relationships with your audience.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore SMO Solutions <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore SMO Services <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -135,14 +135,14 @@ get_header();
   <div class="w4u-flow-ambient w4u-flow-ambient--br" aria-hidden="true"></div>
   <div class="container">
     <header class="w4u-flow-head reveal">
-      <span class="eyebrow eyebrow--center">02 · Our Social Media Optimization Process</span>
-      <h2 class="section-title" id="connected-title">Step by step: from social audit to <span class="text-gradient">stronger engagement.</span></h2>
+      <span class="eyebrow eyebrow--center">02 · OUR ADVANCED SOCIAL MEDIA OPTIMIZATION PROCESS</span>
+      <h2 class="section-title" id="connected-title">From social media research to <span class="text-gradient">stronger audience engagement.</span></h2>
       <p class="section-copy">Our process combines audience research, profile optimization, content planning, and performance analysis.</p>
     </header>
 
     <div class="w4u-fc-canvas reveal" style="--delay:80ms">
       <div class="w4u-fc-desktop">
-        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step SMO4U process: 01 Audit leads to 02 Research, then 03 Analyze, then 04 Optimize, then 05A Plan and 05B Monitor">
+        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step SMO4U process: 01 Social Audit leads to 02 Audience Research, then 03 Competitor Analysis, then 04 Profile Optimization, then 05A Content Planning and 05B Performance Monitoring">
           <defs>
             <linearGradient id="smoFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#007BFF"/>
@@ -169,10 +169,10 @@ get_header();
               <polygon class="w4u-fc-arrow" points="272,204.5 283,210 272,215.5"/>
             </g>
 
-            <!-- Arrow: Analyze -->
+            <!-- Arrow: Analysis -->
             <g class="w4u-fc-edge" data-fc-edge="1">
               <rect class="w4u-fc-edge-pill" x="493" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Analyze</text>
+              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Analysis</text>
               <path class="w4u-fc-wire-base" d="M 490 210 H 542"/>
               <path id="w4u-fc-wire-2" class="w4u-fc-wire-glow" d="M 490 210 H 542" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="540,204.5 551,210 540,215.5"/>
@@ -213,7 +213,7 @@ get_header();
           </g>
 
           <!-- STAGE 01: AUDIT -->
-          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Audit:&lt;/strong&gt; Review existing social profiles." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Social Audit:&lt;/strong&gt; Review existing profiles, content, and engagement performance." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
             <rect x="34" y="114" width="96" height="22" rx="11" fill="#E8F3FF"/>
@@ -221,8 +221,8 @@ get_header();
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Audit</text>
-            <text class="w4u-fc-desc" x="34" y="243">Review existing</text>
-            <text class="w4u-fc-desc" x="34" y="260">social profiles</text>
+            <text class="w4u-fc-desc" x="34" y="243">Review existing profiles,</text>
+            <text class="w4u-fc-desc" x="34" y="260">content, and engagement performance.</text>
             <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
             <text class="w4u-fc-tag" x="44" y="297">✓ Audit</text>
             
@@ -230,7 +230,7 @@ get_header();
           </g>
 
           <!-- STAGE 02: RESEARCH -->
-          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Understand audience interests." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Understand customer interests, demographics, and platform preferences." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
             <rect x="302" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
@@ -238,33 +238,33 @@ get_header();
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-users" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Research</text>
-            <text class="w4u-fc-desc" x="302" y="243">Understand audience</text>
-            <text class="w4u-fc-desc" x="302" y="260">interests</text>
+            <text class="w4u-fc-desc" x="302" y="243">Understand customer interests,</text>
+            <text class="w4u-fc-desc" x="302" y="260">demographics, and platform preferences.</text>
             <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
             <text class="w4u-fc-tag" x="312" y="297">✓ Research</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 03: ANALYZE -->
-          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Analyze:&lt;/strong&gt; Study competitor content." tabindex="0">
+          <!-- STAGE 03: ANALYSIS -->
+          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Competitor Analysis:&lt;/strong&gt; Evaluate competitor content strategies and engagement patterns." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="111" height="22" rx="11" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="626" y="128.5" text-anchor="middle">03 · ANALYZE</text>
+            <rect x="570" y="114" width="118" height="22" rx="11" fill="#E8F3FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="629" y="128.5" text-anchor="middle">03 · ANALYSIS</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-chart" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="570" y="222">Analyze</text>
-            <text class="w4u-fc-desc" x="570" y="243">Study competitor</text>
-            <text class="w4u-fc-desc" x="570" y="260">content</text>
+            <text class="w4u-fc-title" x="570" y="222">Analysis</text>
+            <text class="w4u-fc-desc" x="570" y="243">Evaluate competitor content strategies</text>
+            <text class="w4u-fc-desc" x="570" y="260">and engagement patterns.</text>
             <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="297">✓ Analyze</text>
+            <text class="w4u-fc-tag" x="580" y="297">✓ Analysis</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 04: OPTIMIZE -->
-          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Optimize:&lt;/strong&gt; Improve profiles and branding." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Profile Optimization:&lt;/strong&gt; Improve branding, descriptions, links, and business information." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
             <rect x="838" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
@@ -272,8 +272,8 @@ get_header();
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-cursor" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Optimize</text>
-            <text class="w4u-fc-desc" x="838" y="243">Improve profiles</text>
-            <text class="w4u-fc-desc" x="838" y="260">and branding</text>
+            <text class="w4u-fc-desc" x="838" y="243">Improve branding, descriptions,</text>
+            <text class="w4u-fc-desc" x="838" y="260">links, and business information.</text>
             <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
             <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Optimize</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
@@ -281,7 +281,7 @@ get_header();
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Plan:&lt;/strong&gt; Create engaging content calendars." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Content Planning:&lt;/strong&gt; Develop engaging content themes and publishing schedules." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
             <rect x="1118" y="53" width="96" height="20" rx="10" fill="#E7F7EF"/>
@@ -289,13 +289,13 @@ get_header();
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-layers" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Plan</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Create engaging</text>
-            <text class="w4u-fc-desc" x="1172" y="135">content calendars</text>
+            <text class="w4u-fc-desc" x="1172" y="119">Develop engaging content themes</text>
+            <text class="w4u-fc-desc" x="1172" y="135">and publishing schedules.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Monitor:&lt;/strong&gt; Track reach and engagement." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Monitoring:&lt;/strong&gt; Track audience growth, reach, engagement, and content performance." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
             <rect x="1118" y="265" width="118" height="20" rx="10" fill="#E8F3FF"/>
@@ -303,8 +303,8 @@ get_header();
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
             <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Monitor</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Track reach</text>
-            <text class="w4u-fc-desc" x="1172" y="347">and engagement</text>
+            <text class="w4u-fc-desc" x="1172" y="331">Track audience growth, reach,</text>
+            <text class="w4u-fc-desc" x="1172" y="347">engagement, and content performance.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
@@ -312,14 +312,14 @@ get_header();
 
       <!-- Tablet & Mobile Vertical Flowchart -->
       <div class="w4u-fc-mobile" aria-label="Step-by-step SMO4U social media optimization process">
-        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Audit:&lt;/strong&gt; Review existing social profiles.">
+        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Social Audit:&lt;/strong&gt; Review existing profiles, content, and engagement performance.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · AUDIT</span>
             <span class="w4u-mfc-check">✓ Audit</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
-            <div><strong>Audit</strong><small>Review existing social profiles</small></div>
+            <div><strong>Audit</strong><small>Review existing profiles, content, and engagement performance.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
@@ -327,29 +327,29 @@ get_header();
           <span class="w4u-mfc-label">Research</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Understand audience interests.">
+        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Understand customer interests, demographics, and platform preferences.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · RESEARCH</span>
             <span class="w4u-mfc-check">✓ Research</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-            <div><strong>Research</strong><small>Understand audience interests</small></div>
+            <div><strong>Research</strong><small>Understand customer interests, demographics, and platform preferences.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Analyze</span>
+          <span class="w4u-mfc-label">Analysis</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Analyze:&lt;/strong&gt; Study competitor content.">
+        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Competitor Analysis:&lt;/strong&gt; Evaluate competitor content strategies and engagement patterns.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · ANALYZE</span>
-            <span class="w4u-mfc-check">✓ Analyze</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · ANALYSIS</span>
+            <span class="w4u-mfc-check">✓ Analysis</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <div><strong>Analyze</strong><small>Study competitor content</small></div>
+            <div><strong>Analysis</strong><small>Evaluate competitor content strategies and engagement patterns.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
@@ -357,14 +357,14 @@ get_header();
           <span class="w4u-mfc-label">Optimize</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Optimize:&lt;/strong&gt; Improve profiles and branding.">
+        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Profile Optimization:&lt;/strong&gt; Improve branding, descriptions, links, and business information.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · OPTIMIZE</span>
             <span class="w4u-mfc-check w4u-mfc-check--green">✓ Optimize</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
-            <div><strong>Optimize</strong><small>Improve profiles and branding</small></div>
+            <div><strong>Optimize</strong><small>Improve branding, descriptions, links, and business information.</small></div>
           </div>
         </div>
 
@@ -394,20 +394,20 @@ get_header();
         </div>
 
         <div class="w4u-mfc-branches">
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Plan:&lt;/strong&gt; Create engaging content calendars.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Content Planning:&lt;/strong&gt; Develop engaging content themes and publishing schedules.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
             <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · PLAN</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
-              <div><strong>Plan</strong><small>Create engaging content calendars</small></div>
+              <div><strong>Plan</strong><small>Develop engaging content themes and publishing schedules.</small></div>
             </div>
           </div>
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Monitor:&lt;/strong&gt; Track reach and engagement.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Monitoring:&lt;/strong&gt; Track audience growth, reach, engagement, and content performance.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
             <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · MONITOR</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-              <div><strong>Monitor</strong><small>Track reach and engagement</small></div>
+              <div><strong>Monitor</strong><small>Track audience growth, reach, engagement, and content performance.</small></div>
             </div>
           </div>
         </div>
@@ -422,17 +422,17 @@ get_header();
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: Advanced Social Media Strategies — Reverse Split Showcase (#split-scale)
+     SECTION 03: ADVANCED SOCIAL MEDIA OPTIMIZATION STRATEGIES — Reverse Split Showcase (#split-scale)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · Advanced Social Media Strategies</span>
-      <h2 class="section-title" id="split-scale-title">Better content, stronger branding, <span class="text-gradient">smarter engagement.</span></h2>
-      <p class="section-copy">We develop professional social media strategies tailored to your audience and brand identity.</p>
+      <span class="eyebrow">03 · ADVANCED SOCIAL MEDIA OPTIMIZATION STRATEGIES</span>
+      <h2 class="section-title" id="split-scale-title">Better content, stronger branding, <span class="text-gradient">and smarter social engagement.</span></h2>
+      <p class="section-copy">SMO4U develops professional social media strategies based on your brand identity, target audience, and business goals.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Content Planning</strong><p>Create relevant content themes and publishing schedules.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Brand Consistency</strong><p>Maintain recognizable visuals and messaging.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Strategic Content Planning</strong><p>Create engaging content themes, captions, and publishing schedules that support consistent communication.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Professional Brand Consistency</strong><p>Maintain recognizable visuals, messaging, and profile information across relevant social platforms.</p></div>
       </div>
       <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Plan My Social Strategy <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
@@ -456,8 +456,8 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">04 · Advanced Social Media Optimization</span>
-        <h2 class="section-title" id="bento-title">Five powerful features. <span class="text-gradient">One stronger social presence.</span></h2>
+        <span class="eyebrow">04 · ADVANCED SOCIAL MEDIA OPTIMIZATION FEATURES</span>
+        <h2 class="section-title" id="bento-title">Five powerful features. <span class="text-gradient">One stronger social media presence.</span></h2>
       </div>
       <p class="section-copy">Improve your social media performance through professional optimization and audience-focused content.</p>
     </header>
@@ -470,8 +470,8 @@ get_header();
             <span class="w4u-bento-kicker">01 · Connected Feature</span><span class="w4u-bento-pill">Connected</span>
           </div>
           <h3>Profile Optimization</h3>
-          <p>Improve business profiles.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Profile Optimization</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Improve business profiles.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Content Planning</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize engaging posts.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Scheduled Publishing</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Maintain consistency.</small></div></div><div class="w4u-bento-tags"><span>Audience Engagement</span><span>Social Analytics</span></div>
+          <p>Improve social media descriptions, branding, and business information.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Profile Optimization</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Improve business profiles.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Content Strategy</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Develop relevant posts.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Scheduled Publishing</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Maintain consistency.</small></div></div><div class="w4u-bento-tags"><span>Audience Engagement</span><span>Social Analytics</span></div>
         </div>
       </article>
 
@@ -481,9 +481,9 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
             <span class="w4u-bento-kicker">02 · Connected Feature</span>
           </div>
-          <h3>Content Planning</h3>
-          <p>Organize engaging posts.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Content Planning</span><strong>✓ Included</strong></div><div><span>Organize engaging posts.</span><strong>✓</strong></div></div>
+          <h3>Content Strategy</h3>
+          <p>Develop relevant posts, captions, and audience-focused content.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Content Strategy</span><strong>✓ Included</strong></div><div><span>Develop relevant posts, captions, and audience-focused content.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -494,8 +494,8 @@ get_header();
             <span class="w4u-bento-kicker">03 · Connected Feature</span>
           </div>
           <h3>Scheduled Publishing</h3>
-          <p>Maintain consistency.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Scheduled Publishing</span><strong>✓ Included</strong></div><div><span>Maintain consistency.</span><strong>✓</strong></div></div>
+          <p>Maintain a consistent social media presence through organized publishing.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Scheduled Publishing</span><strong>✓ Included</strong></div><div><span>Maintain a consistent social media presence through organized publishing.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -506,8 +506,8 @@ get_header();
             <span class="w4u-bento-kicker">04 · Connected Feature</span>
           </div>
           <h3>Audience Engagement</h3>
-          <p>Encourage interactions.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Audience Engagement</span><strong>✓ Included</strong></div><div><span>Encourage interactions.</span><strong>✓</strong></div></div>
+          <p>Encourage meaningful interactions and stronger brand connections.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Audience Engagement</span><strong>✓ Included</strong></div><div><span>Encourage meaningful interactions and stronger brand connections.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -518,8 +518,8 @@ get_header();
             <span class="w4u-bento-kicker">05 · Connected Feature</span>
           </div>
           <h3>Social Analytics</h3>
-          <p>Monitor content performance.</p>
-          <div class="w4u-bento-payload" aria-hidden="true"><code>profile_optimization: true</code><code>content_planning: true</code><code>scheduled_publishing: true</code><code>social_analytics: true</code></div>
+          <p>Monitor reach, engagement, audience growth, and content performance.</p>
+          <div class="w4u-bento-payload" aria-hidden="true"><code>profile_optimization: true</code><code>content_strategy: true</code><code>scheduled_publishing: true</code><code>social_analytics: true</code></div>
         </div>
       </article>
     </div>
@@ -543,200 +543,200 @@ get_header();
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">01 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Instagram optimization case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Instagram Optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA SOLUTIONS</span>
+          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA OPTIMIZATION SOLUTIONS</span>
           <h3>Instagram Optimization</h3>
-          <p>Improve profile visibility, captions, and content presentation.</p>
+          <p>Improve Instagram profile presentation, content relevance, captions, and engagement opportunities.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Improve profile visibility, captions, and content presentation.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Improve Instagram profile presentation, content relevance, captions, and engagement opportunities.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">02 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Facebook optimization case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Facebook Optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA SOLUTIONS</span>
+          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA OPTIMIZATION SOLUTIONS</span>
           <h3>Facebook Optimization</h3>
-          <p>Optimize business pages, branding, and audience engagement.</p>
+          <p>Strengthen your Facebook business presence with professional branding, relevant content, and page optimization.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Optimize business pages, branding, and audience engagement.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Strengthen your Facebook business presence with professional branding, relevant content, and page optimization.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">03 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-3.svg' ) ); ?>" width="800" height="500" alt="LinkedIn optimization case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-3.svg' ) ); ?>" width="800" height="500" alt="LinkedIn Optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA SOLUTIONS</span>
+          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA OPTIMIZATION SOLUTIONS</span>
           <h3>LinkedIn Optimization</h3>
-          <p>Strengthen professional branding and B2B communication.</p>
+          <p>Improve professional visibility through optimized company information, B2B content, and brand communication.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Strengthen professional branding and B2B communication.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Improve professional visibility through optimized company information, B2B content, and brand communication.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">04 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Content quality case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Engaging Content Strategy case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE</span>
-          <h3>Content Quality</h3>
-          <p>Create relevant posts aligned with audience interests.</p>
+          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE OPTIMIZATION</span>
+          <h3>Engaging Content Strategy</h3>
+          <p>Develop relevant posts and content formats aligned with audience interests.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Create relevant posts aligned with audience interests.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Develop relevant posts and content formats aligned with audience interests.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">05 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Profile optimization case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Professional Profile Optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE</span>
-          <h3>Profile Optimization</h3>
-          <p>Maintain complete and professional social profiles.</p>
+          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE OPTIMIZATION</span>
+          <h3>Professional Profile Optimization</h3>
+          <p>Maintain complete profiles and consistent brand messaging.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Maintain complete and professional social profiles.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Maintain complete profiles and consistent brand messaging.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">06 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Engagement insights case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Performance Insights case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE</span>
-          <h3>Engagement Insights</h3>
-          <p>Track interactions and identify improvement opportunities.</p>
+          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE OPTIMIZATION</span>
+          <h3>Performance Insights</h3>
+          <p>Evaluate reach, impressions, engagement rates, and content performance.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Track interactions and identify improvement opportunities.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Evaluate reach, impressions, engagement rates, and content performance.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">07 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Social media brand support case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Professional social media optimization designed for brand growth case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE SMO4U</span>
-          <h3>Social Media That Supports Your Brand</h3>
-          <p>Improve social profiles, organize content, and strengthen audience engagement.</p>
+          <h3>Professional social media optimization designed for brand growth.</h3>
+          <p>SMO4U combines advanced content planning, profile optimization, and audience research to strengthen your social media presence.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Improve social profiles, organize content, and strengthen audience engagement.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> SMO4U combines advanced content planning, profile optimization, and audience research to strengthen your social media presence.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">08 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Professional profile management case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Consistent Brand Identity case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE SMO4U</span>
-          <h3>Professional Profile Management</h3>
-          <p>Maintain consistent branding.</p>
+          <h3>Consistent Brand Identity</h3>
+          <p>Maintain professional branding across platforms.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Maintain consistent branding.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Maintain professional branding across platforms.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">09 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Advanced content planning case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Audience-Focused Content case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE SMO4U</span>
-          <h3>Advanced Content Planning</h3>
-          <p>Organize relevant social content.</p>
+          <h3>Audience-Focused Content</h3>
+          <p>Create relevant posts that support meaningful engagement.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Organize relevant social content.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Create relevant posts that support meaningful engagement.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">10 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Performance monitoring case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Data-Driven Improvements case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE SMO4U</span>
-          <h3>Performance Monitoring</h3>
-          <p>Review reach and engagement.</p>
+          <h3>Data-Driven Improvements</h3>
+          <p>Use social media insights to refine your content strategy.</p>
           <div class="w4u-case-tags">
-            <span>Profile Optimization</span>
+            <span>Social Profile Optimization</span>
             <span>Content Strategy</span>
-            <span>Organic Engagement</span>
+            <span>Audience Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Review reach and engagement.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine relevant content, consistent branding, and authentic engagement. We help businesses optimize their social profiles and communicate more effectively with their target audiences.<br><strong>Solution:</strong> Use social media insights to refine your content strategy.</p>
           </div>
         </div>
       </article>
@@ -766,7 +766,7 @@ get_header();
     <header class="w4u-head w4u-head--dark reveal">
       <div>
         <span class="eyebrow eyebrow--light">06 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">Built for better content, reach, <span class="w4u-cyan-grad">and engagement.</span></h2>
+        <h2 class="section-title section-title--light" id="standards-title">Built for better content, audience reach, <span class="w4u-cyan-grad">and engagement.</span></h2>
       </div>
       <p class="section-copy">Improve your social media presence with consistent content and professional optimization practices.</p>
     </header>
@@ -774,43 +774,43 @@ get_header();
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · CONTENT QUALITY</span>
+          <span class="w4u-std-num">01 · ENGAGING CONTENT STRATEGY</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Content Quality</h3>
-        <p class="w4u-std-summary">Create relevant posts aligned with audience interests.</p>
+        <h3>Engaging Content Strategy</h3>
+        <p class="w4u-std-summary">Develop relevant posts and content formats aligned with audience interests.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve business profiles.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize engaging posts.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain consistency.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve social media descriptions, branding, and business information.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Develop relevant posts, captions, and audience-focused content.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain a consistent social media presence through organized publishing.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · PROFILE OPTIMIZATION</span>
+          <span class="w4u-std-num">02 · PROFESSIONAL PROFILE OPTIMIZATION</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Profile Optimization</h3>
-        <p class="w4u-std-summary">Maintain complete and professional social profiles.</p>
+        <h3>Professional Profile Optimization</h3>
+        <p class="w4u-std-summary">Maintain complete profiles and consistent brand messaging.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve business profiles.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize engaging posts.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain consistency.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve social media descriptions, branding, and business information.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Develop relevant posts, captions, and audience-focused content.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain a consistent social media presence through organized publishing.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">03 · ENGAGEMENT INSIGHTS</span>
+          <span class="w4u-std-num">03 · PERFORMANCE INSIGHTS</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Engagement Insights</h3>
-        <p class="w4u-std-summary">Track interactions and identify improvement opportunities.</p>
+        <h3>Performance Insights</h3>
+        <p class="w4u-std-summary">Evaluate reach, impressions, engagement rates, and content performance.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve business profiles.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize engaging posts.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain consistency.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve social media descriptions, branding, and business information.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Develop relevant posts, captions, and audience-focused content.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain a consistent social media presence through organized publishing.</li>
         </ul>
       </article>
 
@@ -1024,8 +1024,8 @@ get_header();
 
       <div class="w4u-pfaq-concierge">
         <div class="w4u-pfaq-status"><i></i>SMO4U desk online</div>
-        <strong>Your brand shouldn’t just post. Make every social connection count.</strong>
-        <p>Strengthen your brand presence with professional SMO and advanced engagement strategies.</p>
+        <strong>Your brand deserves more than regular posts. Build powerful social connections.</strong>
+        <p>Strengthen your social presence with advanced SMO strategies, professional branding, and audience-focused content.</p>
         <div class="w4u-pfaq-actions">
           <a class="btn btn-primary" href="#contact">Grow My Social Presence <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20an%20SMO4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
@@ -1044,7 +1044,7 @@ get_header();
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-1" aria-hidden="false">
           <div>
-            <p>SMO improves social profiles, content relevance, branding, and engagement.</p>
+            <p>SMO services improve social media profiles, branding, content relevance, and audience engagement.</p>
           </div>
         </div>
       </article>
@@ -1053,13 +1053,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-2">
             <span class="w4u-pfaq-num">02</span>
-            <span class="w4u-pfaq-question">What are the best SMO practices?</span>
+            <span class="w4u-pfaq-question">What are the best practices for social media optimization?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>Consistent branding, relevant content, audience research, and performance monitoring.</p>
+            <p>Consistent branding, relevant content, audience research, regular posting, and performance monitoring are important practices.</p>
           </div>
         </div>
       </article>
@@ -1074,7 +1074,7 @@ get_header();
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>SMO can strengthen profile discoverability and engagement opportunities.</p>
+            <p>SMO can strengthen profile discoverability and engagement opportunities, depending on audience behavior and platform algorithms.</p>
           </div>
         </div>
       </article>
@@ -1083,13 +1083,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">Which platforms should my business use?</span>
+            <span class="w4u-pfaq-question">Which social media platforms should my business use?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>Choose platforms based on your audience and business goals.</p>
+            <p>The most suitable platforms depend on your target audience, industry, and business goals.</p>
           </div>
         </div>
       </article>
@@ -1098,13 +1098,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-5">
             <span class="w4u-pfaq-num">05</span>
-            <span class="w4u-pfaq-question">Does SMO include content planning?</span>
+            <span class="w4u-pfaq-question">Does SMO4U include content planning?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>Yes. Content planning can include themes, captions, and publishing schedules.</p>
+            <p>Content planning can include post themes, captions, publishing schedules, and platform-specific strategies.</p>
           </div>
         </div>
       </article>
@@ -1113,13 +1113,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-6">
             <span class="w4u-pfaq-num">06</span>
-            <span class="w4u-pfaq-question">How is SMO performance measured?</span>
+            <span class="w4u-pfaq-question">How do you measure social media performance?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-6" aria-hidden="true" inert>
           <div>
-            <p>Through reach, impressions, engagement, profile visits, and audience growth.</p>
+            <p>Common metrics include reach, impressions, engagement rates, profile visits, and audience growth.</p>
           </div>
         </div>
       </article>
@@ -1134,8 +1134,8 @@ get_header();
     <div class="w4u-launchpad">
       <div class="w4u-launchpad-copy">
         <span class="eyebrow eyebrow--light">Ready when you are</span>
-        <h2>Your brand shouldn’t just post. Make every social connection count.</h2>
-        <p>Strengthen your brand presence with professional SMO and advanced engagement strategies.</p>
+        <h2>Your brand deserves more than regular posts. Build powerful social connections.</h2>
+        <p>Strengthen your social presence with advanced SMO strategies, professional branding, and audience-focused content.</p>
       </div>
       <div class="w4u-launchpad-actions">
         <a class="btn btn-primary" href="#contact">Start My SMO Project <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
