@@ -842,7 +842,7 @@ get_header();
           <h3>Your handles, creatives &amp; audience — 100% yours</h3>
           <p>Social accounts, creative files, brand kit and audience data belong to you — registered under your own logins, with every calendar and template documented.</p>
           <div class="w4u-hbento-metrics" aria-hidden="true">
-            <div><strong>100%</strong><span>Handle &amp; Asset Ownership</span></div><div><strong>4</strong><span>Core Platforms</span></div><div><strong>Pre-Approved</strong><span>Monthly Calendars</span></div>
+            <div><strong>100%</strong><span>Handle &amp; Asset Ownership</span></div><div><strong>4</strong><span>Core Platforms</span></div><div><strong>Approved</strong><span>Monthly Calendars</span></div>
           </div>
           <ul class="w4u-hbento-checks">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own handles, logins &amp; audience data</li>
@@ -929,7 +929,7 @@ get_header();
                 <rect x="278" y="110" width="116" height="116" rx="26" fill="url(#smoHbCore)"/>
                 <rect x="317" y="125" width="38" height="38" rx="12" fill="rgba(255,255,255,.2)"/>
                 <use href="#i-social" x="326" y="134" width="20" height="20" color="#FFFFFF"/>
-                <text x="336" y="185" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">Publishing &amp; DM Hub</text>
+                <text x="336" y="185" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">Social Hub</text>
                 <text x="336" y="203" text-anchor="middle" fill="#D4F1FF" font-family="Inter,sans-serif" font-size="10" font-weight="600">SMO4U · Official APIs</text>
                 <circle cx="278" cy="168" r="4.8" fill="#08243E"/><circle cx="278" cy="168" r="3" fill="#0096C7"/>
                 <circle cx="394" cy="150" r="3.2" fill="#0096C7"/><circle cx="394" cy="168" r="3.4" fill="#00D2FF"/><circle cx="394" cy="186" r="3.2" fill="#00D2FF"/>
@@ -940,30 +940,30 @@ get_header();
                 <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="56" width="38" height="38" rx="12" fill="#102545"/>
                 <use href="#i-social" x="485" y="66" width="18" height="18" color="#7ADFFF"/>
-                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Instagram &amp; Reels</text>
+                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Instagram &amp; Reels</text>
                 <text x="525" y="89" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Carousels · Reels · DM Funnel</text>
                 <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="75" r="3" fill="#00D2FF"/>
               </g>
 
-              <!-- Node: LinkedIn B2B Authority -->
+              <!-- Node: LinkedIn B2B -->
               <g>
                 <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="149" width="38" height="38" rx="12" fill="#102545"/>
                 <use href="#i-users" x="485" y="159" width="18" height="18" color="#7ADFFF"/>
-                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">LinkedIn B2B Authority</text>
+                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">LinkedIn B2B</text>
                 <text x="525" y="182" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Founder · Company · Proof</text>
                 <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="168" r="3" fill="#00D2FF"/>
               </g>
 
-              <!-- Node: CRM4U Lead &amp; Hand-Off -->
+              <!-- Node: CRM4U Lead -->
               <g>
                 <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="242" width="38" height="38" rx="12" fill="#102545"/>
                 <use href="#i-chart" x="485" y="252" width="18" height="18" color="#7ADFFF"/>
-                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">CRM4U Lead &amp; Hand-Off</text>
-                <text x="525" y="275" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">channel · pillar · owner</text>
+                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM4U Lead</text>
+                <text x="525" y="275" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Hand-Off · channel · owner</text>
                 <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="261" r="3" fill="#00D2FF"/>
               </g>

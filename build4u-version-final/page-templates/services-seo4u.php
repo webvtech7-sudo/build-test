@@ -937,19 +937,19 @@ get_header();
                 <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="56" width="38" height="38" rx="12" fill="#173866"/>
                 <use href="#i-search" x="485" y="66" width="18" height="18" color="#7DD3FC"/>
-                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Google SERP #1</text>
+                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Google SERP #1</text>
                 <text x="525" y="89" fill="#93C5FD" font-family="Inter,sans-serif" font-size="10.5">Rich Snippet · Sitelinks</text>
                 <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="75" r="3" fill="#38BDF8"/>
               </g>
 
-              <!-- Node: AI Overview Citation -->
+              <!-- Node: AI Overview -->
               <g>
                 <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="149" width="38" height="38" rx="12" fill="#133D4E"/>
                 <use href="#i-spark" x="485" y="159" width="18" height="18" color="#5EEAD4"/>
-                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">AI Overview Citation</text>
-                <text x="525" y="182" fill="#6EE7B7" font-family="Inter,sans-serif" font-size="10.5">Entity Graph · JSON-LD</text>
+                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">AI Overview</text>
+                <text x="525" y="182" fill="#6EE7B7" font-family="Inter,sans-serif" font-size="10.5">Citation · Entity Graph</text>
                 <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="168" r="3" fill="#00D2FF"/>
               </g>
@@ -959,7 +959,7 @@ get_header();
                 <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="242" width="38" height="38" rx="12" fill="#0F3D2E"/>
                 <use href="#i-chart" x="485" y="252" width="18" height="18" color="#4ADE80"/>
-                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">CRM4U Organic Deal</text>
+                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM4U Organic Deal</text>
                 <text x="525" y="275" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">landing_page · query_cluster</text>
                 <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="261" r="3" fill="#25D366"/>
