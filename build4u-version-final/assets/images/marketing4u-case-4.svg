@@ -4,13 +4,13 @@
       <stop offset="0%" stop-color="#08172E"/><stop offset="55%" stop-color="#0D274B"/><stop offset="100%" stop-color="#091E3A"/>
     </linearGradient>
     <radialGradient id="c304glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(624 110) rotate(135) scale(360 240)">
-      <stop stop-color="#F59E0B" stop-opacity=".28"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop stop-color="#14B8A6" stop-opacity=".28"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="c304acc" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+      <stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#6D28D9"/>
     </linearGradient>
     <linearGradient id="c304bar" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+      <stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#6D28D9"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#c304bg)"/>
@@ -19,21 +19,21 @@
     <path d="M0 90H800M0 180H800M0 270H800M0 360H800M0 450H800"/>
     <path d="M120 0V500M260 0V500M400 0V500M540 0V500M680 0V500"/>
   </g>
-  <text x="54" y="56" fill="#FCD34D" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">HEALTHCARE · RECALLS</text>
+  <text x="54" y="56" fill="#DDD6FE" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">HEALTHCARE · RECALLS</text>
   <text x="54" y="88" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="22" font-weight="700">Checkup recall reminders</text>
   <rect x="54" y="120" width="240" height="330" rx="26" fill="#FFFFFF"/>
-  <rect x="54" y="120" width="240" height="44" rx="22" fill="#EA580C"/>
-  <rect x="54" y="142" width="240" height="22" fill="#EA580C"/>
+  <rect x="54" y="120" width="240" height="44" rx="22" fill="#6D28D9"/>
+  <rect x="54" y="142" width="240" height="22" fill="#6D28D9"/>
   <circle cx="76" cy="142" r="10" fill="#FFFFFF" opacity=".25"/>
   <rect x="94" y="134" width="86" height="9" rx="4.5" fill="#FFFFFF" opacity=".85"/>
   <rect x="94" y="148" width="56" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/>
   <path d="m272 138 l-2.5 2.5 -2.5 -2.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="74" y="186" width="150" height="40" rx="12" fill="#EAF2F8"/>
   <rect x="74" y="236" width="120" height="34" rx="12" fill="#EAF2F8"/>
-  <rect x="140" y="286" width="134" height="46" rx="12" fill="#F59E0B"/>
-  <rect x="120" y="348" width="154" height="34" rx="12" fill="#EA580C"/>
+  <rect x="140" y="286" width="134" height="46" rx="12" fill="#14B8A6"/>
+  <rect x="120" y="348" width="154" height="34" rx="12" fill="#6D28D9"/>
   <rect x="330" y="120" width="416" height="330" rx="20" fill="#F8FBFF"/>
-  <rect x="356" y="144" width="210" height="12" rx="6" fill="#EA580C"/>
+  <rect x="356" y="144" width="210" height="12" rx="6" fill="#6D28D9"/>
   <rect x="356" y="168" width="150" height="9" rx="4.5" fill="#C7D7E8"/>
   <rect x="356" y="196" width="180" height="86" rx="16" fill="#FFFFFF"/>
   <text x="372" y="228" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="24" font-weight="700">98.6%</text>
