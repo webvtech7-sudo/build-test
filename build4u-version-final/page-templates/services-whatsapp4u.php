@@ -934,34 +934,34 @@ get_header();
                 <circle cx="394" cy="150" r="3.2" fill="#25D366"/><circle cx="394" cy="168" r="3.4" fill="#4ADE80"/><circle cx="394" cy="186" r="3.2" fill="#4ADE80"/>
               </g>
 
-              <!-- Node: Meta Template Engine -->
+              <!-- Node: Template Engine -->
               <g>
                 <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="56" width="38" height="38" rx="12" fill="#0F3D2E"/>
                 <use href="#i-message" x="485" y="66" width="18" height="18" color="#4ADE80"/>
-                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Meta Template Engine</text>
+                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Template Engine</text>
                 <text x="525" y="89" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">Approved · Category-Safe</text>
                 <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="75" r="3" fill="#25D366"/>
               </g>
 
-              <!-- Node: Multi-Agent Sales Desk -->
+              <!-- Node: Multi-Agent Desk -->
               <g>
                 <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="149" width="38" height="38" rx="12" fill="#0F3D2E"/>
                 <use href="#i-users" x="485" y="159" width="18" height="18" color="#4ADE80"/>
-                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Multi-Agent Sales Desk</text>
+                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Multi-Agent Desk</text>
                 <text x="525" y="182" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">SLA · Ownership · Roles</text>
                 <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="168" r="3" fill="#25D366"/>
               </g>
 
-              <!-- Node: CRM4U / Zoho Deal Sync -->
+              <!-- Node: CRM / Zoho Sync -->
               <g>
                 <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="242" width="38" height="38" rx="12" fill="#0F3D2E"/>
                 <use href="#i-chart" x="485" y="252" width="18" height="18" color="#4ADE80"/>
-                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">CRM4U / Zoho Deal Sync</text>
+                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM / Zoho Sync</text>
                 <text x="525" y="275" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">wa_id · UTM · Owner</text>
                 <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="261" r="3" fill="#25D366"/>

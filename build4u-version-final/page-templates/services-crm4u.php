@@ -934,7 +934,7 @@ get_header();
                 <rect x="278" y="110" width="116" height="116" rx="26" fill="url(#crmHbCore)"/>
                 <rect x="317" y="125" width="38" height="38" rx="12" fill="rgba(255,255,255,.2)"/>
                 <use href="#i-users" x="326" y="134" width="20" height="20" color="#FFFFFF"/>
-                <text x="336" y="185" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">Pipeline Core</text>
+                <text x="336" y="185" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Pipeline Core</text>
                 <text x="336" y="203" text-anchor="middle" fill="#D4F1FF" font-family="Inter,sans-serif" font-size="10" font-weight="600">CRM4U · Zoho Powered</text>
                 <circle cx="278" cy="168" r="4.8" fill="#08243E"/><circle cx="278" cy="168" r="3" fill="#6366F1"/>
                 <circle cx="394" cy="150" r="3.2" fill="#6366F1"/><circle cx="394" cy="168" r="3.4" fill="#22D3EE"/><circle cx="394" cy="186" r="3.2" fill="#22D3EE"/>
@@ -945,7 +945,7 @@ get_header();
                 <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="56" width="38" height="38" rx="12" fill="#1B1B45"/>
                 <use href="#i-chart" x="485" y="66" width="18" height="18" color="#C7D2FE"/>
-                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Deal Board</text>
+                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Deal Board</text>
                 <text x="525" y="89" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Stages · Owners · Value</text>
                 <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="75" r="3" fill="#6366F1"/>
@@ -956,19 +956,19 @@ get_header();
                 <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="149" width="38" height="38" rx="12" fill="#1B1B45"/>
                 <use href="#i-bell" x="485" y="159" width="18" height="18" color="#C7D2FE"/>
-                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Team Task Desk</text>
+                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Team Task Desk</text>
                 <text x="525" y="182" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Tasks · SLA · Reminders</text>
                 <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="168" r="3" fill="#22D3EE"/>
               </g>
 
-              <!-- Node: Marketing4U Nurture Sync -->
+              <!-- Node: Nurture Sync -->
               <g>
                 <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="242" width="38" height="38" rx="12" fill="#1B1B45"/>
                 <use href="#i-mail" x="485" y="252" width="18" height="18" color="#C7D2FE"/>
-                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Marketing4U Nurture Sync</text>
-                <text x="525" y="275" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">journey · click · stage bump</text>
+                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Nurture Sync</text>
+                <text x="525" y="275" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Marketing4U · click → stage</text>
                 <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="261" r="3" fill="#22D3EE"/>
               </g>

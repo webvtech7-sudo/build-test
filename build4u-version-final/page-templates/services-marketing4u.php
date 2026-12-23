@@ -933,34 +933,34 @@ get_header();
                 <circle cx="394" cy="150" r="3.2" fill="#6D28D9"/><circle cx="394" cy="168" r="3.4" fill="#14B8A6"/><circle cx="394" cy="186" r="3.2" fill="#14B8A6"/>
               </g>
 
-              <!-- Node: Day 0 / 3 / 7 Journey -->
+              <!-- Node: Inbox Journey -->
               <g>
                 <rect x="460" y="38" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="56" width="38" height="38" rx="12" fill="#2A1B4A"/>
                 <use href="#i-mail" x="485" y="66" width="18" height="18" color="#DDD6FE"/>
-                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Day 0 / 3 / 7 Journey</text>
-                <text x="525" y="89" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="10.5">Welcome · Proof · Invite</text>
+                <text x="525" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Inbox Journey</text>
+                <text x="525" y="89" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="10.5">Day 0 · Day 3 · Day 7</text>
                 <circle cx="460" cy="75" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="75" r="3" fill="#14B8A6"/>
               </g>
 
-              <!-- Node: Consent &amp; Reputation Guard -->
+              <!-- Node: Consent Guard -->
               <g>
                 <rect x="460" y="131" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="149" width="38" height="38" rx="12" fill="#2A1B4A"/>
                 <use href="#i-shield" x="485" y="159" width="18" height="18" color="#DDD6FE"/>
-                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">Consent &amp; Reputation Guard</text>
-                <text x="525" y="182" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="10.5">SPF · DKIM · DMARC · Opt-In</text>
+                <text x="525" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Consent Guard</text>
+                <text x="525" y="182" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="10.5">SPF · DKIM · DMARC</text>
                 <circle cx="460" cy="168" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="168" r="3" fill="#14B8A6"/>
               </g>
 
-              <!-- Node: CRM4U Hot-Lead Alert -->
+              <!-- Node: Hot-Lead Alert -->
               <g>
                 <rect x="460" y="224" width="198" height="74" rx="18" fill="#102545"/>
                 <rect x="475" y="242" width="38" height="38" rx="12" fill="#2A1B4A"/>
                 <use href="#i-bell" x="485" y="252" width="18" height="18" color="#DDD6FE"/>
-                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12.5" font-weight="700">CRM4U Hot-Lead Alert</text>
+                <text x="525" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Hot-Lead Alert</text>
                 <text x="525" y="275" fill="#C4B5FD" font-family="Inter,sans-serif" font-size="10.5">deal_stage · rep_alerted</text>
                 <circle cx="460" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="460" cy="261" r="3" fill="#14B8A6"/>
