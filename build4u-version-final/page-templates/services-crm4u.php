@@ -950,7 +950,7 @@ get_header();
                 <rect x="463" y="242" width="38" height="38" rx="12" fill="#1B1B45"/>
                 <use href="#i-mail" x="473" y="252" width="18" height="18" color="#C7D2FE"/>
                 <text x="513" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Nurture Sync</text>
-                <text x="513" y="275" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Marketing4U · click → stage</text>
+                <text x="513" y="275" fill="#A5B4FC" font-family="Inter,sans-serif" font-size="10.5">Marketing4U</text>
                 <circle cx="448" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="448" cy="261" r="3" fill="#22D3EE"/>
               </g>

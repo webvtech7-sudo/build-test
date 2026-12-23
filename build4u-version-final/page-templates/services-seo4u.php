@@ -942,7 +942,7 @@ get_header();
                 <rect x="463" y="242" width="38" height="38" rx="12" fill="#0F3D2E"/>
                 <use href="#i-chart" x="473" y="252" width="18" height="18" color="#4ADE80"/>
                 <text x="513" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM4U Organic Deal</text>
-                <text x="513" y="275" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">landing_page · query_cluster</text>
+                <text x="513" y="275" fill="#86EFAC" font-family="Inter,sans-serif" font-size="10.5">landing_page</text>
                 <circle cx="448" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="448" cy="261" r="3" fill="#25D366"/>
               </g>
