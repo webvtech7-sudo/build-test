@@ -47,14 +47,14 @@ get_header();
 <section class="tech-hero" aria-labelledby="tech-title">
     <div class="container tech-hero-grid">
       <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">Social Media Optimisation · Meta &amp; LinkedIn APIs</span>
-        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Social That Builds</span><span>Trust First,</span><span class="gradient">Then Pipeline.</span></h1>
-        <p class="reveal" style="--delay:120ms">Planned, creative social presence across Instagram, LinkedIn, Facebook and YouTube Shorts — with comment and DM automation that hands real buyers to a human.</p>
-        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Plan My Social Calendar <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#dashboard">Explore the Console <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        <span class="eyebrow eyebrow--light reveal">Professional Social Media Optimization</span>
+        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful Social Media</span><span>Strategies for Better</span><span class="gradient">Brand Growth.</span></h1>
+        <p class="reveal" style="--delay:120ms">Improve your brand visibility with advanced social media optimization, engaging content, and professional profile management.</p>
+        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Grow My Social Presence <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#connected">Explore SMO Services <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         <ul class="tech-hero-points reveal" style="--delay:240ms">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Brand pillars &amp; monthly approval calendars</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Official API scheduling &amp; DM automation</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every enquiry tracked into CRM4U</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Profile Optimization</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Content Strategy</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organic Engagement</li>
         </ul>
       </div>
 
@@ -64,14 +64,14 @@ get_header();
           <div class="console-body">
             <div class="console-head"><strong>Social command centre</strong><span>Illustrative data</span></div>
             <div class="console-metrics">
-              <div class="console-metric"><span>Reach · 30 days</span><strong>+38.0%</strong><small>saves 2.4x posts</small></div>
-              <div class="console-metric"><span>Posts shipped</span><strong>28</strong><small>4 platforms</small></div>
-              <div class="console-metric"><span>DM enquiries</span><strong>96</strong><small>+22.4%</small></div>
+              <div class="console-metric"><span>Profile Optimization</span><strong>✓ Built-in</strong><small>Improve business profiles</small></div>
+              <div class="console-metric"><span>Content Strategy</span><strong>✓ Built-in</strong><small>Organize engaging posts</small></div>
+              <div class="console-metric"><span>Organic Engagement</span><strong>✓ Built-in</strong><small>Encourage interactions</small></div>
             </div>
             <div class="console-grid">
               <div class="console-panel">
-                <div class="console-panel-head">Reach &amp; saves trend <span>Last 30 days</span></div>
-                <div class="console-chart"><svg viewBox="0 0 360 138" preserveAspectRatio="none" role="img" aria-label="Reach &amp; saves trend">
+                <div class="console-panel-head">Reach &amp; engagement <span>Live sample</span></div>
+                <div class="console-chart"><svg viewBox="0 0 360 138" preserveAspectRatio="none" role="img" aria-label="Reach &amp; engagement">
                   <defs><linearGradient id="smoChartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#007BFF"/><stop offset=".55" stop-color="#0096C7"/><stop offset="1" stop-color="#00D2FF"/></linearGradient><linearGradient id="smoAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0096C7" stop-opacity=".3"/><stop offset="1" stop-color="#0096C7" stop-opacity="0"/></linearGradient></defs>
                   <path class="tech-chart-grid" d="M0 24H360M0 56H360M0 88H360M0 120H360"/>
                   <path class="tech-chart-area" d="M0 112C24 112 30 93 54 98S88 112 112 84 148 92 172 66 208 82 232 52 270 62 292 34 330 40 360 16V138H0Z" fill="url(#smoAreaGradient)"/>
@@ -80,19 +80,19 @@ get_header();
                 </svg></div>
               </div>
               <div class="console-panel console-panel--list">
-                <div class="console-panel-head">Live signals <span>Sample</span></div>
+                <div class="console-panel-head">Connected features <span>Sample</span></div>
                 <div class="console-list">
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-message"/></svg></span><span class="console-list-copy"><strong>Comment trigger</strong>“Price?” → DM reply sent</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>New follower</strong>Founder post · LinkedIn</span><span class="console-list-time">2m</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="console-list-copy"><strong>CRM lead</strong>DM → deal created</span><span class="console-list-time">5m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-social"/></svg></span><span class="console-list-copy"><strong>Profile Optimization</strong>Improve business profiles</span><span class="console-list-time">now</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="console-list-copy"><strong>Content Planning</strong>Organize engaging posts</span><span class="console-list-time">2m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="console-list-copy"><strong>Scheduled Publishing</strong>Maintain consistency</span><span class="console-list-time">5m</span></div>
                 </div>
                 <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-social"/></svg>Reach growth</div><div class="tech-float-value">+38% <small>30 days</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
-        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-bolt"/></svg>DM response</div><div class="tech-float-value">&lt;1 min <small>auto-reply</small></div></div>
+        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-social"/></svg>Profile Optimization</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
+        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-chart"/></svg>Social Analytics</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
         <div class="tech-sample"><span></span>Illustrative Social Studio sample · not actual business performance</div>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
       </div>
@@ -100,29 +100,29 @@ get_header();
   </section>
 
 <!-- ==========================================================================
-     SECTION 01: Authority Over Random Posting — Split Showcase (#split-craft)
+     SECTION 01: Social Media Built for Real Brands — Split Showcase (#split-craft)
      ========================================================================== -->
 <section class="w4u-section w4u-split" id="split-craft" aria-labelledby="split-craft-title">
   <div class="container w4u-split-grid">
     <figure class="w4u-split-figure reveal" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--left w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-craft.svg' ) ); ?>" width="960" height="720" alt="Monthly approved content calendar with proof, education and reel post cards" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-craft.svg' ) ); ?>" width="960" height="720" alt="Social media team planning branded content." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>Pillars First</strong><small>Proof · Education · Reels · Insight</small></div>
+        <div><strong>Real Brands</strong><small>Branding · Content · Engagement</small></div>
       </figcaption>
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · Authority Over Random Posting</span>
-      <h2 class="section-title" id="split-craft-title">No more last-minute festival graphics. <span class="text-gradient">Pillars that build authority.</span></h2>
-      <p class="section-copy">We replace random posting with structured brand pillars — proof carousels, short-form reels, founder insights and clear profile conversion paths — planned for the whole month before anything goes live.</p>
+      <span class="eyebrow">01 · Social Media Built for Real Brands</span>
+      <h2 class="section-title" id="split-craft-title">Build stronger connections <span class="text-gradient">with your audience.</span></h2>
+      <p class="section-copy">The best social media strategies combine consistent branding, relevant content, and meaningful engagement.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Four pillars, every month</strong><p>Proof, education, reels and founder insight — each format earns its place instead of filling a feed.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Proof before promotion</strong><p>Real case results and process videos do the selling, so profiles convert visitors into enquiries.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Professional Branding</strong><p>Create a consistent brand identity across social platforms.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Audience Engagement</strong><p>Build meaningful interactions through useful content.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Plan Your Social Pillars <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore SMO Solutions <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -130,19 +130,19 @@ get_header();
 <!-- ==========================================================================
      SECTION 02: End-to-End Flowchart (#connected)
      ========================================================================== -->
-<section class="w4u-section w4u-flow-section" id="connected" aria-labelledby="connected-title" data-fc-default="&lt;strong&gt;Social to pipeline:&lt;/strong&gt; Hover or tap any stage above — every post moves from planned pillar to published native format, automated first response and a human-led CRM lead.">
+<section class="w4u-section w4u-flow-section" id="connected" aria-labelledby="connected-title" data-fc-default="&lt;strong&gt;SMO pipeline:&lt;/strong&gt; Our process combines audience research, profile optimization, content planning, and performance analysis.">
   <div class="w4u-flow-ambient w4u-flow-ambient--tl" aria-hidden="true"></div>
   <div class="w4u-flow-ambient w4u-flow-ambient--br" aria-hidden="true"></div>
   <div class="container">
     <header class="w4u-flow-head reveal">
-      <span class="eyebrow eyebrow--center">02 · End-to-End Social Conversion Flowchart</span>
-      <h2 class="section-title" id="connected-title">Step by step: from calendar to <span class="text-gradient">DM, human and CRM lead.</span></h2>
-      <p class="section-copy">Follow one post through planning, publishing and automation — until a comment becomes a guide, a booking link or a CRM lead with a named owner.</p>
+      <span class="eyebrow eyebrow--center">02 · Our Social Media Optimization Process</span>
+      <h2 class="section-title" id="connected-title">Step by step: from social audit to <span class="text-gradient">stronger engagement.</span></h2>
+      <p class="section-copy">Our process combines audience research, profile optimization, content planning, and performance analysis.</p>
     </header>
 
     <div class="w4u-fc-canvas reveal" style="--delay:80ms">
       <div class="w4u-fc-desktop">
-        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step SMO4U flowchart: 01 Brand Pillars and Calendar leads to 02 Multi-Channel Publish, then 03 Audience Comment or DM Trigger, then 04 Smart Auto-Reply and Intent Filter, then 05A Instant DM Guide and 05B Human Sales Hand-Off plus CRM Lead">
+        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step SMO4U process: 01 Audit leads to 02 Research, then 03 Analyze, then 04 Optimize, then 05A Plan and 05B Monitor">
           <defs>
             <linearGradient id="smoFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#007BFF"/>
@@ -160,28 +160,28 @@ get_header();
           </defs>
 
           <g class="w4u-fc-connectors" aria-hidden="true">
-            <!-- Arrow: Publish -->
+            <!-- Arrow: Research -->
             <g class="w4u-fc-edge" data-fc-edge="0">
               <rect class="w4u-fc-edge-pill" x="225" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="253" y="191.5" text-anchor="middle">Publish</text>
+              <text class="w4u-fc-edge-label" x="253" y="191.5" text-anchor="middle">Research</text>
               <path class="w4u-fc-wire-base" d="M 222 210 H 274"/>
               <path id="w4u-fc-wire-1" class="w4u-fc-wire-glow" d="M 222 210 H 274" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="272,204.5 283,210 272,215.5"/>
             </g>
 
-            <!-- Arrow: Trigger -->
+            <!-- Arrow: Analyze -->
             <g class="w4u-fc-edge" data-fc-edge="1">
               <rect class="w4u-fc-edge-pill" x="493" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Trigger</text>
+              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Analyze</text>
               <path class="w4u-fc-wire-base" d="M 490 210 H 542"/>
               <path id="w4u-fc-wire-2" class="w4u-fc-wire-glow" d="M 490 210 H 542" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="540,204.5 551,210 540,215.5"/>
             </g>
 
-            <!-- Arrow: Auto-Reply -->
+            <!-- Arrow: Optimize -->
             <g class="w4u-fc-edge" data-fc-edge="2">
               <rect class="w4u-fc-edge-pill" x="761" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Auto-Reply</text>
+              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Optimize</text>
               <path class="w4u-fc-wire-base" d="M 758 210 H 810"/>
               <path id="w4u-fc-wire-3" class="w4u-fc-wire-glow" d="M 758 210 H 810" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="808,204.5 819,210 808,215.5"/>
@@ -212,159 +212,159 @@ get_header();
             </g>
           </g>
 
-          <!-- STAGE 01: BRAND PILLARS -->
-          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Brand Pillars &amp;amp; Monthly Calendar:&lt;/strong&gt; Proof, education, reels and insight are planned and approved for the whole month before anything publishes." tabindex="0">
+          <!-- STAGE 01: AUDIT -->
+          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Audit:&lt;/strong&gt; Review existing social profiles." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="155" height="22" rx="11" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="112" y="128.5" text-anchor="middle">01 · BRAND PILLARS</text>
+            <rect x="34" y="114" width="96" height="22" rx="11" fill="#E8F3FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="82" y="128.5" text-anchor="middle">01 · AUDIT</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
-            <use href="#i-layers" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="34" y="222">Pillars &amp; Calendar</text>
-            <text class="w4u-fc-desc" x="34" y="243">Monthly calendar built</text>
-            <text class="w4u-fc-desc" x="34" y="260">around four brand pillars</text>
-            <rect x="34" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="44" y="297">✓ Pre-Approved</text>
+            <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="34" y="222">Audit</text>
+            <text class="w4u-fc-desc" x="34" y="243">Review existing</text>
+            <text class="w4u-fc-desc" x="34" y="260">social profiles</text>
+            <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="44" y="297">✓ Audit</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 02: PUBLISH -->
-          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Multi-Channel Publish:&lt;/strong&gt; Native formats for Instagram, LinkedIn, Facebook and Shorts, scheduled through official platform APIs." tabindex="0">
+          <!-- STAGE 02: RESEARCH -->
+          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Understand audience interests." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
-            <rect x="302" y="114" width="111" height="22" rx="11" fill="#E6F6FA"/>
-            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="358" y="128.5" text-anchor="middle">02 · PUBLISH</text>
+            <rect x="302" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
+            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="361" y="128.5" text-anchor="middle">02 · RESEARCH</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
-            <use href="#i-social" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
-            <text class="w4u-fc-title" x="302" y="222">Multi-Channel Publish</text>
-            <text class="w4u-fc-desc" x="302" y="243">Carousels, reels and posts</text>
-            <text class="w4u-fc-desc" x="302" y="260">scheduled via official APIs</text>
+            <use href="#i-users" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
+            <text class="w4u-fc-title" x="302" y="222">Research</text>
+            <text class="w4u-fc-desc" x="302" y="243">Understand audience</text>
+            <text class="w4u-fc-desc" x="302" y="260">interests</text>
             <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="312" y="297">✓ 28 / Month</text>
+            <text class="w4u-fc-tag" x="312" y="297">✓ Research</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 03: TRIGGER -->
-          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Audience Save, Comment or DM Trigger:&lt;/strong&gt; Keyword comments, saves and DMs are captured the moment they happen — not discovered hours later." tabindex="0">
+          <!-- STAGE 03: ANALYZE -->
+          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Analyze:&lt;/strong&gt; Study competitor content." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
             <rect x="570" y="114" width="111" height="22" rx="11" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="626" y="128.5" text-anchor="middle">03 · TRIGGER</text>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="626" y="128.5" text-anchor="middle">03 · ANALYZE</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
-            <use href="#i-message" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="570" y="222">Save · Comment · DM</text>
-            <text class="w4u-fc-desc" x="570" y="243">Audience signals arrive</text>
-            <text class="w4u-fc-desc" x="570" y="260">on posts and reels</text>
+            <use href="#i-chart" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="570" y="222">Analyze</text>
+            <text class="w4u-fc-desc" x="570" y="243">Study competitor</text>
+            <text class="w4u-fc-desc" x="570" y="260">content</text>
             <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="297">✓ Live Capture</text>
+            <text class="w4u-fc-tag" x="580" y="297">✓ Analyze</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 04: AUTO-REPLY -->
-          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Smart Auto-Reply &amp;amp; Intent Filter:&lt;/strong&gt; Keyword-matched first responses send guides and links instantly, then score intent for human hand-off." tabindex="0">
+          <!-- STAGE 04: OPTIMIZE -->
+          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Optimize:&lt;/strong&gt; Improve profiles and branding." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="133" height="22" rx="11" fill="#E6F6FA"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="904" y="128.5" text-anchor="middle">04 · AUTO-REPLY</text>
+            <rect x="838" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
+            <text class="w4u-fc-badge w4u-fc-badge--deep" x="897" y="128.5" text-anchor="middle">04 · OPTIMIZE</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
-            <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
-            <text class="w4u-fc-title" x="838" y="222">Auto-Reply &amp; Filter</text>
-            <text class="w4u-fc-desc" x="838" y="243">Instant keyword replies</text>
-            <text class="w4u-fc-desc" x="838" y="260">with intent scoring</text>
+            <use href="#i-cursor" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
+            <text class="w4u-fc-title" x="838" y="222">Optimize</text>
+            <text class="w4u-fc-desc" x="838" y="243">Improve profiles</text>
+            <text class="w4u-fc-desc" x="838" y="260">and branding</text>
             <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ &lt;1 min Reply</text>
+            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Optimize</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Instant DM Guide / Link Delivery:&lt;/strong&gt; The buyer gets the price list, brochure or booking link in DM within a minute — no waiting for a human shift." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Plan:&lt;/strong&gt; Create engaging content calendars." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
-            <rect x="1118" y="53" width="126" height="20" rx="10" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--green" x="1181" y="66.5" text-anchor="middle">05A · DM GUIDE</text>
+            <rect x="1118" y="53" width="96" height="20" rx="10" fill="#E7F7EF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--green" x="1166" y="66.5" text-anchor="middle">05A · PLAN</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
-            <use href="#i-mail" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
-            <text class="w4u-fc-title" x="1172" y="100">Instant DM Guide</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Price, brochure or booking</text>
-            <text class="w4u-fc-desc" x="1172" y="135">link delivered instantly</text>
+            <use href="#i-layers" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
+            <text class="w4u-fc-title" x="1172" y="100">Plan</text>
+            <text class="w4u-fc-desc" x="1172" y="119">Create engaging</text>
+            <text class="w4u-fc-desc" x="1172" y="135">content calendars</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Human Sales Hand-Off + CRM4U Lead:&lt;/strong&gt; Genuine buying intent goes to a named salesperson with the post, pillar and channel context attached." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Monitor:&lt;/strong&gt; Track reach and engagement." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
-            <rect x="1118" y="265" width="148" height="20" rx="10" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1192" y="278.5" text-anchor="middle">05B · HUMAN + CRM</text>
+            <rect x="1118" y="265" width="118" height="20" rx="10" fill="#E8F3FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1177" y="278.5" text-anchor="middle">05B · MONITOR</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
-            <use href="#i-users" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="1172" y="312">Human + CRM Lead</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Real buyer questions go to</text>
-            <text class="w4u-fc-desc" x="1172" y="347">a named owner in CRM4U</text>
+            <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="1172" y="312">Monitor</text>
+            <text class="w4u-fc-desc" x="1172" y="331">Track reach</text>
+            <text class="w4u-fc-desc" x="1172" y="347">and engagement</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
       </div>
 
       <!-- Tablet & Mobile Vertical Flowchart -->
-      <div class="w4u-fc-mobile" aria-label="Step-by-step SMO4U social conversion flowchart">
-        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Brand Pillars &amp;amp; Monthly Calendar:&lt;/strong&gt; Proof, education, reels and insight are planned and approved for the whole month before anything publishes.">
+      <div class="w4u-fc-mobile" aria-label="Step-by-step SMO4U social media optimization process">
+        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Audit:&lt;/strong&gt; Review existing social profiles.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · BRAND PILLARS</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Pre-Approved</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · AUDIT</span>
+            <span class="w4u-mfc-check">✓ Audit</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
-            <div><strong>Pillars &amp; Calendar</strong><small>Monthly calendar built around four brand pillars</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <div><strong>Audit</strong><small>Review existing social profiles</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Publish</span>
+          <span class="w4u-mfc-label">Research</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Multi-Channel Publish:&lt;/strong&gt; Native formats for Instagram, LinkedIn, Facebook and Shorts, scheduled through official platform APIs.">
+        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Understand audience interests.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · PUBLISH</span>
-            <span class="w4u-mfc-check">✓ 28 / Month</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · RESEARCH</span>
+            <span class="w4u-mfc-check">✓ Research</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-social"/></svg></span>
-            <div><strong>Multi-Channel Publish</strong><small>Carousels, reels and posts scheduled via official APIs</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <div><strong>Research</strong><small>Understand audience interests</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Trigger</span>
+          <span class="w4u-mfc-label">Analyze</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Audience Save, Comment or DM Trigger:&lt;/strong&gt; Keyword comments, saves and DMs are captured the moment they happen — not discovered hours later.">
+        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Analyze:&lt;/strong&gt; Study competitor content.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · TRIGGER</span>
-            <span class="w4u-mfc-check">✓ Live Capture</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · ANALYZE</span>
+            <span class="w4u-mfc-check">✓ Analyze</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-message"/></svg></span>
-            <div><strong>Save · Comment · DM</strong><small>Audience signals arrive on posts and reels</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <div><strong>Analyze</strong><small>Study competitor content</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Auto-Reply</span>
+          <span class="w4u-mfc-label">Optimize</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Smart Auto-Reply &amp;amp; Intent Filter:&lt;/strong&gt; Keyword-matched first responses send guides and links instantly, then score intent for human hand-off.">
+        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Optimize:&lt;/strong&gt; Improve profiles and branding.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · AUTO-REPLY</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ &lt;1 min Reply</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · OPTIMIZE</span>
+            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Optimize</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-            <div><strong>Auto-Reply &amp; Filter</strong><small>Instant keyword replies with intent scoring</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
+            <div><strong>Optimize</strong><small>Improve profiles and branding</small></div>
           </div>
         </div>
 
@@ -372,7 +372,7 @@ get_header();
           <span class="w4u-mfc-stem"></span>
           <div class="w4u-mfc-hub">
             <span class="w4u-mfc-diamond"><svg><use href="#i-bolt"/></svg></span>
-            <span class="w4u-mfc-label">Parallel buyer outcomes</span>
+            <span class="w4u-mfc-label">Final stages</span>
           </div>
           <svg class="w4u-mfc-strands" viewBox="0 0 360 58" fill="none">
             <defs>
@@ -394,20 +394,20 @@ get_header();
         </div>
 
         <div class="w4u-mfc-branches">
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Instant DM Guide / Link Delivery:&lt;/strong&gt; The buyer gets the price list, brochure or booking link in DM within a minute — no waiting for a human shift.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Plan:&lt;/strong&gt; Create engaging content calendars.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · DM GUIDE</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · PLAN</span></div>
             <div class="w4u-mfc-body">
-              <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-              <div><strong>Instant DM Guide</strong><small>Price, brochure or booking link delivered instantly</small></div>
+              <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+              <div><strong>Plan</strong><small>Create engaging content calendars</small></div>
             </div>
           </div>
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Human Sales Hand-Off + CRM4U Lead:&lt;/strong&gt; Genuine buying intent goes to a named salesperson with the post, pillar and channel context attached.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Monitor:&lt;/strong&gt; Track reach and engagement.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · HUMAN + CRM</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · MONITOR</span></div>
             <div class="w4u-mfc-body">
-              <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-              <div><strong>Human + CRM Lead</strong><small>Real buyer questions go to a named owner in CRM4U</small></div>
+              <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
+              <div><strong>Monitor</strong><small>Track reach and engagement</small></div>
             </div>
           </div>
         </div>
@@ -415,35 +415,35 @@ get_header();
 
       <div class="w4u-fc-statusbar" aria-live="polite">
         <span class="w4u-fc-live-dot" aria-hidden="true"></span>
-        <p data-fc-caption><strong>Social to pipeline:</strong> Hover or tap any stage above — every post moves from planned pillar to published native format, automated first response and a human-led CRM lead.</p>
+        <p data-fc-caption><strong>SMO pipeline:</strong> Our process combines audience research, profile optimization, content planning, and performance analysis.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: Cross-Channel Brand Cohesion — Reverse Split Showcase (#split-scale)
+     SECTION 03: Advanced Social Media Strategies — Reverse Split Showcase (#split-scale)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · Cross-Channel Brand Cohesion</span>
-      <h2 class="section-title" id="split-scale-title">One brand voice, <span class="text-gradient">native on every platform.</span></h2>
-      <p class="section-copy">Instagram, LinkedIn, Facebook and YouTube Shorts each get formats native to the platform — while typography, tone and approval workflows stay locked to one brand kit your team can edit.</p>
+      <span class="eyebrow">03 · Advanced Social Media Strategies</span>
+      <h2 class="section-title" id="split-scale-title">Better content, stronger branding, <span class="text-gradient">smarter engagement.</span></h2>
+      <p class="section-copy">We develop professional social media strategies tailored to your audience and brand identity.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Native, not copy-pasted</strong><p>Carousels for Instagram, thought-leadership for LinkedIn, Shorts for discovery — one idea, platform-shaped.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Locked brand kit</strong><p>Fonts, colours and tone guidelines travel with every creative, so freelancers never drift the brand.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Content Planning</strong><p>Create relevant content themes and publishing schedules.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Brand Consistency</strong><p>Maintain recognizable visuals and messaging.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">See the Brand System <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Plan My Social Strategy <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
 
     <figure class="w4u-split-figure reveal" style="--delay:80ms" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--right w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-scale.svg' ) ); ?>" width="960" height="720" alt="Social profile with follow and link-in-bio beside a thirty day reach and saves chart" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-scale.svg' ) ); ?>" width="960" height="720" alt="Team reviewing social media content on a large display." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-split-badge--left w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>One Brand, Every Feed</strong><small>IG · LinkedIn · FB · Shorts</small></div>
+        <div><strong>Advanced SMO Strategies</strong><small>Content · Branding · Engagement</small></div>
       </figcaption>
     </figure>
   </div>
@@ -456,10 +456,10 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">04 · Social Studio Bento Matrix</span>
-        <h2 class="section-title" id="bento-title">Social, run like a studio — <span class="text-gradient">not a side task.</span></h2>
+        <span class="eyebrow">04 · Advanced Social Media Optimization</span>
+        <h2 class="section-title" id="bento-title">Five powerful features. <span class="text-gradient">One stronger social presence.</span></h2>
       </div>
-      <p class="section-copy">Content engine, official automation, profile funnels and one locked brand kit — every social surface planned, measured and handed over in your name.</p>
+      <p class="section-copy">Improve your social media performance through professional optimization and audience-focused content.</p>
     </header>
 
     <div class="w4u-bento-grid reveal" style="--delay:80ms" data-spot-group>
@@ -467,47 +467,47 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-social"/></svg></span>
-            <span class="w4u-bento-kicker">01 · Content Engine</span><span class="w4u-bento-pill">28 Posts / Month</span>
+            <span class="w4u-bento-kicker">01 · Connected Feature</span><span class="w4u-bento-pill">Connected</span>
           </div>
-          <h3>A pillar mix that earns attention</h3>
-          <p>Proof and case studies, educational carousels and short-form reels — planned as one system across four platforms, not improvised post by post.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Proof &amp; case studies</span><strong>38%</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Results-led carousels</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Educational carousels</span><strong>34%</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Buyer questions answered</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Short-form reels</span><strong>28%</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Discovery-first video</small></div></div><div class="w4u-bento-tags"><span>Instagram</span><span>LinkedIn</span><span>Facebook</span><span>YouTube Shorts</span></div>
+          <h3>Profile Optimization</h3>
+          <p>Improve business profiles.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Profile Optimization</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Improve business profiles.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Content Planning</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize engaging posts.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Scheduled Publishing</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Maintain consistency.</small></div></div><div class="w4u-bento-tags"><span>Audience Engagement</span><span>Social Analytics</span></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-span-5 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-            <span class="w4u-bento-kicker">02 · Official Automation</span>
-          </div>
-          <h3>Scheduling &amp; DM automation, done safely</h3>
-          <p>Scheduled through official Meta and LinkedIn APIs. Keyword comments get instant replies and a human takes over the moment a real question appears.</p>
-          <div class="w4u-bento-shields" aria-hidden="true"><div class="w4u-bshield"><span>01</span><strong>Official API scheduling</strong><em>Active</em></div><div class="w4u-bshield"><span>02</span><strong>Keyword DM replies</strong><em>Instant</em></div><div class="w4u-bshield"><span>03</span><strong>Human takeover</strong><em>Seamless</em></div></div>
-        </div>
-      </article>
-
-      <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
-        <div class="w4u-bento-inner">
-          <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
-            <span class="w4u-bento-kicker">03 · Profile Funnel</span>
-          </div>
-          <h3>Profiles built to convert</h3>
-          <p>Clear positioning, highlights and UTM-routed links turn profile visitors into tracked website and CRM enquiries.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Bio positioning</span><strong>✓ Live</strong></div><div><span>UTM link routing</span><strong>✓ Tracked</strong></div><div><span>Highlight paths</span><strong>✓ Set</strong></div></div>
-        </div>
-      </article>
-
-      <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
-        <div class="w4u-bento-inner">
-          <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
-            <span class="w4u-bento-kicker">04 · Brand Kit</span>
+            <span class="w4u-bento-kicker">02 · Connected Feature</span>
           </div>
-          <h3>One visual system, everywhere</h3>
-          <p>Typography, grid rhythm and tone guidelines travel with every creative — so any contributor keeps the brand intact.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Type &amp; colour system</span><strong>✓ Locked</strong></div><div><span>Tone guidelines</span><strong>✓ Written</strong></div><div><span>Editable templates</span><strong>✓ Yours</strong></div></div>
+          <h3>Content Planning</h3>
+          <p>Organize engaging posts.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Content Planning</span><strong>✓ Included</strong></div><div><span>Organize engaging posts.</span><strong>✓</strong></div></div>
+        </div>
+      </article>
+
+      <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
+        <div class="w4u-bento-inner">
+          <div class="w4u-bento-top">
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <span class="w4u-bento-kicker">03 · Connected Feature</span>
+          </div>
+          <h3>Scheduled Publishing</h3>
+          <p>Maintain consistency.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Scheduled Publishing</span><strong>✓ Included</strong></div><div><span>Maintain consistency.</span><strong>✓</strong></div></div>
+        </div>
+      </article>
+
+      <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
+        <div class="w4u-bento-inner">
+          <div class="w4u-bento-top">
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span class="w4u-bento-kicker">04 · Connected Feature</span>
+          </div>
+          <h3>Audience Engagement</h3>
+          <p>Encourage interactions.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Audience Engagement</span><strong>✓ Included</strong></div><div><span>Encourage interactions.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -515,11 +515,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <span class="w4u-bento-kicker">05 · CRM Attribution</span>
+            <span class="w4u-bento-kicker">05 · Connected Feature</span>
           </div>
-          <h3>Social-to-CRM attribution packet</h3>
-          <p>Every DM lead arrives with channel, post pillar and owner — so social performance is measured in deals, not likes.</p>
-          <div class="w4u-bento-payload" aria-hidden="true"><code>channel: instagram_dm</code><code>post_pillar: proof</code><code>crm_owner: priya</code></div>
+          <h3>Social Analytics</h3>
+          <p>Monitor content performance.</p>
+          <div class="w4u-bento-payload" aria-hidden="true"><code>profile_optimization: true</code><code>content_planning: true</code><code>scheduled_publishing: true</code><code>social_analytics: true</code></div>
         </div>
       </article>
     </div>
@@ -534,209 +534,209 @@ get_header();
     <header class="w4u-head reveal">
       <div>
         <span class="eyebrow">05 · Case Studies &amp; Deployments</span>
-        <h2 class="section-title" id="cases-title">10 social deployments <span class="text-gradient">from pillars to pipeline.</span></h2>
+        <h2 class="section-title" id="cases-title">Professional Social Media Solutions <span class="text-gradient">Social media optimization for your top platforms.</span></h2>
       </div>
-      <p class="section-copy">Explore 10 real SMO4U deployments — LinkedIn authority, portfolio carousels, launch funnels and local community growth — each planned monthly and owned by the client.</p>
+      <p class="section-copy">Strengthen your presence across platforms relevant to your audience.</p>
     </header>
 
     <div class="w4u-cases-grid reveal" style="--delay:80ms" data-coverflow="cases">
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">01 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-1.svg' ) ); ?>" width="800" height="500" alt="LinkedIn founder profile with reach chart and engagement metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Instagram optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">B2B FOUNDER · LINKEDIN</span>
-          <h3>A founder authority engine that books conversations</h3>
-          <p>LinkedIn thought-leadership and company updates turned a quiet profile into a steady pipeline of B2B conversations.</p>
+          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA SOLUTIONS</span>
+          <h3>Instagram Optimization</h3>
+          <p>Improve profile visibility, captions, and content presentation.</p>
           <div class="w4u-case-tags">
-            <span>LinkedIn Authority</span>
-            <span>Founder Content</span>
-            <span>Pipeline</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Posts went up when someone remembered — reach and enquiries were flat.<br><strong>Solution:</strong> A 28-post monthly pillar plan with founder insights and case proof.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Improve profile visibility, captions, and content presentation.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">02 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Architecture portfolio carousel beside pipeline metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Facebook optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">ARCHITECTURE · PORTFOLIO</span>
-          <h3>Portfolio carousels that win site visits</h3>
-          <p>Project walkthroughs and before-after carousels with clear next steps turned profile visits into site-visit bookings.</p>
+          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA SOLUTIONS</span>
+          <h3>Facebook Optimization</h3>
+          <p>Optimize business pages, branding, and audience engagement.</p>
           <div class="w4u-case-tags">
-            <span>Portfolio Carousels</span>
-            <span>Site Visits</span>
-            <span>Instagram</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Beautiful work was invisible outside referrals.<br><strong>Solution:</strong> Proof-led carousels paired with a UTM-routed booking link.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Optimize business pages, branding, and audience engagement.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">03 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Clinic reel phone with saves and DM reply metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-3.svg' ) ); ?>" width="800" height="500" alt="LinkedIn optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">HEALTHCARE · REELS</span>
-          <h3>Educational reels patients actually save</h3>
-          <p>Specialist-led reels answering real patient questions built saves and DMs that routed into the clinic's booking desk.</p>
+          <span class="w4u-kicker">PROFESSIONAL SOCIAL MEDIA SOLUTIONS</span>
+          <h3>LinkedIn Optimization</h3>
+          <p>Strengthen professional branding and B2B communication.</p>
           <div class="w4u-case-tags">
-            <span>Educational Reels</span>
-            <span>Saves</span>
-            <span>DM Routing</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Generic health tips earned views but no bookings.<br><strong>Solution:</strong> Answer-first reels with keyword DM replies for price and slots.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Strengthen professional branding and B2B communication.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">04 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Launch comment funnel with DM delivery metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Content quality case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">D2C · PRODUCT LAUNCH</span>
-          <h3>A comment-to-DM launch funnel</h3>
-          <p>Launch posts with a keyword comment trigger delivered price and order links instantly — sales without a single ad click.</p>
+          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE</span>
+          <h3>Content Quality</h3>
+          <p>Create relevant posts aligned with audience interests.</p>
           <div class="w4u-case-tags">
-            <span>Comment-to-DM</span>
-            <span>Launch Funnel</span>
-            <span>UTM</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Launch posts reached followers but sales depended on ads.<br><strong>Solution:</strong> Keyword-triggered DM delivery with CRM lead capture.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Create relevant posts aligned with audience interests.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">05 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Property walkthrough calendar with booking follow-ups" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Profile optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">REAL ESTATE · WALKTHROUGHS</span>
-          <h3>Walkthrough reels that spot-light localities</h3>
-          <p>Short walkthroughs of projects and neighbourhoods drove locality searches and site-visit enquiries for every micro-market.</p>
+          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE</span>
+          <h3>Profile Optimization</h3>
+          <p>Maintain complete and professional social profiles.</p>
           <div class="w4u-case-tags">
-            <span>Walkthrough Reels</span>
-            <span>Locality Spotlights</span>
-            <span>Site Visits</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Listings looked identical across builders.<br><strong>Solution:</strong> Locality-first reels with guided DM replies for brochures.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Maintain complete and professional social profiles.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">06 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Hospitality story dashboard with booking metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Engagement insights case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">HOSPITALITY · STORY CALENDAR</span>
-          <h3>Visual storytelling that fills direct bookings</h3>
-          <p>A monthly story calendar of dining, rooms and experiences drove direct bookings and repeat guest enquiries.</p>
+          <span class="w4u-kicker">SOCIAL MEDIA CONTENT &amp; PERFORMANCE</span>
+          <h3>Engagement Insights</h3>
+          <p>Track interactions and identify improvement opportunities.</p>
           <div class="w4u-case-tags">
-            <span>Story Calendar</span>
-            <span>Direct Bookings</span>
-            <span>Hospitality</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Social was decorative; bookings came from OTAs.<br><strong>Solution:</strong> Experience-led storytelling with direct reservation DM paths.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Track interactions and identify improvement opportunities.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">07 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Coaching outcome dashboard with enrolment metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Social media brand support case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">EDUCATION · OUTCOMES</span>
-          <h3>Student outcome series that fills batches</h3>
-          <p>Outcome stories and campus-life reels turned a coaching brand into proof parents could trust before enrolling.</p>
+          <span class="w4u-kicker">WHY CHOOSE SMO4U</span>
+          <h3>Social Media That Supports Your Brand</h3>
+          <p>Improve social profiles, organize content, and strengthen audience engagement.</p>
           <div class="w4u-case-tags">
-            <span>Outcome Series</span>
-            <span>Admissions</span>
-            <span>Reels</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Admission posts chased discounts, not trust.<br><strong>Solution:</strong> Proof-first series with counsellor DM routing by course.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Improve social profiles, organize content, and strengthen audience engagement.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">08 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Industrial pipeline board for factory-proof enquiries" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Professional profile management case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">INDUSTRIAL · FACTORY PROOF</span>
-          <h3>Factory-proof LinkedIn for B2B buyers</h3>
-          <p>Production-floor proof and spec-led carousels made an industrial manufacturer credible to procurement teams.</p>
+          <span class="w4u-kicker">WHY CHOOSE SMO4U</span>
+          <h3>Professional Profile Management</h3>
+          <p>Maintain consistent branding.</p>
           <div class="w4u-case-tags">
-            <span>Factory Proof</span>
-            <span>LinkedIn B2B</span>
-            <span>Specs</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Buyers could not verify capability from a brochure PDF.<br><strong>Solution:</strong> Proof carousels with spec sheets delivered by DM on request.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Maintain consistent branding.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">09 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-9.svg' ) ); ?>" width="800" height="500" alt="CA clarity carousel dashboard with engagement metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Advanced content planning case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CA &amp; ADVISORY · CLARITY</span>
-          <h3>Clarity carousels that simplify compliance</h3>
-          <p>Step-by-step GST and filing carousels built trust with SME owners and routed document questions to the right associate.</p>
+          <span class="w4u-kicker">WHY CHOOSE SMO4U</span>
+          <h3>Advanced Content Planning</h3>
+          <p>Organize relevant social content.</p>
           <div class="w4u-case-tags">
-            <span>Clarity Carousels</span>
-            <span>Compliance</span>
-            <span>Associate Routing</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Compliance content was jargon-heavy and ignored.<br><strong>Solution:</strong> Plain-English carousels with DM checklists and human follow-up.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Organize relevant social content.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">10 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Local community map with store growth metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/smo4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Performance monitoring case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">RETAIL · LOCAL GROWTH</span>
-          <h3>Multi-store community growth, locally</h3>
-          <p>Store-specific stories and community offers grew each branch's following and drove in-store visits by neighbourhood.</p>
+          <span class="w4u-kicker">WHY CHOOSE SMO4U</span>
+          <h3>Performance Monitoring</h3>
+          <p>Review reach and engagement.</p>
           <div class="w4u-case-tags">
-            <span>Multi-Store</span>
-            <span>Local Community</span>
-            <span>Offers</span>
+            <span>Profile Optimization</span>
+            <span>Content Strategy</span>
+            <span>Organic Engagement</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> One generic account ignored every neighbourhood.<br><strong>Solution:</strong> Per-store content lanes with local offers and visit tracking.</p>
+            <p><strong>Challenge:</strong> The best social media strategies combine consistent branding, relevant content, and meaningful engagement.<br><strong>Solution:</strong> Review reach and engagement.</p>
           </div>
         </div>
       </article>
@@ -753,7 +753,7 @@ get_header();
     </div>
 
     <div class="w4u-cases-footer reveal" style="--delay:120ms">
-      <a class="btn btn-primary" href="#contact">Scope Similar Social Growth <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn-primary" href="#contact">Explore SMO Services <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -766,51 +766,51 @@ get_header();
     <header class="w4u-head w4u-head--dark reveal">
       <div>
         <span class="eyebrow eyebrow--light">06 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">Real engagement, real systems — <span class="w4u-cyan-grad">never rented followers.</span></h2>
+        <h2 class="section-title section-title--light" id="standards-title">Built for better content, reach, <span class="w4u-cyan-grad">and engagement.</span></h2>
       </div>
-      <p class="section-copy">Every SMO4U engagement follows three standards. Flip any card to inspect the checklist behind it.</p>
+      <p class="section-copy">Improve your social media presence with consistent content and professional optimization practices.</p>
     </header>
 
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · BRAND CONSISTENCY</span>
+          <span class="w4u-std-num">01 · CONTENT QUALITY</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>One brand on every feed</h3>
-        <p class="w4u-std-summary">Typography, grid rhythm and tone stay locked to your brand kit — across platforms, contributors and months.</p>
+        <h3>Content Quality</h3>
+        <p class="w4u-std-summary">Create relevant posts aligned with audience interests.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Locked typography, colour and tone guidelines</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One approval workflow for every post</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Editable source templates handed over</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve business profiles.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize engaging posts.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain consistency.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · SAFE AUTOMATION</span>
+          <span class="w4u-std-num">02 · PROFILE OPTIMIZATION</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Official APIs only</h3>
-        <p class="w4u-std-summary">Scheduling and DM automation run through official Meta and LinkedIn APIs. Zero fake followers, pods or engagement farms.</p>
+        <h3>Profile Optimization</h3>
+        <p class="w4u-std-summary">Maintain complete and professional social profiles.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Official Meta &amp; LinkedIn APIs for scheduling</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No purchased followers, likes or pods</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Keyword automation with clear opt-out paths</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve business profiles.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize engaging posts.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain consistency.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">03 · HUMAN CONVERSATION</span>
+          <span class="w4u-std-num">03 · ENGAGEMENT INSIGHTS</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Automated first, human second</h3>
-        <p class="w4u-std-summary">The first reply is instant; the conversation is human. Real buyer questions always reach a named person.</p>
+        <h3>Engagement Insights</h3>
+        <p class="w4u-std-summary">Track interactions and identify improvement opportunities.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Instant keyword replies, then human takeover</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>DM enquiries land in CRM4U with context</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Weekly engagement and visit reporting</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve business profiles.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize engaging posts.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Maintain consistency.</li>
         </ul>
       </article>
 
@@ -825,10 +825,10 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">07 · Studio Handover &amp; Ownership Bento</span>
-        <h2 class="section-title" id="hbento-title">Planned, published — <span class="text-gradient">and handed over 100% yours.</span></h2>
+        <span class="eyebrow">07 · Why Choose SMO4U</span>
+        <h2 class="section-title" id="hbento-title">Build a stronger brand <span class="text-gradient">with smarter social strategies.</span></h2>
       </div>
-      <p class="section-copy">A transparent look at how a monthly calendar becomes native posts, automated first replies and CRM leads — while your handles, creatives and audience stay in your own name.</p>
+      <p class="section-copy">Professional social media optimization combines content, consistency, and audience understanding.</p>
     </header>
 
     <div class="w4u-bento-grid w4u-hbento-grid reveal" style="--delay:80ms" data-spot-group>
@@ -839,8 +839,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
             <span class="w4u-bento-kicker">01 · Full Ownership</span>
           </div>
-          <h3>Your handles, creatives &amp; audience — 100% yours</h3>
-          <p>Social accounts, creative files, brand kit and audience data belong to you — registered under your own logins, with every calendar and template documented.</p>
+          <h3>Social Media That Supports Your Brand</h3>
+          <p>Improve social profiles, organize content, and strengthen audience engagement.</p>
           <div class="w4u-hbento-metrics" aria-hidden="true">
             <div><strong>100%</strong><span>Handle &amp; Asset Ownership</span></div><div><strong>4</strong><span>Core Platforms</span></div><div><strong>Approved</strong><span>Monthly Calendars</span></div>
           </div>
@@ -978,8 +978,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
             <span class="w4u-bento-kicker">02 · Approval Desk</span>
           </div>
-          <h3>Frictionless calendar approval desk</h3>
-          <p>One review link per month — approve, comment or swap posts in minutes. Nothing publishes without your sign-off.</p>
+          <h3>Professional Profile Management</h3>
+          <p>Maintain consistent branding.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>One Review Link</span><i>→</i><b>Your Sign-Off</b></div>
         </div>
       </article>
@@ -990,8 +990,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
             <span class="w4u-bento-kicker">03 · Source Templates</span>
           </div>
-          <h3>Editable source brand templates</h3>
-          <p>Carousels, reel frames and story templates in editable source files — your team can keep creating after handover.</p>
+          <h3>Advanced Content Planning</h3>
+          <p>Organize relevant social content.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Editable Sources</span><i>→</i><b>Brand Kit Included</b></div>
         </div>
       </article>
@@ -1002,8 +1002,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
             <span class="w4u-bento-kicker">04 · Reporting</span>
           </div>
-          <h3>Engagement &amp; visit reporting</h3>
-          <p>Reach, saves, DM enquiries and profile-to-website visits in one monthly report — tied to CRM leads, not vanity likes.</p>
+          <h3>Performance Monitoring</h3>
+          <p>Review reach and engagement.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Meaningful Metrics</span><i>→</i><b>CRM-Linked Leads</b></div>
         </div>
       </article>
@@ -1019,15 +1019,15 @@ get_header();
   <div class="container w4u-pfaq-grid">
     <aside class="w4u-pfaq-aside reveal">
       <span class="eyebrow">08 · Frequently Asked Questions</span>
-      <h2 class="section-title" id="faq-title">Five clear answers <span class="text-gradient">before your first calendar goes live.</span></h2>
-      <p class="section-copy">Platforms, approvals, automation and ownership — the questions every business owner asks before starting social.</p>
+      <h2 class="section-title" id="faq-title">Answers to your most important <span class="text-gradient">SMO questions.</span></h2>
+      <p class="section-copy">Strengthen your brand presence with professional SMO and advanced engagement strategies.</p>
 
       <div class="w4u-pfaq-concierge">
-        <div class="w4u-pfaq-status"><i></i>Social studio desk online</div>
-        <strong>Not sure which platforms fit your buyers?</strong>
-        <p>Tell us who you sell to and we will map the right platform mix, pillars and approval rhythm — before any creative is made.</p>
+        <div class="w4u-pfaq-status"><i></i>SMO4U desk online</div>
+        <strong>Your brand shouldn’t just post. Make every social connection count.</strong>
+        <p>Strengthen your brand presence with professional SMO and advanced engagement strategies.</p>
         <div class="w4u-pfaq-actions">
-          <a class="btn btn-primary" href="#contact">Plan My Social Calendar <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn-primary" href="#contact">Grow My Social Presence <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20an%20SMO4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
         </div>
       </div>
@@ -1038,13 +1038,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="true" aria-controls="smo-faq-answer-1">
             <span class="w4u-pfaq-num">01</span>
-            <span class="w4u-pfaq-question">Which platforms does SMO4U cover, and how do you pick the right ones?</span>
+            <span class="w4u-pfaq-question">What are social media optimization services?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-1" aria-hidden="false">
           <div>
-            <p>Instagram, LinkedIn, Facebook and YouTube Shorts. We pick based on where your buyers actually are — B2B procurement on LinkedIn, local buyers on Instagram, discovery on Shorts — not on a generic 'post everywhere' template.</p>
+            <p>SMO improves social profiles, content relevance, branding, and engagement.</p>
           </div>
         </div>
       </article>
@@ -1053,13 +1053,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-2">
             <span class="w4u-pfaq-num">02</span>
-            <span class="w4u-pfaq-question">How do monthly content calendars and client approvals work?</span>
+            <span class="w4u-pfaq-question">What are the best SMO practices?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>You receive one calendar per month with every post, caption and format planned. Approve, comment or swap in a single review link — nothing publishes without your sign-off, and approved posts schedule through official APIs.</p>
+            <p>Consistent branding, relevant content, audience research, and performance monitoring.</p>
           </div>
         </div>
       </article>
@@ -1068,13 +1068,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-3">
             <span class="w4u-pfaq-num">03</span>
-            <span class="w4u-pfaq-question">How does comment / DM automation hand real buyers to a human?</span>
+            <span class="w4u-pfaq-question">Can SMO improve brand visibility?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>Keyword comments and DMs get an instant first reply — price, brochure or booking link. Buying intent is scored and routed to a named salesperson with the post and pillar attached. Humans always take over real questions.</p>
+            <p>SMO can strengthen profile discoverability and engagement opportunities.</p>
           </div>
         </div>
       </article>
@@ -1083,13 +1083,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">Is organic SMO different from paid ads?</span>
+            <span class="w4u-pfaq-question">Which platforms should my business use?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>Yes. SMO4U builds owned audience, trust and profile conversion paths through planned organic content. Paid ads can amplify winners later, but organic presence compounds — and every enquiry still lands in CRM4U with source context.</p>
+            <p>Choose platforms based on your audience and business goals.</p>
           </div>
         </div>
       </article>
@@ -1098,13 +1098,28 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-5">
             <span class="w4u-pfaq-num">05</span>
-            <span class="w4u-pfaq-question">Do I own the accounts and creative assets?</span>
+            <span class="w4u-pfaq-question">Does SMO include content planning?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>100%. Handles, logins, audience data, editable source templates and the brand kit are all registered in your name and handed over in writing. We manage; you own.</p>
+            <p>Yes. Content planning can include themes, captions, and publishing schedules.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq w4u-pfaq-item">
+        <h3>
+          <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="smo-faq-answer-6">
+            <span class="w4u-pfaq-num">06</span>
+            <span class="w4u-pfaq-question">How is SMO performance measured?</span>
+            <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+          </button>
+        </h3>
+        <div class="faq-a w4u-pfaq-a" id="smo-faq-answer-6" aria-hidden="true" inert>
+          <div>
+            <p>Through reach, impressions, engagement, profile visits, and audience growth.</p>
           </div>
         </div>
       </article>
@@ -1119,11 +1134,11 @@ get_header();
     <div class="w4u-launchpad">
       <div class="w4u-launchpad-copy">
         <span class="eyebrow eyebrow--light">Ready when you are</span>
-        <h2>Build a social presence that compounds.</h2>
-        <p>Pillars, calendars, automation and human hand-off — planned monthly, owned by you, measured in CRM leads.</p>
+        <h2>Your brand shouldn’t just post. Make every social connection count.</h2>
+        <p>Strengthen your brand presence with professional SMO and advanced engagement strategies.</p>
       </div>
       <div class="w4u-launchpad-actions">
-        <a class="btn btn-primary" href="#contact">Plan My Social Calendar <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn btn-primary" href="#contact">Start My SMO Project <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         <a class="btn btn-outline-light" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20an%20SMO4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
       </div>
     </div>

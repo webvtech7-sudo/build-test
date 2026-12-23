@@ -1751,6 +1751,7 @@ body.admin-bar #main.b4u-final-content{--b4u-wp-admin-offset:32px}
 #main.b4u-final-content .w4u-hbento-metrics strong{
   display:block;
   white-space:nowrap;
+  white-space:nowrap;
   color:#0078A8;
   font-family:'IBM Plex Sans',sans-serif;
   font-size:21px;

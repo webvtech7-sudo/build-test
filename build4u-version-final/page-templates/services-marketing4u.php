@@ -47,14 +47,14 @@ get_header();
 <section class="tech-hero" aria-labelledby="tech-title">
     <div class="container tech-hero-grid">
       <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">Email &amp; Lifecycle Automation · CRM Synced</span>
-        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Follow-Up That Never</span><span>Forgets —</span><span class="gradient">On Autopilot.</span></h1>
-        <p class="reveal" style="--delay:120ms">Consent-based email and lifecycle automation for Indian SMEs and B2B teams — segmented by real enquiries, delivered to the inbox, and synced back to your CRM.</p>
-        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Plan My Lifecycle Flows <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#dashboard">Explore the Console <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        <span class="eyebrow eyebrow--light reveal">Professional Digital Marketing Services</span>
+        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful Digital Marketing</span><span>for Smarter Business</span><span class="gradient">Growth.</span></h1>
+        <p class="reveal" style="--delay:120ms">Reach relevant customers, generate enquiries, and improve campaign performance with advanced digital marketing and automation solutions.</p>
+        <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Grow My Business <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#connected">Explore Marketing Services <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         <ul class="tech-hero-points reveal" style="--delay:240ms">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>99.4% authenticated inbox delivery</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Opt-in segments only — zero purchased lists</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Every click syncs back to CRM4U / Zoho</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Performance Marketing</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lead Generation</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Marketing Automation</li>
         </ul>
       </div>
 
@@ -64,13 +64,13 @@ get_header();
           <div class="console-body">
             <div class="console-head"><strong>Lifecycle command centre</strong><span>Illustrative data</span></div>
             <div class="console-metrics">
-              <div class="console-metric"><span>Inbox delivery</span><strong>99.4%</strong><small>+1.2 pts</small></div>
-              <div class="console-metric"><span>Active journeys</span><strong>14</strong><small>Day 0 → Day 7</small></div>
-              <div class="console-metric"><span>Reactivated leads</span><strong>31</strong><small>+38.0%</small></div>
+              <div class="console-metric"><span>Performance Marketing</span><strong>✓ Built-in</strong><small>Measurable actions</small></div>
+              <div class="console-metric"><span>Lead Generation</span><strong>✓ Built-in</strong><small>Capture enquiries</small></div>
+              <div class="console-metric"><span>Marketing Automation</span><strong>✓ Built-in</strong><small>Organize follow-ups</small></div>
             </div>
             <div class="console-grid">
               <div class="console-panel">
-                <div class="console-panel-head">Open-to-click progression <span>Last 30 days</span></div>
+                <div class="console-panel-head">Open-to-click progression <span>Live sample</span></div>
                 <div class="console-chart"><svg viewBox="0 0 360 138" preserveAspectRatio="none" role="img" aria-label="Open-to-click progression">
                   <defs><linearGradient id="mktChartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6D28D9"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#14B8A6"/></linearGradient><linearGradient id="mktAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8B5CF6" stop-opacity=".3"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs>
                   <path class="tech-chart-grid" d="M0 24H360M0 56H360M0 88H360M0 120H360"/>
@@ -80,19 +80,19 @@ get_header();
                 </svg></div>
               </div>
               <div class="console-panel console-panel--list">
-                <div class="console-panel-head">Live signals <span>Sample</span></div>
+                <div class="console-panel-head">Connected features <span>Sample</span></div>
                 <div class="console-list">
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="console-list-copy"><strong>Email clicked</strong>Day 3 proof → booking page</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Deal stage bumped</strong>CRM sync · high intent</span><span class="console-list-time">2m</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><span class="console-list-copy"><strong>Rep alerted</strong>Follow-up call task set</span><span class="console-list-time">5m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-target"/></svg></span><span class="console-list-copy"><strong>Audience Research</strong>Identify relevant customers</span><span class="console-list-time">now</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="console-list-copy"><strong>Campaign Planning</strong>Organize marketing activities</span><span class="console-list-time">2m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Lead Generation</strong>Capture customer enquiries</span><span class="console-list-time">5m</span></div>
                 </div>
                 <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-mail"/></svg>Inbox delivery</div><div class="tech-float-value">99.4% <small>authenticated</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
-        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-bolt"/></svg>Bounce hygiene</div><div class="tech-float-value">&lt;0.05% <small>pruned</small></div></div>
+        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-mail"/></svg>Performance Marketing</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
+        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-bolt"/></svg>Marketing Automation</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
         <div class="tech-sample"><span></span>Illustrative lifecycle sample · not actual business performance</div>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
       </div>
@@ -100,29 +100,29 @@ get_header();
   </section>
 
 <!-- ==========================================================================
-     SECTION 01: Relevance Over Inbox Spam — Split Showcase (#split-craft)
+     SECTION 01: Marketing Built for Real Businesses — Split Showcase (#split-craft)
      ========================================================================== -->
 <section class="w4u-section w4u-split" id="split-craft" aria-labelledby="split-craft-title">
   <div class="container w4u-split-grid">
     <figure class="w4u-split-figure reveal" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--left w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-craft.svg' ) ); ?>" width="960" height="720" alt="Automated nurture journey showing Day 0 welcome, Day 3 proof and Day 7 consultation emails with deliverability" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-craft.svg' ) ); ?>" width="960" height="720" alt="Marketing professionals reviewing campaign performance." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>Consent-First Sending</strong><small>Opt-In · Segmented · Authenticated</small></div>
+        <div><strong>Real Businesses</strong><small>Targeting · Messaging · Journeys</small></div>
       </figcaption>
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · Relevance Over Inbox Spam</span>
-      <h2 class="section-title" id="split-craft-title">Relevant emails to opted-in buyers — <span class="text-gradient">never inbox spam.</span></h2>
-      <p class="section-copy">Clean, mobile-readable emails go only to opted-in prospects and customers — segmented by what they actually enquired about on your website or in your CRM.</p>
+      <span class="eyebrow">01 · Marketing Built for Real Businesses</span>
+      <h2 class="section-title" id="split-craft-title">Reach the right audience <span class="text-gradient">and inspire action.</span></h2>
+      <p class="section-copy">The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Consent-first lists</strong><p>Opt-in timestamps and double opt-in where it matters. No purchased lists, ever — because bought lists destroy sender reputation.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Segmented by real intent</strong><p>A dental implant enquiry gets implant content, not a generic brochure. Segments follow service, city and deal stage.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Audience Targeting</strong><p>Connect with customers through relevant marketing channels.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Conversion-Focused Campaigns</strong><p>Encourage enquiries, registrations, and other valuable actions.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Build Clean Segments <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore Marketing Solutions <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -130,19 +130,19 @@ get_header();
 <!-- ==========================================================================
      SECTION 02: End-to-End Flowchart (#connected)
      ========================================================================== -->
-<section class="w4u-section w4u-flow-section" id="connected" aria-labelledby="connected-title" data-fc-default="&lt;strong&gt;Lifecycle pipeline:&lt;/strong&gt; Hover or tap any stage above — every opted-in lead moves from consent segment to authenticated send, timed value and engagement scoring, then into a booking or a CRM sales task.">
+<section class="w4u-section w4u-flow-section" id="connected" aria-labelledby="connected-title" data-fc-default="&lt;strong&gt;Marketing pipeline:&lt;/strong&gt; Our process combines market research, campaign planning, execution, and continuous improvement.">
   <div class="w4u-flow-ambient w4u-flow-ambient--tl" aria-hidden="true"></div>
   <div class="w4u-flow-ambient w4u-flow-ambient--br" aria-hidden="true"></div>
   <div class="container">
     <header class="w4u-flow-head reveal">
-      <span class="eyebrow eyebrow--center">02 · End-to-End Nurture Flowchart</span>
-      <h2 class="section-title" id="connected-title">Step by step: from segment to <span class="text-gradient">booking and sales task.</span></h2>
-      <p class="section-copy">Follow one lead from consent trigger to authenticated send, value sequence and engagement scoring — into a booking page or a CRM deal with a rep alert.</p>
+      <span class="eyebrow eyebrow--center">02 · Our Digital Marketing Process</span>
+      <h2 class="section-title" id="connected-title">Step by step: from strategy to <span class="text-gradient">measurable performance.</span></h2>
+      <p class="section-copy">Our process combines market research, campaign planning, execution, and continuous improvement.</p>
     </header>
 
     <div class="w4u-fc-canvas reveal" style="--delay:80ms">
       <div class="w4u-fc-desktop">
-        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step Marketing4U flowchart: 01 CRM Segment and Consent Trigger leads to 02 Authenticated Send, then 03 Timed Value Sequence, then 04 Engagement Score, then 05A Tailored Booking Page and 05B CRM Deal Activity plus Sales Call Task">
+        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step Marketing4U process: 01 Discover leads to 02 Research, then 03 Plan, then 04 Launch, then 05A Optimize and 05B Measure">
           <defs>
             <linearGradient id="mktFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#6D28D9"/>
@@ -160,28 +160,28 @@ get_header();
           </defs>
 
           <g class="w4u-fc-connectors" aria-hidden="true">
-            <!-- Arrow: Send -->
+            <!-- Arrow: Research -->
             <g class="w4u-fc-edge" data-fc-edge="0">
               <rect class="w4u-fc-edge-pill" x="225" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="253" y="191.5" text-anchor="middle">Send</text>
+              <text class="w4u-fc-edge-label" x="253" y="191.5" text-anchor="middle">Research</text>
               <path class="w4u-fc-wire-base" d="M 222 210 H 274"/>
               <path id="w4u-fc-wire-1" class="w4u-fc-wire-glow" d="M 222 210 H 274" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="272,204.5 283,210 272,215.5"/>
             </g>
 
-            <!-- Arrow: Sequence -->
+            <!-- Arrow: Plan -->
             <g class="w4u-fc-edge" data-fc-edge="1">
               <rect class="w4u-fc-edge-pill" x="493" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Sequence</text>
+              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Plan</text>
               <path class="w4u-fc-wire-base" d="M 490 210 H 542"/>
               <path id="w4u-fc-wire-2" class="w4u-fc-wire-glow" d="M 490 210 H 542" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="540,204.5 551,210 540,215.5"/>
             </g>
 
-            <!-- Arrow: Score -->
+            <!-- Arrow: Launch -->
             <g class="w4u-fc-edge" data-fc-edge="2">
               <rect class="w4u-fc-edge-pill" x="761" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Score</text>
+              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Launch</text>
               <path class="w4u-fc-wire-base" d="M 758 210 H 810"/>
               <path id="w4u-fc-wire-3" class="w4u-fc-wire-glow" d="M 758 210 H 810" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="808,204.5 819,210 808,215.5"/>
@@ -212,159 +212,159 @@ get_header();
             </g>
           </g>
 
-          <!-- STAGE 01: SEGMENT -->
-          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · CRM Segment &amp;amp; Consent Trigger:&lt;/strong&gt; Audience segments are built from real enquiries with recorded opt-ins — never purchased lists." tabindex="0">
+          <!-- STAGE 01: DISCOVER -->
+          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your business goals." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="111" height="22" rx="11" fill="#EDE9FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="90" y="128.5" text-anchor="middle">01 · SEGMENT</text>
+            <rect x="34" y="114" width="118" height="22" rx="11" fill="#EDE9FE"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="93" y="128.5" text-anchor="middle">01 · DISCOVER</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#EDE9FE"/>
-            <use href="#i-users" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="34" y="222">Segment &amp; Consent</text>
-            <text class="w4u-fc-desc" x="34" y="243">CRM segments by service,</text>
-            <text class="w4u-fc-desc" x="34" y="260">deal stage and opt-in</text>
-            <rect x="34" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="44" y="297">✓ Consent Verified</text>
+            <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="34" y="222">Discover</text>
+            <text class="w4u-fc-desc" x="34" y="243">Understand your business</text>
+            <text class="w4u-fc-desc" x="34" y="260">goals</text>
+            <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="44" y="297">✓ Discover</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 02: AUTHENTICATED -->
-          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Authenticated Send (SPF / DKIM / DMARC):&lt;/strong&gt; Domain authentication and warm-up keep sends out of spam from day one." tabindex="0">
+          <!-- STAGE 02: RESEARCH -->
+          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Identify relevant audiences." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
-            <rect x="302" y="114" width="155" height="22" rx="11" fill="#CCFBF1"/>
-            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="380" y="128.5" text-anchor="middle">02 · AUTHENTICATED</text>
+            <rect x="302" y="114" width="118" height="22" rx="11" fill="#CCFBF1"/>
+            <text class="w4u-fc-badge w4u-fc-badge--cyan" x="361" y="128.5" text-anchor="middle">02 · RESEARCH</text>
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#CCFBF1"/>
-            <use href="#i-shield" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
-            <text class="w4u-fc-title" x="302" y="222">Authenticated Send</text>
-            <text class="w4u-fc-desc" x="302" y="243">SPF, DKIM and DMARC</text>
-            <text class="w4u-fc-desc" x="302" y="260">aligned before first send</text>
-            <rect x="302" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="312" y="297">✓ 99.4% Inbox</text>
+            <use href="#i-target" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
+            <text class="w4u-fc-title" x="302" y="222">Research</text>
+            <text class="w4u-fc-desc" x="302" y="243">Identify relevant</text>
+            <text class="w4u-fc-desc" x="302" y="260">audiences</text>
+            <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="312" y="297">✓ Research</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 03: SEQUENCE -->
-          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Timed Value &amp;amp; Case-Proof Sequence:&lt;/strong&gt; Each step earns the next — welcome, proof, then a clear, low-pressure next action." tabindex="0">
+          <!-- STAGE 03: PLAN -->
+          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Plan:&lt;/strong&gt; Create targeted campaign strategies." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="118" height="22" rx="11" fill="#EDE9FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="629" y="128.5" text-anchor="middle">03 · SEQUENCE</text>
+            <rect x="570" y="114" width="89" height="22" rx="11" fill="#EDE9FE"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="614" y="128.5" text-anchor="middle">03 · PLAN</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#EDE9FE"/>
-            <use href="#i-mail" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="570" y="222">Timed Value Sequence</text>
-            <text class="w4u-fc-desc" x="570" y="243">Day 0 welcome, Day 3 proof,</text>
-            <text class="w4u-fc-desc" x="570" y="260">Day 7 consultation invite</text>
+            <use href="#i-layers" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="570" y="222">Plan</text>
+            <text class="w4u-fc-desc" x="570" y="243">Create targeted</text>
+            <text class="w4u-fc-desc" x="570" y="260">campaign strategies</text>
             <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="297">✓ 14 Journeys Live</text>
+            <text class="w4u-fc-tag" x="580" y="297">✓ Plan</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 04: ENGAGEMENT -->
-          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · High-Intent Link Click &amp;amp; Engagement Score:&lt;/strong&gt; Clicks on booking, pricing or consultation links flag hot leads for immediate human follow-up." tabindex="0">
+          <!-- STAGE 04: LAUNCH -->
+          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Launch:&lt;/strong&gt; Run suitable marketing campaigns." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="133" height="22" rx="11" fill="#CCFBF1"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="904" y="128.5" text-anchor="middle">04 · ENGAGEMENT</text>
+            <rect x="838" y="114" width="103" height="22" rx="11" fill="#CCFBF1"/>
+            <text class="w4u-fc-badge w4u-fc-badge--deep" x="890" y="128.5" text-anchor="middle">04 · LAUNCH</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#CCFBF1"/>
             <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
-            <text class="w4u-fc-title" x="838" y="222">Click &amp; Score</text>
-            <text class="w4u-fc-desc" x="838" y="243">High-intent link clicks</text>
-            <text class="w4u-fc-desc" x="838" y="260">raise the engagement score</text>
+            <text class="w4u-fc-title" x="838" y="222">Launch</text>
+            <text class="w4u-fc-desc" x="838" y="243">Run suitable</text>
+            <text class="w4u-fc-desc" x="838" y="260">marketing campaigns</text>
             <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Hot Leads Flagged</text>
+            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Launch</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Tailored Booking / Offer Page:&lt;/strong&gt; Ready buyers land on the exact booking or offer page for their service and city — with a one-tap confirmation." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Optimize:&lt;/strong&gt; Improve targeting and messaging." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
-            <rect x="1118" y="53" width="155" height="20" rx="10" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--green" x="1196" y="66.5" text-anchor="middle">05A · BOOKING PAGE</text>
+            <rect x="1118" y="53" width="126" height="20" rx="10" fill="#E7F7EF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--green" x="1181" y="66.5" text-anchor="middle">05A · OPTIMIZE</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
-            <use href="#i-mail" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
-            <text class="w4u-fc-title" x="1172" y="100">Booking / Offer Page</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Tailored booking or offer</text>
-            <text class="w4u-fc-desc" x="1172" y="135">page for ready buyers</text>
+            <use href="#i-cursor" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
+            <text class="w4u-fc-title" x="1172" y="100">Optimize</text>
+            <text class="w4u-fc-desc" x="1172" y="119">Improve targeting</text>
+            <text class="w4u-fc-desc" x="1172" y="135">and messaging</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · CRM4U Deal Activity + Sales Call Task:&lt;/strong&gt; Clicks bump the deal stage in CRM4U or Zoho and alert the rep with a timed call task." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Measure:&lt;/strong&gt; Review campaign performance." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
-            <rect x="1118" y="265" width="155" height="20" rx="10" fill="#EDE9FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1196" y="278.5" text-anchor="middle">05B · CRM ACTIVITY</text>
+            <rect x="1118" y="265" width="118" height="20" rx="10" fill="#EDE9FE"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1177" y="278.5" text-anchor="middle">05B · MEASURE</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#EDE9FE"/>
-            <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="1172" y="312">CRM Deal + Call Task</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Deal activity syncs and a</text>
-            <text class="w4u-fc-desc" x="1172" y="347">sales call task is created</text>
+            <use href="#i-chart" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
+            <text class="w4u-fc-title" x="1172" y="312">Measure</text>
+            <text class="w4u-fc-desc" x="1172" y="331">Review campaign</text>
+            <text class="w4u-fc-desc" x="1172" y="347">performance</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
       </div>
 
       <!-- Tablet & Mobile Vertical Flowchart -->
-      <div class="w4u-fc-mobile" aria-label="Step-by-step Marketing4U nurture flowchart">
-        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · CRM Segment &amp;amp; Consent Trigger:&lt;/strong&gt; Audience segments are built from real enquiries with recorded opt-ins — never purchased lists.">
+      <div class="w4u-fc-mobile" aria-label="Step-by-step Marketing4U digital marketing process">
+        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your business goals.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · SEGMENT</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Consent Verified</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVER</span>
+            <span class="w4u-mfc-check">✓ Discover</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-            <div><strong>Segment &amp; Consent</strong><small>CRM segments by service, deal stage and opt-in</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <div><strong>Discover</strong><small>Understand your business goals</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Send</span>
+          <span class="w4u-mfc-label">Research</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Authenticated Send (SPF / DKIM / DMARC):&lt;/strong&gt; Domain authentication and warm-up keep sends out of spam from day one.">
+        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Identify relevant audiences.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · AUTHENTICATED</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ 99.4% Inbox</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · RESEARCH</span>
+            <span class="w4u-mfc-check">✓ Research</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <div><strong>Authenticated Send</strong><small>SPF, DKIM and DMARC aligned before first send</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+            <div><strong>Research</strong><small>Identify relevant audiences</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Sequence</span>
+          <span class="w4u-mfc-label">Plan</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Timed Value &amp;amp; Case-Proof Sequence:&lt;/strong&gt; Each step earns the next — welcome, proof, then a clear, low-pressure next action.">
+        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Plan:&lt;/strong&gt; Create targeted campaign strategies.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · SEQUENCE</span>
-            <span class="w4u-mfc-check">✓ 14 Journeys Live</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · PLAN</span>
+            <span class="w4u-mfc-check">✓ Plan</span>
           </div>
           <div class="w4u-mfc-body">
-            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-            <div><strong>Timed Value Sequence</strong><small>Day 0 welcome, Day 3 proof, Day 7 consultation invite</small></div>
+            <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <div><strong>Plan</strong><small>Create targeted campaign strategies</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Score</span>
+          <span class="w4u-mfc-label">Launch</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · High-Intent Link Click &amp;amp; Engagement Score:&lt;/strong&gt; Clicks on booking, pricing or consultation links flag hot leads for immediate human follow-up.">
+        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Launch:&lt;/strong&gt; Run suitable marketing campaigns.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · ENGAGEMENT</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Hot Leads Flagged</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · LAUNCH</span>
+            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Launch</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-            <div><strong>Click &amp; Score</strong><small>High-intent link clicks raise the engagement score</small></div>
+            <div><strong>Launch</strong><small>Run suitable marketing campaigns</small></div>
           </div>
         </div>
 
@@ -372,7 +372,7 @@ get_header();
           <span class="w4u-mfc-stem"></span>
           <div class="w4u-mfc-hub">
             <span class="w4u-mfc-diamond"><svg><use href="#i-bolt"/></svg></span>
-            <span class="w4u-mfc-label">Parallel buyer outcomes</span>
+            <span class="w4u-mfc-label">Final stages</span>
           </div>
           <svg class="w4u-mfc-strands" viewBox="0 0 360 58" fill="none">
             <defs>
@@ -394,20 +394,20 @@ get_header();
         </div>
 
         <div class="w4u-mfc-branches">
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Tailored Booking / Offer Page:&lt;/strong&gt; Ready buyers land on the exact booking or offer page for their service and city — with a one-tap confirmation.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Optimize:&lt;/strong&gt; Improve targeting and messaging.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · BOOKING PAGE</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · OPTIMIZE</span></div>
             <div class="w4u-mfc-body">
-              <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-              <div><strong>Booking / Offer Page</strong><small>Tailored booking or offer page for ready buyers</small></div>
+              <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
+              <div><strong>Optimize</strong><small>Improve targeting and messaging</small></div>
             </div>
           </div>
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · CRM4U Deal Activity + Sales Call Task:&lt;/strong&gt; Clicks bump the deal stage in CRM4U or Zoho and alert the rep with a timed call task.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Measure:&lt;/strong&gt; Review campaign performance.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · CRM ACTIVITY</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · MEASURE</span></div>
             <div class="w4u-mfc-body">
-              <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-              <div><strong>CRM Deal + Call Task</strong><small>Deal activity syncs and a sales call task is created</small></div>
+              <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+              <div><strong>Measure</strong><small>Review campaign performance</small></div>
             </div>
           </div>
         </div>
@@ -415,35 +415,35 @@ get_header();
 
       <div class="w4u-fc-statusbar" aria-live="polite">
         <span class="w4u-fc-live-dot" aria-hidden="true"></span>
-        <p data-fc-caption><strong>Lifecycle pipeline:</strong> Hover or tap any stage above — every opted-in lead moves from consent segment to authenticated send, timed value and engagement scoring, then into a booking or a CRM sales task.</p>
+        <p data-fc-caption><strong>Marketing pipeline:</strong> Our process combines market research, campaign planning, execution, and continuous improvement.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: Retention & Repeat Business — Reverse Split Showcase (#split-scale)
+     SECTION 03: Advanced Digital Marketing Strategies — Reverse Split Showcase (#split-scale)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · Retention &amp; Repeat Business</span>
-      <h2 class="section-title" id="split-scale-title">Win the customer once — <span class="text-gradient">then keep them coming back.</span></h2>
-      <p class="section-copy">Onboarding sequences, renewal reminders, post-purchase check-ins and dormant-lead reactivation compound customer lifetime value automatically, long after the first sale.</p>
+      <span class="eyebrow">03 · Advanced Digital Marketing Strategies</span>
+      <h2 class="section-title" id="split-scale-title">Better targeting, smarter campaigns, <span class="text-gradient">stronger connections.</span></h2>
+      <p class="section-copy">We develop professional marketing strategies based on your audience, business goals, and available channels.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Retention that runs itself</strong><p>Renewals, check-ins and VIP offers fire on schedule from CRM triggers — not from someone remembering a spreadsheet.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Dormant pipeline, reactivated</strong><p>Old leads get a respectful, value-first sequence tied to what they enquired about — and replies become fresh tasks.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Targeted Campaigns</strong><p>Reach relevant audiences with clear messaging.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Automated Follow-Ups</strong><p>Support customer journeys through connected CRM workflows.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Automate Your Follow-Ups <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Plan My Marketing Strategy <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
 
     <figure class="w4u-split-figure reveal" style="--delay:80ms" data-parallax-media>
       <div class="w4u-split-frame w4u-split-frame--right w4u-tilt">
-        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-scale.svg' ) ); ?>" width="960" height="720" alt="Audience segments by enquiry type with open, click and booking metrics" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-scale.svg' ) ); ?>" width="960" height="720" alt="Marketing team reviewing audience and campaign data." loading="lazy" decoding="async">
       </div>
       <figcaption class="w4u-split-badge w4u-split-badge--left w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>Retention Engine</strong><small>Onboarding · Renewals · Reactivation</small></div>
+        <div><strong>Advanced Marketing Strategies</strong><small>Targeting · Automation · CRM</small></div>
       </figcaption>
     </figure>
   </div>
@@ -456,58 +456,58 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">04 · Lifecycle Marketing Bento Matrix</span>
-        <h2 class="section-title" id="bento-title">Email that earns its place <span class="text-gradient">in the inbox.</span></h2>
+        <span class="eyebrow">04 · Advanced Marketing Automation</span>
+        <h2 class="section-title" id="bento-title">Five powerful tools. <span class="text-gradient">One connected marketing strategy.</span></h2>
       </div>
-      <p class="section-copy">Deliverability engineering, smart segmentation, drip timelines and closed-loop CRM sync — lifecycle marketing measured in bookings and repeat orders.</p>
+      <p class="section-copy">Combine campaign management, lead generation, and customer follow-ups in one organized workflow.</p>
     </header>
 
     <div class="w4u-bento-grid reveal" style="--delay:80ms" data-spot-group>
       <article class="w4u-bento-card w4u-bento-card--hero w4u-bento-span-7 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <span class="w4u-bento-kicker">01 · Deliverability</span><span class="w4u-bento-pill">99.4% Inbox Delivery</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
+            <span class="w4u-bento-kicker">01 · Connected Feature</span><span class="w4u-bento-pill">Connected</span>
           </div>
-          <h3>Domain reputation, engineered</h3>
-          <p>SPF, DKIM and DMARC aligned, warm-up handled and bounces pruned — so your emails land in inboxes, not spam folders.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>SPF + DKIM + DMARC</span><strong>Aligned</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Authenticated sending</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Inbox delivery</span><strong>99.4%</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Warm-up managed</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Bounce hygiene</span><strong>&lt;0.05%</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Lists pruned weekly</small></div></div><div class="w4u-bento-tags"><span>SPF</span><span>DKIM</span><span>DMARC</span><span>Warm-Up</span></div>
+          <h3>Audience Research</h3>
+          <p>Identify relevant customers.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Audience Research</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Identify relevant customers.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Campaign Planning</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize marketing activities.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Lead Generation</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Capture customer enquiries.</small></div></div><div class="w4u-bento-tags"><span>CRM Integration</span><span>Marketing Analytics</span></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-span-5 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <span class="w4u-bento-kicker">02 · Connected Feature</span>
+          </div>
+          <h3>Campaign Planning</h3>
+          <p>Organize marketing activities.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Campaign Planning</span><strong>✓ Included</strong></div><div><span>Organize marketing activities.</span><strong>✓</strong></div></div>
+        </div>
+      </article>
+
+      <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
+        <div class="w4u-bento-inner">
+          <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-            <span class="w4u-bento-kicker">02 · Segmentation</span>
+            <span class="w4u-bento-kicker">03 · Connected Feature</span>
           </div>
-          <h3>Audiences by real intent</h3>
-          <p>Segments by service interest, deal stage, city and past purchase — built from CRM data and recorded opt-ins.</p>
-          <div class="w4u-bento-shields" aria-hidden="true"><div class="w4u-bshield"><span>01</span><strong>Service interest segments</strong><em>Live</em></div><div class="w4u-bshield"><span>02</span><strong>Deal-stage targeting</strong><em>Active</em></div><div class="w4u-bshield"><span>03</span><strong>Consent records</strong><em>Verified</em></div></div>
+          <h3>Lead Generation</h3>
+          <p>Capture customer enquiries.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Lead Generation</span><strong>✓ Included</strong></div><div><span>Capture customer enquiries.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-            <span class="w4u-bento-kicker">03 · Drip Timelines</span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span class="w4u-bento-kicker">04 · Connected Feature</span>
           </div>
-          <h3>Multi-step drip timelines</h3>
-          <p>Timed sequences that space value out properly — welcome, proof, consultation — without hammering the inbox.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Day 0 Welcome</span><strong>✓ Live</strong></div><div><span>Day 3 Proof</span><strong>✓ Live</strong></div><div><span>Day 7 Consultation</span><strong>✓ Live</strong></div></div>
-        </div>
-      </article>
-
-      <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
-        <div class="w4u-bento-inner">
-          <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-            <span class="w4u-bento-kicker">04 · Templates</span>
-          </div>
-          <h3>Mobile-first, dark-mode-safe templates</h3>
-          <p>Readable on phones in any theme, with one-click unsubscribe and plain-English content buyers actually finish.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Mobile-first layouts</span><strong>✓ Verified</strong></div><div><span>Dark-mode safe</span><strong>✓ Tested</strong></div><div><span>1-click unsubscribe</span><strong>✓ Active</strong></div></div>
+          <h3>CRM Integration</h3>
+          <p>Connect leads with sales.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>CRM Integration</span><strong>✓ Included</strong></div><div><span>Connect leads with sales.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -515,11 +515,11 @@ get_header();
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <span class="w4u-bento-kicker">05 · Closed Loop</span>
+            <span class="w4u-bento-kicker">05 · Connected Feature</span>
           </div>
-          <h3>Closed-loop CRM engagement sync</h3>
-          <p>Opens and clicks sync back to Zoho or CRM4U in real time — deals bump, reps get alerted, reports stay honest.</p>
-          <div class="w4u-bento-payload" aria-hidden="true"><code>email_clicked: true</code><code>deal_stage_bumped: hot</code><code>rep_alerted: priya</code></div>
+          <h3>Marketing Analytics</h3>
+          <p>Track campaign performance.</p>
+          <div class="w4u-bento-payload" aria-hidden="true"><code>audience_research: true</code><code>campaign_planning: true</code><code>lead_generation: true</code><code>marketing_analytics: true</code></div>
         </div>
       </article>
     </div>
@@ -534,209 +534,209 @@ get_header();
     <header class="w4u-head reveal">
       <div>
         <span class="eyebrow">05 · Case Studies &amp; Deployments</span>
-        <h2 class="section-title" id="cases-title">10 lifecycle deployments <span class="text-gradient">from quote to repeat order.</span></h2>
+        <h2 class="section-title" id="cases-title">Professional Digital Marketing Solutions <span class="text-gradient">Powerful marketing services for business growth.</span></h2>
       </div>
-      <p class="section-copy">Explore 10 real Marketing4U deployments — quote nurture, trial onboarding, recalls and dormant reactivation — each authenticated, consent-first and synced to CRM.</p>
+      <p class="section-copy">Explore targeted marketing solutions for customer acquisition and engagement.</p>
     </header>
 
     <div class="w4u-cases-grid reveal" style="--delay:80ms" data-coverflow="cases">
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">01 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Quote nurture dashboard with follow-up metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Google Ads management case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">B2B · QUOTE NURTURE</span>
-          <h3>Long-cycle quote follow-up that closes</h3>
-          <p>A timed Day 0–Day 30 sequence kept long-cycle B2B quotes warm until procurement was ready — without a single manual chase.</p>
+          <span class="w4u-kicker">PROFESSIONAL DIGITAL MARKETING SOLUTIONS</span>
+          <h3>Google Ads Management</h3>
+          <p>Reach customers through relevant search advertising.</p>
           <div class="w4u-case-tags">
-            <span>Quote Follow-Up</span>
-            <span>Long Cycle</span>
-            <span>CRM Sync</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Quotes died silently after one email.<br><strong>Solution:</strong> Value-first drip tied to deal stage and rep alerts.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Reach customers through relevant search advertising.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">02 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Trial onboarding browser with demo metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Social media advertising case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">SAAS · ONBOARDING</span>
-          <h3>Trial-to-demo onboarding that converts</h3>
-          <p>Onboarding emails walked trial users from setup to value, then invited a demo exactly when they were ready.</p>
+          <span class="w4u-kicker">PROFESSIONAL DIGITAL MARKETING SOLUTIONS</span>
+          <h3>Social Media Advertising</h3>
+          <p>Connect with audiences through targeted paid campaigns.</p>
           <div class="w4u-case-tags">
-            <span>Trial Drip</span>
-            <span>Onboarding</span>
-            <span>Demo Routing</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Trials went quiet after signup.<br><strong>Solution:</strong> Setup-to-value drip with demo invites at the right moment.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Connect with audiences through targeted paid campaigns.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">03 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Investor digest calendar with milestone follow-ups" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Email marketing automation case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">REAL ESTATE · INVESTOR DIGEST</span>
-          <h3>Investor milestone digests that keep buyers posted</h3>
-          <p>Milestone and inventory digests kept investors informed between site visits, with booking links on every release.</p>
+          <span class="w4u-kicker">PROFESSIONAL DIGITAL MARKETING SOLUTIONS</span>
+          <h3>Email Marketing Automation</h3>
+          <p>Nurture opted-in leads with automated email workflows.</p>
           <div class="w4u-case-tags">
-            <span>Investor Digest</span>
-            <span>Milestones</span>
-            <span>Bookings</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Investors called for updates the office never logged.<br><strong>Solution:</strong> Scheduled digests from CRM triggers, tracked per investor.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Nurture opted-in leads with automated email workflows.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">04 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Checkup recall chat with booking metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Audience targeting case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">HEALTHCARE · RECALLS</span>
-          <h3>Checkup recall reminders that refill calendars</h3>
-          <p>Annual checkup and recall sequences brought lapsed patients back on schedule — with family-member reminders included.</p>
+          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; OPTIMIZATION</span>
+          <h3>Audience Targeting</h3>
+          <p>Reach relevant customer segments.</p>
           <div class="w4u-case-tags">
-            <span>Recall Reminders</span>
-            <span>Checkups</span>
-            <span>Retention</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Recall depended on front-desk memory.<br><strong>Solution:</strong> Consent-based recall journeys with booking links.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Reach relevant customer segments.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">05 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Admissions sequence dashboard with enrolment metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Conversion tracking case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">EDUCATION · ADMISSIONS</span>
-          <h3>Deadline &amp; scholarship sequences that fill seats</h3>
-          <p>Deadline, scholarship and fee-reminder sequences moved admissions enquiries to enrolment without discount spam.</p>
+          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; OPTIMIZATION</span>
+          <h3>Conversion Tracking</h3>
+          <p>Measure important customer actions.</p>
           <div class="w4u-case-tags">
-            <span>Admissions</span>
-            <span>Deadlines</span>
-            <span>Scholarships</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Admission season ended with uncontacted enquiries.<br><strong>Solution:</strong> Stage-based sequences by course and deadline.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Measure important customer actions.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">06 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Compliance newsletter browser with deadline metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Campaign optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CA &amp; ADVISORY · NEWSLETTER</span>
-          <h3>Compliance calendar newsletters that keep clients ready</h3>
-          <p>Monthly GST and filing reminders with document checklists kept clients ahead of deadlines and associates organised.</p>
+          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; OPTIMIZATION</span>
+          <h3>Campaign Optimization</h3>
+          <p>Improve advertising and marketing performance.</p>
           <div class="w4u-case-tags">
-            <span>Compliance Calendar</span>
-            <span>Newsletter</span>
-            <span>Checklists</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Clients arrived at deadlines unprepared.<br><strong>Solution:</strong> Calendar-driven compliance emails synced to associate tasks.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Improve advertising and marketing performance.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">07 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Retention pipeline board with repeat-order metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Marketing business growth case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">D2C · RETENTION</span>
-          <h3>Repeat-order &amp; VIP retention flow</h3>
-          <p>Post-purchase check-ins and VIP offers lifted repeat orders, with win-back emails for buyers who went quiet.</p>
+          <span class="w4u-kicker">WHY CHOOSE MARKETING4U</span>
+          <h3>Marketing That Supports Business Growth</h3>
+          <p>Connect campaigns, customer enquiries, and follow-up workflows for organized marketing operations.</p>
           <div class="w4u-case-tags">
-            <span>Repeat Orders</span>
-            <span>VIP Flow</span>
-            <span>Win-Back</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> One-time buyers never came back.<br><strong>Solution:</strong> Retention journeys triggered by purchase history.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Connect campaigns, customer enquiries, and follow-up workflows for organized marketing operations.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">08 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Reactivation dashboard with reply metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Advanced campaign planning case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CRM · REACTIVATION</span>
-          <h3>Dormant pipeline reactivation campaign</h3>
-          <p>A respectful reactivation sequence re-engaged 90+ day dormant leads — replies became fresh, owned tasks.</p>
+          <span class="w4u-kicker">WHY CHOOSE MARKETING4U</span>
+          <h3>Advanced Campaign Planning</h3>
+          <p>Target relevant audiences.</p>
           <div class="w4u-case-tags">
-            <span>Reactivation</span>
-            <span>Dormant Leads</span>
-            <span>CRM</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Dormant deals sat untouched in the pipeline.<br><strong>Solution:</strong> Value-first reactivation with consent checks and rep alerts.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Target relevant audiences.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">09 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Trade-show follow-up calendar with lead metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-9.svg' ) ); ?>" width="800" height="500" alt="CRM-connected marketing case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">INDUSTRIAL · TRADE SHOW</span>
-          <h3>Trade-show lead follow-up automation</h3>
-          <p>Show leads were segmented by interest on the floor and followed up within hours — while memory was fresh.</p>
+          <span class="w4u-kicker">WHY CHOOSE MARKETING4U</span>
+          <h3>CRM-Connected Marketing</h3>
+          <p>Organize leads and follow-ups.</p>
           <div class="w4u-case-tags">
-            <span>Trade-Show Leads</span>
-            <span>Automation</span>
-            <span>Follow-Up</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Show leads waited days for a generic email.<br><strong>Solution:</strong> Floor-segmented follow-up journeys with rep tasks.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Organize leads and follow-ups.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">10 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Seasonal invitation browser with booking metrics" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Performance reporting case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">HOSPITALITY · SEASONAL</span>
-          <h3>Seasonal guest return invitations</h3>
-          <p>Seasonal invitations and package offers brought past guests back directly — with dates, rates and booking links.</p>
+          <span class="w4u-kicker">WHY CHOOSE MARKETING4U</span>
+          <h3>Performance Reporting</h3>
+          <p>Monitor campaign effectiveness.</p>
           <div class="w4u-case-tags">
-            <span>Seasonal Offers</span>
-            <span>Direct Bookings</span>
-            <span>Guests</span>
+            <span>Performance Marketing</span>
+            <span>Lead Generation</span>
+            <span>Marketing Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> Past guests only heard from OTAs.<br><strong>Solution:</strong> Season-triggered invitations synced to the guest record.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Monitor campaign effectiveness.</p>
           </div>
         </div>
       </article>
@@ -753,7 +753,7 @@ get_header();
     </div>
 
     <div class="w4u-cases-footer reveal" style="--delay:120ms">
-      <a class="btn btn-primary" href="#contact">Scope Similar Lifecycle Flows <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn-primary" href="#contact">Explore Marketing Services <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -766,51 +766,51 @@ get_header();
     <header class="w4u-head w4u-head--dark reveal">
       <div>
         <span class="eyebrow eyebrow--light">06 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">Inbox-safe, consent-first — <span class="w4u-cyan-grad">and measured in bookings.</span></h2>
+        <h2 class="section-title section-title--light" id="standards-title">Built for better targeting, leads, <span class="w4u-cyan-grad">and measurable results.</span></h2>
       </div>
-      <p class="section-copy">Every Marketing4U programme follows three standards. Flip any card to inspect the checklist behind it.</p>
+      <p class="section-copy">Improve campaign efficiency through audience insights, conversion tracking, and optimization.</p>
     </header>
 
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · INBOX DELIVERABILITY</span>
+          <span class="w4u-std-num">01 · AUDIENCE TARGETING</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Deliverability or nothing</h3>
-        <p class="w4u-std-summary">DNS authentication, list warming and bounce pruning come before any campaign — because a spam folder kills trust permanently.</p>
+        <h3>Audience Targeting</h3>
+        <p class="w4u-std-summary">Reach relevant customer segments.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>SPF, DKIM and DMARC aligned on your domain</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gradual warm-up and suppression-list hygiene</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Bounce and complaint rates pruned weekly</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize marketing activities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · CONSENT &amp; PRIVACY</span>
+          <span class="w4u-std-num">02 · CONVERSION TRACKING</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Consent &amp; privacy, recorded</h3>
-        <p class="w4u-std-summary">Zero purchased lists. Every subscriber has a recorded opt-in, one-click unsubscribe and DPDP-aware data handling.</p>
+        <h3>Conversion Tracking</h3>
+        <p class="w4u-std-summary">Measure important customer actions.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Recorded opt-in on every contact</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No purchased, rented or scraped lists</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One-click unsubscribe and DPDP-aware records</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize marketing activities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">03 · PIPELINE ATTRIBUTION</span>
+          <span class="w4u-std-num">03 · CAMPAIGN OPTIMIZATION</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Measured in bookings, not opens</h3>
-        <p class="w4u-std-summary">We report replies, bookings and repeat orders — with every click synced back to CRM4U or Zoho for sales follow-up.</p>
+        <h3>Campaign Optimization</h3>
+        <p class="w4u-std-summary">Improve advertising and marketing performance.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Clicks sync to CRM4U / Zoho in real time</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Reports tie sends to bookings and revenue</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No vanity open-rate-only reporting</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize marketing activities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries.</li>
         </ul>
       </article>
 
@@ -825,10 +825,10 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">07 · Architecture &amp; Ownership Bento</span>
-        <h2 class="section-title" id="hbento-title">Authenticated, automated — <span class="text-gradient">and handed over 100% yours.</span></h2>
+        <span class="eyebrow">07 · Why Choose Marketing4U</span>
+        <h2 class="section-title" id="hbento-title">Build smarter campaigns <span class="text-gradient">with connected marketing tools.</span></h2>
       </div>
-      <p class="section-copy">A transparent look at how a segmented contact becomes an authenticated journey and a hot CRM lead — while your domain reputation, lists and templates stay in your name.</p>
+      <p class="section-copy">Professional digital marketing combines strategic planning, automation, and useful performance insights.</p>
     </header>
 
     <div class="w4u-bento-grid w4u-hbento-grid reveal" style="--delay:80ms" data-spot-group>
@@ -839,8 +839,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
             <span class="w4u-bento-kicker">01 · Full Ownership</span>
           </div>
-          <h3>Your domain reputation, lists &amp; templates stay 100% yours</h3>
-          <p>Subscriber lists, ESP workspace, templates and DNS records belong to you — registered under your domain, with every sequence and guardrail documented.</p>
+          <h3>Marketing That Supports Business Growth</h3>
+          <p>Connect campaigns, customer enquiries, and follow-up workflows for organized marketing operations.</p>
           <div class="w4u-hbento-metrics" aria-hidden="true">
             <div><strong>100%</strong><span>List &amp; ESP Ownership</span></div><div><strong>Zero</strong><span>Purchased Lists</span></div><div><strong>2-Way</strong><span>CRM Sync</span></div>
           </div>
@@ -976,8 +976,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
             <span class="w4u-bento-kicker">02 · Domain Setup</span>
           </div>
-          <h3>Domain DNS &amp; postmaster setup</h3>
-          <p>SPF, DKIM and DMARC records configured and verified on your domain, with postmaster monitoring from day one.</p>
+          <h3>Advanced Campaign Planning</h3>
+          <p>Target relevant audiences.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>DNS Verified</span><i>→</i><b>Postmaster Live</b></div>
         </div>
       </article>
@@ -988,8 +988,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
             <span class="w4u-bento-kicker">03 · Email System</span>
           </div>
-          <h3>Reusable modular email system</h3>
-          <p>Header, hero, proof and CTA modules in editable source — your team can build new journeys without starting from scratch.</p>
+          <h3>CRM-Connected Marketing</h3>
+          <p>Organize leads and follow-ups.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Modular Templates</span><i>→</i><b>Editable Source</b></div>
         </div>
       </article>
@@ -1000,8 +1000,8 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
             <span class="w4u-bento-kicker">04 · Reporting</span>
           </div>
-          <h3>Conversion &amp; hygiene reports</h3>
-          <p>Delivery, opens, clicks, bookings and bounce hygiene in one monthly report — tied to CRM revenue, not vanity metrics.</p>
+          <h3>Performance Reporting</h3>
+          <p>Monitor campaign effectiveness.</p>
           <div class="w4u-hbento-pill" aria-hidden="true"><span>Conversion Ledger</span><i>→</i><b>Hygiene Checks</b></div>
         </div>
       </article>
@@ -1017,15 +1017,15 @@ get_header();
   <div class="container w4u-pfaq-grid">
     <aside class="w4u-pfaq-aside reveal">
       <span class="eyebrow">08 · Frequently Asked Questions</span>
-      <h2 class="section-title" id="faq-title">Five clear answers <span class="text-gradient">before your first send.</span></h2>
-      <p class="section-copy">Lists, deliverability, CRM sync and ownership — the questions every owner asks before automating follow-up.</p>
+      <h2 class="section-title" id="faq-title">Answers to your most important <span class="text-gradient">marketing questions.</span></h2>
+      <p class="section-copy">Reach relevant customers with advanced digital marketing and professional automation solutions.</p>
 
       <div class="w4u-pfaq-concierge">
-        <div class="w4u-pfaq-status"><i></i>Lifecycle desk online</div>
-        <strong>Not sure which sequences fit your sales cycle?</strong>
-        <p>Tell us how a sale actually happens in your business and we will map the right journeys — from first enquiry to repeat order.</p>
+        <div class="w4u-pfaq-status"><i></i>Marketing4U desk online</div>
+        <strong>Your marketing deserves more than clicks. Turn campaigns into business opportunities.</strong>
+        <p>Reach relevant customers with advanced digital marketing and professional automation solutions.</p>
         <div class="w4u-pfaq-actions">
-          <a class="btn btn-primary" href="#contact">Plan My Lifecycle Flows <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn-primary" href="#contact">Grow My Business <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20Marketing4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
         </div>
       </div>
@@ -1036,13 +1036,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="true" aria-controls="marketing-faq-answer-1">
             <span class="w4u-pfaq-num">01</span>
-            <span class="w4u-pfaq-question">Why never purchased email lists, and how do you build clean segments?</span>
+            <span class="w4u-pfaq-question">What are digital marketing services?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-1" aria-hidden="false">
           <div>
-            <p>Purchased lists are full of dead, mistyped and non-consenting addresses — they tank sender reputation and land you in spam. We build segments only from recorded opt-ins: website forms, WhatsApp chats, walk-ins and past purchases, each with consent timestamps.</p>
+            <p>Digital marketing includes online advertising, lead generation, automation, and campaign optimization.</p>
           </div>
         </div>
       </article>
@@ -1051,13 +1051,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="marketing-faq-answer-2">
             <span class="w4u-pfaq-num">02</span>
-            <span class="w4u-pfaq-question">How do SPF, DKIM and DMARC keep emails out of spam?</span>
+            <span class="w4u-pfaq-question">What are the best digital marketing strategies?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>They prove to inboxes that mail really comes from your domain and your authorised server. We configure and verify all three on your domain, warm up sending gradually, and prune bounces weekly — so delivery stays near 99.4%.</p>
+            <p>Effective strategies combine relevant audiences, clear messaging, and measurable goals.</p>
           </div>
         </div>
       </article>
@@ -1066,13 +1066,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="marketing-faq-answer-3">
             <span class="w4u-pfaq-num">03</span>
-            <span class="w4u-pfaq-question">How do email clicks sync back to Zoho / CRM4U for sales follow-up?</span>
+            <span class="w4u-pfaq-question">What is performance marketing?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>Every click writes back in real time: the deal stage bumps, the engagement score updates and the rep gets a timed call task. Follow-up starts with context — which email, which link, which journey — not a cold name.</p>
+            <p>Performance marketing focuses on measurable actions such as leads or purchases.</p>
           </div>
         </div>
       </article>
@@ -1081,13 +1081,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="marketing-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">What types of automated sequences work best for Indian SMEs and B2B?</span>
+            <span class="w4u-pfaq-question">Can marketing automation improve follow-ups?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>Welcome-to-consultation drips, quote follow-ups for long cycles, renewal and recall reminders, and dormant-lead reactivation. The best sequence mirrors your real sales process — which is why we map it with you first.</p>
+            <p>Yes. Supported automation can organize email sequences and CRM activities.</p>
           </div>
         </div>
       </article>
@@ -1096,13 +1096,28 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="marketing-faq-answer-5">
             <span class="w4u-pfaq-num">05</span>
-            <span class="w4u-pfaq-question">Do I own my subscriber data and templates?</span>
+            <span class="w4u-pfaq-question">Does digital marketing guarantee leads?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>100%. Your ESP workspace, subscriber lists, templates and DNS records are registered in your name, with every sequence documented. We manage the sending; you own the data and the reputation.</p>
+            <p>No. Results depend on targeting, competition, budget, and campaign quality.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="faq w4u-pfaq-item">
+        <h3>
+          <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="marketing-faq-answer-6">
+            <span class="w4u-pfaq-num">06</span>
+            <span class="w4u-pfaq-question">How do you measure marketing performance?</span>
+            <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+          </button>
+        </h3>
+        <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-6" aria-hidden="true" inert>
+          <div>
+            <p>Through clicks, conversions, cost per lead, and campaign metrics.</p>
           </div>
         </div>
       </article>
@@ -1117,11 +1132,11 @@ get_header();
     <div class="w4u-launchpad">
       <div class="w4u-launchpad-copy">
         <span class="eyebrow eyebrow--light">Ready when you are</span>
-        <h2>Follow-up that never forgets.</h2>
-        <p>Consent-first segments, authenticated sending and closed-loop CRM sync — automation that earns bookings, not spam complaints.</p>
+        <h2>Your marketing deserves more than clicks. Turn campaigns into business opportunities.</h2>
+        <p>Reach relevant customers with advanced digital marketing and professional automation solutions.</p>
       </div>
       <div class="w4u-launchpad-actions">
-        <a class="btn btn-primary" href="#contact">Plan My Lifecycle Flows <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn btn-primary" href="#contact">Start My Marketing Project <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         <a class="btn btn-outline-light" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20Marketing4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
       </div>
     </div>
