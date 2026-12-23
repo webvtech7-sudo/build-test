@@ -1,5 +1,0 @@
-# Development only
-node_modules/
-.preview/
-*.log
-tools/node_modules/
