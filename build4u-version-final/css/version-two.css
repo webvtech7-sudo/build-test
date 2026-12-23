@@ -9,7 +9,7 @@ html,body{max-width:100%;overflow-x:clip}
 html{scroll-padding-top:112px}
 #main.b4u-final-content section{scroll-margin-top:104px}
 body{font-family:Inter,sans-serif;color:var(--v2-ink);background:var(--v2-bg)}
-#main.b4u-final-content{width:100%;max-width:none;margin:0;padding:0;overflow:visible!important;background:var(--v2-bg);color:var(--v2-ink);font-family:Inter,sans-serif}
+#main.b4u-final-content{width:100%;max-width:none;margin:0;padding:0;overflow-x:clip!important;background:var(--v2-bg);color:var(--v2-ink);font-family:Inter,sans-serif}
 #main.b4u-final-content *{box-sizing:border-box}
 #main.b4u-final-content :is(h1,h2,h3,h4,h5,h6,.eyebrow,.service-tagline,.tech-title){font-family:'IBM Plex Sans',sans-serif!important}
 #main.b4u-final-content :is(p,li,small,label,button,a){font-family:Inter,sans-serif}
