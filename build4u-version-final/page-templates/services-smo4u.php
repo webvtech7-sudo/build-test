@@ -774,7 +774,7 @@ get_header();
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · ENGAGING CONTENT STRATEGY</span>
+          <span class="w4u-std-num">01 · CONTENT STRATEGY</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Engaging Content Strategy</h3>
@@ -788,7 +788,7 @@ get_header();
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · PROFESSIONAL PROFILE OPTIMIZATION</span>
+          <span class="w4u-std-num">02 · PROFILE OPTIMIZATION</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Professional Profile Optimization</h3>
