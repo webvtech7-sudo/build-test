@@ -827,6 +827,8 @@ get_header();
           <ul class="w4u-hbento-checks">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own handles, logins &amp; audience data</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Editable source brand templates &amp; calendars</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Content calendar approved by you before posting</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Audience insights &amp; exports in your account</li>
           </ul>
         </div>
       </article>

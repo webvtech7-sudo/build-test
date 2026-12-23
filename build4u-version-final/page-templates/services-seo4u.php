@@ -827,6 +827,8 @@ get_header();
           <ul class="w4u-hbento-checks">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own Search Console &amp; GA4 accounts</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Documented schema &amp; internal-link map</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Raw ranking &amp; traffic data export anytime</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Content &amp; schema files handed over in full</li>
           </ul>
         </div>
       </article>

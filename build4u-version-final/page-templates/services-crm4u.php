@@ -827,6 +827,8 @@ get_header();
           <ul class="w4u-hbento-checks">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own Zoho account, users &amp; pipelines</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Documented automations, reports &amp; exports</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Field mapping &amp; API documentation handed over</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Duplicate handling &amp; error logs you control</li>
           </ul>
         </div>
       </article>
