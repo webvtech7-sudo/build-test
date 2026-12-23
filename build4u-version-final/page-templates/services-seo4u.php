@@ -47,14 +47,14 @@ get_header();
 <section class="tech-hero" aria-labelledby="tech-title">
     <div class="container tech-hero-grid">
       <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">Professional Search Engine Optimization</span>
-        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful SEO Strategies</span><span>for Better Search</span><span class="gradient">Visibility.</span></h1>
-        <p class="reveal" style="--delay:120ms">Improve your website's search presence with advanced SEO services, keyword research, and technical optimization.</p>
+        <span class="eyebrow eyebrow--light reveal">ADVANCED SEARCH ENGINE OPTIMIZATION SERVICES</span>
+        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful SEO Strategies</span><span>That Improve Your Search</span><span class="gradient">Visibility.</span></h1>
+        <p class="reveal" style="--delay:120ms">Improve your website's organic search presence with professional SEO services. SEO4U combines advanced keyword research, technical SEO, and content optimization to help businesses reach relevant audiences and attract valuable organic traffic.</p>
         <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Improve My SEO <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#connected">Explore SEO Services <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         <ul class="tech-hero-points reveal" style="--delay:240ms">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Keyword Research</li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Technical SEO</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organic Visibility</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Keyword Research</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organic Search Optimization</li>
         </ul>
       </div>
 
@@ -64,9 +64,9 @@ get_header();
           <div class="console-body">
             <div class="console-head"><strong>Search command centre</strong><span>Illustrative data</span></div>
             <div class="console-metrics">
-              <div class="console-metric"><span>Keyword Research</span><strong>✓ Built-in</strong><small>Find relevant opportunities</small></div>
               <div class="console-metric"><span>Technical SEO</span><strong>✓ Built-in</strong><small>Improve crawling and indexing</small></div>
-              <div class="console-metric"><span>Organic Visibility</span><strong>✓ Built-in</strong><small>Monitor search performance</small></div>
+              <div class="console-metric"><span>Keyword Research</span><strong>✓ Built-in</strong><small>Find relevant opportunities</small></div>
+              <div class="console-metric"><span>Organic Search Optimization</span><strong>✓ Built-in</strong><small>Monitor search performance</small></div>
             </div>
             <div class="console-grid">
               <div class="console-panel">
@@ -82,17 +82,17 @@ get_header();
               <div class="console-panel console-panel--list">
                 <div class="console-panel-head">Connected features <span>Sample</span></div>
                 <div class="console-list">
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-seo"/></svg></span><span class="console-list-copy"><strong>Keyword Research</strong>Find relevant opportunities</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-search"/></svg></span><span class="console-list-copy"><strong>On-Page SEO</strong>Optimize headings and content</span><span class="console-list-time">2m</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="console-list-copy"><strong>Technical SEO</strong>Improve crawling and indexing</span><span class="console-list-time">5m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="console-list-copy"><strong>Technical SEO</strong>Improve crawling and indexing</span><span class="console-list-time">now</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-search"/></svg></span><span class="console-list-copy"><strong>Keyword Research</strong>Find relevant opportunities</span><span class="console-list-time">2m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="console-list-copy"><strong>On-Page SEO</strong>Optimize titles and headings</span><span class="console-list-time">5m</span></div>
                 </div>
                 <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-seo"/></svg>Keyword Research</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
-        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-bolt"/></svg>Technical SEO</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
+        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-seo"/></svg>Technical SEO</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
+        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-search"/></svg>Keyword Research</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
         <div class="tech-sample"><span></span>Illustrative Search Console sample · not actual business performance</div>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
       </div>
@@ -100,7 +100,7 @@ get_header();
   </section>
 
 <!-- ==========================================================================
-     SECTION 01: SEO Built for Real Businesses — Split Showcase (#split-craft)
+     SECTION 01: PROFESSIONAL SEO FOR BUSINESS GROWTH — Split Showcase (#split-craft)
      ========================================================================== -->
 <section class="w4u-section w4u-split" id="split-craft" aria-labelledby="split-craft-title">
   <div class="container w4u-split-grid">
@@ -110,19 +110,19 @@ get_header();
       </div>
       <figcaption class="w4u-split-badge w4u-tilt">
         <span class="w4u-split-dot"></span>
-        <div><strong>SEO for Real Businesses</strong><small>Intent · Content · Technical</small></div>
+        <div><strong>SEO for Real Businesses</strong><small>Intent · Content · Structure</small></div>
       </figcaption>
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · SEO Built for Real Businesses</span>
-      <h2 class="section-title" id="split-craft-title">Reach people <span class="text-gradient">searching for your services.</span></h2>
-      <p class="section-copy">The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.</p>
+      <span class="eyebrow">01 · PROFESSIONAL SEO FOR BUSINESS GROWTH</span>
+      <h2 class="section-title" id="split-craft-title">Reach the right customers through <span class="text-gradient">smarter search optimization.</span></h2>
+      <p class="section-copy">The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Search Intent Research</strong><p>Find keywords your potential customers actually search for.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>SEO-Focused Content</strong><p>Create useful pages that answer relevant search queries.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Search Intent Research</strong><p>Identify relevant keywords and customer search queries that match your products, services, and business objectives.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>SEO Content Optimization</strong><p>Improve website pages with clear headings, relevant information, internal links, and search-friendly content structures.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore SEO Solutions <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore SEO Services <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -135,14 +135,14 @@ get_header();
   <div class="w4u-flow-ambient w4u-flow-ambient--br" aria-hidden="true"></div>
   <div class="container">
     <header class="w4u-flow-head reveal">
-      <span class="eyebrow eyebrow--center">02 · Our Professional SEO Process</span>
-      <h2 class="section-title" id="connected-title">Step by step: from SEO audit to <span class="text-gradient">organic growth.</span></h2>
+      <span class="eyebrow eyebrow--center">02 · OUR ADVANCED SEO OPTIMIZATION PROCESS</span>
+      <h2 class="section-title" id="connected-title">From detailed SEO audits to <span class="text-gradient">stronger organic search performance.</span></h2>
       <p class="section-copy">Our structured approach combines research, optimization, and ongoing performance analysis.</p>
     </header>
 
     <div class="w4u-fc-canvas reveal" style="--delay:80ms">
       <div class="w4u-fc-desktop">
-        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step SEO4U process: 01 Audit leads to 02 Research, then 03 Analyze, then 04 Optimize, then 05A Improve and 05B Monitor">
+        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step SEO4U process: 01 SEO Audit leads to 02 Keyword Research, then 03 Competitor Analysis, then 04 On-Page SEO, then 05A Technical SEO and 05B SEO Monitoring">
           <defs>
             <linearGradient id="seoFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#155EEA"/>
@@ -169,19 +169,19 @@ get_header();
               <polygon class="w4u-fc-arrow" points="272,204.5 283,210 272,215.5"/>
             </g>
 
-            <!-- Arrow: Analyze -->
+            <!-- Arrow: Analysis -->
             <g class="w4u-fc-edge" data-fc-edge="1">
               <rect class="w4u-fc-edge-pill" x="493" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Analyze</text>
+              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Analysis</text>
               <path class="w4u-fc-wire-base" d="M 490 210 H 542"/>
               <path id="w4u-fc-wire-2" class="w4u-fc-wire-glow" d="M 490 210 H 542" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="540,204.5 551,210 540,215.5"/>
             </g>
 
-            <!-- Arrow: Optimize -->
+            <!-- Arrow: On-Page -->
             <g class="w4u-fc-edge" data-fc-edge="2">
               <rect class="w4u-fc-edge-pill" x="761" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Optimize</text>
+              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">On-Page</text>
               <path class="w4u-fc-wire-base" d="M 758 210 H 810"/>
               <path id="w4u-fc-wire-3" class="w4u-fc-wire-glow" d="M 758 210 H 810" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="808,204.5 819,210 808,215.5"/>
@@ -213,7 +213,7 @@ get_header();
           </g>
 
           <!-- STAGE 01: AUDIT -->
-          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Audit:&lt;/strong&gt; Identify website SEO issues." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · SEO Audit:&lt;/strong&gt; Identify technical issues, indexing problems, and content opportunities." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
             <rect x="34" y="114" width="96" height="22" rx="11" fill="#E8F3FF"/>
@@ -221,8 +221,8 @@ get_header();
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Audit</text>
-            <text class="w4u-fc-desc" x="34" y="243">Identify website</text>
-            <text class="w4u-fc-desc" x="34" y="260">SEO issues</text>
+            <text class="w4u-fc-desc" x="34" y="243">Identify technical issues,</text>
+            <text class="w4u-fc-desc" x="34" y="260">indexing problems, and content opportunities.</text>
             <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
             <text class="w4u-fc-tag" x="44" y="297">✓ Audit</text>
             
@@ -230,7 +230,7 @@ get_header();
           </g>
 
           <!-- STAGE 02: RESEARCH -->
-          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Discover relevant keywords." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Keyword Research:&lt;/strong&gt; Discover relevant keywords based on search intent and competition." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
             <rect x="302" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
@@ -238,88 +238,88 @@ get_header();
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-target" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Research</text>
-            <text class="w4u-fc-desc" x="302" y="243">Discover relevant</text>
-            <text class="w4u-fc-desc" x="302" y="260">keywords</text>
+            <text class="w4u-fc-desc" x="302" y="243">Discover relevant keywords based on</text>
+            <text class="w4u-fc-desc" x="302" y="260">search intent and competition.</text>
             <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
             <text class="w4u-fc-tag" x="312" y="297">✓ Research</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 03: ANALYZE -->
-          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Analyze:&lt;/strong&gt; Study competing websites." tabindex="0">
+          <!-- STAGE 03: ANALYSIS -->
+          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Competitor Analysis:&lt;/strong&gt; Evaluate competing websites, content gaps, and ranking opportunities." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="111" height="22" rx="11" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="626" y="128.5" text-anchor="middle">03 · ANALYZE</text>
+            <rect x="570" y="114" width="118" height="22" rx="11" fill="#E8F3FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="629" y="128.5" text-anchor="middle">03 · ANALYSIS</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-chart" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="570" y="222">Analyze</text>
-            <text class="w4u-fc-desc" x="570" y="243">Study competing</text>
-            <text class="w4u-fc-desc" x="570" y="260">websites</text>
+            <text class="w4u-fc-title" x="570" y="222">Analysis</text>
+            <text class="w4u-fc-desc" x="570" y="243">Evaluate competing websites,</text>
+            <text class="w4u-fc-desc" x="570" y="260">content gaps, and ranking opportunities.</text>
             <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="297">✓ Analyze</text>
+            <text class="w4u-fc-tag" x="580" y="297">✓ Analysis</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 04: OPTIMIZE -->
-          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Optimize:&lt;/strong&gt; Improve content and metadata." tabindex="0">
+          <!-- STAGE 04: ON-PAGE -->
+          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · On-Page SEO:&lt;/strong&gt; Optimize metadata, headings, page content, and internal linking." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="118" height="22" rx="11" fill="#E6F6FA"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="897" y="128.5" text-anchor="middle">04 · OPTIMIZE</text>
+            <rect x="838" y="114" width="111" height="22" rx="11" fill="#E6F6FA"/>
+            <text class="w4u-fc-badge w4u-fc-badge--deep" x="894" y="128.5" text-anchor="middle">04 · ON-PAGE</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-layers" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
-            <text class="w4u-fc-title" x="838" y="222">Optimize</text>
-            <text class="w4u-fc-desc" x="838" y="243">Improve content</text>
-            <text class="w4u-fc-desc" x="838" y="260">and metadata</text>
+            <text class="w4u-fc-title" x="838" y="222">On-Page</text>
+            <text class="w4u-fc-desc" x="838" y="243">Optimize metadata, headings, page content,</text>
+            <text class="w4u-fc-desc" x="838" y="260">and internal linking.</text>
             <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Optimize</text>
+            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ On-Page</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Improve:&lt;/strong&gt; Fix technical SEO issues." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Technical SEO:&lt;/strong&gt; Improve crawling, indexing, site structure, and Core Web Vitals." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
-            <rect x="1118" y="53" width="118" height="20" rx="10" fill="#E7F7EF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--green" x="1177" y="66.5" text-anchor="middle">05A · IMPROVE</text>
+            <rect x="1118" y="53" width="133" height="20" rx="10" fill="#E7F7EF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--green" x="1184" y="66.5" text-anchor="middle">05A · TECHNICAL</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-bolt" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
-            <text class="w4u-fc-title" x="1172" y="100">Improve</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Fix technical</text>
-            <text class="w4u-fc-desc" x="1172" y="135">SEO issues</text>
+            <text class="w4u-fc-title" x="1172" y="100">Technical</text>
+            <text class="w4u-fc-desc" x="1172" y="119">Improve crawling, indexing, site structure,</text>
+            <text class="w4u-fc-desc" x="1172" y="135">and Core Web Vitals.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Monitor:&lt;/strong&gt; Track organic search performance." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · SEO Monitoring:&lt;/strong&gt; Track organic clicks, impressions, visibility, and performance trends." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
-            <rect x="1118" y="265" width="118" height="20" rx="10" fill="#E8F3FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1177" y="278.5" text-anchor="middle">05B · MONITOR</text>
+            <rect x="1118" y="265" width="140" height="20" rx="10" fill="#E8F3FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1188" y="278.5" text-anchor="middle">05B · MONITORING</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
             <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="1172" y="312">Monitor</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Track organic</text>
-            <text class="w4u-fc-desc" x="1172" y="347">search performance</text>
+            <text class="w4u-fc-title" x="1172" y="312">Monitoring</text>
+            <text class="w4u-fc-desc" x="1172" y="331">Track organic clicks, impressions,</text>
+            <text class="w4u-fc-desc" x="1172" y="347">visibility, and performance trends.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
       </div>
 
       <!-- Tablet & Mobile Vertical Flowchart -->
-      <div class="w4u-fc-mobile" aria-label="Step-by-step SEO4U SEO process">
-        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Audit:&lt;/strong&gt; Identify website SEO issues.">
+      <div class="w4u-fc-mobile" aria-label="Step-by-step SEO4U SEO optimization process">
+        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · SEO Audit:&lt;/strong&gt; Identify technical issues, indexing problems, and content opportunities.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · AUDIT</span>
             <span class="w4u-mfc-check">✓ Audit</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
-            <div><strong>Audit</strong><small>Identify website SEO issues</small></div>
+            <div><strong>Audit</strong><small>Identify technical issues, indexing problems, and content opportunities.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
@@ -327,44 +327,44 @@ get_header();
           <span class="w4u-mfc-label">Research</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Discover relevant keywords.">
+        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Keyword Research:&lt;/strong&gt; Discover relevant keywords based on search intent and competition.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · RESEARCH</span>
             <span class="w4u-mfc-check">✓ Research</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
-            <div><strong>Research</strong><small>Discover relevant keywords</small></div>
+            <div><strong>Research</strong><small>Discover relevant keywords based on search intent and competition.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Analyze</span>
+          <span class="w4u-mfc-label">Analysis</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Analyze:&lt;/strong&gt; Study competing websites.">
+        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Competitor Analysis:&lt;/strong&gt; Evaluate competing websites, content gaps, and ranking opportunities.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · ANALYZE</span>
-            <span class="w4u-mfc-check">✓ Analyze</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · ANALYSIS</span>
+            <span class="w4u-mfc-check">✓ Analysis</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-            <div><strong>Analyze</strong><small>Study competing websites</small></div>
+            <div><strong>Analysis</strong><small>Evaluate competing websites, content gaps, and ranking opportunities.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Optimize</span>
+          <span class="w4u-mfc-label">On-Page</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Optimize:&lt;/strong&gt; Improve content and metadata.">
+        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · On-Page SEO:&lt;/strong&gt; Optimize metadata, headings, page content, and internal linking.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · OPTIMIZE</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Optimize</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · ON-PAGE</span>
+            <span class="w4u-mfc-check w4u-mfc-check--green">✓ On-Page</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
-            <div><strong>Optimize</strong><small>Improve content and metadata</small></div>
+            <div><strong>On-Page</strong><small>Optimize metadata, headings, page content, and internal linking.</small></div>
           </div>
         </div>
 
@@ -394,20 +394,20 @@ get_header();
         </div>
 
         <div class="w4u-mfc-branches">
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Improve:&lt;/strong&gt; Fix technical SEO issues.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Technical SEO:&lt;/strong&gt; Improve crawling, indexing, site structure, and Core Web Vitals.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · IMPROVE</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · TECHNICAL</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-              <div><strong>Improve</strong><small>Fix technical SEO issues</small></div>
+              <div><strong>Technical</strong><small>Improve crawling, indexing, site structure, and Core Web Vitals.</small></div>
             </div>
           </div>
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Monitor:&lt;/strong&gt; Track organic search performance.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · SEO Monitoring:&lt;/strong&gt; Track organic clicks, impressions, visibility, and performance trends.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · MONITOR</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · MONITORING</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-              <div><strong>Monitor</strong><small>Track organic search performance</small></div>
+              <div><strong>Monitoring</strong><small>Track organic clicks, impressions, visibility, and performance trends.</small></div>
             </div>
           </div>
         </div>
@@ -422,17 +422,17 @@ get_header();
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: Advanced SEO Strategies — Reverse Split Showcase (#split-scale)
+     SECTION 03: CUSTOM SEARCH ENGINE OPTIMIZATION STRATEGIES — Reverse Split Showcase (#split-scale)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · Advanced SEO Strategies</span>
-      <h2 class="section-title" id="split-scale-title">Better keywords, stronger pages, <span class="text-gradient">smarter SEO.</span></h2>
-      <p class="section-copy">We develop professional SEO strategies based on your business, audience, and search opportunities.</p>
+      <span class="eyebrow">03 · CUSTOM SEARCH ENGINE OPTIMIZATION STRATEGIES</span>
+      <h2 class="section-title" id="split-scale-title">Better keywords, stronger content, <span class="text-gradient">and advanced SEO planning.</span></h2>
+      <p class="section-copy">Every website has different ranking challenges. SEO4U develops professional optimization strategies based on your industry, competitors, target audience, and search opportunities.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Keyword Planning</strong><p>Target relevant searches with clear intent.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Content Optimization</strong><p>Improve page relevance using SEO best practices.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Advanced Keyword Strategy</strong><p>Target relevant search terms with clear user intent and business value.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Content &amp; On-Page Optimization</strong><p>Improve page relevance, information quality, headings, and internal linking using SEO best practices.</p></div>
       </div>
       <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Plan My SEO Strategy <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
@@ -456,8 +456,8 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">04 · Advanced SEO Optimization</span>
-        <h2 class="section-title" id="bento-title">Five powerful improvements. <span class="text-gradient">One stronger website.</span></h2>
+        <span class="eyebrow">04 · ADVANCED SEO SERVICES &amp; OPTIMIZATION</span>
+        <h2 class="section-title" id="bento-title">Five powerful SEO improvements. <span class="text-gradient">One stronger website.</span></h2>
       </div>
       <p class="section-copy">Improve the most important elements of your website's organic search performance.</p>
     </header>
@@ -470,8 +470,8 @@ get_header();
             <span class="w4u-bento-kicker">01 · Connected Feature</span><span class="w4u-bento-pill">Connected</span>
           </div>
           <h3>Keyword Research</h3>
-          <p>Find relevant opportunities.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Keyword Research</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Find relevant opportunities.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>On-Page SEO</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Optimize headings and content.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Technical SEO</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Improve crawling and indexing.</small></div></div><div class="w4u-bento-tags"><span>Internal Linking</span><span>SEO Analytics</span></div>
+          <p>Identify relevant search queries and high-value content opportunities.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Keyword Research</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Find relevant opportunities.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>On-Page SEO</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Optimize headings and content.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Technical SEO</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Improve crawling and indexing.</small></div></div><div class="w4u-bento-tags"><span>Content Optimization</span><span>SEO Analytics</span></div>
         </div>
       </article>
 
@@ -482,8 +482,8 @@ get_header();
             <span class="w4u-bento-kicker">02 · Connected Feature</span>
           </div>
           <h3>On-Page SEO</h3>
-          <p>Optimize headings and content.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>On-Page SEO</span><strong>✓ Included</strong></div><div><span>Optimize headings and content.</span><strong>✓</strong></div></div>
+          <p>Optimize titles, descriptions, headings, content, and internal links.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>On-Page SEO</span><strong>✓ Included</strong></div><div><span>Optimize titles, descriptions, headings, content, and internal links.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -494,20 +494,20 @@ get_header();
             <span class="w4u-bento-kicker">03 · Connected Feature</span>
           </div>
           <h3>Technical SEO</h3>
-          <p>Improve crawling and indexing.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Technical SEO</span><strong>✓ Included</strong></div><div><span>Improve crawling and indexing.</span><strong>✓</strong></div></div>
+          <p>Improve crawlability, indexing, website structure, and performance.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Technical SEO</span><strong>✓ Included</strong></div><div><span>Improve crawlability, indexing, website structure, and performance.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
       <article class="w4u-bento-card w4u-bento-span-4 w4u-spot">
         <div class="w4u-bento-inner">
           <div class="w4u-bento-top">
-            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
             <span class="w4u-bento-kicker">04 · Connected Feature</span>
           </div>
-          <h3>Internal Linking</h3>
-          <p>Connect relevant pages.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Internal Linking</span><strong>✓ Included</strong></div><div><span>Connect relevant pages.</span><strong>✓</strong></div></div>
+          <h3>Content Optimization</h3>
+          <p>Develop useful, search-focused content aligned with customer intent.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Content Optimization</span><strong>✓ Included</strong></div><div><span>Develop useful, search-focused content aligned with customer intent.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -518,7 +518,7 @@ get_header();
             <span class="w4u-bento-kicker">05 · Connected Feature</span>
           </div>
           <h3>SEO Analytics</h3>
-          <p>Monitor search performance.</p>
+          <p>Monitor organic traffic, keyword visibility, and search performance.</p>
           <div class="w4u-bento-payload" aria-hidden="true"><code>keyword_research: true</code><code>on_page_seo: true</code><code>technical_seo: true</code><code>seo_analytics: true</code></div>
         </div>
       </article>
@@ -543,200 +543,200 @@ get_header();
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">01 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Technical SEO case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Technical SEO Services case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PROFESSIONAL SEO SERVICES</span>
-          <h3>Technical SEO</h3>
-          <p>Improve crawlability, indexing, and website performance.</p>
+          <span class="w4u-kicker">PROFESSIONAL SEARCH ENGINE OPTIMIZATION SOLUTIONS</span>
+          <h3>Technical SEO Services</h3>
+          <p>Improve your website's technical foundation by addressing crawling, indexing, performance, and architecture issues.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Improve crawlability, indexing, and website performance.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Improve your website's technical foundation by addressing crawling, indexing, performance, and architecture issues.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">02 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-2.svg' ) ); ?>" width="800" height="500" alt="On-Page SEO case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-2.svg' ) ); ?>" width="800" height="500" alt="On-Page SEO Services case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PROFESSIONAL SEO SERVICES</span>
-          <h3>On-Page SEO</h3>
-          <p>Optimize content, metadata, headings, and links.</p>
+          <span class="w4u-kicker">PROFESSIONAL SEARCH ENGINE OPTIMIZATION SOLUTIONS</span>
+          <h3>On-Page SEO Services</h3>
+          <p>Optimize website content, metadata, headings, internal links, and important service pages.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Optimize content, metadata, headings, and links.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Optimize website content, metadata, headings, internal links, and important service pages.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">03 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Local SEO case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Local SEO Services case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PROFESSIONAL SEO SERVICES</span>
-          <h3>Local SEO</h3>
-          <p>Improve visibility for relevant location-based searches.</p>
+          <span class="w4u-kicker">PROFESSIONAL SEARCH ENGINE OPTIMIZATION SOLUTIONS</span>
+          <h3>Local SEO Services</h3>
+          <p>Improve discoverability in relevant local searches through location-focused content and business profile optimization.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Improve visibility for relevant location-based searches.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Improve discoverability in relevant local searches through location-focused content and business profile optimization.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">04 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Mobile SEO case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Mobile SEO Optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">TECHNICAL SEO &amp; WEBSITE PERFORMANCE</span>
-          <h3>Mobile SEO</h3>
-          <p>Improve mobile usability and responsive experiences.</p>
+          <h3>Mobile SEO Optimization</h3>
+          <p>Improve responsive usability and mobile search accessibility.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Improve mobile usability and responsive experiences.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Improve responsive usability and mobile search accessibility.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">05 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Website performance case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Core Web Vitals case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">TECHNICAL SEO &amp; WEBSITE PERFORMANCE</span>
-          <h3>Website Performance</h3>
-          <p>Identify loading and Core Web Vitals issues.</p>
+          <h3>Core Web Vitals</h3>
+          <p>Identify opportunities to improve loading speed, responsiveness, and visual stability.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Identify loading and Core Web Vitals issues.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Identify opportunities to improve loading speed, responsiveness, and visual stability.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">06 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Search indexing case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Search Indexing case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">TECHNICAL SEO &amp; WEBSITE PERFORMANCE</span>
           <h3>Search Indexing</h3>
-          <p>Improve sitemaps, canonical signals, and crawlability.</p>
+          <p>Optimize XML sitemaps, canonical signals, and crawl accessibility.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Improve sitemaps, canonical signals, and crawlability.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Optimize XML sitemaps, canonical signals, and crawl accessibility.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">07 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-7.svg' ) ); ?>" width="800" height="500" alt="SEO business growth case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Professional SEO strategies built around real search behavior case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE SEO4U</span>
-          <h3>SEO That Supports Business Growth</h3>
-          <p>Improve your website's relevance for important customer searches through structured optimization.</p>
+          <h3>Professional SEO strategies built around real search behavior.</h3>
+          <p>SEO4U focuses on relevant keywords, technical improvements, and useful content rather than shortcuts or unrealistic ranking promises.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Improve your website's relevance for important customer searches through structured optimization.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> SEO4U focuses on relevant keywords, technical improvements, and useful content rather than shortcuts or unrealistic ranking promises.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">08 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Advanced keyword research case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Advanced Keyword Research case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE SEO4U</span>
           <h3>Advanced Keyword Research</h3>
-          <p>Find high-relevance search opportunities.</p>
+          <p>Find search opportunities aligned with your business.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Find high-relevance search opportunities.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Find search opportunities aligned with your business.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">09 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Technical SEO best practices case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-9.svg' ) ); ?>" width="800" height="500" alt="SEO Best Practices case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE SEO4U</span>
-          <h3>Technical SEO Best Practices</h3>
-          <p>Improve website accessibility.</p>
+          <h3>SEO Best Practices</h3>
+          <p>Improve content quality, website structure, and technical accessibility.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Improve website accessibility.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Improve content quality, website structure, and technical accessibility.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">10 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Performance monitoring case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/seo4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Performance-Based Insights case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE SEO4U</span>
-          <h3>Performance Monitoring</h3>
-          <p>Track organic clicks and impressions.</p>
+          <h3>Performance-Based Insights</h3>
+          <p>Monitor organic search data to guide ongoing improvements.</p>
           <div class="w4u-case-tags">
-            <span>Keyword Research</span>
             <span>Technical SEO</span>
-            <span>Organic Visibility</span>
+            <span>Keyword Research</span>
+            <span>Organic Search Optimization</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best SEO strategies connect your website with relevant searches. We optimize content, structure, and technical performance.<br><strong>Solution:</strong> Track organic clicks and impressions.</p>
+            <p><strong>Challenge:</strong> The best SEO strategies focus on understanding what customers search for and delivering useful content. We improve website relevance, technical structure, and search accessibility to support sustainable organic visibility.<br><strong>Solution:</strong> Monitor organic search data to guide ongoing improvements.</p>
           </div>
         </div>
       </article>
@@ -766,7 +766,7 @@ get_header();
     <header class="w4u-head w4u-head--dark reveal">
       <div>
         <span class="eyebrow eyebrow--light">06 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">Built for better crawling, speed, <span class="w4u-cyan-grad">and search visibility.</span></h2>
+        <h2 class="section-title section-title--light" id="standards-title">Built for better search accessibility, speed, <span class="w4u-cyan-grad">and user experience.</span></h2>
       </div>
       <p class="section-copy">Improve your website's technical foundation using advanced SEO best practices.</p>
     </header>
@@ -774,29 +774,29 @@ get_header();
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · MOBILE SEO</span>
+          <span class="w4u-std-num">01 · MOBILE SEO OPTIMIZATION</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Mobile SEO</h3>
-        <p class="w4u-std-summary">Improve mobile usability and responsive experiences.</p>
+        <h3>Mobile SEO Optimization</h3>
+        <p class="w4u-std-summary">Improve responsive usability and mobile search accessibility.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Find relevant opportunities.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Optimize headings and content.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve crawling and indexing.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant search queries and high-value content opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Optimize titles, descriptions, headings, content, and internal links.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve crawlability, indexing, website structure, and performance.</li>
         </ul>
       </article>
 
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">02 · WEBSITE PERFORMANCE</span>
+          <span class="w4u-std-num">02 · CORE WEB VITALS</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Website Performance</h3>
-        <p class="w4u-std-summary">Identify loading and Core Web Vitals issues.</p>
+        <h3>Core Web Vitals</h3>
+        <p class="w4u-std-summary">Identify opportunities to improve loading speed, responsiveness, and visual stability.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Find relevant opportunities.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Optimize headings and content.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve crawling and indexing.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant search queries and high-value content opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Optimize titles, descriptions, headings, content, and internal links.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve crawlability, indexing, website structure, and performance.</li>
         </ul>
       </article>
 
@@ -806,11 +806,11 @@ get_header();
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Search Indexing</h3>
-        <p class="w4u-std-summary">Improve sitemaps, canonical signals, and crawlability.</p>
+        <p class="w4u-std-summary">Optimize XML sitemaps, canonical signals, and crawl accessibility.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Find relevant opportunities.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Optimize headings and content.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve crawling and indexing.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant search queries and high-value content opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Optimize titles, descriptions, headings, content, and internal links.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Improve crawlability, indexing, website structure, and performance.</li>
         </ul>
       </article>
 
@@ -1021,8 +1021,8 @@ get_header();
 
       <div class="w4u-pfaq-concierge">
         <div class="w4u-pfaq-status"><i></i>SEO4U desk online</div>
-        <strong>Your website shouldn’t stay hidden. Help the right customers find your business.</strong>
-        <p>Improve organic visibility with advanced SEO strategies and professional optimization.</p>
+        <strong>Your website deserves better visibility. Build a powerful organic search presence.</strong>
+        <p>Improve search discoverability with advanced SEO strategies, professional keyword research, and technical optimization.</p>
         <div class="w4u-pfaq-actions">
           <a class="btn btn-primary" href="#contact">Improve My SEO <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20an%20SEO4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
@@ -1041,7 +1041,7 @@ get_header();
         </h3>
         <div class="faq-a w4u-pfaq-a" id="seo-faq-answer-1" aria-hidden="false">
           <div>
-            <p>SEO services improve website content, technical structure, and organic search visibility.</p>
+            <p>SEO services improve website relevance, technical accessibility, content quality, and organic search visibility.</p>
           </div>
         </div>
       </article>
@@ -1050,13 +1050,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="seo-faq-answer-2">
             <span class="w4u-pfaq-num">02</span>
-            <span class="w4u-pfaq-question">Can SEO improve Google rankings?</span>
+            <span class="w4u-pfaq-question">What are the best SEO practices for business websites?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="seo-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>SEO can improve search relevance, but specific rankings are not guaranteed.</p>
+            <p>Useful content, relevant keywords, mobile usability, technical quality, and clear website structure are important SEO practices.</p>
           </div>
         </div>
       </article>
@@ -1065,13 +1065,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="seo-faq-answer-3">
             <span class="w4u-pfaq-num">03</span>
-            <span class="w4u-pfaq-question">What is technical SEO?</span>
+            <span class="w4u-pfaq-question">Can SEO4U help improve Google rankings?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="seo-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>Technical SEO improves crawling, indexing, website structure, and performance.</p>
+            <p>SEO4U works on factors that support search visibility, but specific Google rankings cannot be guaranteed.</p>
           </div>
         </div>
       </article>
@@ -1080,13 +1080,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="seo-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">How long does SEO take?</span>
+            <span class="w4u-pfaq-question">How long does SEO take to show results?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="seo-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>Results vary based on competition, website condition, and optimization efforts.</p>
+            <p>Some improvements may be visible within weeks, while meaningful organic growth often takes several months or longer.</p>
           </div>
         </div>
       </article>
@@ -1095,13 +1095,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="seo-faq-answer-5">
             <span class="w4u-pfaq-num">05</span>
-            <span class="w4u-pfaq-question">What are the best SEO practices?</span>
+            <span class="w4u-pfaq-question">What is the difference between on-page and technical SEO?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="seo-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>Useful content, relevant keywords, technical quality, and clear navigation.</p>
+            <p>On-page SEO improves content and page elements. Technical SEO focuses on crawling, indexing, architecture, and performance.</p>
           </div>
         </div>
       </article>
@@ -1110,13 +1110,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="seo-faq-answer-6">
             <span class="w4u-pfaq-num">06</span>
-            <span class="w4u-pfaq-question">How do you measure SEO results?</span>
+            <span class="w4u-pfaq-question">How do you measure SEO performance?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="seo-faq-answer-6" aria-hidden="true" inert>
           <div>
-            <p>Through organic traffic, search impressions, clicks, and conversions.</p>
+            <p>SEO performance can be measured through Google Search Console, organic clicks, impressions, keyword visibility, and conversions.</p>
           </div>
         </div>
       </article>
@@ -1131,8 +1131,8 @@ get_header();
     <div class="w4u-launchpad">
       <div class="w4u-launchpad-copy">
         <span class="eyebrow eyebrow--light">Ready when you are</span>
-        <h2>Your website shouldn’t stay hidden. Help the right customers find your business.</h2>
-        <p>Improve organic visibility with advanced SEO strategies and professional optimization.</p>
+        <h2>Your website deserves better visibility. Build a powerful organic search presence.</h2>
+        <p>Improve search discoverability with advanced SEO strategies, professional keyword research, and technical optimization.</p>
       </div>
       <div class="w4u-launchpad-actions">
         <a class="btn btn-primary" href="#contact">Start My SEO Project <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>

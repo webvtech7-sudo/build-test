@@ -47,9 +47,9 @@ get_header();
 <section class="tech-hero" aria-labelledby="tech-title">
     <div class="container tech-hero-grid">
       <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">Professional Digital Marketing Services</span>
-        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful Digital Marketing</span><span>for Smarter Business</span><span class="gradient">Growth.</span></h1>
-        <p class="reveal" style="--delay:120ms">Reach relevant customers, generate enquiries, and improve campaign performance with advanced digital marketing and automation solutions.</p>
+        <span class="eyebrow eyebrow--light reveal">PROFESSIONAL DIGITAL MARKETING SERVICES</span>
+        <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful Digital Marketing</span><span>Strategies for Smarter Business</span><span class="gradient">Growth.</span></h1>
+        <p class="reveal" style="--delay:120ms">Reach relevant audiences, attract potential customers, and improve marketing performance with advanced digital marketing services. Marketing4U combines targeted campaigns, lead generation, and automation to support business growth.</p>
         <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Grow My Business <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#connected">Explore Marketing Services <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         <ul class="tech-hero-points reveal" style="--delay:240ms">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Performance Marketing</li>
@@ -83,7 +83,7 @@ get_header();
                 <div class="console-panel-head">Connected features <span>Sample</span></div>
                 <div class="console-list">
                   <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-target"/></svg></span><span class="console-list-copy"><strong>Audience Research</strong>Identify relevant customers</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="console-list-copy"><strong>Campaign Planning</strong>Organize marketing activities</span><span class="console-list-time">2m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span class="console-list-copy"><strong>Campaign Management</strong>Plan targeted advertising</span><span class="console-list-time">2m</span></div>
                   <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Lead Generation</strong>Capture customer enquiries</span><span class="console-list-time">5m</span></div>
                 </div>
                 <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
@@ -100,7 +100,7 @@ get_header();
   </section>
 
 <!-- ==========================================================================
-     SECTION 01: Marketing Built for Real Businesses — Split Showcase (#split-craft)
+     SECTION 01: DIGITAL MARKETING FOR BUSINESS GROWTH — Split Showcase (#split-craft)
      ========================================================================== -->
 <section class="w4u-section w4u-split" id="split-craft" aria-labelledby="split-craft-title">
   <div class="container w4u-split-grid">
@@ -115,14 +115,14 @@ get_header();
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · Marketing Built for Real Businesses</span>
-      <h2 class="section-title" id="split-craft-title">Reach the right audience <span class="text-gradient">and inspire action.</span></h2>
-      <p class="section-copy">The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.</p>
+      <span class="eyebrow">01 · DIGITAL MARKETING FOR BUSINESS GROWTH</span>
+      <h2 class="section-title" id="split-craft-title">Reach the right audience with <span class="text-gradient">smarter marketing strategies.</span></h2>
+      <p class="section-copy">The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Audience Targeting</strong><p>Connect with customers through relevant marketing channels.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Conversion-Focused Campaigns</strong><p>Encourage enquiries, registrations, and other valuable actions.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Targeted Audience Marketing</strong><p>Reach relevant customers through strategic audience selection, suitable marketing channels, and clear messaging.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Conversion-Focused Campaigns</strong><p>Develop campaigns that encourage enquiries, registrations, purchases, and other important customer actions.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore Marketing Solutions <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore Marketing Services <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -135,14 +135,14 @@ get_header();
   <div class="w4u-flow-ambient w4u-flow-ambient--br" aria-hidden="true"></div>
   <div class="container">
     <header class="w4u-flow-head reveal">
-      <span class="eyebrow eyebrow--center">02 · Our Digital Marketing Process</span>
-      <h2 class="section-title" id="connected-title">Step by step: from strategy to <span class="text-gradient">measurable performance.</span></h2>
+      <span class="eyebrow eyebrow--center">02 · OUR PROFESSIONAL DIGITAL MARKETING PROCESS</span>
+      <h2 class="section-title" id="connected-title">From marketing research to <span class="text-gradient">measurable campaign performance.</span></h2>
       <p class="section-copy">Our process combines market research, campaign planning, execution, and continuous improvement.</p>
     </header>
 
     <div class="w4u-fc-canvas reveal" style="--delay:80ms">
       <div class="w4u-fc-desktop">
-        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step Marketing4U process: 01 Discover leads to 02 Research, then 03 Plan, then 04 Launch, then 05A Optimize and 05B Measure">
+        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step Marketing4U process: 01 Business Discovery leads to 02 Audience Research, then 03 Campaign Planning, then 04 Campaign Execution, then 05A Campaign Optimization and 05B Performance Reporting">
           <defs>
             <linearGradient id="mktFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#6D28D9"/>
@@ -178,10 +178,10 @@ get_header();
               <polygon class="w4u-fc-arrow" points="540,204.5 551,210 540,215.5"/>
             </g>
 
-            <!-- Arrow: Launch -->
+            <!-- Arrow: Execute -->
             <g class="w4u-fc-edge" data-fc-edge="2">
               <rect class="w4u-fc-edge-pill" x="761" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Launch</text>
+              <text class="w4u-fc-edge-label" x="789" y="191.5" text-anchor="middle">Execute</text>
               <path class="w4u-fc-wire-base" d="M 758 210 H 810"/>
               <path id="w4u-fc-wire-3" class="w4u-fc-wire-glow" d="M 758 210 H 810" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="808,204.5 819,210 808,215.5"/>
@@ -212,25 +212,25 @@ get_header();
             </g>
           </g>
 
-          <!-- STAGE 01: DISCOVER -->
-          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your business goals." tabindex="0">
+          <!-- STAGE 01: DISCOVERY -->
+          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Business Discovery:&lt;/strong&gt; Understand your products, customers, and marketing goals." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="118" height="22" rx="11" fill="#EDE9FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="93" y="128.5" text-anchor="middle">01 · DISCOVER</text>
+            <rect x="34" y="114" width="126" height="22" rx="11" fill="#EDE9FE"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="97" y="128.5" text-anchor="middle">01 · DISCOVERY</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#EDE9FE"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="34" y="222">Discover</text>
-            <text class="w4u-fc-desc" x="34" y="243">Understand your business</text>
-            <text class="w4u-fc-desc" x="34" y="260">goals</text>
+            <text class="w4u-fc-title" x="34" y="222">Discovery</text>
+            <text class="w4u-fc-desc" x="34" y="243">Understand your products,</text>
+            <text class="w4u-fc-desc" x="34" y="260">customers, and marketing goals.</text>
             <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="44" y="297">✓ Discover</text>
+            <text class="w4u-fc-tag" x="44" y="297">✓ Discovery</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 02: RESEARCH -->
-          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Identify relevant audiences." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Identify relevant customer segments and online behavior." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
             <rect x="302" y="114" width="118" height="22" rx="11" fill="#CCFBF1"/>
@@ -238,8 +238,8 @@ get_header();
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#CCFBF1"/>
             <use href="#i-target" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Research</text>
-            <text class="w4u-fc-desc" x="302" y="243">Identify relevant</text>
-            <text class="w4u-fc-desc" x="302" y="260">audiences</text>
+            <text class="w4u-fc-desc" x="302" y="243">Identify relevant customer segments</text>
+            <text class="w4u-fc-desc" x="302" y="260">and online behavior.</text>
             <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
             <text class="w4u-fc-tag" x="312" y="297">✓ Research</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
@@ -247,7 +247,7 @@ get_header();
           </g>
 
           <!-- STAGE 03: PLAN -->
-          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Plan:&lt;/strong&gt; Create targeted campaign strategies." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Campaign Planning:&lt;/strong&gt; Develop suitable channels, messaging, and marketing objectives." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
             <rect x="570" y="114" width="89" height="22" rx="11" fill="#EDE9FE"/>
@@ -255,33 +255,33 @@ get_header();
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#EDE9FE"/>
             <use href="#i-layers" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Plan</text>
-            <text class="w4u-fc-desc" x="570" y="243">Create targeted</text>
-            <text class="w4u-fc-desc" x="570" y="260">campaign strategies</text>
+            <text class="w4u-fc-desc" x="570" y="243">Develop suitable channels,</text>
+            <text class="w4u-fc-desc" x="570" y="260">messaging, and marketing objectives.</text>
             <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
             <text class="w4u-fc-tag" x="580" y="297">✓ Plan</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 04: LAUNCH -->
-          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Launch:&lt;/strong&gt; Run suitable marketing campaigns." tabindex="0">
+          <!-- STAGE 04: EXECUTE -->
+          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Campaign Execution:&lt;/strong&gt; Launch approved advertising and marketing activities." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
-            <rect x="838" y="114" width="103" height="22" rx="11" fill="#CCFBF1"/>
-            <text class="w4u-fc-badge w4u-fc-badge--deep" x="890" y="128.5" text-anchor="middle">04 · LAUNCH</text>
+            <rect x="838" y="114" width="111" height="22" rx="11" fill="#CCFBF1"/>
+            <text class="w4u-fc-badge w4u-fc-badge--deep" x="894" y="128.5" text-anchor="middle">04 · EXECUTE</text>
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#CCFBF1"/>
             <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
-            <text class="w4u-fc-title" x="838" y="222">Launch</text>
-            <text class="w4u-fc-desc" x="838" y="243">Run suitable</text>
-            <text class="w4u-fc-desc" x="838" y="260">marketing campaigns</text>
+            <text class="w4u-fc-title" x="838" y="222">Execute</text>
+            <text class="w4u-fc-desc" x="838" y="243">Launch approved advertising</text>
+            <text class="w4u-fc-desc" x="838" y="260">and marketing activities.</text>
             <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Launch</text>
+            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Execute</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Optimize:&lt;/strong&gt; Improve targeting and messaging." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Campaign Optimization:&lt;/strong&gt; Improve targeting, creative messaging, and conversion opportunities." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
             <rect x="1118" y="53" width="126" height="20" rx="10" fill="#E7F7EF"/>
@@ -289,22 +289,22 @@ get_header();
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-cursor" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Optimize</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Improve targeting</text>
-            <text class="w4u-fc-desc" x="1172" y="135">and messaging</text>
+            <text class="w4u-fc-desc" x="1172" y="119">Improve targeting, creative messaging,</text>
+            <text class="w4u-fc-desc" x="1172" y="135">and conversion opportunities.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Measure:&lt;/strong&gt; Review campaign performance." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Reporting:&lt;/strong&gt; Monitor campaign results and identify areas for improvement." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
-            <rect x="1118" y="265" width="118" height="20" rx="10" fill="#EDE9FE"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1177" y="278.5" text-anchor="middle">05B · MEASURE</text>
+            <rect x="1118" y="265" width="111" height="20" rx="10" fill="#EDE9FE"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="1174" y="278.5" text-anchor="middle">05B · REPORT</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#EDE9FE"/>
             <use href="#i-chart" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="1172" y="312">Measure</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Review campaign</text>
-            <text class="w4u-fc-desc" x="1172" y="347">performance</text>
+            <text class="w4u-fc-title" x="1172" y="312">Report</text>
+            <text class="w4u-fc-desc" x="1172" y="331">Monitor campaign results and</text>
+            <text class="w4u-fc-desc" x="1172" y="347">identify areas for improvement.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
@@ -312,14 +312,14 @@ get_header();
 
       <!-- Tablet & Mobile Vertical Flowchart -->
       <div class="w4u-fc-mobile" aria-label="Step-by-step Marketing4U digital marketing process">
-        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your business goals.">
+        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Business Discovery:&lt;/strong&gt; Understand your products, customers, and marketing goals.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVER</span>
-            <span class="w4u-mfc-check">✓ Discover</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVERY</span>
+            <span class="w4u-mfc-check">✓ Discovery</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
-            <div><strong>Discover</strong><small>Understand your business goals</small></div>
+            <div><strong>Discovery</strong><small>Understand your products, customers, and marketing goals.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
@@ -327,14 +327,14 @@ get_header();
           <span class="w4u-mfc-label">Research</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Research:&lt;/strong&gt; Identify relevant audiences.">
+        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Audience Research:&lt;/strong&gt; Identify relevant customer segments and online behavior.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · RESEARCH</span>
             <span class="w4u-mfc-check">✓ Research</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
-            <div><strong>Research</strong><small>Identify relevant audiences</small></div>
+            <div><strong>Research</strong><small>Identify relevant customer segments and online behavior.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
@@ -342,29 +342,29 @@ get_header();
           <span class="w4u-mfc-label">Plan</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Plan:&lt;/strong&gt; Create targeted campaign strategies.">
+        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Campaign Planning:&lt;/strong&gt; Develop suitable channels, messaging, and marketing objectives.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · PLAN</span>
             <span class="w4u-mfc-check">✓ Plan</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
-            <div><strong>Plan</strong><small>Create targeted campaign strategies</small></div>
+            <div><strong>Plan</strong><small>Develop suitable channels, messaging, and marketing objectives.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Launch</span>
+          <span class="w4u-mfc-label">Execute</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Launch:&lt;/strong&gt; Run suitable marketing campaigns.">
+        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Campaign Execution:&lt;/strong&gt; Launch approved advertising and marketing activities.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · LAUNCH</span>
-            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Launch</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · EXECUTE</span>
+            <span class="w4u-mfc-check w4u-mfc-check--green">✓ Execute</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-            <div><strong>Launch</strong><small>Run suitable marketing campaigns</small></div>
+            <div><strong>Execute</strong><small>Launch approved advertising and marketing activities.</small></div>
           </div>
         </div>
 
@@ -394,20 +394,20 @@ get_header();
         </div>
 
         <div class="w4u-mfc-branches">
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Optimize:&lt;/strong&gt; Improve targeting and messaging.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Campaign Optimization:&lt;/strong&gt; Improve targeting, creative messaging, and conversion opportunities.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
             <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · OPTIMIZE</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
-              <div><strong>Optimize</strong><small>Improve targeting and messaging</small></div>
+              <div><strong>Optimize</strong><small>Improve targeting, creative messaging, and conversion opportunities.</small></div>
             </div>
           </div>
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Measure:&lt;/strong&gt; Review campaign performance.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Reporting:&lt;/strong&gt; Monitor campaign results and identify areas for improvement.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
-            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · MEASURE</span></div>
+            <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · REPORT</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-              <div><strong>Measure</strong><small>Review campaign performance</small></div>
+              <div><strong>Report</strong><small>Monitor campaign results and identify areas for improvement.</small></div>
             </div>
           </div>
         </div>
@@ -422,17 +422,17 @@ get_header();
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: Advanced Digital Marketing Strategies — Reverse Split Showcase (#split-scale)
+     SECTION 03: ADVANCED DIGITAL MARKETING STRATEGIES — Reverse Split Showcase (#split-scale)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · Advanced Digital Marketing Strategies</span>
-      <h2 class="section-title" id="split-scale-title">Better targeting, smarter campaigns, <span class="text-gradient">stronger connections.</span></h2>
-      <p class="section-copy">We develop professional marketing strategies based on your audience, business goals, and available channels.</p>
+      <span class="eyebrow">03 · ADVANCED DIGITAL MARKETING STRATEGIES</span>
+      <h2 class="section-title" id="split-scale-title">Better targeting, powerful campaigns, <span class="text-gradient">and smarter customer journeys.</span></h2>
+      <p class="section-copy">Marketing4U develops professional digital marketing strategies based on your audience, business objectives, and campaign requirements.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Targeted Campaigns</strong><p>Reach relevant audiences with clear messaging.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Automated Follow-Ups</strong><p>Support customer journeys through connected CRM workflows.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Performance-Focused Campaigns</strong><p>Develop targeted advertising campaigns designed to reach relevant customers and encourage valuable actions.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Connected Marketing Automation</strong><p>Organize customer journeys through supported CRM integrations, email sequences, and follow-up workflows.</p></div>
       </div>
       <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Plan My Marketing Strategy <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
@@ -456,7 +456,7 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">04 · Advanced Marketing Automation</span>
+        <span class="eyebrow">04 · ADVANCED DIGITAL MARKETING &amp; AUTOMATION</span>
         <h2 class="section-title" id="bento-title">Five powerful tools. <span class="text-gradient">One connected marketing strategy.</span></h2>
       </div>
       <p class="section-copy">Combine campaign management, lead generation, and customer follow-ups in one organized workflow.</p>
@@ -470,8 +470,8 @@ get_header();
             <span class="w4u-bento-kicker">01 · Connected Feature</span><span class="w4u-bento-pill">Connected</span>
           </div>
           <h3>Audience Research</h3>
-          <p>Identify relevant customers.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Audience Research</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Identify relevant customers.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Campaign Planning</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize marketing activities.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Lead Generation</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Capture customer enquiries.</small></div></div><div class="w4u-bento-tags"><span>CRM Integration</span><span>Marketing Analytics</span></div>
+          <p>Identify relevant customers and suitable marketing opportunities.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Audience Research</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Identify relevant customers.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Campaign Management</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Plan targeted advertising.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Lead Generation</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Capture customer enquiries.</small></div></div><div class="w4u-bento-tags"><span>CRM Integration</span><span>Marketing Analytics</span></div>
         </div>
       </article>
 
@@ -481,9 +481,9 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
             <span class="w4u-bento-kicker">02 · Connected Feature</span>
           </div>
-          <h3>Campaign Planning</h3>
-          <p>Organize marketing activities.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Campaign Planning</span><strong>✓ Included</strong></div><div><span>Organize marketing activities.</span><strong>✓</strong></div></div>
+          <h3>Campaign Management</h3>
+          <p>Plan and manage targeted advertising activities.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Campaign Management</span><strong>✓ Included</strong></div><div><span>Plan and manage targeted advertising activities.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -494,8 +494,8 @@ get_header();
             <span class="w4u-bento-kicker">03 · Connected Feature</span>
           </div>
           <h3>Lead Generation</h3>
-          <p>Capture customer enquiries.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Lead Generation</span><strong>✓ Included</strong></div><div><span>Capture customer enquiries.</span><strong>✓</strong></div></div>
+          <p>Capture customer enquiries through conversion-focused campaigns.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Lead Generation</span><strong>✓ Included</strong></div><div><span>Capture customer enquiries through conversion-focused campaigns.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -506,8 +506,8 @@ get_header();
             <span class="w4u-bento-kicker">04 · Connected Feature</span>
           </div>
           <h3>CRM Integration</h3>
-          <p>Connect leads with sales.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>CRM Integration</span><strong>✓ Included</strong></div><div><span>Connect leads with sales.</span><strong>✓</strong></div></div>
+          <p>Connect marketing leads with customer records and follow-up workflows.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>CRM Integration</span><strong>✓ Included</strong></div><div><span>Connect marketing leads with customer records and follow-up workflows.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -518,8 +518,8 @@ get_header();
             <span class="w4u-bento-kicker">05 · Connected Feature</span>
           </div>
           <h3>Marketing Analytics</h3>
-          <p>Track campaign performance.</p>
-          <div class="w4u-bento-payload" aria-hidden="true"><code>audience_research: true</code><code>campaign_planning: true</code><code>lead_generation: true</code><code>marketing_analytics: true</code></div>
+          <p>Monitor campaign performance, conversions, and advertising efficiency.</p>
+          <div class="w4u-bento-payload" aria-hidden="true"><code>audience_research: true</code><code>campaign_management: true</code><code>lead_generation: true</code><code>marketing_analytics: true</code></div>
         </div>
       </article>
     </div>
@@ -543,12 +543,12 @@ get_header();
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">01 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Google Ads management case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Google Ads Management case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">PROFESSIONAL DIGITAL MARKETING SOLUTIONS</span>
           <h3>Google Ads Management</h3>
-          <p>Reach customers through relevant search advertising.</p>
+          <p>Reach potential customers through relevant search advertising campaigns and optimized keyword targeting.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -556,19 +556,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Reach customers through relevant search advertising.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Reach potential customers through relevant search advertising campaigns and optimized keyword targeting.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">02 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Social media advertising case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-2.svg' ) ); ?>" width="800" height="500" alt="Social Media Advertising case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">PROFESSIONAL DIGITAL MARKETING SOLUTIONS</span>
           <h3>Social Media Advertising</h3>
-          <p>Connect with audiences through targeted paid campaigns.</p>
+          <p>Connect with selected audiences through targeted social advertising and engaging campaign creatives.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -576,19 +576,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Connect with audiences through targeted paid campaigns.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Connect with selected audiences through targeted social advertising and engaging campaign creatives.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">03 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Email marketing automation case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Email Marketing Automation case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">PROFESSIONAL DIGITAL MARKETING SOLUTIONS</span>
           <h3>Email Marketing Automation</h3>
-          <p>Nurture opted-in leads with automated email workflows.</p>
+          <p>Nurture opted-in leads with personalized email sequences and CRM-connected customer communication.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -596,19 +596,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Nurture opted-in leads with automated email workflows.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Nurture opted-in leads with personalized email sequences and CRM-connected customer communication.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">04 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Audience targeting case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Advanced Audience Targeting case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; OPTIMIZATION</span>
-          <h3>Audience Targeting</h3>
-          <p>Reach relevant customer segments.</p>
+          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; CAMPAIGN OPTIMIZATION</span>
+          <h3>Advanced Audience Targeting</h3>
+          <p>Reach relevant customer segments using available campaign insights.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -616,19 +616,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Reach relevant customer segments.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Reach relevant customer segments using available campaign insights.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">05 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Conversion tracking case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Conversion Tracking case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; OPTIMIZATION</span>
+          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; CAMPAIGN OPTIMIZATION</span>
           <h3>Conversion Tracking</h3>
-          <p>Measure important customer actions.</p>
+          <p>Measure enquiries, purchases, registrations, and other valuable customer actions.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -636,19 +636,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Measure important customer actions.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Measure enquiries, purchases, registrations, and other valuable customer actions.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">06 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Campaign optimization case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Campaign Optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; OPTIMIZATION</span>
+          <span class="w4u-kicker">PERFORMANCE MARKETING &amp; CAMPAIGN OPTIMIZATION</span>
           <h3>Campaign Optimization</h3>
-          <p>Improve advertising and marketing performance.</p>
+          <p>Improve advertising messages, audience selection, and marketing performance.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -656,19 +656,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Improve advertising and marketing performance.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Improve advertising messages, audience selection, and marketing performance.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">07 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Marketing business growth case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Professional digital marketing built around your business goals case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE MARKETING4U</span>
-          <h3>Marketing That Supports Business Growth</h3>
-          <p>Connect campaigns, customer enquiries, and follow-up workflows for organized marketing operations.</p>
+          <h3>Professional digital marketing built around your business goals.</h3>
+          <p>Marketing4U combines advanced campaign planning, performance analysis, and marketing automation to support meaningful customer acquisition.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -676,19 +676,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Connect campaigns, customer enquiries, and follow-up workflows for organized marketing operations.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Marketing4U combines advanced campaign planning, performance analysis, and marketing automation to support meaningful customer acquisition.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">08 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Advanced campaign planning case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Data-Driven Marketing case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE MARKETING4U</span>
-          <h3>Advanced Campaign Planning</h3>
-          <p>Target relevant audiences.</p>
+          <h3>Data-Driven Marketing</h3>
+          <p>Use campaign insights to guide marketing decisions.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -696,19 +696,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Target relevant audiences.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Use campaign insights to guide marketing decisions.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">09 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-9.svg' ) ); ?>" width="800" height="500" alt="CRM-connected marketing case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-9.svg' ) ); ?>" width="800" height="500" alt="CRM-Connected Automation case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE MARKETING4U</span>
-          <h3>CRM-Connected Marketing</h3>
-          <p>Organize leads and follow-ups.</p>
+          <h3>CRM-Connected Automation</h3>
+          <p>Organize marketing enquiries and customer follow-ups.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -716,19 +716,19 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Organize leads and follow-ups.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Organize marketing enquiries and customer follow-ups.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">10 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Performance reporting case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/marketing4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Performance Optimization case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE MARKETING4U</span>
-          <h3>Performance Reporting</h3>
-          <p>Monitor campaign effectiveness.</p>
+          <h3>Performance Optimization</h3>
+          <p>Review campaign effectiveness and identify improvement opportunities.</p>
           <div class="w4u-case-tags">
             <span>Performance Marketing</span>
             <span>Lead Generation</span>
@@ -736,7 +736,7 @@ get_header();
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience targeting, relevant messaging, and measurable customer journeys.<br><strong>Solution:</strong> Monitor campaign effectiveness.</p>
+            <p><strong>Challenge:</strong> The best digital marketing strategies combine audience research, relevant messaging, and measurable customer journeys. We help businesses improve campaign effectiveness and create meaningful customer engagement.<br><strong>Solution:</strong> Review campaign effectiveness and identify improvement opportunities.</p>
           </div>
         </div>
       </article>
@@ -766,7 +766,7 @@ get_header();
     <header class="w4u-head w4u-head--dark reveal">
       <div>
         <span class="eyebrow eyebrow--light">06 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">Built for better targeting, leads, <span class="w4u-cyan-grad">and measurable results.</span></h2>
+        <h2 class="section-title section-title--light" id="standards-title">Built for better targeting, stronger leads, <span class="w4u-cyan-grad">and measurable results.</span></h2>
       </div>
       <p class="section-copy">Improve campaign efficiency through audience insights, conversion tracking, and optimization.</p>
     </header>
@@ -774,15 +774,15 @@ get_header();
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · AUDIENCE TARGETING</span>
+          <span class="w4u-std-num">01 · ADVANCED AUDIENCE TARGETING</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>Audience Targeting</h3>
-        <p class="w4u-std-summary">Reach relevant customer segments.</p>
+        <h3>Advanced Audience Targeting</h3>
+        <p class="w4u-std-summary">Reach relevant customer segments using available campaign insights.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize marketing activities.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers and suitable marketing opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Plan and manage targeted advertising activities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries through conversion-focused campaigns.</li>
         </ul>
       </article>
 
@@ -792,11 +792,11 @@ get_header();
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Conversion Tracking</h3>
-        <p class="w4u-std-summary">Measure important customer actions.</p>
+        <p class="w4u-std-summary">Measure enquiries, purchases, registrations, and other valuable customer actions.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize marketing activities.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers and suitable marketing opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Plan and manage targeted advertising activities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries through conversion-focused campaigns.</li>
         </ul>
       </article>
 
@@ -806,11 +806,11 @@ get_header();
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Campaign Optimization</h3>
-        <p class="w4u-std-summary">Improve advertising and marketing performance.</p>
+        <p class="w4u-std-summary">Improve advertising messages, audience selection, and marketing performance.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize marketing activities.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Identify relevant customers and suitable marketing opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Plan and manage targeted advertising activities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Capture customer enquiries through conversion-focused campaigns.</li>
         </ul>
       </article>
 
@@ -1023,7 +1023,7 @@ get_header();
       <div class="w4u-pfaq-concierge">
         <div class="w4u-pfaq-status"><i></i>Marketing4U desk online</div>
         <strong>Your marketing deserves more than clicks. Turn campaigns into business opportunities.</strong>
-        <p>Reach relevant customers with advanced digital marketing and professional automation solutions.</p>
+        <p>Reach relevant audiences with professional digital marketing, advanced automation, and performance-focused strategies.</p>
         <div class="w4u-pfaq-actions">
           <a class="btn btn-primary" href="#contact">Grow My Business <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20Marketing4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
@@ -1036,13 +1036,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="true" aria-controls="marketing-faq-answer-1">
             <span class="w4u-pfaq-num">01</span>
-            <span class="w4u-pfaq-question">What are digital marketing services?</span>
+            <span class="w4u-pfaq-question">What are professional digital marketing services?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-1" aria-hidden="false">
           <div>
-            <p>Digital marketing includes online advertising, lead generation, automation, and campaign optimization.</p>
+            <p>Digital marketing services include online advertising, campaign management, lead generation, marketing automation, and performance analysis.</p>
           </div>
         </div>
       </article>
@@ -1051,13 +1051,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="marketing-faq-answer-2">
             <span class="w4u-pfaq-num">02</span>
-            <span class="w4u-pfaq-question">What are the best digital marketing strategies?</span>
+            <span class="w4u-pfaq-question">What are the best digital marketing strategies for businesses?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>Effective strategies combine relevant audiences, clear messaging, and measurable goals.</p>
+            <p>Effective strategies combine relevant audiences, clear messaging, suitable channels, and measurable objectives.</p>
           </div>
         </div>
       </article>
@@ -1072,7 +1072,7 @@ get_header();
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>Performance marketing focuses on measurable actions such as leads or purchases.</p>
+            <p>Performance marketing focuses on measurable customer actions such as enquiries, registrations, purchases, and leads.</p>
           </div>
         </div>
       </article>
@@ -1081,13 +1081,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="marketing-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">Can marketing automation improve follow-ups?</span>
+            <span class="w4u-pfaq-question">Can Marketing4U automate customer follow-ups?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>Yes. Supported automation can organize email sequences and CRM activities.</p>
+            <p>Supported marketing automation can organize consent-based email sequences, CRM activities, and customer communication.</p>
           </div>
         </div>
       </article>
@@ -1102,7 +1102,7 @@ get_header();
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>No. Results depend on targeting, competition, budget, and campaign quality.</p>
+            <p>No. Results depend on audience targeting, competition, campaign quality, budget, and customer demand.</p>
           </div>
         </div>
       </article>
@@ -1111,13 +1111,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="marketing-faq-answer-6">
             <span class="w4u-pfaq-num">06</span>
-            <span class="w4u-pfaq-question">How do you measure marketing performance?</span>
+            <span class="w4u-pfaq-question">How is digital marketing performance measured?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="marketing-faq-answer-6" aria-hidden="true" inert>
           <div>
-            <p>Through clicks, conversions, cost per lead, and campaign metrics.</p>
+            <p>Performance can be measured through clicks, conversions, cost per lead, conversion rates, and campaign analytics.</p>
           </div>
         </div>
       </article>
@@ -1133,7 +1133,7 @@ get_header();
       <div class="w4u-launchpad-copy">
         <span class="eyebrow eyebrow--light">Ready when you are</span>
         <h2>Your marketing deserves more than clicks. Turn campaigns into business opportunities.</h2>
-        <p>Reach relevant customers with advanced digital marketing and professional automation solutions.</p>
+        <p>Reach relevant audiences with professional digital marketing, advanced automation, and performance-focused strategies.</p>
       </div>
       <div class="w4u-launchpad-actions">
         <a class="btn btn-primary" href="#contact">Start My Marketing Project <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>

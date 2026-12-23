@@ -47,14 +47,14 @@ get_header();
 <section class="tech-hero" aria-labelledby="tech-title">
     <div class="container tech-hero-grid">
       <div class="tech-hero-copy">
-        <span class="eyebrow eyebrow--light reveal">Professional CRM Integration Services</span>
+        <span class="eyebrow eyebrow--light reveal">PROFESSIONAL CRM INTEGRATION SERVICES</span>
         <h1 class="tech-title reveal" id="tech-title" style="--delay:60ms"><span>Powerful CRM Integration</span><span>for Smarter Business</span><span class="gradient">Growth.</span></h1>
-        <p class="reveal" style="--delay:120ms">Connect your website, customer enquiries, WhatsApp conversations, and sales workflows with advanced CRM integration services.</p>
+        <p class="reveal" style="--delay:120ms">Connect your website, customer enquiries, WhatsApp conversations, and sales workflows with advanced CRM integration services. CRM4U helps businesses automate lead capture, organize sales pipelines, and simplify customer management.</p>
         <div class="tech-hero-actions reveal" style="--delay:180ms"><a class="btn btn-primary" href="#contact">Connect My CRM <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-light" href="#connected">Get Free Consultation <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
         <ul class="tech-hero-points reveal" style="--delay:240ms">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>CRM API Integration</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Automated Lead Capture</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sales Automation</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Custom CRM API Integration</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Automated Lead Management</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sales Pipeline Automation</li>
         </ul>
       </div>
 
@@ -64,9 +64,9 @@ get_header();
           <div class="console-body">
             <div class="console-head"><strong>Pipeline command centre</strong><span>Illustrative data</span></div>
             <div class="console-metrics">
-              <div class="console-metric"><span>CRM API Integration</span><strong>✓ Built-in</strong><small>Connect compatible applications</small></div>
-              <div class="console-metric"><span>Automated Lead Capture</span><strong>✓ Built-in</strong><small>Send website enquiries directly into your CRM</small></div>
-              <div class="console-metric"><span>Sales Automation</span><strong>✓ Built-in</strong><small>Assign owners and organize reminders</small></div>
+              <div class="console-metric"><span>Custom CRM API Integration</span><strong>✓ Built-in</strong><small>Connect compatible applications</small></div>
+              <div class="console-metric"><span>Automated Lead Management</span><strong>✓ Built-in</strong><small>Capture enquiries automatically</small></div>
+              <div class="console-metric"><span>Sales Pipeline Automation</span><strong>✓ Built-in</strong><small>Assign owners and reminders</small></div>
             </div>
             <div class="console-grid">
               <div class="console-panel">
@@ -82,17 +82,17 @@ get_header();
               <div class="console-panel console-panel--list">
                 <div class="console-panel-head">Connected features <span>Sample</span></div>
                 <div class="console-list">
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span class="console-list-copy"><strong>Website Integration</strong>Connect native enquiry forms</span><span class="console-list-time">now</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Lead Management</strong>Organize customer records</span><span class="console-list-time">2m</span></div>
-                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="console-list-copy"><strong>Sales Automation</strong>Assign owners and reminders</span><span class="console-list-time">5m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span><span class="console-list-copy"><strong>Custom CRM API Integration</strong>Connect compatible applications</span><span class="console-list-time">now</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="console-list-copy"><strong>Centralized Lead Management</strong>Organize customer information</span><span class="console-list-time">2m</span></div>
+                  <div class="console-list-item"><span class="console-list-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="console-list-copy"><strong>Sales Workflow Automation</strong>Assign owners and reminders</span><span class="console-list-time">5m</span></div>
                 </div>
                 <div class="console-bars" style="margin-top:16px;height:64px"><span class="console-bar-item" style="height:38%;--bar-delay:.1s"></span><span class="console-bar-item" style="height:58%;--bar-delay:.2s"></span><span class="console-bar-item" style="height:46%;--bar-delay:.3s"></span><span class="console-bar-item" style="height:72%;--bar-delay:.4s"></span><span class="console-bar-item" style="height:62%;--bar-delay:.5s"></span><span class="console-bar-item" style="height:88%;--bar-delay:.6s"></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-users"/></svg>CRM API Integration</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
-        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-chart"/></svg>Automated Lead Capture</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
+        <div class="tech-float tech-float--seo"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-users"/></svg>Custom CRM API Integration</div><div class="tech-float-value">✓ Included <small>built-in</small></div><div class="tech-float-spark"><span style="height:28%"></span><span style="height:44%"></span><span style="height:36%"></span><span style="height:62%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:100%"></span></div></div>
+        <div class="tech-float tech-float--whatsapp"><div class="tech-float-label"><svg aria-hidden="true"><use href="#i-chart"/></svg>Automated Lead Management</div><div class="tech-float-value">✓ Included <small>built-in</small></div></div>
         <div class="tech-sample"><span></span>Illustrative CRM4U sample · not actual business performance</div>
         <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
       </div>
@@ -100,7 +100,7 @@ get_header();
   </section>
 
 <!-- ==========================================================================
-     SECTION 01: CRM Integration Built for Businesses — Split Showcase (#split-craft)
+     SECTION 01: CRM INTEGRATION FOR MODERN BUSINESSES — Split Showcase (#split-craft)
      ========================================================================== -->
 <section class="w4u-section w4u-split" id="split-craft" aria-labelledby="split-craft-title">
   <div class="container w4u-split-grid">
@@ -115,14 +115,14 @@ get_header();
     </figure>
 
     <div class="w4u-split-copy reveal" style="--delay:80ms">
-      <span class="eyebrow">01 · CRM Integration Built for Businesses</span>
-      <h2 class="section-title" id="split-craft-title">Keep every enquiry connected <span class="text-gradient">to your sales pipeline.</span></h2>
-      <p class="section-copy">The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.</p>
+      <span class="eyebrow">01 · CRM INTEGRATION FOR MODERN BUSINESSES</span>
+      <h2 class="section-title" id="split-craft-title">Keep every customer enquiry <span class="text-gradient">connected to your sales pipeline.</span></h2>
+      <p class="section-copy">The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Centralized Lead Capture</strong><p>Send website enquiries directly into your CRM.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Automated Sales Follow-Ups</strong><p>Assign lead owners and organize reminders.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Centralized Lead Management</strong><p>Capture website enquiries and supported communication leads directly in your CRM with relevant customer information.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Automated Sales Follow-Ups</strong><p>Assign lead owners, create reminders, and organize customer interactions through configurable CRM workflows.</p></div>
       </div>
-      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore CRM Solutions <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore CRM Services <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </section>
@@ -135,14 +135,14 @@ get_header();
   <div class="w4u-flow-ambient w4u-flow-ambient--br" aria-hidden="true"></div>
   <div class="container">
     <header class="w4u-flow-head reveal">
-      <span class="eyebrow eyebrow--center">02 · Our Professional CRM Implementation Process</span>
-      <h2 class="section-title" id="connected-title">Step by step: from website enquiries to <span class="text-gradient">connected workflows.</span></h2>
+      <span class="eyebrow eyebrow--center">02 · OUR PROFESSIONAL CRM IMPLEMENTATION PROCESS</span>
+      <h2 class="section-title" id="connected-title">From website enquiries to <span class="text-gradient">advanced CRM automation workflows.</span></h2>
       <p class="section-copy">Our process combines CRM planning, API integration, automation, and testing.</p>
     </header>
 
     <div class="w4u-fc-canvas reveal" style="--delay:80ms">
       <div class="w4u-fc-desktop">
-        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step CRM4U process: 01 Discover leads to 02 Plan, then 03 Connect, then 04 Automate, then 05A Test and 05B Optimize">
+        <svg viewBox="0 0 1360 420" role="img" aria-label="Step-by-step CRM4U process: 01 Business Discovery leads to 02 CRM Planning, then 03 API Integration, then 04 Workflow Automation, then 05A Integration Testing and 05B CRM Optimization">
           <defs>
             <linearGradient id="crmFcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#4F46E5"/>
@@ -169,10 +169,10 @@ get_header();
               <polygon class="w4u-fc-arrow" points="272,204.5 283,210 272,215.5"/>
             </g>
 
-            <!-- Arrow: Connect -->
+            <!-- Arrow: Integrate -->
             <g class="w4u-fc-edge" data-fc-edge="1">
               <rect class="w4u-fc-edge-pill" x="493" y="178" width="56" height="20" rx="10"/>
-              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Connect</text>
+              <text class="w4u-fc-edge-label" x="521" y="191.5" text-anchor="middle">Integrate</text>
               <path class="w4u-fc-wire-base" d="M 490 210 H 542"/>
               <path id="w4u-fc-wire-2" class="w4u-fc-wire-glow" d="M 490 210 H 542" opacity="0"/>
               <polygon class="w4u-fc-arrow" points="540,204.5 551,210 540,215.5"/>
@@ -212,25 +212,25 @@ get_header();
             </g>
           </g>
 
-          <!-- STAGE 01: DISCOVER -->
-          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your sales process." tabindex="0">
+          <!-- STAGE 01: DISCOVERY -->
+          <g class="w4u-fc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Business Discovery:&lt;/strong&gt; Understand your enquiry sources, sales stages, and CRM requirements." tabindex="0">
             <rect class="w4u-fc-halo" x="14" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="16" y="96" width="206" height="228" rx="22"/>
-            <rect x="34" y="114" width="118" height="22" rx="11" fill="#EEF2FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="93" y="128.5" text-anchor="middle">01 · DISCOVER</text>
+            <rect x="34" y="114" width="126" height="22" rx="11" fill="#EEF2FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="97" y="128.5" text-anchor="middle">01 · DISCOVERY</text>
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#EEF2FF"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="34" y="222">Discover</text>
-            <text class="w4u-fc-desc" x="34" y="243">Understand your sales</text>
-            <text class="w4u-fc-desc" x="34" y="260">process</text>
+            <text class="w4u-fc-title" x="34" y="222">Discovery</text>
+            <text class="w4u-fc-desc" x="34" y="243">Understand your enquiry sources,</text>
+            <text class="w4u-fc-desc" x="34" y="260">sales stages, and CRM requirements.</text>
             <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="44" y="297">✓ Discover</text>
+            <text class="w4u-fc-tag" x="44" y="297">✓ Discovery</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 02: PLAN -->
-          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Plan:&lt;/strong&gt; Define CRM fields and pipeline stages." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · CRM Planning:&lt;/strong&gt; Define customer fields, lead ownership, pipeline stages, and automation rules." tabindex="0">
             <rect class="w4u-fc-halo" x="282" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="284" y="96" width="206" height="228" rx="22"/>
             <rect x="302" y="114" width="89" height="22" rx="11" fill="#ECFEFF"/>
@@ -238,33 +238,33 @@ get_header();
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#ECFEFF"/>
             <use href="#i-layers" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Plan</text>
-            <text class="w4u-fc-desc" x="302" y="243">Define CRM fields</text>
-            <text class="w4u-fc-desc" x="302" y="260">and pipeline stages</text>
+            <text class="w4u-fc-desc" x="302" y="243">Define customer fields, lead ownership,</text>
+            <text class="w4u-fc-desc" x="302" y="260">pipeline stages, and automation rules.</text>
             <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
             <text class="w4u-fc-tag" x="312" y="297">✓ Plan</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
 
-          <!-- STAGE 03: CONNECT -->
-          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Connect:&lt;/strong&gt; Integrate website forms through APIs." tabindex="0">
+          <!-- STAGE 03: INTEGRATE -->
+          <g class="w4u-fc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · API Integration:&lt;/strong&gt; Connect website forms and supported applications through compatible CRM APIs." tabindex="0">
             <rect class="w4u-fc-halo" x="550" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="552" y="96" width="206" height="228" rx="22"/>
-            <rect x="570" y="114" width="111" height="22" rx="11" fill="#EEF2FF"/>
-            <text class="w4u-fc-badge w4u-fc-badge--blue" x="626" y="128.5" text-anchor="middle">03 · CONNECT</text>
+            <rect x="570" y="114" width="126" height="22" rx="11" fill="#EEF2FF"/>
+            <text class="w4u-fc-badge w4u-fc-badge--blue" x="633" y="128.5" text-anchor="middle">03 · INTEGRATE</text>
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#EEF2FF"/>
             <use href="#i-code" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
-            <text class="w4u-fc-title" x="570" y="222">Connect</text>
-            <text class="w4u-fc-desc" x="570" y="243">Integrate website forms</text>
-            <text class="w4u-fc-desc" x="570" y="260">through APIs</text>
+            <text class="w4u-fc-title" x="570" y="222">Integrate</text>
+            <text class="w4u-fc-desc" x="570" y="243">Connect website forms and supported</text>
+            <text class="w4u-fc-desc" x="570" y="260">applications through compatible CRM APIs.</text>
             <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="297">✓ Connect</text>
+            <text class="w4u-fc-tag" x="580" y="297">✓ Integrate</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 04: AUTOMATE -->
-          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Automate:&lt;/strong&gt; Configure lead assignments and reminders." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Workflow Automation:&lt;/strong&gt; Configure lead routing, follow-up reminders, and sales activity tracking." tabindex="0">
             <rect class="w4u-fc-halo" x="818" y="94" width="210" height="232" rx="24" opacity="0"/>
             <rect class="w4u-fc-card" x="820" y="96" width="206" height="228" rx="22"/>
             <rect x="838" y="114" width="118" height="22" rx="11" fill="#ECFEFF"/>
@@ -272,8 +272,8 @@ get_header();
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#ECFEFF"/>
             <use href="#i-bolt" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Automate</text>
-            <text class="w4u-fc-desc" x="838" y="243">Configure lead assignments</text>
-            <text class="w4u-fc-desc" x="838" y="260">and reminders</text>
+            <text class="w4u-fc-desc" x="838" y="243">Configure lead routing, follow-up reminders,</text>
+            <text class="w4u-fc-desc" x="838" y="260">and sales activity tracking.</text>
             <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
             <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Automate</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
@@ -281,7 +281,7 @@ get_header();
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Test:&lt;/strong&gt; Validate submissions and CRM data." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Integration Testing:&lt;/strong&gt; Validate submissions, field mapping, duplicate handling, and error scenarios." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
             <rect x="1118" y="53" width="96" height="20" rx="10" fill="#E7F7EF"/>
@@ -289,13 +289,13 @@ get_header();
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-check" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Test</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Validate submissions</text>
-            <text class="w4u-fc-desc" x="1172" y="135">and CRM data</text>
+            <text class="w4u-fc-desc" x="1172" y="119">Validate submissions, field mapping,</text>
+            <text class="w4u-fc-desc" x="1172" y="135">duplicate handling, and error scenarios.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
-          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Optimize:&lt;/strong&gt; Improve workflows and reporting." tabindex="0">
+          <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · CRM Optimization:&lt;/strong&gt; Review lead management performance and improve workflows." tabindex="0">
             <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
             <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
             <rect x="1118" y="265" width="126" height="20" rx="10" fill="#EEF2FF"/>
@@ -303,8 +303,8 @@ get_header();
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#EEF2FF"/>
             <use href="#i-cursor" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Optimize</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Improve workflows</text>
-            <text class="w4u-fc-desc" x="1172" y="347">and reporting</text>
+            <text class="w4u-fc-desc" x="1172" y="331">Review lead management performance</text>
+            <text class="w4u-fc-desc" x="1172" y="347">and improve workflows.</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
@@ -312,14 +312,14 @@ get_header();
 
       <!-- Tablet & Mobile Vertical Flowchart -->
       <div class="w4u-fc-mobile" aria-label="Step-by-step CRM4U integration process">
-        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Discover:&lt;/strong&gt; Understand your sales process.">
+        <div class="w4u-mfc-node" data-fc-step="0" data-fc-step-caption="&lt;strong&gt;01 · Business Discovery:&lt;/strong&gt; Understand your enquiry sources, sales stages, and CRM requirements.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVER</span>
-            <span class="w4u-mfc-check">✓ Discover</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">01 · DISCOVERY</span>
+            <span class="w4u-mfc-check">✓ Discovery</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
-            <div><strong>Discover</strong><small>Understand your sales process</small></div>
+            <div><strong>Discovery</strong><small>Understand your enquiry sources, sales stages, and CRM requirements.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
@@ -327,29 +327,29 @@ get_header();
           <span class="w4u-mfc-label">Plan</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · Plan:&lt;/strong&gt; Define CRM fields and pipeline stages.">
+        <div class="w4u-mfc-node" data-fc-step="1" data-fc-step-caption="&lt;strong&gt;02 · CRM Planning:&lt;/strong&gt; Define customer fields, lead ownership, pipeline stages, and automation rules.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--cyan">02 · PLAN</span>
             <span class="w4u-mfc-check">✓ Plan</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--cyan"><svg aria-hidden="true"><use href="#i-layers"/></svg></span>
-            <div><strong>Plan</strong><small>Define CRM fields and pipeline stages</small></div>
+            <div><strong>Plan</strong><small>Define customer fields, lead ownership, pipeline stages, and automation rules.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
           <span class="w4u-mfc-line"></span>
-          <span class="w4u-mfc-label">Connect</span>
+          <span class="w4u-mfc-label">Integrate</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · Connect:&lt;/strong&gt; Integrate website forms through APIs.">
+        <div class="w4u-mfc-node" data-fc-step="2" data-fc-step-caption="&lt;strong&gt;03 · API Integration:&lt;/strong&gt; Connect website forms and supported applications through compatible CRM APIs.">
           <div class="w4u-mfc-top">
-            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · CONNECT</span>
-            <span class="w4u-mfc-check">✓ Connect</span>
+            <span class="w4u-mfc-pill w4u-mfc-pill--blue">03 · INTEGRATE</span>
+            <span class="w4u-mfc-check">✓ Integrate</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
-            <div><strong>Connect</strong><small>Integrate website forms through APIs</small></div>
+            <div><strong>Integrate</strong><small>Connect website forms and supported applications through compatible CRM APIs.</small></div>
           </div>
         </div>
         <div class="w4u-mfc-arrow" aria-hidden="true">
@@ -357,14 +357,14 @@ get_header();
           <span class="w4u-mfc-label">Automate</span>
           <span class="w4u-mfc-tip"></span>
         </div>
-        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Automate:&lt;/strong&gt; Configure lead assignments and reminders.">
+        <div class="w4u-mfc-node" data-fc-step="3" data-fc-step-caption="&lt;strong&gt;04 · Workflow Automation:&lt;/strong&gt; Configure lead routing, follow-up reminders, and sales activity tracking.">
           <div class="w4u-mfc-top">
             <span class="w4u-mfc-pill w4u-mfc-pill--deep">04 · AUTOMATE</span>
             <span class="w4u-mfc-check w4u-mfc-check--green">✓ Automate</span>
           </div>
           <div class="w4u-mfc-body">
             <span class="w4u-mfc-ico w4u-mfc-ico--deep"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
-            <div><strong>Automate</strong><small>Configure lead assignments and reminders</small></div>
+            <div><strong>Automate</strong><small>Configure lead routing, follow-up reminders, and sales activity tracking.</small></div>
           </div>
         </div>
 
@@ -394,20 +394,20 @@ get_header();
         </div>
 
         <div class="w4u-mfc-branches">
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Test:&lt;/strong&gt; Validate submissions and CRM data.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--green" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Integration Testing:&lt;/strong&gt; Validate submissions, field mapping, duplicate handling, and error scenarios.">
             <span class="w4u-mfc-port w4u-mfc-port--green" aria-hidden="true"></span>
             <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--green">05A · TEST</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--green"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
-              <div><strong>Test</strong><small>Validate submissions and CRM data</small></div>
+              <div><strong>Test</strong><small>Validate submissions, field mapping, duplicate handling, and error scenarios.</small></div>
             </div>
           </div>
-          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Optimize:&lt;/strong&gt; Improve workflows and reporting.">
+          <div class="w4u-mfc-node w4u-mfc-node--branch w4u-mfc-node--blue" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · CRM Optimization:&lt;/strong&gt; Review lead management performance and improve workflows.">
             <span class="w4u-mfc-port w4u-mfc-port--blue" aria-hidden="true"></span>
             <div class="w4u-mfc-top"><span class="w4u-mfc-pill w4u-mfc-pill--blue">05B · OPTIMIZE</span></div>
             <div class="w4u-mfc-body">
               <span class="w4u-mfc-ico w4u-mfc-ico--blue"><svg aria-hidden="true"><use href="#i-cursor"/></svg></span>
-              <div><strong>Optimize</strong><small>Improve workflows and reporting</small></div>
+              <div><strong>Optimize</strong><small>Review lead management performance and improve workflows.</small></div>
             </div>
           </div>
         </div>
@@ -422,17 +422,17 @@ get_header();
 </section>
 
 <!-- ==========================================================================
-     SECTION 03: Advanced Website-to-CRM Integration — Reverse Split Showcase (#split-scale)
+     SECTION 03: ADVANCED WEBSITE-TO-CRM INTEGRATION — Reverse Split Showcase (#split-scale)
      ========================================================================== -->
 <section class="w4u-section w4u-split w4u-split--reverse" id="split-scale" aria-labelledby="split-scale-title">
   <div class="container w4u-split-grid">
     <div class="w4u-split-copy reveal">
-      <span class="eyebrow">03 · Advanced Website-to-CRM Integration</span>
+      <span class="eyebrow">03 · ADVANCED WEBSITE-TO-CRM INTEGRATION</span>
       <h2 class="section-title" id="split-scale-title">Your website design stays yours. <span class="text-gradient">Your CRM works behind it.</span></h2>
-      <p class="section-copy">CRM4U connects your existing website directly with compatible CRM systems without forcing visitors onto external CRM-branded forms.</p>
+      <p class="section-copy">CRM4U connects your existing website with compatible CRM systems without redirecting visitors to external CRM-branded forms. Your website maintains its professional design while enquiries flow into your sales pipeline.</p>
       <div class="w4u-split-points">
-        <div class="w4u-split-point w4u-tilt"><strong>Native Website Forms</strong><p>Keep your existing website design and enquiry experience.</p></div>
-        <div class="w4u-split-point w4u-tilt"><strong>Secure API Connections</strong><p>Connect validated form data with supported CRM platforms.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Native Website Forms</strong><p>Keep your existing website's layout, branding, fonts, and form experience while connecting customer enquiries to your CRM.</p></div>
+        <div class="w4u-split-point w4u-tilt"><strong>Secure CRM API Connections</strong><p>Transfer validated customer information through compatible APIs with appropriate authentication and data-handling practices.</p></div>
       </div>
       <a class="btn btn-secondary" href="#contact" style="margin-top:24px">Explore CRM Integration <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
@@ -456,8 +456,8 @@ get_header();
   <div class="container">
     <header class="w4u-head reveal">
       <div>
-        <span class="eyebrow">04 · Advanced CRM Automation Features</span>
-        <h2 class="section-title" id="bento-title">Five powerful features. <span class="text-gradient">One connected sales system.</span></h2>
+        <span class="eyebrow">04 · ADVANCED CRM INTEGRATION &amp; AUTOMATION</span>
+        <h2 class="section-title" id="bento-title">Five powerful features. <span class="text-gradient">One connected sales management system.</span></h2>
       </div>
       <p class="section-copy">Organize customer enquiries and sales activities through professional CRM integration.</p>
     </header>
@@ -469,9 +469,9 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-web"/></svg></span>
             <span class="w4u-bento-kicker">01 · Connected Feature</span><span class="w4u-bento-pill">Connected</span>
           </div>
-          <h3>Website Integration</h3>
-          <p>Connect native enquiry forms.</p>
-          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Website Integration</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Connect native enquiry forms.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Lead Management</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize customer records.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Sales Automation</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Assign owners and reminders.</small></div></div><div class="w4u-bento-tags"><span>WhatsApp Integration</span><span>CRM Analytics</span></div>
+          <h3>Website CRM Integration</h3>
+          <p>Connect native enquiry forms directly with compatible CRM platforms.</p>
+          <div class="w4u-bento-vitals" aria-hidden="true"><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Website CRM Integration</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:94%"></b></i><small>Connect native enquiry forms.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Centralized Lead Management</span><strong>✓</strong></div><i class="w4u-bvital-bar w4u-bvital-bar--cyan"><b style="--bw:96%"></b></i><small>Organize customer information.</small></div><div class="w4u-bvital"><div class="w4u-bvital-head"><span>Sales Workflow Automation</span><strong>✓</strong></div><i class="w4u-bvital-bar"><b style="--bw:100%"></b></i><small>Assign owners and reminders.</small></div></div><div class="w4u-bento-tags"><span>WhatsApp CRM Integration</span><span>CRM Analytics &amp; Reporting</span></div>
         </div>
       </article>
 
@@ -481,9 +481,9 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
             <span class="w4u-bento-kicker">02 · Connected Feature</span>
           </div>
-          <h3>Lead Management</h3>
-          <p>Organize customer records.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Lead Management</span><strong>✓ Included</strong></div><div><span>Organize customer records.</span><strong>✓</strong></div></div>
+          <h3>Centralized Lead Management</h3>
+          <p>Organize customer information, enquiry history, and sales opportunities.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Centralized Lead Management</span><strong>✓ Included</strong></div><div><span>Organize customer information, enquiry history, and sales opportunities.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -493,9 +493,9 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
             <span class="w4u-bento-kicker">03 · Connected Feature</span>
           </div>
-          <h3>Sales Automation</h3>
-          <p>Assign owners and reminders.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Sales Automation</span><strong>✓ Included</strong></div><div><span>Assign owners and reminders.</span><strong>✓</strong></div></div>
+          <h3>Sales Workflow Automation</h3>
+          <p>Configure lead assignments, reminders, and supported follow-up processes.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>Sales Workflow Automation</span><strong>✓ Included</strong></div><div><span>Configure lead assignments, reminders, and supported follow-up processes.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -505,9 +505,9 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
             <span class="w4u-bento-kicker">04 · Connected Feature</span>
           </div>
-          <h3>WhatsApp Integration</h3>
-          <p>Connect supported conversations.</p>
-          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>WhatsApp Integration</span><strong>✓ Included</strong></div><div><span>Connect supported conversations.</span><strong>✓</strong></div></div>
+          <h3>WhatsApp CRM Integration</h3>
+          <p>Connect supported WhatsApp enquiries with customer records and sales workflows.</p>
+          <div class="w4u-bento-ledger" aria-hidden="true"><div><span>WhatsApp CRM Integration</span><strong>✓ Included</strong></div><div><span>Connect supported WhatsApp enquiries with customer records and sales workflows.</span><strong>✓</strong></div></div>
         </div>
       </article>
 
@@ -517,9 +517,9 @@ get_header();
             <span class="w4u-bento-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
             <span class="w4u-bento-kicker">05 · Connected Feature</span>
           </div>
-          <h3>CRM Analytics</h3>
-          <p>Monitor leads and conversions.</p>
-          <div class="w4u-bento-payload" aria-hidden="true"><code>website_integration: true</code><code>lead_management: true</code><code>sales_automation: true</code><code>crm_analytics: true</code></div>
+          <h3>CRM Analytics &amp; Reporting</h3>
+          <p>Monitor lead sources, pipeline activities, and conversion opportunities.</p>
+          <div class="w4u-bento-payload" aria-hidden="true"><code>website_crm_integration: true</code><code>centralized_lead_management: true</code><code>sales_workflow_automation: true</code><code>crm_analytics_reporting: true</code></div>
         </div>
       </article>
     </div>
@@ -543,200 +543,200 @@ get_header();
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">01 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Website CRM integration case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-1.svg' ) ); ?>" width="800" height="500" alt="Website-to-CRM Integration case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">PROFESSIONAL CRM INTEGRATION SOLUTIONS</span>
-          <h3>Website CRM Integration</h3>
-          <p>Capture website enquiries directly in your CRM.</p>
+          <h3>Website-to-CRM Integration</h3>
+          <p>Automatically capture website enquiries and relevant source information through secure CRM API connections.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Capture website enquiries directly in your CRM.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Automatically capture website enquiries and relevant source information through secure CRM API connections.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">02 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-2.svg' ) ); ?>" width="800" height="500" alt="WhatsApp CRM integration case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-2.svg' ) ); ?>" width="800" height="500" alt="WhatsApp CRM Integration case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">PROFESSIONAL CRM INTEGRATION SOLUTIONS</span>
           <h3>WhatsApp CRM Integration</h3>
-          <p>Connect supported WhatsApp enquiries with customer records.</p>
+          <p>Connect supported WhatsApp Business Platform interactions with CRM contacts, enquiries, and follow-up activities.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Connect supported WhatsApp enquiries with customer records.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Connect supported WhatsApp Business Platform interactions with CRM contacts, enquiries, and follow-up activities.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">03 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Sales pipeline automation case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-3.svg' ) ); ?>" width="800" height="500" alt="Sales Pipeline Automation case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">PROFESSIONAL CRM INTEGRATION SOLUTIONS</span>
           <h3>Sales Pipeline Automation</h3>
-          <p>Track lead stages, assignments, and follow-ups.</p>
+          <p>Organize leads, quotations, sales stages, ownership, and customer follow-ups through configurable CRM workflows.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Track lead stages, assignments, and follow-ups.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Organize leads, quotations, sales stages, ownership, and customer follow-ups through configurable CRM workflows.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">04 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-4.svg' ) ); ?>" width="800" height="500" alt="CRM API integration case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-4.svg' ) ); ?>" width="800" height="500" alt="Custom CRM API Integration case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CRM API INTEGRATION &amp; AUTOMATION</span>
-          <h3>CRM API Integration</h3>
-          <p>Connect compatible business applications.</p>
+          <span class="w4u-kicker">CRM API INTEGRATION &amp; WORKFLOW AUTOMATION</span>
+          <h3>Custom CRM API Integration</h3>
+          <p>Connect compatible CRM platforms with websites and supported business applications.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Connect compatible business applications.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Connect compatible CRM platforms with websites and supported business applications.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">05 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Automated lead routing case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-5.svg' ) ); ?>" width="800" height="500" alt="Automated Lead Routing case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CRM API INTEGRATION &amp; AUTOMATION</span>
+          <span class="w4u-kicker">CRM API INTEGRATION &amp; WORKFLOW AUTOMATION</span>
           <h3>Automated Lead Routing</h3>
-          <p>Assign leads using configured rules.</p>
+          <p>Assign customer enquiries using configured rules, sales stages, and team responsibilities.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Assign leads using configured rules.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Assign customer enquiries using configured rules, sales stages, and team responsibilities.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">06 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Lead source tracking case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-6.svg' ) ); ?>" width="800" height="500" alt="Lead Source Tracking case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
-          <span class="w4u-kicker">CRM API INTEGRATION &amp; AUTOMATION</span>
+          <span class="w4u-kicker">CRM API INTEGRATION &amp; WORKFLOW AUTOMATION</span>
           <h3>Lead Source Tracking</h3>
-          <p>Capture available page and campaign details.</p>
+          <p>Capture available page URLs, campaign parameters, and enquiry details for reporting.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Capture available page and campaign details.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Capture available page URLs, campaign parameters, and enquiry details for reporting.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">07 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-7.svg' ) ); ?>" width="800" height="500" alt="CRM integration business growth case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-7.svg' ) ); ?>" width="800" height="500" alt="Professional CRM integration designed for smarter business operations case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE CRM4U</span>
-          <h3>CRM Integration That Supports Business Growth</h3>
-          <p>Connect your website, enquiries, and sales activities through one organized CRM workflow.</p>
+          <h3>Professional CRM integration designed for smarter business operations.</h3>
+          <p>CRM4U focuses on native website experiences, secure API connections, and practical sales automation to simplify customer relationship management.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Connect your website, enquiries, and sales activities through one organized CRM workflow.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> CRM4U focuses on native website experiences, secure API connections, and practical sales automation to simplify customer relationship management.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">08 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Native website experience case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-8.svg' ) ); ?>" width="800" height="500" alt="Website Design Stays Yours case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE CRM4U</span>
-          <h3>Native Website Experience</h3>
-          <p>Preserve existing website design.</p>
+          <h3>Website Design Stays Yours</h3>
+          <p>Preserve your existing website appearance while connecting forms directly to your CRM.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Preserve existing website design.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Preserve your existing website appearance while connecting forms directly to your CRM.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">09 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Advanced lead automation case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-9.svg' ) ); ?>" width="800" height="500" alt="Advanced Lead Automation case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE CRM4U</span>
           <h3>Advanced Lead Automation</h3>
-          <p>Organize assignments and follow-ups.</p>
+          <p>Organize customer enquiries, lead assignments, and follow-up activities.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Organize assignments and follow-ups.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Organize customer enquiries, lead assignments, and follow-up activities.</p>
           </div>
         </div>
       </article>
       <article class="w4u-case-card w4u-tilt">
         <div class="w4u-case-media">
           <span class="w4u-case-num">10 / 10</span>
-          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-10.svg' ) ); ?>" width="800" height="500" alt="CRM performance insights case visual" loading="eager" decoding="async">
+          <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/images/crm4u-case-10.svg' ) ); ?>" width="800" height="500" alt="Connected CRM Insights case visual" loading="eager" decoding="async">
         </div>
         <div class="w4u-case-body">
           <span class="w4u-kicker">WHY CHOOSE CRM4U</span>
-          <h3>CRM Performance Insights</h3>
-          <p>Track lead sources and sales activity.</p>
+          <h3>Connected CRM Insights</h3>
+          <p>Monitor lead sources, sales pipeline performance, and customer interactions.</p>
           <div class="w4u-case-tags">
-            <span>CRM API Integration</span>
-            <span>Automated Lead Capture</span>
-            <span>Sales Automation</span>
+            <span>Custom CRM API Integration</span>
+            <span>Automated Lead Management</span>
+            <span>Sales Pipeline Automation</span>
           </div>
           <button class="w4u-drawer-btn" type="button" aria-expanded="false" data-case-toggle>Architecture breakdown <svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="w4u-case-drawer" hidden>
-            <p><strong>Challenge:</strong> The best CRM workflows connect customer enquiries, lead ownership, and follow-ups in one organized system.<br><strong>Solution:</strong> Track lead sources and sales activity.</p>
+            <p><strong>Challenge:</strong> The best CRM workflows bring customer information, lead ownership, and follow-up activities into one organized system. CRM4U connects your website directly with compatible CRM platforms to simplify sales management.<br><strong>Solution:</strong> Monitor lead sources, sales pipeline performance, and customer interactions.</p>
           </div>
         </div>
       </article>
@@ -766,7 +766,7 @@ get_header();
     <header class="w4u-head w4u-head--dark reveal">
       <div>
         <span class="eyebrow eyebrow--light">06 · Craft &amp; Standards</span>
-        <h2 class="section-title section-title--light" id="standards-title">Built for better lead tracking, data flow, <span class="w4u-cyan-grad">and sales efficiency.</span></h2>
+        <h2 class="section-title section-title--light" id="standards-title">Built for better lead tracking, connected data, <span class="w4u-cyan-grad">and sales efficiency.</span></h2>
       </div>
       <p class="section-copy">Improve customer management through secure connections and structured workflows.</p>
     </header>
@@ -774,15 +774,15 @@ get_header();
     <div class="w4u-standards-grid reveal" style="--delay:80ms">
       <article class="w4u-std-card w4u-tilt" data-std-card>
         <div class="w4u-std-top">
-          <span class="w4u-std-num">01 · CRM API INTEGRATION</span>
+          <span class="w4u-std-num">01 · CUSTOM CRM API INTEGRATION</span>
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
-        <h3>CRM API Integration</h3>
-        <p class="w4u-std-summary">Connect compatible business applications.</p>
+        <h3>Custom CRM API Integration</h3>
+        <p class="w4u-std-summary">Connect compatible CRM platforms with websites and supported business applications.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer records.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Assign owners and reminders.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms directly with compatible CRM platforms.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer information, enquiry history, and sales opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Configure lead assignments, reminders, and supported follow-up processes.</li>
         </ul>
       </article>
 
@@ -792,11 +792,11 @@ get_header();
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Automated Lead Routing</h3>
-        <p class="w4u-std-summary">Assign leads using configured rules.</p>
+        <p class="w4u-std-summary">Assign customer enquiries using configured rules, sales stages, and team responsibilities.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer records.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Assign owners and reminders.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms directly with compatible CRM platforms.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer information, enquiry history, and sales opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Configure lead assignments, reminders, and supported follow-up processes.</li>
         </ul>
       </article>
 
@@ -806,11 +806,11 @@ get_header();
           <button class="w4u-std-toggle" type="button" aria-expanded="false" data-std-btn>View standard</button>
         </div>
         <h3>Lead Source Tracking</h3>
-        <p class="w4u-std-summary">Capture available page and campaign details.</p>
+        <p class="w4u-std-summary">Capture available page URLs, campaign parameters, and enquiry details for reporting.</p>
         <ul class="w4u-std-list" hidden>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer records.</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Assign owners and reminders.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Connect native enquiry forms directly with compatible CRM platforms.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Organize customer information, enquiry history, and sales opportunities.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Configure lead assignments, reminders, and supported follow-up processes.</li>
         </ul>
       </article>
 
@@ -1029,8 +1029,8 @@ get_header();
 
       <div class="w4u-pfaq-concierge">
         <div class="w4u-pfaq-status"><i></i>CRM4U desk online</div>
-        <strong>Your leads shouldn’t get lost. Connect every enquiry to a smarter sales workflow.</strong>
-        <p>Centralize customer information with professional CRM integration and advanced sales automation.</p>
+        <strong>Your leads shouldn't get lost. Connect every enquiry to a smarter sales workflow.</strong>
+        <p>Centralize customer information, automate lead management, and improve sales visibility with professional CRM integration services.</p>
         <div class="w4u-pfaq-actions">
           <a class="btn btn-primary" href="#contact">Connect My CRM <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <a class="btn btn-secondary" href="https://wa.me/917007607191?text=Hello%20Build4U%20team%2C%20I%27d%20like%20to%20discuss%20a%20CRM4U%20project." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
@@ -1043,13 +1043,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="true" aria-controls="crm-faq-answer-1">
             <span class="w4u-pfaq-num">01</span>
-            <span class="w4u-pfaq-question">What are CRM integration services?</span>
+            <span class="w4u-pfaq-question">What are professional CRM integration services?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-1" aria-hidden="false">
           <div>
-            <p>CRM integration connects websites, communication channels, and business applications with CRM systems.</p>
+            <p>CRM integration services connect websites, communication channels, and business applications with CRM platforms to centralize customer data and sales activities.</p>
           </div>
         </div>
       </article>
@@ -1058,13 +1058,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-2">
             <span class="w4u-pfaq-num">02</span>
-            <span class="w4u-pfaq-question">What are the best CRM integration practices?</span>
+            <span class="w4u-pfaq-question">What are the best practices for CRM integration?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-2" aria-hidden="true" inert>
           <div>
-            <p>Secure APIs, accurate field mapping, validation, duplicate handling, and error monitoring.</p>
+            <p>Important practices include secure authentication, accurate field mapping, data validation, duplicate handling, and error monitoring.</p>
           </div>
         </div>
       </article>
@@ -1073,13 +1073,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-3">
             <span class="w4u-pfaq-num">03</span>
-            <span class="w4u-pfaq-question">Can CRM4U connect my existing website?</span>
+            <span class="w4u-pfaq-question">Can CRM4U connect my existing website to a CRM?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-3" aria-hidden="true" inert>
           <div>
-            <p>Yes, where the website and chosen CRM support suitable integration methods.</p>
+            <p>Yes, where your website and chosen CRM support suitable integration methods.</p>
           </div>
         </div>
       </article>
@@ -1088,13 +1088,13 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-4">
             <span class="w4u-pfaq-num">04</span>
-            <span class="w4u-pfaq-question">Will CRM integration change my website design?</span>
+            <span class="w4u-pfaq-question">Will CRM integration change my website's design?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-4" aria-hidden="true" inert>
           <div>
-            <p>CRM4U prioritizes native forms that preserve your website's appearance.</p>
+            <p>CRM4U prioritizes native website forms that preserve your existing branding and user experience.</p>
           </div>
         </div>
       </article>
@@ -1109,7 +1109,7 @@ get_header();
         </h3>
         <div class="faq-a w4u-pfaq-a" id="crm-faq-answer-5" aria-hidden="true" inert>
           <div>
-            <p>Supported workflows can assign leads, create reminders, and track sales activities.</p>
+            <p>Supported workflows can assign leads, create follow-up reminders, and organize sales activities.</p>
           </div>
         </div>
       </article>
@@ -1118,7 +1118,7 @@ get_header();
         <h3>
           <button class="faq-q w4u-pfaq-q" type="button" aria-expanded="false" aria-controls="crm-faq-answer-6">
             <span class="w4u-pfaq-num">06</span>
-            <span class="w4u-pfaq-question">Can WhatsApp connect with my CRM?</span>
+            <span class="w4u-pfaq-question">Can WhatsApp connect with CRM4U?</span>
             <span class="w4u-pfaq-orb" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
           </button>
         </h3>
@@ -1139,8 +1139,8 @@ get_header();
     <div class="w4u-launchpad">
       <div class="w4u-launchpad-copy">
         <span class="eyebrow eyebrow--light">Ready when you are</span>
-        <h2>Your leads shouldn’t get lost. Connect every enquiry to a smarter sales workflow.</h2>
-        <p>Centralize customer information with professional CRM integration and advanced sales automation.</p>
+        <h2>Your leads shouldn't get lost. Connect every enquiry to a smarter sales workflow.</h2>
+        <p>Centralize customer information, automate lead management, and improve sales visibility with professional CRM integration services.</p>
       </div>
       <div class="w4u-launchpad-actions">
         <a class="btn btn-primary" href="#contact">Start My CRM Project <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
