@@ -1731,6 +1731,7 @@ body.admin-bar #main.b4u-final-content{--b4u-wp-admin-offset:32px}
     radial-gradient(640px 340px at 14% 12%,rgba(0,180,235,.07),transparent 62%),
     #FFFFFF;
 }
+#main.b4u-final-content .w4u-hbento-info{align-self:start}
 #main.b4u-final-content .w4u-hbento-metrics{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -1763,7 +1764,7 @@ body.admin-bar #main.b4u-final-content{--b4u-wp-admin-offset:32px}
 #main.b4u-final-content .w4u-hbento-checks{
   display:grid;
   gap:9px;
-  margin:auto 0 0;
+  margin:0;
   padding:0;
   list-style:none;
 }
