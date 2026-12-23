@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" fill="none">
+  <defs>
+    <linearGradient id="crmSplit2bg" x1="0" y1="0" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08172E"/><stop offset="55%" stop-color="#0D274B"/><stop offset="100%" stop-color="#091E3A"/>
+    </linearGradient>
+    <radialGradient id="crmSplit2glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(748 158) rotate(135) scale(360 240)">
+      <stop stop-color="#6366F1" stop-opacity=".28"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crmSplit2acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="crmSplit2bar" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="720" fill="url(#crmSplit2bg)"/>
+  <rect width="960" height="720" fill="url(#crmSplit2glow)"/>
+  <g opacity=".12" stroke="#7DD3FC" stroke-width="1">
+    <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/>
+    <path d="M120 0V720M260 0V720M400 0V720M540 0V720M680 0V720"/>
+  </g>
+  <rect x="90" y="90" width="780" height="540" rx="20" fill="#F8FBFF" stroke="#BAE6FD" stroke-opacity=".35"/>
+  <rect x="90" y="90" width="780" height="42" rx="20" fill="#E9F2FC"/>
+  <rect x="90" y="114" width="780" height="18" fill="#E9F2FC"/>
+  <circle cx="116" cy="111" r="5.5" fill="#FB7185"/><circle cx="134" cy="111" r="5.5" fill="#FBBF24"/><circle cx="152" cy="111" r="5.5" fill="#34D399"/>
+  <rect x="172" y="100" width="min(260,670)" height="22" rx="11" fill="#FFFFFF"/>
+  <text x="184" y="115" fill="#475569" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600">crm4u.yourbrand.in</text>
+  <rect x="126" y="186" width="340" height="150" rx="16" fill="#FFFFFF"/>
+  <text x="146" y="216" fill="#4F46E5" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">REVENUE PIPELINE</text>
+  <text x="146" y="256" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="32" font-weight="700">₹84.6L</text>
+  <text x="146" y="284" fill="#5A6B82" font-family="Inter,sans-serif" font-size="12" font-weight="600">+18.4% vs last month · all sources</text>
+  <path d="M0 28C40 22 60 0 100 6S150 24 190 -6S250 10 300 -32S350 -20 300 -42" transform="translate(146 300)" stroke="#6366F1" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="486" y="186" width="350" height="150" rx="16" fill="#EEF4FB"/>
+  <text x="506" y="216" fill="#4F46E5" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">REP PERFORMANCE</text>
+  <rect x="506" y="232" width="310" height="26" rx="13" fill="#FFFFFF"/><text x="520" y="249" fill="#0B1626" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">Priya · Lucknow</text><text x="806" y="249" text-anchor="end" fill="#4F46E5" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">14 deals</text>
+  <rect x="506" y="266" width="310" height="26" rx="13" fill="#FFFFFF"/><text x="520" y="283" fill="#0B1626" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">Arjun · Delhi</text><text x="806" y="283" text-anchor="end" fill="#4F46E5" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">11 deals</text>
+  <rect x="506" y="300" width="310" height="26" rx="13" fill="#FFFFFF"/><text x="520" y="317" fill="#0B1626" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">Meera · Kanpur</text><text x="806" y="317" text-anchor="end" fill="#4F46E5" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">9 deals</text>
+  <rect x="126" y="356" width="710" height="150" rx="16" fill="#0B203F"/>
+  <text x="146" y="392" fill="#C7D2FE" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">LIVE ACTIVITY FEED</text>
+  <circle cx="154" cy="406" r="5" fill="#6366F1"/><text x="172" y="410" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600">WhatsApp lead assigned → Priya</text><text x="800" y="410" text-anchor="end" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="11" font-weight="600">1m ago</text>
+  <circle cx="154" cy="438" r="5" fill="#6366F1"/><text x="172" y="442" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600">SEO enquiry → CRM deal created</text><text x="800" y="442" text-anchor="end" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="11" font-weight="600">2m ago</text>
+  <circle cx="154" cy="470" r="5" fill="#6366F1"/><text x="172" y="474" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600">Email click → follow-up task set</text><text x="800" y="474" text-anchor="end" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="11" font-weight="600">3m ago</text>
+  <rect x="126" y="526" width="710" height="64" rx="16" fill="url(#crmSplit2acc)"/>
+  <text x="481" y="566" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="19" font-weight="700">Your data. Your CRM. Zero lock-in.</text>
+  </svg>

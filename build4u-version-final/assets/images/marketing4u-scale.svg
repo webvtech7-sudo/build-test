@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" fill="none">
+  <defs>
+    <linearGradient id="mktSplit2bg" x1="0" y1="0" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08172E"/><stop offset="55%" stop-color="#0D274B"/><stop offset="100%" stop-color="#091E3A"/>
+    </linearGradient>
+    <radialGradient id="mktSplit2glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(748 158) rotate(135) scale(360 240)">
+      <stop stop-color="#F59E0B" stop-opacity=".28"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mktSplit2acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="mktSplit2bar" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="720" fill="url(#mktSplit2bg)"/>
+  <rect width="960" height="720" fill="url(#mktSplit2glow)"/>
+  <g opacity=".12" stroke="#7DD3FC" stroke-width="1">
+    <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/>
+    <path d="M120 0V720M260 0V720M400 0V720M540 0V720M680 0V720"/>
+  </g>
+  <rect x="90" y="90" width="780" height="540" rx="24" fill="#F8FBFF"/>
+  <text x="126" y="140" fill="#EA580C" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="2">SEGMENTED BY WHAT THEY ACTUALLY ASKED</text>
+  <text x="126" y="176" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="26" font-weight="700">Relevant sends beat volume, every time.</text>
+  <rect x="126" y="206" width="640" height="58" rx="14" fill="#FFFFFF"/><rect x="126" y="206" width="640" height="58" rx="14" fill="#EA580C" opacity=".12"/><text x="142" y="231" fill="#0B1626" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">Enquired: dental implants</text><text x="142" y="250" fill="#5A6B82" font-family="Inter,sans-serif" font-size="11" font-weight="600">312 leads · consent verified</text>
+  <rect x="126" y="282" width="640" height="58" rx="14" fill="#FFFFFF"/><rect x="126" y="282" width="470" height="58" rx="14" fill="#EA580C" opacity=".12"/><text x="142" y="307" fill="#0B1626" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">Enquired: site visit</text><text x="142" y="326" fill="#5A6B82" font-family="Inter,sans-serif" font-size="11" font-weight="600">218 leads · consent verified</text>
+  <rect x="126" y="358" width="640" height="58" rx="14" fill="#FFFFFF"/><rect x="126" y="358" width="260" height="58" rx="14" fill="#EA580C" opacity=".12"/><text x="142" y="383" fill="#0B1626" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">Dormant 90+ days</text><text x="142" y="402" fill="#5A6B82" font-family="Inter,sans-serif" font-size="11" font-weight="600">96 leads · consent verified</text>
+  <rect x="126" y="452" width="640" height="118" rx="16" fill="#0B203F"/>
+  <text x="146" y="488" fill="#FCD34D" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">OPEN → CLICK → BOOKING</text>
+  <rect x="146" y="504" width="180" height="86" rx="16" fill="#FFFFFF"/>
+  <text x="162" y="536" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="24" font-weight="700">48.2%</text>
+  <text x="162" y="562" fill="#5A6B82" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600">Open rate</text>
+  <rect x="342" y="504" width="180" height="86" rx="16" fill="#FFFFFF"/>
+  <text x="358" y="536" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="24" font-weight="700">9.6%</text>
+  <text x="358" y="562" fill="#5A6B82" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600">Click rate</text>
+  <rect x="538" y="504" width="186" height="86" rx="16" fill="#FFFFFF"/>
+  <text x="554" y="536" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="24" font-weight="700">31</text>
+  <text x="554" y="562" fill="#5A6B82" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600">Bookings</text>
+  <rect x="782" y="206" width="72" height="364" rx="16" fill="url(#mktSplit2acc)"/>
+  <text x="818" y="270" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="18" font-weight="700">99.4%</text>
+  <text x="818" y="292" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="10" font-weight="600">inbox delivery</text>
+  </svg>

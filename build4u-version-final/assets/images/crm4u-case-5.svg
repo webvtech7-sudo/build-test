@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <linearGradient id="c405bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08172E"/><stop offset="55%" stop-color="#0D274B"/><stop offset="100%" stop-color="#091E3A"/>
+    </linearGradient>
+    <radialGradient id="c405glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(624 110) rotate(135) scale(360 240)">
+      <stop stop-color="#6366F1" stop-opacity=".28"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c405acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="c405bar" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#c405bg)"/>
+  <rect width="800" height="500" fill="url(#c405glow)"/>
+  <g opacity=".12" stroke="#7DD3FC" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800M0 450H800"/>
+    <path d="M120 0V500M260 0V500M400 0V500M540 0V500M680 0V500"/>
+  </g>
+  <text x="54" y="56" fill="#C7D2FE" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">EDUCATION · ADMISSIONS</text>
+  <text x="54" y="88" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="22" font-weight="700">Admissions follow-up board</text>
+  <rect x="54" y="120" width="692" height="330" rx="20" fill="#F8FBFF"/>
+  <rect x="80" y="144" width="640" height="44" rx="14" fill="#4F46E5"/>
+  <text x="100" y="173" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="16" font-weight="700">This week · Bookings &amp; follow-ups</text>
+  <rect x="80" y="206" width="640" height="44" rx="12" fill="#EEF4FB"/><circle cx="104" cy="228" r="9" fill="#6366F1"/><rect x="126" y="220" width="220" height="10" rx="5" fill="#35557F"/><rect x="126" y="236" width="130" height="7" rx="3.5" fill="#B9CFE8"/><rect x="520" y="218" width="176" height="20" rx="10" fill="url(#c405acc)"/>
+  <rect x="80" y="264" width="640" height="44" rx="12" fill="#EEF4FB"/><circle cx="104" cy="286" r="9" fill="#6366F1"/><rect x="126" y="278" width="220" height="10" rx="5" fill="#35557F"/><rect x="126" y="294" width="130" height="7" rx="3.5" fill="#B9CFE8"/><rect x="520" y="276" width="176" height="20" rx="10" fill="url(#c405acc)"/>
+  <rect x="80" y="322" width="640" height="44" rx="12" fill="#EEF4FB"/><circle cx="104" cy="344" r="9" fill="#6366F1"/><rect x="126" y="336" width="220" height="10" rx="5" fill="#35557F"/><rect x="126" y="352" width="130" height="7" rx="3.5" fill="#B9CFE8"/><rect x="520" y="334" width="176" height="20" rx="10" fill="url(#c405acc)"/>
+  <rect x="80" y="380" width="640" height="44" rx="12" fill="#EEF4FB"/><circle cx="104" cy="402" r="9" fill="#6366F1"/><rect x="126" y="394" width="220" height="10" rx="5" fill="#35557F"/><rect x="126" y="410" width="130" height="7" rx="3.5" fill="#B9CFE8"/><rect x="520" y="392" width="176" height="20" rx="10" fill="url(#c405acc)"/>
+  </svg>

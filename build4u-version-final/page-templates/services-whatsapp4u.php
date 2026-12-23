@@ -859,7 +859,7 @@ get_header();
             <span class="w4u-hbento-gmeta">Official Meta Cloud API → WACRM → CRM4U</span>
           </div>
           <div class="w4u-hbento-art">
-            <svg viewBox="0 0 680 336" role="img" aria-label="WhatsApp4U architecture showing a mobile WhatsApp chat with verified tick and quick-reply pills connected through the WhatsApp4U Routing Core to the Meta Template Engine, Multi-Agent Sales Desk and CRM4U / Zoho Deal Sync">
+            <svg viewBox="-12 -6 704 348" role="img" aria-label="WhatsApp4U architecture showing a mobile WhatsApp chat with verified tick and quick-reply pills connected through the WhatsApp4U Routing Core to the Meta Template Engine, Multi-Agent Sales Desk and CRM4U / Zoho Deal Sync">
               <defs>
                 <linearGradient id="waHbCore" x1="278" y1="110" x2="394" y2="226" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#0B6E5F"/>
