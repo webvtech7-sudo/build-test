@@ -221,10 +221,12 @@ get_header();
             <rect x="34" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-search" x="45" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="34" y="222">Audit</text>
-            <text class="w4u-fc-desc" x="34" y="243">Review existing profiles,</text>
-            <text class="w4u-fc-desc" x="34" y="260">content, and engagement performance.</text>
-            <rect x="34" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="44" y="297">✓ Audit</text>
+            <text class="w4u-fc-desc" x="34" y="240">Review existing</text>
+            <text class="w4u-fc-desc" x="34" y="254">profiles, content, and</text>
+            <text class="w4u-fc-desc" x="34" y="268">engagement performance.</text>
+            
+            <rect x="34" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="44" y="313">✓ Audit</text>
             
             <circle class="w4u-fc-port" cx="222" cy="210" r="3.8"/>
           </g>
@@ -238,10 +240,12 @@ get_header();
             <rect x="302" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-users" x="313" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--cyan"/>
             <text class="w4u-fc-title" x="302" y="222">Research</text>
-            <text class="w4u-fc-desc" x="302" y="243">Understand customer interests,</text>
-            <text class="w4u-fc-desc" x="302" y="260">demographics, and platform preferences.</text>
-            <rect x="302" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="312" y="297">✓ Research</text>
+            <text class="w4u-fc-desc" x="302" y="240">Understand customer</text>
+            <text class="w4u-fc-desc" x="302" y="254">interests, demographics,</text>
+            <text class="w4u-fc-desc" x="302" y="268">and platform preferences.</text>
+            
+            <rect x="302" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="312" y="313">✓ Research</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="284" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="490" cy="210" r="3.8"/>
           </g>
@@ -255,10 +259,12 @@ get_header();
             <rect x="570" y="150" width="46" height="46" rx="14" fill="#E8F3FF"/>
             <use href="#i-chart" x="581" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="570" y="222">Analysis</text>
-            <text class="w4u-fc-desc" x="570" y="243">Evaluate competitor content strategies</text>
-            <text class="w4u-fc-desc" x="570" y="260">and engagement patterns.</text>
-            <rect x="570" y="280" width="170" height="26" rx="8" fill="#F4F8FD"/>
-            <text class="w4u-fc-tag" x="580" y="297">✓ Analysis</text>
+            <text class="w4u-fc-desc" x="570" y="240">Evaluate competitor</text>
+            <text class="w4u-fc-desc" x="570" y="254">content strategies and</text>
+            <text class="w4u-fc-desc" x="570" y="268">engagement patterns.</text>
+            
+            <rect x="570" y="296" width="170" height="26" rx="8" fill="#F4F8FD"/>
+            <text class="w4u-fc-tag" x="580" y="313">✓ Analysis</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="552" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="758" cy="210" r="3.8"/>
           </g>
@@ -272,39 +278,45 @@ get_header();
             <rect x="838" y="150" width="46" height="46" rx="14" fill="#E6F6FA"/>
             <use href="#i-cursor" x="849" y="161" width="24" height="24" class="w4u-fc-ico w4u-fc-ico--deep"/>
             <text class="w4u-fc-title" x="838" y="222">Optimize</text>
-            <text class="w4u-fc-desc" x="838" y="243">Improve branding, descriptions,</text>
-            <text class="w4u-fc-desc" x="838" y="260">links, and business information.</text>
-            <rect x="838" y="280" width="170" height="26" rx="8" fill="#E7F7EF"/>
-            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="297">✓ Optimize</text>
+            <text class="w4u-fc-desc" x="838" y="240">Improve branding,</text>
+            <text class="w4u-fc-desc" x="838" y="254">descriptions, links, and</text>
+            <text class="w4u-fc-desc" x="838" y="268">business information.</text>
+            
+            <rect x="838" y="296" width="170" height="26" rx="8" fill="#E7F7EF"/>
+            <text class="w4u-fc-tag w4u-fc-tag--green" x="848" y="313">✓ Optimize</text>
             <circle class="w4u-fc-port w4u-fc-port--in" cx="820" cy="210" r="3.4"/>
             <circle class="w4u-fc-port" cx="1026" cy="210" r="3.8"/>
           </g>
 
           <!-- STAGE 05A (BRANCH) -->
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05A · Content Planning:&lt;/strong&gt; Develop engaging content themes and publishing schedules." tabindex="0">
-            <rect class="w4u-fc-halo" x="1098" y="36" width="248" height="136" rx="22" opacity="0"/>
-            <rect class="w4u-fc-card" x="1100" y="38" width="244" height="132" rx="20"/>
+            <rect class="w4u-fc-halo" x="1098" y="36" width="256" height="136" rx="22" opacity="0"/>
+            <rect class="w4u-fc-card" x="1100" y="38" width="248" height="132" rx="20"/>
             <rect x="1118" y="53" width="96" height="20" rx="10" fill="#E7F7EF"/>
             <text class="w4u-fc-badge w4u-fc-badge--green" x="1166" y="66.5" text-anchor="middle">05A · PLAN</text>
             <rect x="1118" y="86" width="42" height="42" rx="13" fill="#E7F7EF"/>
             <use href="#i-layers" x="1128" y="96" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--green"/>
             <text class="w4u-fc-title" x="1172" y="100">Plan</text>
-            <text class="w4u-fc-desc" x="1172" y="119">Develop engaging content themes</text>
-            <text class="w4u-fc-desc" x="1172" y="135">and publishing schedules.</text>
+            <text class="w4u-fc-desc" x="1172" y="118">Develop engaging</text>
+            <text class="w4u-fc-desc" x="1172" y="131">content themes and</text>
+            <text class="w4u-fc-desc" x="1172" y="144">publishing schedules.</text>
+            
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="104" r="3.4"/>
           </g>
 
           <!-- STAGE 05B (BRANCH) -->
           <g class="w4u-fc-node" data-fc-step="4" data-fc-step-caption="&lt;strong&gt;05B · Performance Monitoring:&lt;/strong&gt; Track audience growth, reach, engagement, and content performance." tabindex="0">
-            <rect class="w4u-fc-halo" x="1098" y="248" width="248" height="136" rx="22" opacity="0"/>
-            <rect class="w4u-fc-card" x="1100" y="250" width="244" height="132" rx="20"/>
+            <rect class="w4u-fc-halo" x="1098" y="248" width="256" height="136" rx="22" opacity="0"/>
+            <rect class="w4u-fc-card" x="1100" y="250" width="248" height="132" rx="20"/>
             <rect x="1118" y="265" width="118" height="20" rx="10" fill="#E8F3FF"/>
             <text class="w4u-fc-badge w4u-fc-badge--blue" x="1177" y="278.5" text-anchor="middle">05B · MONITOR</text>
             <rect x="1118" y="298" width="42" height="42" rx="13" fill="#E8F3FF"/>
             <use href="#i-bell" x="1128" y="308" width="22" height="22" class="w4u-fc-ico w4u-fc-ico--blue"/>
             <text class="w4u-fc-title" x="1172" y="312">Monitor</text>
-            <text class="w4u-fc-desc" x="1172" y="331">Track audience growth, reach,</text>
-            <text class="w4u-fc-desc" x="1172" y="347">engagement, and content performance.</text>
+            <text class="w4u-fc-desc" x="1172" y="330">Track audience growth,</text>
+            <text class="w4u-fc-desc" x="1172" y="343">reach, engagement, and</text>
+            <text class="w4u-fc-desc" x="1172" y="356">content performance.</text>
+            
             <circle class="w4u-fc-port w4u-fc-port--in" cx="1100" cy="316" r="3.4"/>
           </g>
         </svg>
