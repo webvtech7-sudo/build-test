@@ -16,10 +16,13 @@
     }
 
     if (gsap && window.Lenis) {
+      // No `prevent` for cover-flow tracks: vertical wheel must stay on Lenis
+      // so scrolling through the case-studies section stays smooth. The
+      // track's own wheel handler still intercepts horizontal deltaX, and
+      // card dragging uses pointer events, which Lenis never touches.
       lenisInstance = new window.Lenis({
         duration: 1.0,
-        smoothWheel: true,
-        prevent: (node) => Boolean(node?.closest?.('[data-coverflow].is-cf-ready'))
+        smoothWheel: true
       });
       lenisInstance.on('scroll', () => {
         window.ScrollTrigger?.update();
@@ -498,6 +501,7 @@
         syncStageHeight();
       };
 
+      let lastStageH = 0;
       const syncStageHeight = () => {
         if (mode === 'off') return;
         let targetH = 0;
@@ -506,11 +510,16 @@
             const h = realCards[i].offsetHeight;
             if (h > targetH) targetH = h;
           }
-          if (targetH > 0) track.style.setProperty('--cf-stage-h', `${targetH + 36}px`);
+          targetH = targetH > 0 ? targetH + 36 : 0;
         } else {
           const activeCard = realCards[activeRealIdx] || realCards[0];
-          targetH = activeCard ? activeCard.offsetHeight : 0;
-          if (targetH > 0) track.style.setProperty('--cf-stage-h', `${targetH + 12}px`);
+          targetH = activeCard && activeCard.offsetHeight > 0 ? activeCard.offsetHeight + 12 : 0;
+        }
+        // Only write when the height actually changes: repeated writes restart
+        // the track's height transition and make the stage jitter while scrolling.
+        if (targetH > 0 && targetH !== lastStageH) {
+          lastStageH = targetH;
+          track.style.setProperty('--cf-stage-h', `${targetH}px`);
         }
       };
 
@@ -961,15 +970,19 @@
       }
 
       if ('IntersectionObserver' in window) {
+        let wasInViewport = false;
         new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
               inViewport = entry.isIntersecting && entry.intersectionRatio >= 0.15;
             }
-            if (inViewport && mode !== 'off') {
+            // Re-measure only when entering the viewport, not on every
+            // threshold crossing while scrolling through the section.
+            if (inViewport && !wasInViewport && mode !== 'off') {
               measureMetrics();
               scheduleRender();
             }
+            wasInViewport = inViewport;
             syncAutoplay();
           },
           { threshold: [0, 0.15, 0.35] }
@@ -982,7 +995,20 @@
       if (typeof mobileMQ.addEventListener === 'function') {
         mobileMQ.addEventListener('change', syncViewportMode);
       }
-      window.addEventListener('resize', syncViewportMode, { passive: true });
+      // Coalesce resize bursts (mobile address-bar show/hide fires several)
+      // into a single rAF so the stage is not re-measured mid-scroll.
+      let resizeRaf = 0;
+      window.addEventListener(
+        'resize',
+        () => {
+          if (resizeRaf) return;
+          resizeRaf = window.requestAnimationFrame(() => {
+            resizeRaf = 0;
+            syncViewportMode();
+          });
+        },
+        { passive: true }
+      );
       window.addEventListener(
         'load',
         () => {
