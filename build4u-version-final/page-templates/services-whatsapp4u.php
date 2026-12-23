@@ -827,6 +827,8 @@ get_header();
           <ul class="w4u-hbento-checks">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own WABA, number &amp; Meta Business Manager</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Documented template library &amp; routing rules</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Template approvals &amp; quality rating in your name</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Agent roles &amp; inbox access managed by you</li>
           </ul>
         </div>
       </article>

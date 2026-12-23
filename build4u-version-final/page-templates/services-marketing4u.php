@@ -827,6 +827,8 @@ get_header();
           <ul class="w4u-hbento-checks">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own ESP workspace, lists &amp; templates</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Documented sequences, DNS &amp; guardrails</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ad accounts, pixels &amp; tags in your name</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Consent-based lists with full unsubscribe control</li>
           </ul>
         </div>
       </article>

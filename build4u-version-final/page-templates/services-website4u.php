@@ -827,6 +827,8 @@ get_header();
           <ul class="w4u-hbento-checks">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your own domain, hosting &amp; payment gateway keys</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Clean code any developer can read and extend</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Search Console &amp; analytics in your own name</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>301-safe URLs preserved on every redesign</li>
           </ul>
         </div>
       </article>
