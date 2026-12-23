@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" fill="none">
+  <defs>
+    <linearGradient id="seoSplit2bg" x1="0" y1="0" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08172E"/><stop offset="55%" stop-color="#0D274B"/><stop offset="100%" stop-color="#091E3A"/>
+    </linearGradient>
+    <radialGradient id="seoSplit2glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(748 158) rotate(135) scale(360 240)">
+      <stop stop-color="#00D2FF" stop-opacity=".28"/><stop offset="1" stop-color="#00D2FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="seoSplit2acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00D2FF"/><stop offset="100%" stop-color="#155EEA"/>
+    </linearGradient>
+    <linearGradient id="seoSplit2bar" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D2FF"/><stop offset="100%" stop-color="#155EEA"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="720" fill="url(#seoSplit2bg)"/>
+  <rect width="960" height="720" fill="url(#seoSplit2glow)"/>
+  <g opacity=".12" stroke="#7DD3FC" stroke-width="1">
+    <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/>
+    <path d="M120 0V720M260 0V720M400 0V720M540 0V720M680 0V720"/>
+  </g>
+  <rect x="90" y="90" width="780" height="540" rx="24" fill="#12283F"/>
+  <g stroke="#1E3E5E" stroke-width="2"><path d="M90 260H870M90 420H870M330 90V630M570 90V630"/></g>
+  <path d="M90 500C260 440 420 540 580 430S800 360 870 420" stroke="#00D2FF" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="430" cy="360" r="30" fill="#00D2FF"/><circle cx="430" cy="360" r="16" fill="#FFFFFF"/>
+  <text x="430" y="440" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="20" font-weight="700">Lucknow · Map pack #1</text>
+  <rect x="126" y="126" width="280" height="54" rx="14" fill="#FFFFFF"/>
+  <text x="146" y="160" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="16" font-weight="700">12 city pages indexed</text>
+  <rect x="570" y="126" width="260" height="54" rx="14" fill="#FFFFFF"/>
+  <text x="590" y="160" fill="#0B1626" font-family="IBM Plex Sans,sans-serif" font-size="16" font-weight="700">1.1s LCP · 0 orphans</text>
+  <rect x="126" y="500" width="260" height="96" rx="16" fill="#0B203F"/>
+  <text x="146" y="536" fill="#7ADFFF" font-family="IBM Plex Sans,sans-serif" font-size="24" font-weight="700">98 / 100</text>
+  <text x="146" y="564" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="12" font-weight="600">Crawl health · GSC live</text>
+  </svg>

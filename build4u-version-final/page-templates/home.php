@@ -122,7 +122,7 @@ get_header();
             <rect x="70" y="154" width="220" height="72" rx="17"/><rect class="node-icon-bg" x="86" y="164" width="52" height="52" rx="15"/><use href="#i-search" x="99" y="177" width="26" height="26" class="node-icon"/>
             <text class="node-title" x="154" y="177">SEO4U</text><text class="node-desc" x="154" y="197">organic search &amp;</text><text class="node-desc" x="154" y="211">rankings</text>
           </g>
-          <g class="node node--service" data-node="smo" tabindex="0" role="button" aria-label="SMO4U: social media optimization" data-title="SMO4U" data-detail="Build a consistent social presence that keeps your brand visible and memorable." data-link="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>" data-cta="Explore social growth">
+          <g class="node node--service" data-node="smo" tabindex="0" role="button" aria-label="SMO4U: social media optimization" data-title="SMO4U" data-detail="Build a consistent social presence that keeps your brand visible and memorable." data-link="<?php echo esc_url( home_url( '/services/smo4u/' ) ); ?>" data-cta="Explore social growth">
             <rect x="70" y="302" width="220" height="72" rx="17"/><rect class="node-icon-bg" x="86" y="312" width="52" height="52" rx="15"/><use href="#i-social" x="99" y="325" width="26" height="26" class="node-icon"/>
             <text class="node-title" x="154" y="325">SMO4U</text><text class="node-desc" x="154" y="345">social media &amp;</text><text class="node-desc" x="154" y="360">brand visibility</text>
           </g>
@@ -156,7 +156,7 @@ get_header();
         <div class="mobile-system-services">
           <a class="mobile-service-node" href="<?php echo esc_url( home_url( '/services/seo4u/' ) ); ?>" aria-label="Explore SEO4U"><span><svg aria-hidden="true"><use href="#i-search"/></svg></span><b>SEO4U</b><small>organic search &amp; rankings</small></a>
           <a class="mobile-service-node" href="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>" aria-label="Explore Marketing4U"><span><svg aria-hidden="true"><use href="#i-target"/></svg></span><b>Marketing4U</b><small>smarter campaigns, better results</small></a>
-          <a class="mobile-service-node" href="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>" aria-label="Explore SMO4U social media optimization"><span><svg aria-hidden="true"><use href="#i-social"/></svg></span><b>SMO4U</b><small>social media &amp; brand visibility</small></a>
+          <a class="mobile-service-node" href="<?php echo esc_url( home_url( '/services/smo4u/' ) ); ?>" aria-label="Explore SMO4U social media optimization"><span><svg aria-hidden="true"><use href="#i-social"/></svg></span><b>SMO4U</b><small>social media &amp; brand visibility</small></a>
           <a class="mobile-service-node" href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>" aria-label="Explore WhatsApp4U"><span><svg aria-hidden="true"><use href="#i-chat"/></svg></span><b>WhatsApp4U</b><small>automated chat &amp; leads</small></a>
         </div>
         <a class="mobile-system-suite" href="#pillars-title" aria-label="See all five connected services"><span class="mobile-suite-icons"><svg aria-hidden="true"><use href="#i-web"/></svg></span><span><strong>5 IN 1 SOLUTION</strong><small>all connected in one unified ecosystem</small></span></a>
