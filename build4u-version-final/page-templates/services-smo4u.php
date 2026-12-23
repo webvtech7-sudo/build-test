@@ -923,7 +923,7 @@ get_header();
                 <rect x="463" y="56" width="38" height="38" rx="12" fill="#102545"/>
                 <use href="#i-social" x="473" y="66" width="18" height="18" color="#7ADFFF"/>
                 <text x="513" y="71" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">Instagram &amp; Reels</text>
-                <text x="513" y="89" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Carousels · Reels · DM Funnel</text>
+                <text x="513" y="89" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Carousels · Reels</text>
                 <circle cx="448" cy="75" r="4.8" fill="#0A1E3A"/>
                 <circle cx="448" cy="75" r="3" fill="#00D2FF"/>
               </g>
@@ -934,7 +934,7 @@ get_header();
                 <rect x="463" y="149" width="38" height="38" rx="12" fill="#102545"/>
                 <use href="#i-users" x="473" y="159" width="18" height="18" color="#7ADFFF"/>
                 <text x="513" y="164" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">LinkedIn B2B</text>
-                <text x="513" y="182" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Founder · Company · Proof</text>
+                <text x="513" y="182" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Founder · Company</text>
                 <circle cx="448" cy="168" r="4.8" fill="#0A1E3A"/>
                 <circle cx="448" cy="168" r="3" fill="#00D2FF"/>
               </g>
@@ -945,7 +945,7 @@ get_header();
                 <rect x="463" y="242" width="38" height="38" rx="12" fill="#102545"/>
                 <use href="#i-chart" x="473" y="252" width="18" height="18" color="#7ADFFF"/>
                 <text x="513" y="257" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="700">CRM4U Lead</text>
-                <text x="513" y="275" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Hand-Off · channel · owner</text>
+                <text x="513" y="275" fill="#9EC0E6" font-family="Inter,sans-serif" font-size="10.5">Hand-Off · channel</text>
                 <circle cx="448" cy="261" r="4.8" fill="#0A1E3A"/>
                 <circle cx="448" cy="261" r="3" fill="#00D2FF"/>
               </g>

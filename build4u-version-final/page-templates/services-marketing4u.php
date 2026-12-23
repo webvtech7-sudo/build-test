@@ -910,7 +910,7 @@ get_header();
                 <rect x="317" y="125" width="38" height="38" rx="12" fill="rgba(255,255,255,.2)"/>
                 <use href="#i-mail" x="326" y="134" width="20" height="20" color="#FFFFFF"/>
                 <text x="336" y="185" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">Drip Engine</text>
-                <text x="336" y="203" text-anchor="middle" fill="#D4F1FF" font-family="Inter,sans-serif" font-size="10" font-weight="600">Marketing4U · Authenticated</text>
+                <text x="336" y="203" text-anchor="middle" fill="#D4F1FF" font-family="Inter,sans-serif" font-size="10" font-weight="600">Marketing4U</text>
                 <circle cx="278" cy="168" r="4.8" fill="#08243E"/><circle cx="278" cy="168" r="3" fill="#6D28D9"/>
                 <circle cx="394" cy="150" r="3.2" fill="#6D28D9"/><circle cx="394" cy="168" r="3.4" fill="#14B8A6"/><circle cx="394" cy="186" r="3.2" fill="#14B8A6"/>
               </g>
